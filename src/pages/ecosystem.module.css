@@ -88,7 +88,7 @@
   background: currentColor;
 }
 :global(.fx-band--dark) .status {
-  color: #30d158;
+  color: #81d7a7;
 }
 .appDesc {
   margin-top: 1rem;
@@ -175,7 +175,7 @@
   margin-top: 1.5rem;
   padding: 0.35rem 0.35rem 0.35rem 1rem;
   border-radius: 980px;
-  background: var(--fx-ground-alt);
+  background: var(--fx-code-bg);
 }
 .command code {
   flex: 1;
@@ -183,14 +183,14 @@
   padding: 0;
   overflow-x: auto;
   background: transparent;
-  color: var(--fx-ink);
+  color: var(--fx-code-text);
   font-size: 0.78rem;
   white-space: nowrap;
   scrollbar-width: none;
 }
 .prompt {
   margin-right: 0.5rem;
-  color: var(--fx-ink-3);
+  color: var(--fx-code-prompt);
   user-select: none;
 }
 .copy {
@@ -201,15 +201,16 @@
   width: 2rem;
   height: 2rem;
   padding: 0;
-  border: 0;
+  border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 50%;
-  background: var(--fx-ground);
-  color: var(--fx-ink);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--fx-code-text);
   cursor: pointer;
-  transition: background 0.2s var(--fx-ease), color 0.2s var(--fx-ease);
+  transition: background 0.2s var(--fx-ease), border-color 0.2s var(--fx-ease);
 }
 .copy:hover {
-  background: var(--fx-ground-deep);
+  border-color: rgb(255 255 255 / 0.24);
+  background: rgb(255 255 255 / 0.16);
 }
 .toolLinks {
   display: flex;

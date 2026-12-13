@@ -5,6 +5,7 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import IsolationDemo from '@site/src/components/IsolationDemo';
 import MoreLink, {Chevron} from '@site/src/components/site/MoreLink';
+import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
 import {VPC_POINTS, KEY_POINTS, LOCAL_POINTS, LAYERS, MORE} from '@site/src/data/security';
 import styles from './security.module.css';
 
@@ -39,6 +40,7 @@ export default function Security() {
 
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero
+          eyebrow="Security & Isolation"
           title="Agents in a sandbox."
           subtitle="Rules in your hands."
           image="security"
@@ -186,30 +188,16 @@ export default function Security() {
         </section>
 
         <section className="fx-band" aria-labelledby="close-heading">
-          <div className={`fx-wrap ${styles.close}`}>
-            <div className={styles.closeLead}>
-              <h2 id="close-heading" className="fx-title">
-                Run Agents on your own terms.
-              </h2>
-              <p>
-                Join early access for app invites and updates, or self-host Fibe Community on your own network for free
-                today.
-              </p>
-              <div className="fx-actions">
-                <Link className="button button--primary" to="/early-access/">
-                  Join early access
-                </Link>
-                <MoreLink to="/getting-started/docker-compose-community/">Deploy Community</MoreLink>
-                <MoreLink to="/enterprise/">Enterprise guide</MoreLink>
-              </div>
-            </div>
-            {MORE.map((item) => (
-              <div key={item.href} className={styles.closeItem}>
-                <h3>{item.title}</h3>
-                <p>{item.blurb}</p>
-                <MoreLink to={item.href}>{item.cta}</MoreLink>
-              </div>
-            ))}
+          <div className="fx-wrap">
+            <EarlyAccessBand
+              id="close-heading"
+              title="Run Agents on your own terms."
+              lede="Leave your email for early access invites and updates, or deploy Fibe Community on your own network for free today."
+              links={[
+                {label: 'Deploy Community', to: '/getting-started/docker-compose-community/'},
+                {label: 'Enterprise guide', to: '/enterprise/'},
+              ]}
+            />
           </div>
         </section>
       </main>

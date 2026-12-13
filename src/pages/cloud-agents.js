@@ -5,6 +5,8 @@ import Link from '@docusaurus/Link';
 import ProductHero from '@site/src/components/site/ProductHero';
 import CloudWorkforceDemo from '@site/src/components/CloudWorkforceDemo';
 import MoreLink from '@site/src/components/site/MoreLink';
+import ProductBadge from '@site/src/components/site/ProductBadge';
+import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
 import {
   CONFIG_POINTS,
   ASSISTANT_PROMPT,
@@ -86,6 +88,7 @@ export default function CloudAgents() {
 
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero
+          eyebrow="24/7 Cloud Agents"
           title="Your 24/7 AI team."
           subtitle="On your own hardware."
           image="agents"
@@ -242,10 +245,16 @@ export default function CloudAgents() {
             <div className={styles.editions}>
               {EDITIONS.map((edition) => (
                 <article key={edition.id} className={styles.edition} aria-labelledby={`ca-${edition.id}`}>
+                  <ProductBadge product={edition.id} />
                   <h3 id={`ca-${edition.id}`} className="fx-title">
                     {edition.name}
                   </h3>
                   <p className={styles.pitch}>{edition.pitch}</p>
+                  {edition.id === 'enterprise' && (
+                    <p className={styles.pricingCallout}>
+                      Pay only per Host and per Team — never per team member or CPU core.
+                    </p>
+                  )}
                   <p className={styles.stack}>{edition.stack}</p>
                   <ul className={styles.rows}>
                     {edition.rows.map((row) => (
@@ -264,30 +273,16 @@ export default function CloudAgents() {
         </section>
 
         <section className="fx-band" aria-labelledby="close-heading">
-          <div className={`fx-wrap ${styles.close}`}>
-            <div className={styles.closeLead}>
-              <h2 id="close-heading" className="fx-title">
-                Put your first cloud Agent to work today.
-              </h2>
-              <p>
-                Join early access for app invites and updates, or self-host Fibe Community on your own server for free
-                today.
-              </p>
-              <div className="fx-actions">
-                <Link className="button button--primary" to="/early-access/">
-                  Join early access
-                </Link>
-                <MoreLink to="/getting-started/cloud-agents/">Set up a Cloud Agent</MoreLink>
-                <MoreLink to="/agents/">Developer &amp; CI/CD view</MoreLink>
-              </div>
-            </div>
-            {MORE.map((item) => (
-              <div key={item.href} className={styles.closeItem}>
-                <h3>{item.title}</h3>
-                <p>{item.blurb}</p>
-                <MoreLink to={item.href}>{item.cta}</MoreLink>
-              </div>
-            ))}
+          <div className="fx-wrap">
+            <EarlyAccessBand
+              id="close-heading"
+              title="Put your first cloud Agent to work today."
+              lede="Leave your email for Apple app invites (iPhone, iPad, Mac; Apple Watch coming soon), hands-on access, and new releases."
+              links={[
+                {label: 'Set up a Cloud Agent', to: '/getting-started/cloud-agents/'},
+                {label: 'Developer & CI/CD view', to: '/agents/'},
+              ]}
+            />
           </div>
         </section>
       </main>

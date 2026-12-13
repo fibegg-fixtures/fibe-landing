@@ -10,10 +10,11 @@
   align-items: center;
 }
 
-/* Compose file: the app's editor surface, set in the page's own grey. */
+/* Compose file: Fibe's dark code surface (#131120) per Brand Book rule 10. */
 .file {
   border-radius: var(--fx-radius-media);
-  background: var(--fx-ground-alt);
+  background: var(--fx-code-bg);
+  box-shadow: var(--fx-shadow-media);
   overflow: hidden;
 }
 .fileBar {
@@ -21,10 +22,10 @@
   align-items: center;
   height: 2.6rem;
   padding: 0 1.25rem;
-  border-bottom: 1px solid var(--fx-hairline-soft);
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
 }
 .fileName {
-  color: var(--fx-ink-2);
+  color: var(--fx-code-muted);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0;
@@ -44,7 +45,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--fx-ink);
+  color: var(--fx-code-text);
   font-size: inherit;
 }
 .line {
@@ -52,24 +53,24 @@
   padding: 0 1.25rem;
 }
 .value {
-  color: var(--fx-ink-2);
+  color: var(--fx-code-prompt);
 }
 .label {
   position: relative;
-  color: var(--fx-ink);
+  color: var(--fx-code-text);
   text-decoration: none;
   animation: labelLight 0.6s var(--fx-ease) both;
   animation-delay: calc(0.5s + var(--i) * 0.4s);
 }
 .label:hover {
-  color: var(--fx-ink);
+  color: #ffffff;
   text-decoration: none;
 }
 .label:hover .labelKey {
   text-decoration: underline;
 }
 .labelKey {
-  color: var(--fx-accent);
+  color: var(--fx-code-key);
   font-weight: 600;
   text-underline-offset: 0.25em;
 }
@@ -78,7 +79,7 @@
     background-color: transparent;
   }
   to {
-    background-color: var(--fx-accent-tint);
+    background-color: rgb(79 70 229 / 0.24);
   }
 }
 

@@ -3,6 +3,7 @@ import ProductHero from '@site/src/components/site/ProductHero';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import MoreLink, {Chevron} from '@site/src/components/site/MoreLink';
+import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
 import styles from './use-cases.module.css';
 import {MARQUEE, WAY, MATRIX, MATRIX_EXTRA, PERSONAS, SOLUTIONS, PRINCIPLES, BUBBLES} from '@site/src/data/useCases';
 
@@ -137,6 +138,7 @@ export default function UseCases() {
     >
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero
+          eyebrow="Use cases"
           title="Software, made to measure."
           subtitle="For every kind of builder."
           image="use-cases"
@@ -261,20 +263,19 @@ export default function UseCases() {
             </div>
           </section>
 
-          <section className={`fx-wrap ${styles.close}`} aria-labelledby="close-heading">
-            <div className={styles.closeLead}>
-              <h2 id="close-heading" className="fx-title">
-                Ready to try it?
-              </h2>
-              <p>Join early access for app invites and updates, or self-host Community on your own server today.</p>
-              <div className="fx-actions">
-                <Link className="button button--primary" to="/early-access/">
-                  Join early access
-                </Link>
-                <MoreLink to="/getting-started/">Get started</MoreLink>
-                <MoreLink to="/community/">Read the guide</MoreLink>
-              </div>
-            </div>
+          <section className="fx-wrap" aria-labelledby="close-heading">
+            <EarlyAccessBand
+              id="close-heading"
+              title="Ready to try it?"
+              lede="Leave your email for early access to Apple apps, hands-on invites, and releases—or self-host Community for free today."
+              links={[
+                {label: 'Get started', to: '/getting-started/'},
+                {label: 'Read the guide', to: '/community/'},
+              ]}
+            />
+          </section>
+
+          <section className={`fx-wrap ${styles.close}`} aria-labelledby="concepts-heading">
             <div className={styles.closeConcepts}>
               <h3 id="concepts-heading">Concepts</h3>
               <p>The building blocks behind every path.</p>

@@ -1,11 +1,12 @@
 import React from 'react';
 import styles from './ProductHero.module.css';
 
-export default function ProductHero({title, subtitle, image, alt, artwork, children}) {
+export default function ProductHero({eyebrow, title, subtitle, image, alt, artwork, children}) {
   const src = `/img/heroes/${image}`;
   return (
     <div className={`fx-wrap ${styles.layout}`}>
       <div className={styles.copy}>
+        {eyebrow && <p className="fx-eyebrow">{eyebrow}</p>}
         <h1 className={`fx-display ${styles.title}`}>
           {title}
           <span className="fx-quiet"> {subtitle}</span>

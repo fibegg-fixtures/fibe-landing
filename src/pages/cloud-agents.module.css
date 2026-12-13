@@ -56,19 +56,23 @@
   line-height: 1.5;
 }
 
-/* Copyable assistant setup prompt (tonal surface, no box shadow). */
+/* Copyable assistant setup prompt: Fibe dark code surface (#131120). */
 .promptBox {
   max-width: 56rem;
   margin: clamp(2rem, 4.5vw, 3rem) auto 0;
   padding: 1.25rem 1.4rem;
   border-radius: var(--fx-radius-media);
-  background: var(--fx-ground-alt);
+  background: var(--fx-code-bg);
+  box-shadow: var(--fx-shadow-media);
 }
 .promptLabel {
   margin: 0 0 0.65rem;
-  color: var(--fx-ink-2);
-  font-size: 0.8125rem;
+  color: var(--fx-code-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .promptRow {
   display: flex;
@@ -81,10 +85,10 @@
   flex: 1 1 28rem;
   padding: 0;
   background: transparent;
-  color: var(--fx-ink);
+  color: var(--fx-code-text);
   font-family: var(--font-mono);
   font-size: 0.86rem;
-  line-height: 1.55;
+  line-height: 1.6;
   white-space: normal;
 }
 .copyBtn {
@@ -93,19 +97,19 @@
   gap: 0.4rem;
   flex: none;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--fx-hairline);
+  border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 980px;
-  background: var(--fx-ground);
-  color: var(--fx-ink);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--fx-code-text);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 0.2s var(--fx-ease), color 0.2s var(--fx-ease);
+  transition: border-color 0.2s var(--fx-ease), background 0.2s var(--fx-ease);
 }
 .copyBtn:hover {
-  border-color: var(--fx-accent);
-  color: var(--fx-accent);
+  border-color: var(--fx-accent-on-dark);
+  background: rgb(255 255 255 / 0.14);
 }
 
 .stepsGrid {
@@ -171,10 +175,22 @@
   font-size: 1.0625rem;
   line-height: 1.5;
 }
-.stack {
+.pricingCallout {
   margin: 0.75rem 0 0;
-  color: var(--fx-ink-3);
+  padding: 0.55rem 0.85rem;
+  border-left: 2px solid var(--fx-accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--fx-accent-tint);
+  color: var(--fx-accent-hover);
   font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.stack {
+  margin: 0.65rem 0 0;
+  color: var(--fx-ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
 }
 .rows {
   width: 100%;

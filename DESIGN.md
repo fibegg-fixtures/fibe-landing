@@ -3,59 +3,67 @@ name: whats.fibe.gg
 description: Fibe's public site and guide, stated the way a platform maker states a product. White and grey bands, one indigo light.
 colors:
   ground: "#ffffff"
-  ground-alt: "#f5f5f7"
-  ground-deep: "#ebebef"
-  ground-dark: "#000000"
-  ink: "#1d1d1f"
-  ink-2: "#6e6e73"
-  ink-3: "#86868b"
-  hairline: "#d2d2d7"
-  hairline-soft: "#e8e8ed"
-  on-dark: "#f5f5f7"
-  on-dark-2: "#a1a1a6"
-  hairline-dark: "#424245"
+  ground-alt: "#f6f7fa"
+  ground-deep: "#f0f2f6"
+  ground-dark: "#1b1b42"
+  code-bg: "#131120"
+  code-text: "#dddaf2"
+  code-prompt: "#5fd39a"
+  code-key: "#b9a3ff"
+  ink: "#20242e"
+  ink-2: "#5e6676"
+  ink-3: "#828b9d"
+  hairline: "#dce0e8"
+  hairline-soft: "#e6e9f0"
+  on-dark: "#ffffff"
+  on-dark-2: "#cfcce6"
+  hairline-dark: "rgb(255 255 255 / 0.14)"
   accent: "#4f46e5"
   accent-hover: "#4338ca"
-  accent-on-dark: "#8f94fb"
+  accent-on-dark: "#a5b4fc"
   live: "#17643b"
   live-tint: "#eaf6ef"
   busy: "#805800"
   busy-tint: "#fff4d6"
   error: "#b42338"
   error-bg: "#fff0f1"
+  product-hosts: "#175a47"
+  product-community: "#2853ad"
+  product-enterprise: "#623c99"
+  product-agents: "#9d432e"
 typography:
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', 'Segoe UI', sans-serif"
-    fontSize: "clamp(3rem, 7.4vw, 5.75rem)"
+    fontFamily: "'Bricolage Grotesque Variable', 'Instrument Sans Variable', 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: "clamp(3rem, 7.2vw, 5.5rem)"
     fontWeight: 600
     lineHeight: 1.03
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', 'Segoe UI', sans-serif"
-    fontSize: "clamp(2.25rem, 4.6vw, 3.75rem)"
+    fontFamily: "'Bricolage Grotesque Variable', 'Instrument Sans Variable', 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: "clamp(2.25rem, 4.5vw, 3.65rem)"
     fontWeight: 600
     lineHeight: 1.06
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', 'Segoe UI', sans-serif"
-    fontSize: "clamp(1.75rem, 2.8vw, 2.5rem)"
+    fontFamily: "'Bricolage Grotesque Variable', 'Instrument Sans Variable', 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: "clamp(1.75rem, 2.8vw, 2.45rem)"
     fontWeight: 600
     lineHeight: 1.12
     letterSpacing: "-0.022em"
   lede:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', sans-serif"
-    fontSize: "clamp(1.1875rem, 1.6vw, 1.5rem)"
+    fontFamily: "'Instrument Sans Variable', 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: "clamp(1.125rem, 1.55vw, 1.4rem)"
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "-0.015em"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', sans-serif"
+    fontFamily: "'Instrument Sans Variable', 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "-0.012em"
   label:
-    fontFamily: "ui-monospace, 'SF Mono', Menlo, 'JetBrains Mono Variable', monospace"
+    fontFamily: "'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace"
     fontSize: "0.75rem"
     fontWeight: 400
     letterSpacing: "0"
@@ -143,15 +151,19 @@ The guide pages take the same world in their frame (sidebar, markdown, code, adm
 Cool neutral greys, near-black ink, one indigo, and two state colors that only appear as status.
 
 ### Primary
-- **Fibe Indigo** (#4f46e5): primary pills, text links, chevrons, focus ring, selected menu item, labels in the Compose file. Hover #4338ca. On black it becomes **Lifted Indigo** (#8f94fb).
+- **Fibe Indigo** (#4f46e5): primary pills, text links, chevrons, focus ring, selected menu item. Hover #4338ca (on Night Shell #6259e8). On dark surfaces it lifts to **Indigo Lifted** (#a5b4fc).
 
-### Neutral
-- **White Ground** (#ffffff) and **Soft Grey Band** (#f5f5f7): alternating bands; grey also fills code, cards, admonitions, footer. **Pressed Grey** (#ebebef) is the hover step.
-- **Near-Black Ink** (#1d1d1f) body and headings; **Secondary Grey** (#6e6e73) ledes, captions, the second display line; **Quiet Grey** (#86868b) placeholders and the "quiet" display line.
-- **Hairlines** (#d2d2d7 firm, #e8e8ed soft) divide list rows and table rows only. **Band Black** (#000000) with on-dark #f5f5f7 / #a1a1a6 and hairline #424245.
+### Neutral & Night Shell
+- **White Ground** (#ffffff) and **Daylight Canvas** (#f6f7fa): alternating bands; **Raised Grey** (#f0f2f6) is the hover step.
+- **Ink** (#20242e) body and headings; **Muted Ink** (#5e6676) ledes and captions; **Control Border / Quiet Ink** (#828b9d) placeholders and the "quiet" display line.
+- **Hairlines** (#dce0e8 firm, #e6e9f0 soft) divide list rows and table rows only. **Night Shell** (#1b1b42) serves as the dark band, ecosystem showcase, and closing Early Access banner with #ffffff headings, #cfcce6 body text, and #8f8cab muted text.
+- **Code & Terminal** (#131120): dark in every theme per the Fibe Brand Book, with #dddaf2 code text, #5fd39a green prompts/values, and #b9a3ff violet keys.
+
+### Product Identity Colors (identity marks only)
+- **Hosts** (#175a47), **Community** (#2853ad), **Enterprise** (#623c99), **Agents** (#9d432e), and **Unscoped** (#19191c) appear solely on scoped icon tiles and mono scope badges (`ProductBadge`), never on buttons, links, focus, or status.
 
 ### Tertiary (state only)
-- **Running Green** (#17643b on #eaf6ef) for running/success; **In-Progress Amber** (#805800 on #fff4d6) for in-progress, warnings and the edition marker. Error red (#b42338 on #fff0f1) appears only in guide alerts.
+- **Running Green** (#17643b on #eaf6ef) for running/success; **In-Progress Amber** (#805800 on #fff4d6) for in-progress, warnings and the edition marker. Error red (#b42338 on #fff0f1) appears only in guide alerts and post-interaction form errors.
 
 ### Named Rules
 **The One Light Rule.** Indigo is the only chromatic accent outside state colors. If a thing is not an action, a link or live state, it is ink or grey.
@@ -159,7 +171,7 @@ Cool neutral greys, near-black ink, one indigo, and two state colors that only a
 
 ## Typography
 
-**Display and body:** the SF Pro system stack (`-apple-system`, `BlinkMacSystemFont`, SF Pro Display/Text) with Inter Variable as the non-Apple fallback. **Mono:** `ui-monospace`/SF Mono with JetBrains Mono Variable.
+**Display:** `Bricolage Grotesque Variable` (wordmark `fibe.` at weight 700, display statements, headlines, titles). **Text:** `Instrument Sans Variable` with `Inter Variable` Cyrillic fallback and system fallbacks. **Mono:** `JetBrains Mono Variable` for commands, Compose files, machine values, and uppercase mono eyebrows. All fonts are bundled locally via `@fontsource-variable` packages with zero CDN requests.
 
 **Character:** large, tight, confident headings at weight 600; calm 17px reading text. The scale is fluid with `clamp()`.
 

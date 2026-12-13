@@ -1,0 +1,24 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.tile {
+  flex: none;
+  display: block;
+}
+
+.label {
+  color: var(--fx-ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1;
+}
+
+:global(.fx-band--dark) .label {
+  color: var(--fx-on-dark-2);
+}

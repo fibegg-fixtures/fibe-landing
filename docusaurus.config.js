@@ -121,12 +121,20 @@ const config = {
           height: 26,
         },
         items: [
-          {type: 'docSidebar', sidebarId: 'gettingStarted', label: 'Getting started', position: 'left'},
-          {type: 'docSidebar', sidebarId: 'community', label: 'Community', position: 'left'},
-          {type: 'docSidebar', sidebarId: 'enterprise', label: 'Enterprise', position: 'left'},
+          {
+            type: 'dropdown',
+            label: 'Guides',
+            position: 'left',
+            items: [
+              {type: 'docSidebar', sidebarId: 'gettingStarted', label: 'Getting started'},
+              {type: 'docSidebar', sidebarId: 'community', label: 'Community guide'},
+              {type: 'docSidebar', sidebarId: 'enterprise', label: 'Enterprise guide'},
+              {to: '/sdk/intro/', label: 'SDK, CLI & MCP'},
+              {to: '/agents/', label: 'Developer & CI/CD Agents'},
+            ],
+          },
           {to: '/cloud-agents/', label: 'Cloud Agents', position: 'left'},
           {to: '/use-cases/', label: 'Use cases', position: 'left'},
-          {to: '/agents/', label: 'Agents', position: 'left'},
           {to: '/security/', label: 'Security', position: 'left'},
           {to: '/ecosystem/', label: 'Ecosystem', position: 'left'},
           {to: '/questions/', label: 'Questions', position: 'left'},
@@ -144,7 +152,7 @@ const config = {
         copyright: `© ${new Date().getFullYear()} fibe.gg`,
       },
       prism: {
-        theme: prismThemes.github,
+        theme: prismThemes.dracula,
         additionalLanguages: ['yaml', 'bash', 'ruby', 'docker'],
       },
     }),

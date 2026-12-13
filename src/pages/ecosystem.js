@@ -5,6 +5,8 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import FibeIcon from '@site/src/components/FibeIcons';
 import MoreLink from '@site/src/components/site/MoreLink';
+import ProductBadge from '@site/src/components/site/ProductBadge';
+import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
 import styles from './ecosystem.module.css';
 import {STRENGTHS, APPS, TOOLS, COMING} from '@site/src/data/ecosystem';
 
@@ -149,6 +151,7 @@ function AppBand({app, dark, reverse}) {
     >
       <div className={`fx-wrap ${styles.app} ${reverse ? styles.appReverse : ''}`}>
         <div className={styles.appText}>
+          <ProductBadge product={app.id} />
           <h3 id={headingId} className={styles.appName}>
             {app.name}.<span className="fx-quiet"> {app.tagline}</span>
           </h3>
@@ -205,6 +208,7 @@ export default function Ecosystem() {
       <main>
         <header className={`fx-band ${styles.hero}`}>
           <ProductHero
+            eyebrow="Fibe Ecosystem"
             title="Fibe everywhere you work."
             subtitle="Phone, Mac, terminal, and AI assistants."
             image="ecosystem"
@@ -304,26 +308,17 @@ export default function Ecosystem() {
         </section>
 
         <section className="fx-band" aria-labelledby="close-heading">
-          <div className={`fx-wrap ${styles.close}`}>
-            <div className={styles.closeLead}>
-              <h2 id="close-heading" className="fx-title">
-                Start with Fibe.
-              </h2>
-              <p>Every app and tool connects to your self-hosted Fibe server. Join early access for app invites and updates, or deploy Community for free in minutes.</p>
-              <div className="fx-actions">
-                <Link className="button button--primary" to="/early-access/">
-                  Join early access
-                </Link>
-                <MoreLink to="/getting-started/">Get started</MoreLink>
-              </div>
-            </div>
-            {EDITIONS.map((edition) => (
-              <div key={edition.to} className={styles.closeItem}>
-                <h3>{edition.name}</h3>
-                <p>{edition.blurb}</p>
-                <MoreLink to={edition.to}>{edition.cta}</MoreLink>
-              </div>
-            ))}
+          <div className="fx-wrap">
+            <EarlyAccessBand
+              id="close-heading"
+              title="Start with Fibe."
+              lede="Every app and tool connects to your self-hosted Fibe server. Leave your email for Apple app beta invites (iPhone, iPad, Mac; Apple Watch coming soon) and releases."
+              links={[
+                {label: 'Get started', to: '/getting-started/'},
+                {label: 'Read the Community guide', to: '/community/'},
+                {label: 'Read the Enterprise guide', to: '/enterprise/'},
+              ]}
+            />
           </div>
         </section>
       </main>

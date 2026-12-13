@@ -5,6 +5,7 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import CloudAgentDemo from '@site/src/components/CloudAgentDemo';
 import MoreLink, {Chevron} from '@site/src/components/site/MoreLink';
+import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
 import {ENVIRONMENT_POINTS, MOBILE_POINTS, AUTOMATION_POINTS, CAPABILITIES, MORE} from '@site/src/data/agents';
 import styles from './agents.module.css';
 
@@ -39,6 +40,7 @@ export default function Agents() {
 
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero
+          eyebrow="Developer & CI/CD Agents"
           title="Tailored in the cloud."
           subtitle="Steered from anywhere."
           image="agents"
@@ -196,30 +198,16 @@ export default function Agents() {
         </section>
 
         <section className="fx-band" aria-labelledby="close-heading">
-          <div className={`fx-wrap ${styles.close}`}>
-            <div className={styles.closeLead}>
-              <h2 id="close-heading" className="fx-title">
-                Put your Agents to work 24/7.
-              </h2>
-              <p>
-                Join early access for Fibe Agents app invites and updates, or self-host Fibe Community on your own
-                server for free today.
-              </p>
-              <div className="fx-actions">
-                <Link className="button button--primary" to="/early-access/">
-                  Join early access
-                </Link>
-                <MoreLink to="/getting-started/">Get started</MoreLink>
-                <MoreLink to="/concepts/agents/">Read the Agents guide</MoreLink>
-              </div>
-            </div>
-            {MORE.map((item) => (
-              <div key={item.href} className={styles.closeItem}>
-                <h3>{item.title}</h3>
-                <p>{item.blurb}</p>
-                <MoreLink to={item.href}>{item.cta}</MoreLink>
-              </div>
-            ))}
+          <div className="fx-wrap">
+            <EarlyAccessBand
+              id="close-heading"
+              title="Put your Agents to work 24/7."
+              lede="Leave your email for Fibe Agents app invites (iPhone, Mac; Apple Watch coming soon), hands-on access, and new releases."
+              links={[
+                {label: 'Get started', to: '/getting-started/'},
+                {label: 'Read the Agents guide', to: '/concepts/agents/'},
+              ]}
+            />
           </div>
         </section>
       </main>

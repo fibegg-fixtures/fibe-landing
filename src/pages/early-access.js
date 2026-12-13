@@ -1,7 +1,24 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import MoreLink, {Chevron} from '@site/src/components/site/MoreLink';
+import EarlyAccessForm from '@site/src/components/site/EarlyAccessForm';
+import ProductBadge from '@site/src/components/site/ProductBadge';
 import styles from './early-access.module.css';
+
+const BENEFITS = [
+  [
+    'Apple app beta invites',
+    'Early access to Fibe Hosts and Fibe Agents on iPhone, iPad, and Mac (Apple Watch coming soon).',
+  ],
+  [
+    'Hands-on invites & previews',
+    'Occasional early access drops and new capabilities before general release.',
+  ],
+  [
+    'Release updates, zero noise',
+    'Major Community, Enterprise, and self-hosted cloud marketplace milestones only.',
+  ],
+];
 
 export default function EarlyAccess() {
   return (
@@ -11,46 +28,60 @@ export default function EarlyAccess() {
     >
       <main>
         <section className={`fx-band ${styles.band}`} aria-labelledby="early-access-heading">
-          <div className="fx-wrap fx-wrap--narrow fx-center">
-            <h1 id="early-access-heading" className={`fx-display ${styles.title}`}>
-              Early access.
-              <span className="fx-quiet"> Apps, access &amp; updates.</span>
-            </h1>
-            <p className="fx-lede">
-              Leave your email for early access to Fibe Hosts and Fibe Agents (iPhone, iPad, Mac; Apple Watch coming
-              soon), hands-on invites, and upcoming platform releases.
-            </p>
+          <div className={`fx-wrap ${styles.heroSplit}`}>
+            <div className={styles.heroCopy}>
+              <p className="fx-eyebrow">Early access</p>
+              <h1 id="early-access-heading" className={`fx-display ${styles.title}`}>
+                Early access.
+                <span className="fx-quiet"> Apps, access &amp; updates.</span>
+              </h1>
+              <p className="fx-lede">
+                Leave your email for Fibe Hosts and Fibe Agents invites on iPhone, iPad, and Mac (Apple Watch coming
+                soon), hands-on access, and upcoming platform releases.
+              </p>
 
-            <form
-              className={styles.form}
-              action="https://buttondown.com/api/emails/embed-subscribe/Fibe"
-              method="post"
-              target="_blank"
-            >
-              <label className="fx-sr-only" htmlFor="bd-email">
-                Email address
-              </label>
-              <div className={styles.field}>
-                <input
-                  type="email"
-                  name="email"
-                  id="bd-email"
-                  placeholder="name@email.com"
-                  className={styles.input}
-                  required
-                  autoComplete="email"
+              <div className={styles.formWrap}>
+                <EarlyAccessForm
+                  variant="light"
+                  note="No spam, unsubscribe anytime"
+                  showPoweredBy
                 />
-                <button type="submit" className={`button button--primary ${styles.submit}`}>
-                  Join early access
-                </button>
               </div>
-              <p className={styles.error}>Enter an email address such as name@email.com.</p>
-            </form>
-            <p className={styles.note}>
-              <a href="https://buttondown.com/Fibe" target="_blank" rel="noopener noreferrer">
-                Powered by Buttondown
-              </a>
-            </p>
+
+              <ul className={styles.benefits}>
+                {BENEFITS.map(([term, desc]) => (
+                  <li key={term}>
+                    <strong>{term}</strong>
+                    <span>{desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.showcase} aria-hidden="true">
+              <div className={styles.showcaseHead}>
+                <ProductBadge product="hosts" size={24} />
+                <ProductBadge product="agents" size={24} />
+              </div>
+              <div className={styles.phones}>
+                <img
+                  src="/img/ecosystem/hosts-machines.jpg"
+                  alt=""
+                  width="460"
+                  height="1000"
+                  loading="eager"
+                  decoding="async"
+                />
+                <img
+                  src="/img/ecosystem/agents-rich.jpg"
+                  alt=""
+                  width="460"
+                  height="1000"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
           </div>
 
           <div className={`fx-wrap ${styles.paths}`}>
@@ -65,6 +96,7 @@ export default function EarlyAccess() {
               </a>
             </div>
             <div className={styles.path}>
+              <ProductBadge product="community" size={22} />
               <h2 className={styles.pathTitle}>Self-host Community</h2>
               <p>Free single-container install on any Linux server with SQLite and built-in storage.</p>
               <div className={styles.pathLinks}>
@@ -72,6 +104,7 @@ export default function EarlyAccess() {
               </div>
             </div>
             <div className={styles.path}>
+              <ProductBadge product="enterprise" size={22} />
               <h2 className={styles.pathTitle}>Self-host Enterprise</h2>
               <p>Deploy Enterprise on Linux for Teams, Tasks, Library, and Audit Logs. Pay only per Host and per Team.</p>
               <div className={styles.pathLinks}>

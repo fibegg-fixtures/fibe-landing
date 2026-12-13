@@ -1,0 +1,208 @@
+.wrap {
+  max-width: 34rem;
+  width: 100%;
+  text-align: left;
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.center .form {
+  text-align: left;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 3.6rem;
+  padding: 0.34rem 0.34rem 0.34rem 1.4rem;
+  border: 1px solid var(--fx-hairline);
+  border-radius: 980px;
+  background: var(--fx-ground);
+  box-shadow: 0 1px 2px rgb(23 25 31 / 0.04);
+  transition: border-color 0.2s var(--fx-ease), box-shadow 0.2s var(--fx-ease);
+}
+
+.compact .field {
+  height: 3.35rem;
+  padding: 0.3rem 0.3rem 0.3rem 1.25rem;
+}
+
+.field:hover {
+  border-color: var(--fx-ink-3);
+}
+
+.field:focus-within {
+  border-color: var(--fx-accent);
+  box-shadow: 0 0 0 4px rgb(79 70 229 / 0.16);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fx-ink);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  outline: none;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--fx-ink-2);
+  opacity: 1;
+}
+
+.input:focus::placeholder {
+  color: var(--fx-ink-3);
+}
+
+.submit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 100%;
+  padding: 0 1.35rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.submit:focus-visible {
+  outline-offset: 2px;
+}
+
+/* Dark / Night Shell variant */
+.dark .field {
+  border-color: rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.09);
+  box-shadow: none;
+}
+
+.dark .field:hover {
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.dark .field:focus-within {
+  border-color: var(--fx-accent-on-dark);
+  box-shadow: 0 0 0 4px rgb(165 180 252 / 0.22);
+}
+
+.dark .input {
+  color: #ffffff;
+}
+
+.dark .input::placeholder {
+  color: var(--fx-on-dark-2);
+}
+
+.dark .input:focus::placeholder {
+  color: var(--fx-on-dark-3);
+}
+
+.dark .submit {
+  border-color: rgb(165 180 252 / 0.32);
+  background: #4f46e5;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+
+.dark .submit:hover {
+  border-color: rgb(199 210 254 / 0.48);
+  background: var(--fx-accent-dark-hover);
+  color: #ffffff;
+}
+
+/* Post-interaction error feedback */
+.error {
+  display: none;
+  margin: 0.6rem 0 0 1.35rem;
+  color: var(--fibe-error);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.dark .error {
+  color: #ffa0ad;
+}
+
+.field:has(.input:user-invalid),
+.field:has(.input[aria-invalid='true']) {
+  border-color: var(--fibe-error);
+}
+
+.dark .field:has(.input:user-invalid),
+.dark .field:has(.input[aria-invalid='true']) {
+  border-color: #ffa0ad;
+}
+
+.field:has(.input:user-invalid):focus-within,
+.field:has(.input[aria-invalid='true']):focus-within {
+  box-shadow: 0 0 0 4px rgb(180 35 56 / 0.16);
+}
+
+.form:has(.input:user-invalid) .error,
+.form:has(.input[aria-invalid='true']) .error {
+  display: block;
+}
+
+.note {
+  margin: 0.7rem 0 0;
+  color: var(--fx-ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.dark .note {
+  color: var(--fx-on-dark-3);
+}
+
+.note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.note a:hover {
+  color: var(--fx-ink);
+}
+
+.dark .note a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 520px) {
+  .field,
+  .compact .field {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 16px;
+  }
+
+  .input {
+    height: 2.75rem;
+    padding: 0 0.75rem;
+    font-size: 1rem;
+  }
+
+  .submit {
+    justify-content: center;
+    height: 2.85rem;
+    width: 100%;
+  }
+
+  .error {
+    margin-left: 0.5rem;
+  }
+}

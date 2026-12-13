@@ -5,6 +5,8 @@ import Link from '@docusaurus/Link';
 import Hero from '@site/src/components/Hero';
 import FeatureGrid from '@site/src/components/FeatureGrid';
 import MoreLink from '@site/src/components/site/MoreLink';
+import ProductBadge from '@site/src/components/site/ProductBadge';
+import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
 import styles from './index.module.css';
 
 const INSTALL = 'brew install --cask fibegg/sdk/fibe';
@@ -29,7 +31,8 @@ const EDITIONS = [
   {
     id: 'enterprise',
     name: 'Enterprise',
-    pitch: 'For engineering teams that share infrastructure, automate jobs, and need full governance. Pay only per Host and per Team, never per team member or CPU core.',
+    pitch: 'For engineering teams that share infrastructure, automate jobs, and need full governance.',
+    callout: 'Pay only per Host and per Team — never per team member or CPU core.',
     stack: 'Scales with PostgreSQL · Redis · S3',
     lead: 'Everything in Community',
     rows: [
@@ -268,10 +271,12 @@ export default function Home() {
             <div className={styles.editions}>
               {EDITIONS.map((edition) => (
                 <article key={edition.id} className={styles.edition} aria-labelledby={`${edition.id}-name`}>
+                  <ProductBadge product={edition.id} />
                   <h3 id={`${edition.id}-name`} className="fx-title">
                     {edition.name}
                   </h3>
                   <p className={styles.pitch}>{edition.pitch}</p>
+                  {edition.callout && <p className={styles.pricingCallout}>{edition.callout}</p>}
                   <p className={styles.stack}>{edition.stack}</p>
                   <ul className={styles.rows}>
                     {edition.rows.map((row) => (
@@ -314,17 +319,19 @@ export default function Home() {
               </div>
             </div>
 
-            <div className={styles.close}>
-              <div className={styles.closeLead}>
-                <h2 className="fx-title">Ready to try Fibe?</h2>
-                <p>Join early access for app invites and updates, or self-host Community for free today.</p>
-                <div className="fx-actions">
-                  <Link className="button button--primary" to="/early-access/">
-                    Join early access
-                  </Link>
-                  <MoreLink to="/getting-started/">Get started</MoreLink>
-                </div>
-              </div>
+            <div className={styles.closeBand}>
+              <EarlyAccessBand
+                id="home-early-access"
+                title="Ready to try Fibe?"
+                lede="Leave your email for Apple app beta invites (iPhone, iPad, Mac; Apple Watch coming soon), hands-on access, and new releases."
+                links={[
+                  {label: 'Get started self-hosting', to: '/getting-started/'},
+                  {label: 'Explore Enterprise', to: '/enterprise/'},
+                ]}
+              />
+            </div>
+
+            <div className={styles.moreLinks}>
               {MORE.map((item) => (
                 <div key={item.href} className={styles.closeItem}>
                   <h3>{item.title}</h3>

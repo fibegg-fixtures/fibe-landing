@@ -1,7 +1,7 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
-import Link from '@docusaurus/Link';
+import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
 import styles from './questions.module.css';
 import {QUESTIONS} from '@site/src/data/questions';
 
@@ -76,26 +76,16 @@ export default function Questions() {
         </section>
 
         <section className={`fx-band ${styles.contactBand}`} aria-labelledby="contact-heading">
-          <div className="fx-wrap fx-wrap--narrow fx-center">
-            <h2 id="contact-heading" className="fx-title">
-              Ready for early access or still have a question?
-            </h2>
-            <p className={`fx-lede ${styles.contactLede}`}>
-              Leave your email for early access, write to support, or open an issue on GitHub.
-            </p>
-            <div className="fx-actions">
-              <Link className="button button--primary button--lg" to="/early-access/">
-                Join early access
-              </Link>
-              <a className="fx-more" href="mailto:support@fibe.gg">
-                Email support@fibe.gg
-              </a>
-              <a className={`fx-more ${styles.out}`} href="https://github.com/fibegg" target="_blank" rel="noopener noreferrer">
-                Open an issue on GitHub
-                <ArrowOut />
-                <span className="fx-sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
+          <div className="fx-wrap">
+            <EarlyAccessBand
+              id="contact-heading"
+              title="Ready for early access or still have a question?"
+              lede="Leave your email for Apple app invites, hands-on access, and updates—or reach out directly."
+              links={[
+                {label: 'Email support@fibe.gg', href: 'mailto:support@fibe.gg'},
+                {label: 'Open an issue on GitHub', href: 'https://github.com/fibegg'},
+              ]}
+            />
           </div>
         </section>
       </main>
