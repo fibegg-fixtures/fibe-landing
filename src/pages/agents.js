@@ -1,11 +1,11 @@
 import React from 'react';
 import ProductHero from '@site/src/components/site/ProductHero';
 import Layout from '@theme/Layout';
-import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import CloudAgentDemo from '@site/src/components/CloudAgentDemo';
 import MoreLink, {Chevron} from '@site/src/components/site/MoreLink';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
+import PageSeo from '@site/src/components/site/PageSeo';
 import {ENVIRONMENT_POINTS, MOBILE_POINTS, AUTOMATION_POINTS, CAPABILITIES, MORE} from '@site/src/data/agents';
 import styles from './agents.module.css';
 
@@ -25,18 +25,20 @@ function PointList({items}) {
 export default function Agents() {
   return (
     <Layout
-      title="Cloud Agents"
+      title="Developer & CI/CD Agents"
       description="Mirror your local coding Agent setup—providers, skills, rules, mounted files, and MCP servers—running 24/7 in the cloud, steered from mobile and wired into CI/CD."
     >
-      <Head>
-        <link rel="canonical" href="https://whats.fibe.gg/agents/" />
-        <meta property="og:title" content="Cloud Agents | Fibe" />
-        <meta
-          property="og:description"
-          content="Launch tailored AI coding Agents in the cloud with providers, skills, files, and MCP—available 24/7, controlled from mobile, and connected to CI/CD."
-        />
-        <meta property="og:url" content="https://whats.fibe.gg/agents/" />
-      </Head>
+      <PageSeo
+        path="/agents/"
+        title="Developer & CI/CD Agents"
+        description="Mirror your local coding Agent setup—providers, skills, rules, mounted files, and MCP servers—running 24/7 in the cloud, steered from mobile and wired into CI/CD."
+        ogTitle="Developer & CI/CD Agents | Fibe"
+        ogDescription="Launch tailored AI coding Agents in the cloud with providers, skills, files, and MCP—available 24/7, controlled from mobile, and connected to CI/CD."
+        breadcrumbs={[
+          {name: 'Home', path: '/'},
+          {name: 'Developer & CI/CD Agents', path: '/agents/'},
+        ]}
+      />
 
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero

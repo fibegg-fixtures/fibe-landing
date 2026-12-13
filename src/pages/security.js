@@ -1,11 +1,11 @@
 import React from 'react';
 import ProductHero from '@site/src/components/site/ProductHero';
 import Layout from '@theme/Layout';
-import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import IsolationDemo from '@site/src/components/IsolationDemo';
 import MoreLink, {Chevron} from '@site/src/components/site/MoreLink';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
+import PageSeo from '@site/src/components/site/PageSeo';
 import {VPC_POINTS, KEY_POINTS, LOCAL_POINTS, LAYERS, MORE} from '@site/src/data/security';
 import styles from './security.module.css';
 
@@ -28,15 +28,17 @@ export default function Security() {
       title="Security & Isolation"
       description="Run AI coding Agents inside private VPCs with operator security groups, resource-level Fibe API keys, and local models—all the way to fully offline operation."
     >
-      <Head>
-        <link rel="canonical" href="https://whats.fibe.gg/security/" />
-        <meta property="og:title" content="Security & Isolation | Fibe" />
-        <meta
-          property="og:description"
-          content="Granular isolated environments for AI coding Agents: private VPC Hosts, resource-scoped Fibe API keys, local models, and fully offline operation."
-        />
-        <meta property="og:url" content="https://whats.fibe.gg/security/" />
-      </Head>
+      <PageSeo
+        path="/security/"
+        title="Security & Isolation"
+        description="Run AI coding Agents inside private VPCs with operator security groups, resource-level Fibe API keys, and local models—all the way to fully offline operation."
+        ogTitle="Security & Isolation | Fibe"
+        ogDescription="Granular isolated environments for AI coding Agents: private VPC Hosts, resource-scoped Fibe API keys, local models, and fully offline operation."
+        breadcrumbs={[
+          {name: 'Home', path: '/'},
+          {name: 'Security & Isolation', path: '/security/'},
+        ]}
+      />
 
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero

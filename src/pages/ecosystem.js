@@ -1,12 +1,12 @@
 import React, {useState} from 'react';
 import ProductHero from '@site/src/components/site/ProductHero';
 import Layout from '@theme/Layout';
-import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import FibeIcon from '@site/src/components/FibeIcons';
 import MoreLink from '@site/src/components/site/MoreLink';
 import ProductBadge from '@site/src/components/site/ProductBadge';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
+import PageSeo from '@site/src/components/site/PageSeo';
 import styles from './ecosystem.module.css';
 import {STRENGTHS, APPS, TOOLS, COMING} from '@site/src/data/ecosystem';
 
@@ -202,9 +202,15 @@ export default function Ecosystem() {
       title="Ecosystem"
       description="Control Fibe from iPhone, iPad, Mac, your terminal, or any AI assistant. Explore Fibe Hosts, Fibe Agents, the fibe CLI, Go SDK, and open-source tools."
     >
-      <Head>
-        <link rel="canonical" href="https://whats.fibe.gg/ecosystem/" />
-      </Head>
+      <PageSeo
+        path="/ecosystem/"
+        title="Ecosystem"
+        description="Control Fibe from iPhone, iPad, Mac, your terminal, or any AI assistant. Explore Fibe Hosts, Fibe Agents, the fibe CLI, Go SDK, and open-source tools."
+        breadcrumbs={[
+          {name: 'Home', path: '/'},
+          {name: 'Ecosystem', path: '/ecosystem/'},
+        ]}
+      />
       <main>
         <header className={`fx-band ${styles.hero}`}>
           <ProductHero

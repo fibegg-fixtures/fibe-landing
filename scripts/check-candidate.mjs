@@ -42,7 +42,7 @@ for (const page of ['why', 'where', 'when', 'faq', 'blog', 'uk']) {
 checks.push('Canonical concept/feature and section pages exist; removed concept routes are absent');
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-for (const name of ['content-sources.json', 'schema.json', 'schemas/fibe-compose.v1.schema.json', 'native/sdk-tool-schemas.json']) {
+for (const name of ['content-sources.json', 'schema.json', 'schemas/fibe-compose.v1.schema.json', 'native/sdk-tool-schemas.json', 'pricing.md']) {
   assert(read(`build/${name}`).equals(read(`static/${name}`)), `Built contract differs: ${name}`);
 }
 assert(read('static/content-sources.json').equals(read('content-sources.json')));
@@ -133,6 +133,10 @@ function checkPublicPages(dir) {
       assert(!/href="[^"]+\.json\//.test(html), `Broken JSON asset trailing slash: ${file}`);
       for (const [, target] of html.matchAll(/href="https:\/\/whats\.fibe\.gg(\/[^"?#]+\.json)"/g)) {
         assert(exists(`build${target}`), `Missing contract download ${target} in ${file}`);
+      }
+      for (const [imgTag] of html.matchAll(/<img\b[^>]*>/gi)) {
+        const altMatch = imgTag.match(/\balt="([^"]*)"/i);
+        assert(altMatch && altMatch[1].trim().length > 0, `Image missing descriptive alt in ${file}: ${imgTag}`);
       }
     }
   }

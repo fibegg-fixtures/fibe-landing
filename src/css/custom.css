@@ -1058,3 +1058,16 @@ article header h1 {
   background: var(--fx-ground-alt);
   color: var(--fx-accent) !important;
 }
+
+/* Zoomable screenshots and illustrations opened in ImageGalleryLightbox */
+img[data-fibe-zoomable='true'] {
+  cursor: zoom-in;
+  transition: transform 0.2s var(--fx-ease), box-shadow 0.2s var(--fx-ease);
+}
+img[data-fibe-zoomable='true']:hover {
+  transform: translateY(-1px);
+}
+img[data-fibe-zoomable='true']:focus-visible {
+  outline: 2px solid var(--fx-accent);
+  outline-offset: 4px;
+}

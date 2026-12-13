@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import MoreLink, {Chevron} from '@site/src/components/site/MoreLink';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
+import PageSeo from '@site/src/components/site/PageSeo';
 import styles from './use-cases.module.css';
 import {MARQUEE, WAY, MATRIX, MATRIX_EXTRA, PERSONAS, SOLUTIONS, PRINCIPLES, BUBBLES} from '@site/src/data/useCases';
 
@@ -136,6 +137,15 @@ export default function UseCases() {
       title="Use cases"
       description="From solo builders and small businesses to engineering teams and research labs, see how Fibe runs Docker Compose Playgrounds and coding Agents across seven workflows."
     >
+      <PageSeo
+        path="/use-cases/"
+        title="Use cases"
+        description="From solo builders and small businesses to engineering teams and research labs, see how Fibe runs Docker Compose Playgrounds and coding Agents across seven workflows."
+        breadcrumbs={[
+          {name: 'Home', path: '/'},
+          {name: 'Use cases', path: '/use-cases/'},
+        ]}
+      />
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero
           eyebrow="Use cases"

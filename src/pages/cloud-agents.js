@@ -1,12 +1,12 @@
 import React, {useState} from 'react';
 import Layout from '@theme/Layout';
-import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import ProductHero from '@site/src/components/site/ProductHero';
 import CloudWorkforceDemo from '@site/src/components/CloudWorkforceDemo';
 import MoreLink from '@site/src/components/site/MoreLink';
 import ProductBadge from '@site/src/components/site/ProductBadge';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
+import PageSeo from '@site/src/components/site/PageSeo';
 import {
   CONFIG_POINTS,
   ASSISTANT_PROMPT,
@@ -76,15 +76,17 @@ export default function CloudAgents() {
       title="24/7 Cloud Agents"
       description="Run always-on 24/7 cloud Agents on your own hardware using your AI subscriptions or API keys—customized with your skills, MCP tools, and files, and ready from web, iPhone, and Mac."
     >
-      <Head>
-        <link rel="canonical" href="https://whats.fibe.gg/cloud-agents/" />
-        <meta property="og:title" content="24/7 Cloud Agents | Fibe" />
-        <meta
-          property="og:description"
-          content="Launch totally configurable 24/7 cloud Agents on your own hardware—backed by your AI subscriptions or API keys, connected to your tools, and controlled from web, iPhone, and Mac."
-        />
-        <meta property="og:url" content="https://whats.fibe.gg/cloud-agents/" />
-      </Head>
+      <PageSeo
+        path="/cloud-agents/"
+        title="24/7 Cloud Agents"
+        description="Run always-on 24/7 cloud Agents on your own hardware using your AI subscriptions or API keys—customized with your skills, MCP tools, and files, and ready from web, iPhone, and Mac."
+        ogTitle="24/7 Cloud Agents | Fibe"
+        ogDescription="Launch totally configurable 24/7 cloud Agents on your own hardware—backed by your AI subscriptions or API keys, connected to your tools, and controlled from web, iPhone, and Mac."
+        breadcrumbs={[
+          {name: 'Home', path: '/'},
+          {name: '24/7 Cloud Agents', path: '/cloud-agents/'},
+        ]}
+      />
 
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero

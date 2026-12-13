@@ -3,6 +3,7 @@ import Layout from '@theme/Layout';
 import MoreLink, {Chevron} from '@site/src/components/site/MoreLink';
 import EarlyAccessForm from '@site/src/components/site/EarlyAccessForm';
 import ProductBadge from '@site/src/components/site/ProductBadge';
+import PageSeo from '@site/src/components/site/PageSeo';
 import styles from './early-access.module.css';
 
 const BENEFITS = [
@@ -26,6 +27,15 @@ export default function EarlyAccess() {
       title="Early access"
       description="Join Fibe early access for Fibe Hosts and Fibe Agents Apple app invites, hands-on access, and upcoming releases—or self-host Fibe Community for free."
     >
+      <PageSeo
+        path="/early-access/"
+        title="Early access"
+        description="Join Fibe early access for Fibe Hosts and Fibe Agents Apple app invites, hands-on access, and upcoming releases—or self-host Fibe Community for free."
+        breadcrumbs={[
+          {name: 'Home', path: '/'},
+          {name: 'Early access', path: '/early-access/'},
+        ]}
+      />
       <main>
         <section className={`fx-band ${styles.band}`} aria-labelledby="early-access-heading">
           <div className={`fx-wrap ${styles.heroSplit}`}>
@@ -58,7 +68,7 @@ export default function EarlyAccess() {
               </ul>
             </div>
 
-            <div className={styles.showcase} aria-hidden="true">
+            <div className={styles.showcase}>
               <div className={styles.showcaseHead}>
                 <ProductBadge product="hosts" size={24} />
                 <ProductBadge product="agents" size={24} />
@@ -66,7 +76,7 @@ export default function EarlyAccess() {
               <div className={styles.phones}>
                 <img
                   src="/img/ecosystem/hosts-machines.jpg"
-                  alt=""
+                  alt="Fibe Hosts on iPhone showing the machine inventory with vCPU, memory totals, and running virtual machines"
                   width="460"
                   height="1000"
                   loading="eager"
@@ -74,7 +84,7 @@ export default function EarlyAccess() {
                 />
                 <img
                   src="/img/ecosystem/agents-rich.jpg"
-                  alt=""
+                  alt="Fibe Agents on iPhone showing a rich structured Agent reply with a Playground status table, disk chart, health check, and activity timeline"
                   width="460"
                   height="1000"
                   loading="eager"

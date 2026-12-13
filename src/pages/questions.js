@@ -1,15 +1,15 @@
 import React from 'react';
 import Layout from '@theme/Layout';
-import Head from '@docusaurus/Head';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
+import PageSeo from '@site/src/components/site/PageSeo';
 import styles from './questions.module.css';
 import {QUESTIONS} from '@site/src/data/questions';
 
 const stripHtml = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 const faqJsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': 'https://whats.fibe.gg/questions/#faq',
   mainEntity: QUESTIONS.map(({q, a}) => ({
     '@type': 'Question',
     name: q,
@@ -47,9 +47,16 @@ export default function Questions() {
       title="Questions"
       description="Quick answers to common questions about Fibe—pricing, self-hosting, privacy, and how to get started."
     >
-      <Head>
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
-      </Head>
+      <PageSeo
+        path="/questions/"
+        title="Questions"
+        description="Quick answers to common questions about Fibe—pricing, self-hosting, privacy, and how to get started."
+        breadcrumbs={[
+          {name: 'Home', path: '/'},
+          {name: 'Questions', path: '/questions/'},
+        ]}
+        jsonLd={faqJsonLd}
+      />
       <main>
         <section className={`fx-band ${styles.band}`} aria-labelledby="faq-heading">
           <div className={styles.wrap}>

@@ -1,13 +1,49 @@
 import React, {useState} from 'react';
 import Layout from '@theme/Layout';
-import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import Hero from '@site/src/components/Hero';
 import FeatureGrid from '@site/src/components/FeatureGrid';
 import MoreLink from '@site/src/components/site/MoreLink';
 import ProductBadge from '@site/src/components/site/ProductBadge';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
+import PageSeo from '@site/src/components/site/PageSeo';
 import styles from './index.module.css';
+
+const HOME_APP_SCHEMA = {
+  '@type': 'SoftwareApplication',
+  '@id': 'https://whats.fibe.gg/#software',
+  name: 'Fibe',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Linux, macOS, iOS',
+  url: 'https://whats.fibe.gg/',
+  description:
+    'Self-hosted platform for launching multi-repository Docker Compose Playgrounds and steering always-on 24/7 Cloud Agents on your own Linux servers and AI subscriptions.',
+  publisher: {'@id': 'https://whats.fibe.gg/#organization'},
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'Fibe Community',
+      price: '0',
+      priceCurrency: 'USD',
+      description: 'Free self-hosted single-container edition for solo builders with SQLite and local storage.',
+      url: 'https://whats.fibe.gg/community/',
+    },
+    {
+      '@type': 'Offer',
+      name: 'Fibe Enterprise',
+      description:
+        'Licensed self-hosted edition for teams. Pay only per Host and per Team, with no per-seat or per-CPU-core fees.',
+      url: 'https://whats.fibe.gg/enterprise/',
+    },
+  ],
+  featureList: [
+    'Docker Compose Playgrounds with automatic HTTPS',
+    'Multi-repository and arbitrarily complex service stacks',
+    '24/7 Cloud Agents backed by your own AI subscriptions, API keys, or local models',
+    'Private VPC, resource-scoped API keys, and air-gapped offline operation',
+    'Companion iPhone, iPad, and Mac apps plus fibe CLI, Go SDK, and MCP server',
+  ],
+};
 
 const INSTALL = 'brew install --cask fibegg/sdk/fibe';
 
@@ -105,12 +141,14 @@ export default function Home() {
       title="What's Fibe"
       description="Turn any Docker Compose file into live Playgrounds and steer 24/7 Cloud Agents on your own servers. Free Community edition, and Enterprise licensed only per Host and per Team."
     >
-      <Head>
-        <link rel="canonical" href="https://whats.fibe.gg/" />
-        <meta property="og:title" content="What's Fibe" />
-        <meta property="og:description" content="Launch Docker Compose Playgrounds and always-on 24/7 Cloud Agents together on your own hardware and AI subscriptions." />
-        <meta property="og:url" content="https://whats.fibe.gg/" />
-      </Head>
+      <PageSeo
+        path="/"
+        title="What's Fibe"
+        description="Turn any Docker Compose file into live Playgrounds and steer 24/7 Cloud Agents on your own servers. Free Community edition, and Enterprise licensed only per Host and per Team."
+        ogTitle="What's Fibe"
+        ogDescription="Launch Docker Compose Playgrounds and always-on 24/7 Cloud Agents together on your own hardware and AI subscriptions."
+        jsonLd={HOME_APP_SCHEMA}
+      />
       <Hero />
       <main>
         <section className="fx-band fx-band--alt" aria-labelledby="hosts-heading">
@@ -313,9 +351,23 @@ export default function Home() {
                   <MoreLink to="/cloud-agents/">24/7 Cloud Agents</MoreLink>
                 </div>
               </div>
-              <div className={styles.phones} aria-hidden="true">
-                <img src="/img/ecosystem/hosts-machines.jpg" alt="" width="460" height="1000" loading="lazy" decoding="async" />
-                <img src="/img/ecosystem/agents-rich.jpg" alt="" width="460" height="1000" loading="lazy" decoding="async" />
+              <div className={styles.phones}>
+                <img
+                  src="/img/ecosystem/hosts-machines.jpg"
+                  alt="Fibe Hosts on iPhone showing the machine inventory with vCPU, memory totals, and running virtual machines"
+                  width="460"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  src="/img/ecosystem/agents-rich.jpg"
+                  alt="Fibe Agents on iPhone showing a rich structured Agent reply with a Playground status table, disk chart, health check, and activity timeline"
+                  width="460"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
 

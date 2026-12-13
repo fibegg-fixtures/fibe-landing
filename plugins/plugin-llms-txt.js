@@ -83,7 +83,23 @@ export default function pluginLlmsTxt() {
         llms += `- [${edition} source contract identity](${SITE_URL}/${directory}/identity.json)\n`;
         llms += `- [${edition} public contract provenance](${SITE_URL}/${directory}/public-contract.json)\n`;
       }
+      llms += `- [Pricing & licensing](${SITE_URL}/pricing.md): machine-readable self-hosted Community and Enterprise licensing summary.\n`;
       llms += `- [Compose template schema](${SITE_URL}/schema.json): accepted Compose and FIBE extension shapes.\n- [Released SDK tool schemas](${SITE_URL}/native/sdk-tool-schemas.json): input schemas of the public tools in the released SDK.\n- [Public skills index](${SITE_URL}/llm-skills.txt): raw product and released-consumer tool guides.\n\n`;
+      llms += `## Product overview\n\n`;
+      const overviewPages = [
+        ['What\'s Fibe', '/', 'Overview of self-hosted Docker Compose Playgrounds, 24/7 Cloud Agents, Community, and Enterprise.'],
+        ['24/7 Cloud Agents', '/cloud-agents/', 'Always-on configurable cloud Agents on your own hardware using your AI subscriptions or API keys.'],
+        ['Developer & CI/CD Agents', '/agents/', 'Mirror local coding Agent setups in the cloud, steer from mobile, and wire into CI/CD triggers.'],
+        ['Use cases', '/use-cases/', 'Seven workflows for solo builders, small businesses, engineering teams, and research labs.'],
+        ['Security & Isolation', '/security/', 'Private VPCs, operator security groups, resource-scoped Fibe API keys, local models, and offline operation.'],
+        ['Ecosystem', '/ecosystem/', 'Fibe Hosts and Fibe Agents on iPhone, iPad, and Mac, plus the fibe CLI, Go SDK, and MCP server.'],
+        ['Questions', '/questions/', 'Answers on pricing, self-hosting, privacy, offline models, and getting started.'],
+        ['Early access', '/early-access/', 'Sign up for Fibe Hosts and Fibe Agents Apple app invites, hands-on previews, and release updates.'],
+      ];
+      for (const [title, route, desc] of overviewPages) {
+        llms += `- [${title}](${SITE_URL}${route}): ${desc}\n`;
+      }
+      llms += '\n';
       for (const s of sections) {
         llms += `## ${s.label}\n\n`;
         for (const e of s.entries) {

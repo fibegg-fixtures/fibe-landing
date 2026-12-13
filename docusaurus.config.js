@@ -36,16 +36,43 @@ const config = {
     {tagName: 'meta', attributes: {name: 'theme-color', content: '#ffffff'}},
     {tagName: 'meta', attributes: {property: 'og:site_name', content: 'Fibe'}},
     {tagName: 'meta', attributes: {property: 'og:type', content: 'website'}},
-    {tagName: 'meta', attributes: {name: 'twitter:card', content: 'summary_large_image'}},
+    {tagName: 'meta', attributes: {property: 'og:image:width', content: '1200'}},
+    {tagName: 'meta', attributes: {property: 'og:image:height', content: '630'}},
+    {tagName: 'link', attributes: {rel: 'alternate', type: 'text/plain', title: 'LLMs index', href: '/llms.txt'}},
     {
       tagName: 'script',
       attributes: {type: 'application/ld+json'},
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'Fibe user guide and skills',
-        url: 'https://whats.fibe.gg',
-        publisher: {'@type': 'Organization', name: 'Fibe', url: 'https://whats.fibe.gg'},
+        '@graph': [
+          {
+            '@type': 'Organization',
+            '@id': 'https://whats.fibe.gg/#organization',
+            name: 'Fibe',
+            url: 'https://whats.fibe.gg',
+            email: 'support@fibe.gg',
+            logo: {
+              '@type': 'ImageObject',
+              url: 'https://whats.fibe.gg/img/icon-512.png',
+              width: 512,
+              height: 512,
+            },
+            sameAs: ['https://github.com/fibegg'],
+            description:
+              'Self-hosted platform for launching Docker Compose Playgrounds and steering always-on 24/7 Cloud Agents on your own servers.',
+          },
+          {
+            '@type': 'WebSite',
+            '@id': 'https://whats.fibe.gg/#website',
+            name: 'Fibe',
+            alternateName: 'Fibe user guide and skills',
+            url: 'https://whats.fibe.gg',
+            inLanguage: 'en',
+            description:
+              'Launch Docker Compose Playgrounds and always-on 24/7 Cloud Agents on your own servers, from simple cloud setups to strict offline security.',
+            publisher: {'@id': 'https://whats.fibe.gg/#organization'},
+          },
+        ],
       }),
     },
   ],
