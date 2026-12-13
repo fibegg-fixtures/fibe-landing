@@ -1,6 +1,7 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
+import Link from '@docusaurus/Link';
 import styles from './questions.module.css';
 import {QUESTIONS} from '@site/src/data/questions';
 
@@ -77,13 +78,16 @@ export default function Questions() {
         <section className={`fx-band ${styles.contactBand}`} aria-labelledby="contact-heading">
           <div className="fx-wrap fx-wrap--narrow fx-center">
             <h2 id="contact-heading" className="fx-title">
-              Still have a question?
+              Ready for early access or still have a question?
             </h2>
             <p className={`fx-lede ${styles.contactLede}`}>
-              Write to support, or open an issue on GitHub for bugs and technical problems.
+              Leave your email for early access, write to support, or open an issue on GitHub.
             </p>
             <div className="fx-actions">
-              <a className="button button--primary button--lg" href="mailto:support@fibe.gg">
+              <Link className="button button--primary button--lg" to="/early-access/">
+                Join early access
+              </Link>
+              <a className="fx-more" href="mailto:support@fibe.gg">
                 Email support@fibe.gg
               </a>
               <a className={`fx-more ${styles.out}`} href="https://github.com/fibegg" target="_blank" rel="noopener noreferrer">

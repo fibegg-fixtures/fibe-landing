@@ -45,15 +45,16 @@ export default function Agents() {
           alt="Agent provider and API key setup in the web app, alongside Agent controls on iPhone"
         >
           <p className="fx-lede">
-            Model the exact setup developers rely on locally—providers, skills, rules, mounted files, and MCP
-            servers—running 24/7 on your cloud Hosts, steered from mobile and wired straight into CI/CD.
+            Pair live multi-repository Playgrounds with your exact local Agent setup—providers, skills, rules, mounted
+            files, and MCP servers—running 24/7 on your own Hosts, steered from web, iPhone, or Mac (Apple Watch coming
+            soon), and wired straight into CI/CD.
           </p>
           <div className="fx-actions">
-            <Link className="button button--primary button--lg" to="/concepts/agents/">
-              Configure an Agent
+            <Link className="button button--primary button--lg" to="/early-access/">
+              Join early access
             </Link>
+            <MoreLink to="/concepts/agents/">Configure an Agent</MoreLink>
             <MoreLink to="/ecosystem/">See mobile apps</MoreLink>
-            <MoreLink to="/early-access/">App early access</MoreLink>
           </div>
         </ProductHero>
         <div className="fx-wrap">
@@ -104,8 +105,8 @@ export default function Agents() {
                 <span className="fx-quiet"> Right in your pocket.</span>
               </h2>
               <p className="fx-lede">
-                Your Agents stay alive on your cloud Hosts even when your laptop is closed. Open Fibe Agents on iPhone
-                or Mac to stream answers, check live Playgrounds, and steer the next step.
+                Your Agents stay alive on your Hosts even when your laptop is closed. Open Fibe Agents on iPhone or Mac
+                (Apple Watch coming soon) to stream answers, make changes in live Playgrounds, and steer the next step.
               </p>
               <PointList items={MOBILE_POINTS} />
               <div className="fx-actions">
@@ -144,8 +145,9 @@ export default function Agents() {
                 <span className="fx-quiet"> Ready 24/7.</span>
               </h2>
               <p className="fx-lede">
-                Agents don&rsquo;t sit idle waiting for someone to type. Wire them into Git events, recurring schedules,
-                webhooks, and external pipelines so engineering work keeps moving around the clock.
+                Agents don&rsquo;t sit idle waiting for someone to type. Wire them into Git events, Sentry checks,
+                dependency updates, recurring schedules, webhooks, and external pipelines so engineering work keeps
+                moving around the clock.
               </p>
               <PointList items={AUTOMATION_POINTS} />
               <div className="fx-actions">
@@ -200,14 +202,14 @@ export default function Agents() {
                 Put your Agents to work 24/7.
               </h2>
               <p>
-                Self-host Fibe Community on your own server for free today, and join early access for the Fibe Agents
-                iPhone and Mac apps.
+                Join early access for Fibe Agents app invites and updates, or self-host Fibe Community on your own
+                server for free today.
               </p>
               <div className="fx-actions">
-                <Link className="button button--primary" to="/getting-started/">
-                  Get started
+                <Link className="button button--primary" to="/early-access/">
+                  Join early access
                 </Link>
-                <MoreLink to="/early-access/">App early access</MoreLink>
+                <MoreLink to="/getting-started/">Get started</MoreLink>
                 <MoreLink to="/concepts/agents/">Read the Agents guide</MoreLink>
               </div>
             </div>

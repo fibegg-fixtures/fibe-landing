@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Fibe',
-  tagline: 'Turn any Docker Compose file into live Playgrounds and AI coding Agents on your own servers.',
+  tagline: 'Launch Docker Compose Playgrounds and 24/7 Cloud Agents together on your own servers.',
   favicon: 'img/favicon.ico',
 
   url: 'https://whats.fibe.gg',
@@ -101,7 +101,7 @@ const config = {
     ({
       image: 'img/og-default.png',
       metadata: [
-        {name: 'description', content: 'Run Docker Compose apps and AI coding Agents on your own servers—with Hosts, Specs, Playgrounds, Teams, Tasks, and Library.'},
+        {name: 'description', content: 'Launch Docker Compose Playgrounds and always-on 24/7 Cloud Agents on your own servers, from simple cloud setups to strict offline security.'},
         {name: 'keywords', content: 'Fibe, fibe.gg, Docker, Docker Compose, dev environment, AI agent, Agent, Host, Playground, Task, Bazaar, template, developer tools'},
         {name: 'author', content: 'Fibe'},
         {name: 'twitter:image:alt', content: 'Fibe user guide'},
@@ -130,11 +130,10 @@ const config = {
           {to: '/security/', label: 'Security', position: 'left'},
           {to: '/ecosystem/', label: 'Ecosystem', position: 'left'},
           {to: '/questions/', label: 'Questions', position: 'left'},
-          {to: '/early-access/', label: 'Early access', position: 'left'},
           {type: 'search', position: 'right'},
           {
-            to: '/getting-started/docker-compose-community/',
-            label: 'Self-host Fibe',
+            to: '/early-access/',
+            label: 'Early access',
             position: 'right',
             className: 'navbar__fibe-cta',
           },

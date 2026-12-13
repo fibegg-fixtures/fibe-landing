@@ -33,7 +33,7 @@ export const APPS = [
     platforms: ['iPhone', 'Mac'],
     status: 'Early access',
     tagline: 'Your 24/7 Cloud Agents, one tap away.',
-    desc: 'Steer your always-on 24/7 cloud Agents from iPhone or Mac—powered by your AI subscriptions or API keys and equipped with your skills, MCP tools, and files. Read emails, review marketing reports, check pull requests, stream answers live, and manage every Agent in one tap.',
+    desc: 'Steer your always-on 24/7 Cloud Agents from iPhone or Mac (Apple Watch coming soon), powered by your AI subscriptions or API keys and equipped with your skills and MCP tools. Make live changes in Playgrounds, check Sentry, review pull requests, update dependencies, and manage every Agent in one tap.',
     points: [
       'One-tap server setup and updates over SSH',
       'Multi-pane Mac workspace with fast sign-in',
@@ -88,8 +88,9 @@ export const TOOLS = [
 ];
 
 export const COMING = [
+  {id: 'watch', icon: 'watch', name: 'Apple Watch', desc: 'Check live Playgrounds and steer your 24/7 Cloud Agents right from your wrist.'},
   {id: 'android', icon: 'phone', name: 'Android', desc: 'Fibe Agents and Fibe Hosts on Android phones and tablets.'},
   {id: 'windows', icon: 'desktop', name: 'Windows desktop', desc: 'Full desktop experience for Windows.'},
   {id: 'linux', icon: 'desktop', name: 'Linux desktop', desc: 'Full desktop experience for Linux workstations.'},
-  {id: 'cloud', icon: 'cloud', name: 'Cloud marketplaces', desc: 'One-click Fibe Community and Enterprise images on AWS, DigitalOcean, and more—launch and try Fibe in minutes.'},
+  {id: 'cloud', icon: 'cloud', name: 'Cloud marketplaces', desc: 'One-click self-hosted Fibe Community and Enterprise images on AWS, DigitalOcean, and more—launch and try Fibe in minutes.'},
 ];

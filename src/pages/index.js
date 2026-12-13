@@ -29,16 +29,16 @@ const EDITIONS = [
   {
     id: 'enterprise',
     name: 'Enterprise',
-    pitch: 'For engineering teams that share infrastructure, automate jobs, and need full governance.',
+    pitch: 'For engineering teams that share infrastructure, automate jobs, and need full governance. Pay only per Host and per Team, never per team member or CPU core.',
     stack: 'Scales with PostgreSQL · Redis · S3',
     lead: 'Everything in Community',
     rows: [
       'Everything in Community',
       'Teams and shared ownership',
+      'Pay only per Host and per Team (no seat or core fees)',
       'Library and Bazaar',
       'Tasks with schedules and triggers',
-      'ENV packs and the Secret Vault',
-      'Webhooks and Audit Logs',
+      'ENV packs, Secret Vault, Webhooks and Audit Logs',
     ],
     href: '/enterprise/',
     cta: 'Read the Enterprise guide',
@@ -100,12 +100,12 @@ export default function Home() {
   return (
     <Layout
       title="What's Fibe"
-      description="Turn any Docker Compose file into live Playgrounds on your own servers, right alongside AI coding Agents. Free Community edition and Enterprise for Teams."
+      description="Turn any Docker Compose file into live Playgrounds and steer 24/7 Cloud Agents on your own servers. Free Community edition, and Enterprise licensed only per Host and per Team."
     >
       <Head>
         <link rel="canonical" href="https://whats.fibe.gg/" />
         <meta property="og:title" content="What's Fibe" />
-        <meta property="og:description" content="Turn any Docker Compose file into live Playgrounds on your own servers, with AI coding Agents built right in." />
+        <meta property="og:description" content="Launch Docker Compose Playgrounds and always-on 24/7 Cloud Agents together on your own hardware and AI subscriptions." />
         <meta property="og:url" content="https://whats.fibe.gg/" />
       </Head>
       <Hero />
@@ -117,7 +117,7 @@ export default function Home() {
                 Runs on any Linux server.
               </h2>
               <p className="fx-lede">
-                Any Linux server with Docker and SSH becomes a Host—from a cloud VM to a private VPC or the machine
+                Any Linux server with Docker and SSH becomes a Host, from a cloud VM to a private VPC or the machine
                 running Fibe itself. Get automatic HTTPS when public, or keep everything behind your own firewall rules.
               </p>
               <div className="fx-actions">
@@ -145,8 +145,9 @@ export default function Home() {
               <span className="fx-quiet"> Launch it again and again.</span>
             </h2>
             <p className="fx-lede">
-              Save your Docker Compose setup once as a Spec, then spin up as many isolated Playgrounds as you need—each
-              with its own HTTPS URLs, live logs, and terminals.
+              Save your Docker Compose setup once as a Spec, from a single app to multiple GitHub repositories and
+              services of arbitrary complexity. Spin up as many isolated Playgrounds as you need, each with automatic
+              HTTPS, live logs, and terminals.
             </p>
             <div className="fx-actions">
               <MoreLink to="/concepts/specs/">Specs</MoreLink>
@@ -178,20 +179,19 @@ export default function Home() {
           <div className={`fx-wrap ${styles.split} ${styles.splitReverse}`}>
             <div className={styles.splitText}>
               <h2 id="agents-heading" className="fx-headline">
-                Your 24/7 Cloud Agents, on your own hardware.
+                Playgrounds and 24/7 Agents, better together.
               </h2>
               <p className="fx-lede">
-                Launch always-on AI Agents powered by your existing subscriptions or API keys—equipped with your skills,
-                MCP integrations, and tools to read emails, analyze marketing campaigns, review PRs, update company
-                state, or handle requests from your team. Configure them manually or ask Claude or Codex to set them up
-                for you, then reach every Agent from your browser or Fibe Agents on iPhone and Mac.
+                Launch a Playground and steer an always-on Agent to make live changes inside it from web, iPhone, or Mac
+                (Apple Watch coming soon). Run automated Agents to check Sentry, review pull requests, update
+                dependencies, analyze marketing, or handle team requests using your own AI subscriptions or API keys.
               </p>
               <div className="fx-actions">
-                <Link className="button button--primary" to="/cloud-agents/">
-                  Explore Cloud Agents
+                <Link className="button button--primary" to="/early-access/">
+                  Join early access
                 </Link>
+                <MoreLink to="/cloud-agents/">Explore Cloud Agents</MoreLink>
                 <MoreLink to="/getting-started/cloud-agents/">Set up a Cloud Agent</MoreLink>
-                <MoreLink to="/early-access/">Fibe Agents early access</MoreLink>
               </div>
             </div>
             <figure className={`fx-media ${styles.splitMedia}`}>
@@ -211,12 +211,13 @@ export default function Home() {
           <div className={`fx-wrap ${styles.split}`}>
             <div className={styles.splitText}>
               <h2 id="isolation-heading" className={`fx-headline ${styles.twoLine}`}>
-                Total isolation.
-                <span className="fx-quiet"> Even completely offline.</span>
+                Your trade-off.
+                <span className="fx-quiet"> Cloud simplicity to fully offline.</span>
               </h2>
               <p className="fx-lede">
-                Place Hosts in a private VPC under your own security groups, pair every Agent with a resource-level Fibe
-                API key, and connect local models—so your code and prompts never leave your network.
+                You control the exact balance between speed and security. Use automatic HTTPS on a cloud server, or lock
+                Hosts inside a private VPC with resource-scoped Fibe API keys and local models so code and prompts never
+                leave your network.
               </p>
               <div className="fx-actions">
                 <MoreLink to="/security/">Explore Security &amp; Isolation</MoreLink>
@@ -298,13 +299,13 @@ export default function Home() {
                   Fibe on iPhone, iPad and Mac.
                 </h2>
                 <p className="fx-lede">
-                  Spin up virtual machines and servers with Fibe Hosts, steer every coding Agent with Fibe Agents, and
-                  automate the rest from the CLI or MCP.
+                  Spin up virtual machines and servers with Fibe Hosts, steer every 24/7 Agent with Fibe Agents on
+                  iPhone and Mac (Apple Watch coming soon), and automate the rest from the CLI or MCP.
                 </p>
                 <div className="fx-actions">
+                  <MoreLink to="/early-access/">Join early access</MoreLink>
                   <MoreLink to="/ecosystem/">Explore the ecosystem</MoreLink>
                   <MoreLink to="/cloud-agents/">24/7 Cloud Agents</MoreLink>
-                  <MoreLink to="/early-access/">App early access</MoreLink>
                 </div>
               </div>
               <div className={styles.phones} aria-hidden="true">
@@ -316,12 +317,12 @@ export default function Home() {
             <div className={styles.close}>
               <div className={styles.closeLead}>
                 <h2 className="fx-title">Ready to try Fibe?</h2>
-                <p>Self-host Community for free today, or deploy Enterprise for shared Team workspaces.</p>
+                <p>Join early access for app invites and updates, or self-host Community for free today.</p>
                 <div className="fx-actions">
-                  <Link className="button button--primary" to="/getting-started/">
-                    Get started
+                  <Link className="button button--primary" to="/early-access/">
+                    Join early access
                   </Link>
-                  <MoreLink to="/early-access/">App early access</MoreLink>
+                  <MoreLink to="/getting-started/">Get started</MoreLink>
                 </div>
               </div>
               {MORE.map((item) => (

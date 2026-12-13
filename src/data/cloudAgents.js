@@ -50,26 +50,26 @@ export const ROLES = [
   },
   {
     id: 'prs',
-    label: 'Review PRs',
-    roleTitle: 'Pull Request Reviewer',
+    label: 'PRs & Sentry',
+    roleTitle: 'PR, Sentry & Dependency Agent',
     status: 'Running 24/7',
     editionNote: 'Community & Enterprise',
     setup: [
       {term: 'AI engine', value: 'Claude Code, OpenAI Codex, Gemini, Antigravity, or OpenCode'},
-      {term: 'Connected tools', value: 'GitHub or Gitea + custom team review skills'},
-      {term: 'Custom context', value: 'Architecture guidelines, security checklist, and style rules'},
-      {term: 'Where you use it', value: 'Web browser + Fibe Agents on iPhone and Mac'},
+      {term: 'Connected tools', value: 'Multiple GitHub repos, Sentry MCP, live Playgrounds & review skills'},
+      {term: 'Custom context', value: 'Architecture guidelines, security checklist, and upgrade rules'},
+      {term: 'Where you use it', value: 'Web browser + Fibe Agents on iPhone & Mac (Apple Watch coming soon)'},
     ],
-    channelLabel: 'Code & PR review',
-    outcomeTitle: 'Pre-merge review check',
+    channelLabel: 'Playgrounds & PRs',
+    outcomeTitle: 'Live Playground fix & review',
     outcomeStatus: 'Verified',
     outcome: [
-      {term: 'You ask', value: '"Review open pull requests from today and flag any risky changes."'},
-      {term: 'Result', value: 'Focused diff summary, edge cases caught early, and clear review notes.'},
-      {term: 'Autopilot', value: 'Trigger reviews automatically on Git pushes with Enterprise Tasks.'},
+      {term: 'You ask', value: '"Check new Sentry errors, review open PRs, and test dependency updates in staging."'},
+      {term: 'Result', value: 'Verified Playground changes, focused diff summaries, and ready-to-merge PRs.'},
+      {term: 'Autopilot', value: 'Run on recurring schedules or Git triggers automatically with Enterprise Tasks.'},
     ],
     caption:
-      'Illustrative workflow: keep code quality high around the clock without leaving your private infrastructure.',
+      'Illustrative workflow: pair live Playgrounds with automated Agents checking Sentry, pull requests, and dependencies around the clock.',
   },
   {
     id: 'org',
@@ -155,7 +155,7 @@ export const ASSISTANT_STEPS = [
 export const MOBILE_POINTS = [
   [
     'Web, iPhone, and Mac—always in sync',
-    'Start a request from your browser, check the answer on your iPhone while commuting, or manage multiple cloud Agents side by side in the multi-pane Mac workspace.',
+    'Start a request from your browser, check the answer on your iPhone while commuting, manage multiple cloud Agents side by side on Mac, and soon check in from Apple Watch.',
   ],
   [
     'Rich visual answers made for real work',
@@ -186,15 +186,15 @@ export const EDITIONS = [
   {
     id: 'enterprise',
     name: 'Enterprise',
-    pitch: 'For teams and organizations sharing specialized cloud Agents, running scheduled routines, and keeping full visibility.',
+    pitch: 'For teams sharing specialized cloud Agents, automated schedules, and full visibility. Pay only per Host and per Team, never per team member or CPU core.',
     stack: 'Teams · Schedules · Presets · Library · Audit Logs',
     lead: 'Everything in Community',
     rows: [
       'Everything in Community',
       'Shared Team workspaces so Agents handle requests from your team',
+      'Pay only per Host and per Team (no seat or core fees)',
       'Built-in recurring schedules (e.g. every weekday at 9am)',
-      'Reusable Agent Presets & workspace defaults',
-      'Inbox, push notifications, Secret Vault & Audit Logs',
+      'Reusable Agent Presets, Inbox, Secret Vault & Audit Logs',
     ],
     href: '/enterprise/',
     cta: 'Explore Enterprise',

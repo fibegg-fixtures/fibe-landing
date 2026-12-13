@@ -45,15 +45,16 @@ export default function Security() {
           alt="A compact Host with an Ethernet cable unplugged beside its network port"
         >
           <p className="fx-lede">
-            Run AI coding Agents inside your own VPC with operator security groups, resource-level Fibe API keys, and
-            local models—even in a completely offline network where no code ever leaves your walls.
+            You control the exact trade-off between cloud simplicity and strict security. Start with automatic HTTPS on
+            a cloud server, or lock Agents inside a private VPC with operator security groups, resource-scoped Fibe API
+            keys, and local models, all the way to completely offline operation.
           </p>
           <div className="fx-actions">
-            <Link className="button button--primary button--lg" to="/getting-started/">
-              Deploy self-hosted
+            <Link className="button button--primary button--lg" to="/early-access/">
+              Join early access
             </Link>
+            <MoreLink to="/getting-started/">Deploy self-hosted</MoreLink>
             <MoreLink to="/enterprise/">Explore Enterprise</MoreLink>
-            <MoreLink to="/ecosystem/">See the ecosystem</MoreLink>
           </div>
         </ProductHero>
         <div className="fx-wrap">
@@ -191,15 +192,15 @@ export default function Security() {
                 Run Agents on your own terms.
               </h2>
               <p>
-                Self-host Fibe Community on your own network for free today, or explore Enterprise for Teams, Secret
-                Vault, and Audit Logs.
+                Join early access for app invites and updates, or self-host Fibe Community on your own network for free
+                today.
               </p>
               <div className="fx-actions">
-                <Link className="button button--primary" to="/getting-started/docker-compose-community/">
-                  Deploy Community
+                <Link className="button button--primary" to="/early-access/">
+                  Join early access
                 </Link>
+                <MoreLink to="/getting-started/docker-compose-community/">Deploy Community</MoreLink>
                 <MoreLink to="/enterprise/">Enterprise guide</MoreLink>
-                <MoreLink to="/early-access/">App early access</MoreLink>
               </div>
             </div>
             {MORE.map((item) => (

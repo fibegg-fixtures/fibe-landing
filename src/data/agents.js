@@ -43,7 +43,7 @@ export const WORKFLOWS = [
       },
       {
         term: 'Message',
-        value: '"Check staging logs, fix the retry bug, and push a branch"',
+        value: '"Check Sentry errors, fix the retry bug in the staging Playground, and push a branch"',
       },
       {
         term: 'Reply',
@@ -128,7 +128,7 @@ export const WORKFLOWS = [
       },
       {
         term: 'Rules & skills',
-        value: 'Ops checklist prompt + diagnostics skills',
+        value: 'Sentry triage, PR review & dependency-update skills',
         href: '/advanced/agent-defaults/',
       },
       {
@@ -138,7 +138,7 @@ export const WORKFLOWS = [
       },
       {
         term: 'MCP & init',
-        value: 'Fibe MCP + monitoring MCP servers',
+        value: 'Fibe MCP + Sentry & GitHub MCP servers',
         href: '/sdk/mcp-server/',
       },
     ],
@@ -171,7 +171,7 @@ export const WORKFLOWS = [
       },
     ],
     caption:
-      'Illustrative setup: recurring prompts, webhooks, CLI scripts, and Go SDK calls drive Agents on autopilot.',
+      'Illustrative setup: automated Agents check Sentry, review pull requests, and update dependencies on autopilot.',
   },
 ];
 
@@ -212,7 +212,7 @@ export const AUTOMATION_POINTS = [
   ],
   [
     'Recurring schedules in plain language',
-    'Run hourly log checks, morning commit digests, or weekly dependency audits with cron expressions or phrases like every weekday at 9am on Enterprise.',
+    'Check Sentry errors, review open pull requests, and run weekly dependency updates with cron expressions or phrases like every weekday at 9am on Enterprise.',
   ],
   [
     'Scriptable from any pipeline',

@@ -143,13 +143,15 @@ export default function UseCases() {
           alt="An example Spec and running Playground in Fibe"
         >
           <p className="fx-lede">
-            Turn any Docker Compose file into live, isolated Playgrounds on your own servers—paired with AI coding
-            Agents to build, test, and ship software with zero cloud lock-in.
+            Turn any Docker Compose file into live Playgrounds, even across multiple GitHub repositories and complex
+            services. Pair them with 24/7 Cloud Agents on your own hardware and AI subscriptions, with full control from
+            cloud simplicity to completely offline security.
           </p>
           <div className="fx-actions">
-            <a className="button button--primary button--lg" href="#reasons">
-              Explore use cases
-            </a>
+            <Link className="button button--primary button--lg" to="/early-access/">
+              Join early access
+            </Link>
+            <MoreLink href="#reasons">Explore use cases</MoreLink>
             <MoreLink to="/getting-started/">Get started</MoreLink>
           </div>
         </ProductHero>
@@ -264,11 +266,12 @@ export default function UseCases() {
               <h2 id="close-heading" className="fx-title">
                 Ready to try it?
               </h2>
-              <p>Launch a real app on your own server today, or browse the guides first.</p>
+              <p>Join early access for app invites and updates, or self-host Community on your own server today.</p>
               <div className="fx-actions">
-                <Link className="button button--primary" to="/getting-started/">
-                  Get started
+                <Link className="button button--primary" to="/early-access/">
+                  Join early access
                 </Link>
+                <MoreLink to="/getting-started/">Get started</MoreLink>
                 <MoreLink to="/community/">Read the guide</MoreLink>
               </div>
             </div>

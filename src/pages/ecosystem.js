@@ -22,6 +22,12 @@ const EXTRA_ICONS = {
       <path d="M10.5 18.5h3" />
     </g>
   ),
+  watch: (
+    <g {...stroke}>
+      <rect x="6.5" y="5.5" width="11" height="13" rx="3" />
+      <path d="M9 5.5V2.5h6v3M9 18.5v3h6v-3M17.5 10v4" />
+    </g>
+  ),
   desktop: (
     <g {...stroke}>
       <rect x="2.5" y="4" width="19" height="12.5" rx="1.5" />
@@ -44,7 +50,7 @@ const EDITIONS = [
   },
   {
     name: 'Enterprise',
-    blurb: 'For teams that share infrastructure, automate jobs, and need full governance.',
+    blurb: 'For teams that share infrastructure, automate jobs, and need full governance. Pay only per Host and per Team, never per team member or CPU core.',
     to: '/enterprise/',
     cta: 'Read the Enterprise guide',
   },
@@ -303,12 +309,12 @@ export default function Ecosystem() {
               <h2 id="close-heading" className="fx-title">
                 Start with Fibe.
               </h2>
-              <p>Every app and tool connects to your self-hosted Fibe server. Deploy Community for free in minutes, or join the Apple app beta.</p>
+              <p>Every app and tool connects to your self-hosted Fibe server. Join early access for app invites and updates, or deploy Community for free in minutes.</p>
               <div className="fx-actions">
-                <Link className="button button--primary" to="/getting-started/">
-                  Get started
+                <Link className="button button--primary" to="/early-access/">
+                  Join early access
                 </Link>
-                <MoreLink to="/early-access/">App early access</MoreLink>
+                <MoreLink to="/getting-started/">Get started</MoreLink>
               </div>
             </div>
             {EDITIONS.map((edition) => (

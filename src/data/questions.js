@@ -3,7 +3,7 @@
 export const QUESTIONS = [
   {
     q: 'What is Fibe?',
-    a: '<p>Fibe turns Docker Compose files into live, long-running Playgrounds on your own servers, with AI coding Agents built right in. It works just as well for a solo builder launching a first app as for an engineering Team running shared staging, CI, and automation.</p><p>For the longer answer, see <a href="/use-cases/">Use cases</a>.</p>',
+    a: '<p>Fibe pairs Docker Compose Playgrounds with always-on 24/7 Cloud Agents on your own servers. Launch apps spanning one service or multiple GitHub repositories of arbitrary complexity, steer an Agent from web, iPhone, or Mac (Apple Watch coming soon) to make live changes inside a Playground, and run automated Agents to check Sentry, review pull requests, and update dependencies—using your own hardware and AI subscriptions.</p><p>You choose the exact trade-off between cloud simplicity and strict security, all the way to completely offline operation. For the longer answer, see <a href="/use-cases/">Use cases</a>.</p>',
   },
   {
     q: 'Who is Fibe for?',
@@ -15,7 +15,7 @@ export const QUESTIONS = [
   },
   {
     q: 'How do I get started?',
-    a: '<p>Start with the <a href="/getting-started/">Getting started</a> guide to choose the self-hosted path that fits best:</p><ul><li><strong>Fibe Hosts + Fibe Agents:</strong> spin up a Linux VM and install Fibe over SSH in one tap from iPhone, iPad, or Mac (<a href="/getting-started/hosts-and-agents/">walkthrough</a>).</li><li><strong>Self-host with Docker Compose:</strong> deploy <a href="/getting-started/docker-compose-community/">Fibe Community</a> or <a href="/getting-started/docker-compose-enterprise/">Fibe Enterprise</a> on any Linux server in minutes.</li><li><strong>Drive from CLI or AI assistants:</strong> connect Claude, Codex, or your terminal to any self-hosted Fibe installation (<a href="/getting-started/cli-and-ai-assistants/">setup guide</a>).</li></ul>',
+    a: '<p>Join <a href="/early-access/">Early access</a> for Apple app invites and updates, or pick a self-hosted path from the <a href="/getting-started/">Getting started</a> guide:</p><ul><li><strong>Early access:</strong> leave your email on <a href="/early-access/">Early access</a> for Fibe Hosts and Fibe Agents invites (iPhone, iPad, Mac; Apple Watch coming soon) and upcoming releases.</li><li><strong>Fibe Hosts + Fibe Agents:</strong> spin up a Linux VM and install Fibe over SSH in one tap from iPhone, iPad, or Mac (<a href="/getting-started/hosts-and-agents/">walkthrough</a>).</li><li><strong>Self-host with Docker Compose:</strong> deploy <a href="/getting-started/docker-compose-community/">Fibe Community</a> or <a href="/getting-started/docker-compose-enterprise/">Fibe Enterprise</a> on any Linux server in minutes.</li><li><strong>Drive from CLI or AI assistants:</strong> connect Claude, Codex, or your terminal to any self-hosted Fibe installation (<a href="/getting-started/cli-and-ai-assistants/">setup guide</a>).</li></ul>',
   },
   {
     q: 'What can I build with Fibe?',
@@ -23,7 +23,7 @@ export const QUESTIONS = [
   },
   {
     q: 'Is Fibe free?',
-    a: '<p><a href="/community/">Fibe Community</a> is free to self-host on your own servers. <a href="/enterprise/">Fibe Enterprise</a> is a licensed self-hosted edition for teams—deploy it on your own infrastructure and activate a license in <strong>Admin &rarr; Installation &rarr; License</strong> (see <a href="/enterprise/#activate-the-enterprise-license">Enterprise licensing</a> or email <a href="mailto:support@fibe.gg?subject=Fibe%20Enterprise%20license">support@fibe.gg</a>).</p>',
+    a: '<p><a href="/community/">Fibe Community</a> is free to self-host on your own servers.</p><p><a href="/enterprise/">Fibe Enterprise</a> is a licensed self-hosted edition for teams. You pay only per Host and per Team—we do not charge per team member or per CPU core. Deploy Enterprise on your own infrastructure and activate a license in <strong>Admin &rarr; Installation &rarr; License</strong> (see <a href="/enterprise/#activate-the-enterprise-license">Enterprise licensing</a> or email <a href="mailto:support@fibe.gg?subject=Fibe%20Enterprise%20license">support@fibe.gg</a>).</p>',
   },
   {
     q: 'How do I get technical support?',
@@ -43,6 +43,6 @@ export const QUESTIONS = [
   },
   {
     q: 'Can I mirror my local coding Agent setup in the cloud and steer it from mobile?',
-    a: '<p>Yes. Every Fibe Agent can be configured with your chosen provider (Claude Code, OpenAI Codex, Gemini, Antigravity, or OpenCode), system prompt, rules (<code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>AGENTS.md</code>), skills, mounted files, post-init scripts, and custom MCP servers—running 24/7 on your cloud Hosts.</p><p>Steer running Agents from iPhone or Mac with Fibe Agents, or connect them to Git CI triggers, schedules, webhooks, the <code>fibe</code> CLI, Go SDK, and MCP. See <a href="/agents/">Cloud Agents</a>.</p>',
+    a: '<p>Yes. Every Fibe Agent can be configured with your chosen provider (Claude Code, OpenAI Codex, Gemini, Antigravity, or OpenCode), system prompt, rules (<code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>AGENTS.md</code>), skills, mounted files, post-init scripts, and custom MCP servers—running 24/7 on your own Hosts.</p><p>Steer running Agents to make live changes inside Playgrounds from web, iPhone, or Mac (Apple Watch coming soon), or run automated Agents that check Sentry, review pull requests, and update dependencies via Git triggers, schedules, webhooks, the <code>fibe</code> CLI, Go SDK, and MCP. See <a href="/agents/">Cloud Agents</a>.</p>',
   },
 ];

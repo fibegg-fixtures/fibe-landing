@@ -7,21 +7,18 @@ export default function EarlyAccess() {
   return (
     <Layout
       title="Early access"
-      description="Self-host Fibe Community for free today, and join early access for the Fibe Hosts and Fibe Agents Apple apps plus upcoming ecosystem releases."
+      description="Join Fibe early access for Fibe Hosts and Fibe Agents Apple app invites, hands-on access, and upcoming releases—or self-host Fibe Community for free."
     >
       <main>
         <section className={`fx-band ${styles.band}`} aria-labelledby="early-access-heading">
           <div className="fx-wrap fx-wrap--narrow fx-center">
             <h1 id="early-access-heading" className={`fx-display ${styles.title}`}>
               Early access.
-              <span className="fx-quiet"> Apps &amp; updates.</span>
+              <span className="fx-quiet"> Apps, access &amp; updates.</span>
             </h1>
             <p className="fx-lede">
-              <MoreLink to="/getting-started/docker-compose-community/">Self-host Fibe Community for free</MoreLink>
-            </p>
-            <p>
-              Join the list for Fibe Hosts and Fibe Agents beta invites (iPhone, iPad, Mac) and upcoming platform and
-              cloud marketplace releases.
+              Leave your email for early access to Fibe Hosts and Fibe Agents (iPhone, iPad, Mac; Apple Watch coming
+              soon), hands-on invites, and upcoming platform releases.
             </p>
 
             <form
@@ -44,7 +41,7 @@ export default function EarlyAccess() {
                   autoComplete="email"
                 />
                 <button type="submit" className={`button button--primary ${styles.submit}`}>
-                  Subscribe
+                  Join early access
                 </button>
               </div>
               <p className={styles.error}>Enter an email address such as name@email.com.</p>
@@ -76,7 +73,7 @@ export default function EarlyAccess() {
             </div>
             <div className={styles.path}>
               <h2 className={styles.pathTitle}>Self-host Enterprise</h2>
-              <p>Deploy Enterprise on Linux for shared Team workspaces, Tasks, Library, and Audit Logs.</p>
+              <p>Deploy Enterprise on Linux for Teams, Tasks, Library, and Audit Logs. Pay only per Host and per Team.</p>
               <div className={styles.pathLinks}>
                 <MoreLink to="/getting-started/docker-compose-enterprise/">Enterprise install</MoreLink>
               </div>

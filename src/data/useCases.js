@@ -144,8 +144,8 @@ export const PERSONAS = [
         'Finish the CI suite',
         'Run end-to-end suites, integration checks and migration verifications in repeatable Compose environments.',
       ],
-      ['Self-host on your own hardware', 'Your server, your GPU, your rules—set up the Host once and reuse Specs across projects.'],
-      ['Work from iPhone or Mac', 'Check Playgrounds, steer Agents, and launch updates from anywhere with Fibe Agents.'],
+      ['Self-host on your own hardware', 'Your server, your GPU, your rules—set up the Host once and reuse Specs across single-service or multi-repository projects.'],
+      ['Work from iPhone or Mac', 'Check Playgrounds, steer live changes with always-on Agents, and launch updates from anywhere with Fibe Agents (Apple Watch coming soon).'],
     ],
     example: {
       action: 'Run the same stack everywhere.',
@@ -159,9 +159,9 @@ export const PERSONAS = [
     quiet: 'Ship with a lean team.',
     lede: 'When the architecture and trade-offs are already clear, server setup shouldn’t slow down delivery. Turn a Compose file and a small team into parallel shipping capacity:',
     list: [
-      ['Reproducible environments', 'Turn one Spec into staging, QA and feature-branch Playgrounds on demand.'],
-      ['Automated verification', 'Run tests, migrations and builds as scheduled or Git-triggered Tasks on Enterprise.'],
-      ['Parallel Agents', 'Run separate coding Agents for different branches and repositories side by side.'],
+      ['Reproducible environments', 'Turn one multi-repository Spec into staging, QA, and feature-branch Playgrounds on demand.'],
+      ['Automated Agents & verification', 'Run tests, migrations, Sentry checks, PR reviews, and dependency updates as scheduled or Git-triggered Tasks and Agents on Enterprise.'],
+      ['Parallel Agents', 'Steer separate coding Agents making live changes across different Playgrounds and repositories side by side.'],
     ],
     example: {
       action: 'Coordinate parallel work from anywhere.',
@@ -188,8 +188,8 @@ export const PERSONAS = [
         'Standardize providers, skills, rules, mounted files, and MCP servers with Enterprise Agent Defaults and Presets—available 24/7 from mobile, web, and CI/CD.',
       ],
       [
-        'Visibility and control',
-        'Keep credentials in the Secret Vault, review actions in Audit Logs and wake Agents automatically from Git triggers and scheduled Tasks.',
+        'Visibility, control, and predictable licensing',
+        'Keep credentials in the Secret Vault, review actions in Audit Logs, and pay only per Host and per Team—never per team member or CPU core.',
       ],
     ],
     example: {
@@ -268,11 +268,11 @@ export const SOLUTIONS = [
 export const PRINCIPLES = [
   {
     title: 'Total control.',
-    kicker: 'Own the stack.',
+    kicker: 'Your trade-off.',
     list: [
-      ['Any network or private VPC:', ' self-host Fibe and Hosts on your own Linux servers under your security groups—even completely offline.'],
-      ['Cloud or local models:', ' connect Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or local models on your own GPUs with no vendor lock-in.'],
-      ['Least-privilege isolation:', ' resource-level Fibe API keys, containers, repositories, and secrets stay strictly where you put them.'],
+      ['Simplicity to offline security:', ' dial anywhere from automatic HTTPS on a cloud server to strict private VPC security groups and completely offline operation.'],
+      ['Your own tools and subscriptions:', ' connect Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or local models on your own GPUs with no vendor lock-in.'],
+      ['Fair, predictable licensing:', ' start free with Community, and on Enterprise pay only per Host and per Team—never per team member or CPU core.'],
     ],
   },
   {
@@ -290,7 +290,7 @@ export const PRINCIPLES = [
     list: [
       [
         'Practically anything',
-        ' can be described with a single docker-compose.yml: a web app, an API, a worker, a data pipeline or a game server.',
+        ' can be described with Docker Compose: a single web app or a stack spanning multiple GitHub repositories and services of arbitrary complexity.',
       ],
       ['Environment parity', ' keeps local development aligned with deployed Playgrounds.'],
       ['Run locally first', ', then launch the same Compose definition on Fibe.'],

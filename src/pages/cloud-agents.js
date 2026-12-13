@@ -92,14 +92,15 @@ export default function CloudAgents() {
           alt="Fibe web Agent configuration beside Fibe Agents on iPhone showing rich interactive reports and controls"
         >
           <p className="fx-lede">
-            Launch always-on cloud Agents powered by your existing AI subscriptions or API keys—equipped with the exact
-            skills, integrations, and tools you choose, and ready anytime from your browser, iPhone, or Mac.
+            Launch a live Playground and steer always-on Cloud Agents from web, iPhone, or Mac (Apple Watch coming
+            soon). Powered by your existing AI subscriptions or API keys, equipped with your skills and MCP tools, on
+            hardware you control.
           </p>
           <div className="fx-actions">
-            <Link className="button button--primary button--lg" to="/getting-started/cloud-agents/">
-              Set up a Cloud Agent
+            <Link className="button button--primary button--lg" to="/early-access/">
+              Join early access
             </Link>
-            <MoreLink to="/early-access/">Fibe Agents early access</MoreLink>
+            <MoreLink to="/getting-started/cloud-agents/">Set up a Cloud Agent</MoreLink>
             <MoreLink to="/ecosystem/">See iPhone &amp; Mac app</MoreLink>
           </div>
         </ProductHero>
@@ -188,8 +189,8 @@ export default function CloudAgents() {
               </h2>
               <p className="fx-lede">
                 Your cloud Agents stay alive on your hardware even when your laptop is closed. Open{' '}
-                <strong>Fibe Agents</strong> on iPhone or Mac—or log in from any web browser—to check progress, review
-                visual reports, and steer the next task.
+                <strong>Fibe Agents</strong> on iPhone or Mac (Apple Watch coming soon), or log in from any browser, to
+                check progress, review visual reports, and steer live changes.
               </p>
               <PointList items={MOBILE_POINTS} />
               <div className="fx-actions">
@@ -269,14 +270,14 @@ export default function CloudAgents() {
                 Put your first cloud Agent to work today.
               </h2>
               <p>
-                Self-host Fibe Community on your own server for free, or join Early Access for Fibe Agents on iPhone and
-                Mac.
+                Join early access for app invites and updates, or self-host Fibe Community on your own server for free
+                today.
               </p>
               <div className="fx-actions">
-                <Link className="button button--primary" to="/getting-started/cloud-agents/">
-                  Get started
+                <Link className="button button--primary" to="/early-access/">
+                  Join early access
                 </Link>
-                <MoreLink to="/early-access/">App early access</MoreLink>
+                <MoreLink to="/getting-started/cloud-agents/">Set up a Cloud Agent</MoreLink>
                 <MoreLink to="/agents/">Developer &amp; CI/CD view</MoreLink>
               </div>
             </div>
