@@ -17,11 +17,12 @@ colors:
   accent: "#4f46e5"
   accent-hover: "#4338ca"
   accent-on-dark: "#8f94fb"
-  live: "#1f8a4c"
-  live-tint: "#e6f4ec"
-  busy: "#9a6700"
-  busy-tint: "#fdf3d7"
-  error: "#c4262e"
+  live: "#17643b"
+  live-tint: "#eaf6ef"
+  busy: "#805800"
+  busy-tint: "#fff4d6"
+  error: "#b42338"
+  error-bg: "#fff0f1"
 typography:
   display:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', 'Segoe UI', sans-serif"
@@ -150,7 +151,7 @@ Cool neutral greys, near-black ink, one indigo, and two state colors that only a
 - **Hairlines** (#d2d2d7 firm, #e8e8ed soft) divide list rows and table rows only. **Band Black** (#000000) with on-dark #f5f5f7 / #a1a1a6 and hairline #424245.
 
 ### Tertiary (state only)
-- **Running Green** (#1f8a4c on #e6f4ec) for running/success; **In-Progress Amber** (#9a6700 on #fdf3d7) for in-progress, warnings and the edition marker. Error red (#c4262e) appears only in guide alerts.
+- **Running Green** (#17643b on #eaf6ef) for running/success; **In-Progress Amber** (#805800 on #fff4d6) for in-progress, warnings and the edition marker. Error red (#b42338 on #fff0f1) appears only in guide alerts.
 
 ### Named Rules
 **The One Light Rule.** Indigo is the only chromatic accent outside state colors. If a thing is not an action, a link or live state, it is ink or grey.

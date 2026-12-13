@@ -52,7 +52,7 @@
       "live": {
         "role": "tertiary",
         "displayName": "Running Green",
-        "canonical": "#1f8a4c",
+        "canonical": "#17643b",
         "tonalRamp": [
           "oklch(15% 0.02 155)",
           "oklch(28% 0.13 155)",
@@ -67,7 +67,7 @@
       "busy": {
         "role": "tertiary",
         "displayName": "In-Progress Amber",
-        "canonical": "#9a6700",
+        "canonical": "#805800",
         "tonalRamp": [
           "oklch(15% 0.02 80)",
           "oklch(28% 0.12 80)",
@@ -183,7 +183,7 @@
       "refersTo": "state-live",
       "description": "Tinted pill with a dot that prints state.",
       "html": "<span class=\"ds-state ds-live\"><i></i>Running</span> <span class=\"ds-state ds-busy\"><i></i>In progress</span>",
-      "css": ".ds-state{display:inline-flex;align-items:center;gap:.4rem;padding:.22rem .65rem;border-radius:980px;font:500 .8125rem -apple-system,sans-serif}.ds-state i{width:.45rem;height:.45rem;border-radius:50%;background:currentColor}.ds-live{background:#e6f4ec;color:#1f8a4c}.ds-busy{background:#fdf3d7;color:#9a6700}.ds-busy i{animation:ds-b .8s ease-in-out infinite}@keyframes ds-b{50%{opacity:.25}}"
+      "css": ".ds-state{display:inline-flex;align-items:center;gap:.4rem;padding:.22rem .65rem;border-radius:980px;font:500 .8125rem -apple-system,sans-serif}.ds-state i{width:.45rem;height:.45rem;border-radius:50%;background:currentColor}.ds-live{background:#eaf6ef;color:#17643b}.ds-busy{background:#fff4d6;color:#805800}.ds-busy i{animation:ds-b .8s ease-in-out infinite}@keyframes ds-b{50%{opacity:.25}}"
     },
     {
       "name": "Navigation Bar",

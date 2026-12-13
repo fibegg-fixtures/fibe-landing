@@ -77,7 +77,7 @@
   border-color: var(--fibe-error);
 }
 .field:has(.input:user-invalid):focus-within {
-  box-shadow: 0 0 0 4px rgb(196 38 46 / 0.14);
+  box-shadow: 0 0 0 4px rgb(180 35 56 / 0.14);
 }
 .form:has(.input:user-invalid) .error {
   display: block;

@@ -25,10 +25,10 @@
   --fx-accent-hover: #4338ca;
   --fx-accent-on-dark: #8f94fb;
   --fx-accent-tint: rgb(79 70 229 / 0.08);
-  --fx-live: #1f8a4c;
-  --fx-live-tint: #e6f4ec;
-  --fx-busy: #9a6700;
-  --fx-busy-tint: #fdf3d7;
+  --fx-live: #17643b;
+  --fx-live-tint: #eaf6ef;
+  --fx-busy: #805800;
+  --fx-busy-tint: #fff4d6;
 
   /* Type */
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter Variable', 'Segoe UI', Roboto,
@@ -72,8 +72,8 @@
   --fibe-success-bg: var(--fx-live-tint);
   --fibe-warning: var(--fx-busy);
   --fibe-warning-bg: var(--fx-busy-tint);
-  --fibe-error: #c4262e;
-  --fibe-error-bg: #fdeced;
+  --fibe-error: #b42338;
+  --fibe-error-bg: #fff0f1;
   --fibe-shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
   --fibe-shadow-pop: var(--fx-shadow-lift);
   --fibe-radius: var(--fx-radius-field);
