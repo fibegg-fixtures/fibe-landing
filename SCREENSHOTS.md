@@ -2,6 +2,8 @@
 
 The web product images were refreshed on 11 December 2026 from screened, synthetic fixture captures. Community images use Community API revision `50cb9c1b4ffcee8dcedaee1e55adbe83e91f07e1`; Enterprise images pair it with Enterprise API revision `73580c7a34e86969eb7e906cf2da0999dd5a94f5`. Both use UI revision `9b0dd62af8075c19e7163ae389e11a308f509523`. The captured UI states illustrate controls; they do not establish that every depicted operation was executed.
 
+On 13 December 2026, the publication images were rebuilt with Flourish. Where a Fibe mark is visible, the new artwork is rendered over the screened capture at the original size and position. The dates and revisions describe the original captures. This visual refresh does not verify new product behavior. The handbook crops and website figures use the same source images.
+
 | Site image | Capture |
 | --- | --- |
 | `static/img/screens/community/api-key.jpg` | `community/current-api-key-create.png` |

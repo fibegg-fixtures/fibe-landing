@@ -39,7 +39,7 @@ Fibe is a self-hosted platform for running 24/7 configurable cloud Agents (backe
 
 - Product terms: Host, Spec, Repository, Team, Task, Agent, Library, Audit Logs, Playground.
 - All product pages, guides, and handbooks share one direct, engaging second-person voice ("you", "your") with clear task instructions.
-- The Fibe mark: a white tilde-and-slash glyph on a near-black rounded square (`static/img/fibe.svg`).
+- The Fibe mark: Flourish, a violet-to-cyan tilde crossing a curved white slash on a midnight tile (`static/img/fibe.svg`).
 - The footer keeps its Ukraine support note, social links and legal links.
 
 ## Evidence on Hand

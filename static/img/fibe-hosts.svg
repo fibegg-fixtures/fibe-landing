@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Fibe Hosts">
+  <title>Fibe Hosts</title>
+  <defs>
+    <linearGradient id="flourish-night" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="158" y2="256">
+      <stop stop-color="#216C56" offset="0" />
+      <stop stop-color="#175A47" offset="0.25" />
+      <stop stop-color="#0B3C33" offset="0.64" />
+      <stop stop-color="#041F1E" offset="1" />
+    </linearGradient>
+    <radialGradient id="flourish-dusk" gradientUnits="userSpaceOnUse" cx="22" cy="28" r="192">
+      <stop stop-color="#43C486" stop-opacity="0.18" />
+      <stop offset="1" stop-color="#43C486" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="flourish-blue" gradientUnits="userSpaceOnUse" cx="222" cy="237" r="164">
+      <stop stop-color="#0EBEAF" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#0EBEAF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="flourish-porcelain" gradientUnits="userSpaceOnUse" x1="153" y1="82" x2="103" y2="174">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset=".2" stop-color="#F3FFFA" />
+      <stop offset=".37" stop-color="#C9F8E8" />
+      <stop offset=".55" stop-color="#3E977F" />
+      <stop offset=".66" stop-color="#82DABC" />
+      <stop offset=".84" stop-color="#E1FFF2" />
+      <stop offset="1" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="flourish-turn-left" gradientUnits="userSpaceOnUse" x1="38" y1="151" x2="92" y2="87">
+      <stop offset="0" stop-color="#9BFAAD" />
+      <stop offset=".51" stop-color="#42E096" />
+      <stop offset=".9" stop-color="#0FAD6B" />
+      <stop offset="1" stop-color="#028059" />
+    </linearGradient>
+    <linearGradient id="flourish-turn-right" gradientUnits="userSpaceOnUse" x1="164" y1="169" x2="215" y2="105">
+      <stop offset="0" stop-color="#068F83" />
+      <stop offset=".27" stop-color="#07BD9E" />
+      <stop offset=".62" stop-color="#23E3C5" />
+      <stop offset="1" stop-color="#92FFEC" />
+    </linearGradient>
+    <linearGradient id="flourish-ribbon" gradientUnits="userSpaceOnUse" x1="72" y1="99" x2="184" y2="157">
+      <stop offset="0" stop-color="#38DA81" />
+      <stop offset=".21" stop-color="#86F5A3" />
+      <stop offset=".45" stop-color="#54EAA5" />
+      <stop offset=".77" stop-color="#26DBBA" />
+      <stop offset="1" stop-color="#0AB59C" />
+    </linearGradient>
+    <radialGradient id="flourish-rose" gradientUnits="userSpaceOnUse" cx="97" cy="86" r="59">
+      <stop stop-color="#FAFFE7" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#FAFFE7" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="flourish-aqua" gradientUnits="userSpaceOnUse" cx="165" cy="132" r="52">
+      <stop stop-color="#54FFFA" stop-opacity="0.29" />
+      <stop offset="1" stop-color="#54FFFA" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="flourish-edge" gradientUnits="userSpaceOnUse" x1="100" y1="85" x2="146" y2="153">
+      <stop offset="0" stop-color="#E9FFDC" />
+      <stop offset=".53" stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#A1FFF9" />
+    </linearGradient>
+  </defs>
+  <g id="flourish-tile">
+    <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#flourish-night)" />
+    <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#flourish-dusk)" />
+    <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#flourish-blue)" />
+  </g>
+  <g id="flourish-slash">
+    <path fill="url(#flourish-porcelain)" d="M34 218L39 201C43.5 185.7 52 179 66 178C81 176.93 88.8 171.05 95 154L119 88C131 55 151 40 185 40C198 40 210 40 222 38L217 55C212.5 70.3 204 77 190 78C175 79.07 167.2 84.95 161 102L137 168C125 201 105 216 71 216C58 216 46 216 34 218Z" />
+  </g>
+  <g id="flourish-tilde">
+    <path fill="url(#flourish-turn-left)" d="M32 148C41 110 63 87 92 87L115 101V121L91 130C80 130 73 136 66 145C60 153 54 153 45 151Z" />
+    <path fill="url(#flourish-turn-right)" d="M224 108C215 146 193 169 164 169L141 155V135L165 126C176 126 183 120 190 111C196 103 202 103 211 105Z" />
+    <path fill="url(#flourish-ribbon)" d="M92 87C124 87 143 126 165 126C192 126 195 169 164 169C132 169 113 130 91 130C64 130 61 87 92 87Z" />
+    <path fill="url(#flourish-rose)" d="M92 87C124 87 143 126 165 126C192 126 195 169 164 169C132 169 113 130 91 130C64 130 61 87 92 87Z" />
+    <path fill="url(#flourish-aqua)" d="M92 87C124 87 143 126 165 126C192 126 195 169 164 169C132 169 113 130 91 130C64 130 61 87 92 87Z" />
+    <path fill="url(#flourish-edge)" d="M32 148C41 110 63 87 92 87C124 87 143 126 165 126C176 126 183 120 190 111C183 121 176 127.35 165 127.35C142 127.35 123 88.15 92 88.15C63 88.15 42 111 32 148Z" opacity=".36" />
+    <path fill="url(#flourish-edge)" d="M66 145C73 135 80 129 91 129C114 129 133 168 164 168C191 168 214 147 224 108C215 146 193 169 164 169C132 169 113 130 91 130C80 130 73 136 66 145Z" opacity=".19" />
+  </g>
+</svg>

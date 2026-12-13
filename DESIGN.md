@@ -160,7 +160,8 @@ Cool neutral greys, near-black ink, one indigo, and two state colors that only a
 - **Code & Terminal** (#131120): dark in every theme per the Fibe Brand Book, with #dddaf2 code text, #5fd39a green prompts/values, and #b9a3ff violet keys.
 
 ### Product Identity Colors (identity marks only)
-- **Hosts** (#175a47), **Community** (#2853ad), **Enterprise** (#623c99), **Agents** (#9d432e), and **Unscoped** (#19191c) appear solely on scoped icon tiles and mono scope badges (`ProductBadge`), never on buttons, links, focus, or status.
+Use the exported Flourish SVG for each product. The tile and folded tilde use the product palette. The curved slash stays white. The following colors are palette anchors.
+- **Hosts** (#175a47), **Community** (#2853ad), **Enterprise** (#623c99), **Agents** (#9d432e), and **Unscoped** (#111125) appear solely on scoped icon tiles and mono scope badges (`ProductBadge`), never on buttons, links, focus, or status.
 
 ### Tertiary (state only)
 - **Running Green** (#17643b on #eaf6ef) for running/success; **In-Progress Amber** (#805800 on #fff4d6) for in-progress, warnings and the edition marker. Error red (#b42338 on #fff0f1) appears only in guide alerts and post-interaction form errors.
@@ -238,7 +239,7 @@ Thin translucent bar with a 0.82rem link size, an indigo period after the brand,
 - **Do** show real screenshots; never invent logos, numbers or prices.
 
 ### Don't:
-- **Don't** add a second accent color, gradients, or dark mode.
+- **Don't** add a second accent color, gradients outside the Flourish artwork, or dark mode.
 - **Don't** wrap sections in bordered or shadowed cards, or return to edition cards with bullet lists over a grid of icon cards.
 - **Don't** use hard offset shadows or rectangular buttons.
 - **Don't** use heavy technical jargon on marketing pages or invent customer logos, testimonials, or prices.
