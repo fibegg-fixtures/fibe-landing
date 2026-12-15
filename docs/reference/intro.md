@@ -13,7 +13,7 @@ The reference section is a collection of concise, task-focused **skill files** f
 They serve two audiences:
 
 - **Human authors**: fast lookups while writing, converting, or debugging a Compose Spec or Template.
-- **AI assistants working with Fibe**: agents can discover these pages through [`llms.txt`](https://whats.fibe.gg/llms.txt) and load the exact guide needed using the filename prefix (`recipe-`, `playbook-`, `decide-`, `reference-`, `mode-`).
+- **AI assistants working with Fibe**: agents can discover these pages through [`llms.txt`](https://fibe.gg/llms.txt) and load the exact guide needed using the filename prefix (`recipe-`, `playbook-`, `decide-`, `reference-`, `mode-`).
 
 ## How the reference is organized
 
@@ -36,13 +36,13 @@ They serve two audiences:
 
 ## Using these with AI assistants
 
-The public tool reference pages are generated directly from the Fibe SDK tool schemas, published in [machine-readable JSON](https://whats.fibe.gg/native/sdk-tool-schemas.json). Internal Agent runtime prompts are excluded from this public documentation.
+The public tool reference pages are generated directly from the Fibe SDK tool schemas, published in [machine-readable JSON](https://fibe.gg/native/sdk-tool-schemas.json). Internal Agent runtime prompts are excluded from this public documentation.
 
 Point any assistant or agent at:
 
-- [`whats.fibe.gg/llms.txt`](https://whats.fibe.gg/llms.txt) for the quickstart and full index,
-- [`whats.fibe.gg/llms-full.txt`](https://whats.fibe.gg/llms-full.txt) for the complete concatenated guide, or
-- [`whats.fibe.gg/llm-skills.txt`](https://whats.fibe.gg/llm-skills.txt) for a compact `name: description` catalog of every skill and tool.
+- [`fibe.gg/llms.txt`](https://fibe.gg/llms.txt) for the quickstart and full index,
+- [`fibe.gg/llms-full.txt`](https://fibe.gg/llms-full.txt) for the complete concatenated guide, or
+- [`fibe.gg/llm-skills.txt`](https://fibe.gg/llm-skills.txt) for a compact `name: description` catalog of every skill and tool.
 
 ## Where to start
 

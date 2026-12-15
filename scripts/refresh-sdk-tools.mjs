@@ -25,7 +25,7 @@ assert.equal(release.tagName, sdkRelease);
 assert(!release.isDraft && release.publishedAt, 'The SDK release must be public');
 
 const sources = readJson('content-sources.json');
-const git = localSource('sdk', process.env.FIBE_SDK_PATH, sources.sdk.repository);
+const git = localSource('fibe-sdk', process.env.FIBE_SDK_PATH, sources.sdk.repository);
 const revision = git('rev-parse', `${sdkRelease}^{commit}`).toString().trim();
 const bytes = git('show', `${revision}:contracts/mcp-tools.json`);
 const contract = JSON.parse(bytes);

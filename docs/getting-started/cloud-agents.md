@@ -42,14 +42,14 @@ The core 24/7 configurable cloud Agent experience works in **both Fibe Community
 
 ## Path 1: Let Claude or Codex configure your cloud Agent (via MCP)
 
-If you already use **Claude Code**, **Claude Desktop**, or **OpenAI Codex**, you do not have to click through settings yourself. Share `whats.fibe.gg/llms.txt` with your assistant and describe the cloud Agent you want in plain English.
+If you already use **Claude Code**, **Claude Desktop**, or **OpenAI Codex**, you do not have to click through settings yourself. Share `fibe.gg/llms.txt` with your assistant and describe the cloud Agent you want in plain English.
 
 ### Copy-paste starter prompt
 
 Replace `https://fibe.example.com` with your self-hosted Fibe address and describe the role you want:
 
 ```text
-Connect to my Fibe installation at https://fibe.example.com using https://whats.fibe.gg/llms.txt.
+Connect to my Fibe installation at https://fibe.example.com using https://fibe.gg/llms.txt.
 Install the Fibe MCP tools, then create and configure a 24/7 cloud Agent for me that reads my
 emails and summarizes priorities. Guide me through signing in to my AI subscription, start the
 Agent on my Host, and tell me how to open it in Fibe Agents on my iPhone and Mac.

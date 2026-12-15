@@ -216,7 +216,7 @@ Personal access tokens do not receive GitHub webhooks, so push and pull-request 
 
 When an administrator shares this page and asks how to configure GitHub, the browser interactions belong to the administrator. Guide them in order:
 
-1. Obtain the installation's public address (as in [step 1 of the quickstart](https://whats.fibe.gg/llms.txt)) and confirm `https://<address>/up.json` returns `"status":"ok"`. Substitute that address into every URL above.
+1. Obtain the installation's public address (as in [step 1 of the quickstart](https://fibe.gg/llms.txt)) and confirm `https://<address>/up.json` returns `"status":"ok"`. Substitute that address into every URL above.
 2. Confirm administrator access: the user can open `https://<address>/admin/settings`.
 3. Ask whether they use the Fibe app on iPhone or Mac. If yes, Option A is fastest. Otherwise help choose the App's owner and provide every Option B field pre-filled with their real installation address. Ask whether Agents should work with pull requests, issues and CI; if so, include the [Agent permissions](#agent-permissions): turn on **Agent permissions** in Option A, or set them in Option B.
 4. Never ask the administrator to paste the client secret, private key, or webhook secret into chat. To generate a webhook secret locally without echoing it, copy directly to the clipboard (for example `openssl rand -hex 32 | pbcopy` on macOS) or let the administrator run `openssl rand -hex 32` themselves.

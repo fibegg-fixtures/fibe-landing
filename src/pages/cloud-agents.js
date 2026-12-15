@@ -174,7 +174,7 @@ export default function CloudAgents() {
               <div className="fx-actions">
                 <MoreLink to="/getting-started/cloud-agents/">Read the MCP setup recipe</MoreLink>
                 <a className="fx-more" href="/llms.txt">
-                  Open whats.fibe.gg/llms.txt
+                  Open fibe.gg/llms.txt
                 </a>
               </div>
             </div>

@@ -11,12 +11,12 @@ web
 ## Users
 
 Developers, operators and builders deciding whether to run Fibe, plus people already using an installation who
-need the guide. Administrators also send teammates here (`whats.fibe.gg/llms.txt`) so an AI assistant can set
+need the guide. Administrators also send teammates here (`fibe.gg/llms.txt`) so an AI assistant can set
 them up.
 
 ## Product Purpose
 
-whats.fibe.gg is Fibe's public site: product pages (home, Cloud Agents, Use cases, Agents, Security, Ecosystem, Questions, Early access) and the
+fibe.gg is Fibe's public site: product pages (home, Cloud Agents, Use cases, Agents, Security, Ecosystem, Questions, Early access) and the
 user guide in two sections, Community (everything both editions share) and Enterprise (what Enterprise adds).
 
 ## Positioning

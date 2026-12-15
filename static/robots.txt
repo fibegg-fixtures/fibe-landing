@@ -1,13 +1,13 @@
 # https://www.robotstxt.org
 # Allow all search and AI discovery crawlers; sitemap and LLM indexes are generated at build.
 # Machine-readable AI indexes:
-#   https://whats.fibe.gg/llms.txt
-#   https://whats.fibe.gg/llms-full.txt
-#   https://whats.fibe.gg/pricing.md
+#   https://fibe.gg/llms.txt
+#   https://fibe.gg/llms-full.txt
+#   https://fibe.gg/pricing.md
 
 User-agent: *
 Allow: /
 Disallow: /404
 Disallow: /404.html
 
-Sitemap: https://whats.fibe.gg/sitemap.xml
+Sitemap: https://fibe.gg/sitemap.xml

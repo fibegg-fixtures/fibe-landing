@@ -1,5 +1,5 @@
 ---
-name: whats.fibe.gg
+name: fibe.gg
 description: Fibe's public site and guide, stated the way a platform maker states a product. White and grey bands, one indigo light.
 colors:
   ground: "#ffffff"
@@ -129,7 +129,7 @@ components:
     height: "3.75rem"
 ---
 
-# Design System: whats.fibe.gg
+# Design System: fibe.gg
 
 ## Overview
 

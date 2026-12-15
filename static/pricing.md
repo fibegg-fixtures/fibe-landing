@@ -2,7 +2,7 @@
 
 > Self-hosted Docker Compose Playgrounds and always-on 24/7 Cloud Agents on your own Linux servers.
 > Fibe is strictly self-hosted: your code, containers, databases, and secrets stay on your own Hosts.
-> Canonical site: https://whats.fibe.gg/
+> Canonical site: https://fibe.gg/
 
 ## Fibe Community
 
@@ -16,15 +16,15 @@
   - 24/7 Cloud Agents (Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode / local models)
   - Resource-scoped Fibe API keys
   - `fibe` CLI, Go SDK, and built-in MCP server
-- **Guide:** https://whats.fibe.gg/community/
-- **Install:** https://whats.fibe.gg/getting-started/docker-compose-community/
+- **Guide:** https://fibe.gg/community/
+- **Install:** https://fibe.gg/getting-started/docker-compose-community/
 
 ## Fibe Enterprise
 
 - **Licensing model:** Licensed self-hosted edition for teams. **Pay only per Host and per Team.**
 - **No seat tax:** $0 per team member — add engineering, QA, PM, and operations users freely.
 - **No compute tax:** $0 per CPU core or compute markup — size your own servers freely.
-- **Pricing inquiries & licensing:** Email support@fibe.gg or join Early Access at https://whats.fibe.gg/early-access/
+- **Pricing inquiries & licensing:** Email support@fibe.gg or join Early Access at https://fibe.gg/early-access/
 - **Deployment:** Scales on PostgreSQL, Redis, and S3-compatible storage; Keygen-verified license activated in Admin -> Installation -> License
 - **Included features:**
   - Everything in Fibe Community
@@ -34,8 +34,8 @@
   - Tasks with schedules, Git triggers, and CI/CD automation
   - Secret Vault, ENV packs, Job ENV, Webhooks, Inbox notifications, Data Backup, and Audit Logs
   - Managed Gitea and repository mirroring for private VPC and air-gapped networks
-- **Guide:** https://whats.fibe.gg/enterprise/
-- **Install:** https://whats.fibe.gg/getting-started/docker-compose-enterprise/
+- **Guide:** https://fibe.gg/enterprise/
+- **Install:** https://fibe.gg/getting-started/docker-compose-enterprise/
 
 ## AI Models & Subscriptions
 
@@ -44,4 +44,4 @@
 ## Companion Apple Apps (Early Access)
 
 - **Apps:** Fibe Hosts and Fibe Agents for iPhone, iPad, and Mac (Apple Watch coming soon)
-- **Access:** Request early access at https://whats.fibe.gg/early-access/ or email beta@fibe.gg
+- **Access:** Request early access at https://fibe.gg/early-access/ or email beta@fibe.gg

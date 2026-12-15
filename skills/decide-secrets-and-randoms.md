@@ -45,7 +45,7 @@ In saved Spec imports, launches, and template-version switches, Fibe generates a
 
 Create an owner-bound Secret in the Secret Vault, then create a secret Job ENV entry referencing its Secret ID. Scope the entry to a Repository when only that Repository's Tasks should receive it. Values are captured when the Task is created, and secret entries are withheld from pull-request-triggered Tasks.
 
-The API rejects Job ENV keys starting with `FIBE_`. Consult the [OpenAPI contract](https://whats.fibe.gg/native/openapi.json) for exact request fields and scopes.
+The API rejects Job ENV keys starting with `FIBE_`. Consult the [OpenAPI contract](https://fibe.gg/native/openapi.json) for exact request fields and scopes.
 
 ## ENV pack for reusable settings (Enterprise)
 

@@ -12,13 +12,13 @@ Everything available in the Fibe web app also works through the open-source **`f
 
 ## Option A: Let an AI assistant set everything up
 
-Claude Code, Claude Desktop, OpenAI Codex, or another local assistant with shell access can configure the `fibe` CLI automatically from `whats.fibe.gg/llms.txt`. Start a chat with this prompt, replacing the example address with the Fibe installation's URL:
+Claude Code, Claude Desktop, OpenAI Codex, or another local assistant with shell access can configure the `fibe` CLI automatically from `fibe.gg/llms.txt`. Start a chat with this prompt, replacing the example address with the Fibe installation's URL:
 
 ```text
-Hey, help me start working with https://fibe.example.com using whats.fibe.gg/llms.txt
+Hey, help me start working with https://fibe.example.com using fibe.gg/llms.txt
 ```
 
-The assistant installs the newest `fibe` CLI, opens browser sign-in for approval, saves a local profile under `~/.config/fibe/`, and starts answering questions (such as listing running Playgrounds) while asking approval before each step. Because documentation comes from `whats.fibe.gg`, the same prompt works for private-network installations reachable from the workstation.
+The assistant installs the newest `fibe` CLI, opens browser sign-in for approval, saves a local profile under `~/.config/fibe/`, and starts answering questions (such as listing running Playgrounds) while asking approval before each step. Because documentation comes from `fibe.gg`, the same prompt works for private-network installations reachable from the workstation.
 
 ## Option B: Install and sign in from the terminal
 

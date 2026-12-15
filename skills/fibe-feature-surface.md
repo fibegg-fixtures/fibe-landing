@@ -22,7 +22,7 @@ Repositories connect Git source to Fibe (GitHub via Git connections in both edit
 - **Playground** (Community & Enterprise): use for long-running web apps, dev environments, and services that stay up.
 - **Task** (Enterprise): use for finite work that exits when complete, such as test suites, migrations, or scheduled maintenance.
 
-Compose services communicate over the Compose network using service names. User-facing HTTP routes are declared with `fibe.gg/*` labels. The [Compose schema](https://whats.fibe.gg/reference/json-schema/) and [label reference](reference-fibe-labels.md) define every accepted field.
+Compose services communicate over the Compose network using service names. User-facing HTTP routes are declared with `fibe.gg/*` labels. The [Compose schema](https://fibe.gg/reference/json-schema/) and [label reference](reference-fibe-labels.md) define every accepted field.
 
 ## Agents, Teams, and Library
 

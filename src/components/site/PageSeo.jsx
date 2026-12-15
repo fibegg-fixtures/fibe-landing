@@ -1,7 +1,7 @@
 import React from 'react';
 import Head from '@docusaurus/Head';
 
-const SITE_URL = 'https://whats.fibe.gg';
+const SITE_URL = 'https://fibe.gg';
 
 /**
  * Emits consistent canonical, OpenGraph, Twitter, and JSON-LD structured data

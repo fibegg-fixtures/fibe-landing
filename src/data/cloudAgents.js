@@ -135,12 +135,12 @@ export const CONFIG_POINTS = [
 ];
 
 export const ASSISTANT_PROMPT =
-  'Connect to my Fibe at https://fibe.example.com using https://whats.fibe.gg/llms.txt and set up a 24/7 cloud Agent with the skills and MCP tools I need.';
+  'Connect to my Fibe at https://fibe.example.com using https://fibe.gg/llms.txt and set up a 24/7 cloud Agent with the skills and MCP tools I need.';
 
 export const ASSISTANT_STEPS = [
   [
     '1. Share one link with your assistant',
-    'Hand https://whats.fibe.gg/llms.txt to Claude, Codex, or another AI assistant you already use, and describe the cloud Agent you want in plain words.',
+    'Hand https://fibe.gg/llms.txt to Claude, Codex, or another AI assistant you already use, and describe the cloud Agent you want in plain words.',
   ],
   [
     '2. Approve sign-in in your browser',

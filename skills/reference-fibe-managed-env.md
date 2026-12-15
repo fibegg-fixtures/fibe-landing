@@ -58,7 +58,7 @@ Do not override these in custom Agent environment variables.
 
 ## Validation
 
-Compose validation warns whenever a service `environment:` block defines any of the reserved `FIBE_*` keys above or matches `FIBE_SERVICES_<TOKEN>_PATH`. Unrelated application keys (such as `FIBE_DB_PASS`) do not trigger that warning. See the [Fibe Compose schema](https://whats.fibe.gg/reference/json-schema/) and [OpenAPI contract](https://whats.fibe.gg/native/openapi.json).
+Compose validation warns whenever a service `environment:` block defines any of the reserved `FIBE_*` keys above or matches `FIBE_SERVICES_<TOKEN>_PATH`. Unrelated application keys (such as `FIBE_DB_PASS`) do not trigger that warning. See the [Fibe Compose schema](https://fibe.gg/reference/json-schema/) and [OpenAPI contract](https://fibe.gg/native/openapi.json).
 
 ## Related skills
 

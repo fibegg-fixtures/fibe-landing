@@ -21,7 +21,7 @@ for (const name of ['marquees', 'playspecs', 'props', 'tricks', 'scrolls', 'bill
   assert(!exists(`build/concepts/${name}`), `Stale removed page ${name}`);
 }
 assert(exists('build/advanced/runtime-configuration/index.html'));
-for (const page of ['getting-started', 'community', 'enterprise', 'cloud-agents', 'use-cases', 'agents', 'security', 'ecosystem', 'questions', 'early-access']) {
+for (const page of ['getting-started', 'community', 'enterprise', 'cloud-agents', 'use-cases', 'agents', 'security', 'ecosystem', 'questions', 'early-access', 'privacy', 'terms']) {
   assert(exists(`build/${page}/index.html`), `Missing section page ${page}`);
 }
 for (const page of [
@@ -114,7 +114,7 @@ for (const name of ['llms.txt', 'llms-full.txt', 'search-index.json']) {
 assert(read('static/llm-skills.txt').includes(Buffer.from('/seed-skills/')));
 const removedDomains = /\b(?:marquees?|playspecs?|genies?|tricks?|scrolls|crumbs)\b|\bFIBE_(?:MARQUEE|PLAYSPEC|PROP)_ID\b/i;
 const removedFeatures = /\bbilling\b|\bwallet\b|\b(?:Mana|Sparks|Muti)\b|\bAI Gateway\b|\btutorial\b|mutation[-_ ](?:history|cure)|mutations:(?:read|write)|personal invitation codes?/i;
-const rejectedHostedSaaS = /(?<!self[- ])\bhosted\s+`?fibe(?:\.gg)?\b|\bmanaged\s+`?fibe\.gg\b|(?<!self[- ])\bhosted\s+platform\b|\binvite\s+wave\b|https:\/\/fibe\.gg\/?(?:["'\s<>)]|$)/i;
+const rejectedHostedSaaS = /(?<!self[- ])\bhosted\s+`?fibe(?:\.gg)?\b|\bmanaged\s+`?fibe\.gg\b|(?<!self[- ])\bhosted\s+platform\b|\binvite\s+wave\b/i;
 for (const name of ['build/llms.txt', 'build/llms-full.txt', 'build/search-index.json', 'static/llm-skills.txt']) {
   const text = read(name).toString();
   assert(!removedDomains.test(text), `Removed domain vocabulary in ${name}`);
@@ -131,7 +131,7 @@ function checkPublicPages(dir) {
       assert(!removedFeatures.test(html), `Removed feature in rendered page: ${file}`);
       assert(!rejectedHostedSaaS.test(html), `Rejected hosted/managed fibe.gg claim in rendered page: ${file}`);
       assert(!/href="[^"]+\.json\//.test(html), `Broken JSON asset trailing slash: ${file}`);
-      for (const [, target] of html.matchAll(/href="https:\/\/whats\.fibe\.gg(\/[^"?#]+\.json)"/g)) {
+      for (const [, target] of html.matchAll(/href="https:\/\/fibe\.gg(\/[^"?#]+\.json)"/g)) {
         assert(exists(`build${target}`), `Missing contract download ${target} in ${file}`);
       }
       for (const [imgTag] of html.matchAll(/<img\b[^>]*>/gi)) {
@@ -144,7 +144,7 @@ function checkPublicPages(dir) {
 checkPublicPages('build');
 checks.push('LLM/search outputs are nonempty and contain no removed domain contract');
 
-const llmLinks = [...read('build/llms.txt').toString().matchAll(/\]\((https:\/\/whats\.fibe\.gg[^)]+)\)/g)];
+const llmLinks = [...read('build/llms.txt').toString().matchAll(/\]\((https:\/\/fibe\.gg[^)]+)\)/g)];
 for (const [, href] of llmLinks) {
   const pathname = decodeURIComponent(new URL(href).pathname).replace(/^\//, '');
   assert(exists(`build/${pathname}`) || exists(`build/${pathname}/index.html`), `Broken LLM index target: ${href}`);
@@ -193,7 +193,7 @@ assert.deepEqual(versioned, [], 'Guide pages must not name a release version');
 assert(read('build/llms-full.txt').toString().includes('Welcome to Fibe!'), 'llms-full.txt misses the start steps');
 // Administrators share one message that names their installation; both edition pages carry it.
 for (const page of ['community', 'enterprise']) {
-  assert(read(`build/${page}/index.html`).toString().includes('using whats.fibe.gg/llms.txt'), `${page} page misses the team message`);
+  assert(read(`build/${page}/index.html`).toString().includes('using fibe.gg/llms.txt'), `${page} page misses the team message`);
 }
 checks.push('llms.txt opens with a quickstart that installs the newest CLI without a version pin');
 

@@ -11,14 +11,14 @@ import styles from './index.module.css';
 
 const HOME_APP_SCHEMA = {
   '@type': 'SoftwareApplication',
-  '@id': 'https://whats.fibe.gg/#software',
+  '@id': 'https://fibe.gg/#software',
   name: 'Fibe',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Linux, macOS, iOS',
-  url: 'https://whats.fibe.gg/',
+  url: 'https://fibe.gg/',
   description:
     'Self-hosted platform for launching multi-repository Docker Compose Playgrounds and steering always-on 24/7 Cloud Agents on your own Linux servers and AI subscriptions.',
-  publisher: {'@id': 'https://whats.fibe.gg/#organization'},
+  publisher: {'@id': 'https://fibe.gg/#organization'},
   offers: [
     {
       '@type': 'Offer',
@@ -26,14 +26,14 @@ const HOME_APP_SCHEMA = {
       price: '0',
       priceCurrency: 'USD',
       description: 'Free self-hosted single-container edition for solo builders with SQLite and local storage.',
-      url: 'https://whats.fibe.gg/community/',
+      url: 'https://fibe.gg/community/',
     },
     {
       '@type': 'Offer',
       name: 'Fibe Enterprise',
       description:
         'Licensed self-hosted edition for teams. Pay only per Host and per Team, with no per-seat or per-CPU-core fees.',
-      url: 'https://whats.fibe.gg/enterprise/',
+      url: 'https://fibe.gg/enterprise/',
     },
   ],
   featureList: [

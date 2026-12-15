@@ -9,7 +9,7 @@ keywords: [Fibe, API, Compose, contracts, reference, behavior]
 
 # Platform behavior reference
 
-This page summarizes core Fibe platform behavior across resources, Compose compilation, runtime environment variables, and authorization. For exact endpoint payloads and field types, consult the [OpenAPI specification](https://whats.fibe.gg/native/openapi.json), [route manifest](https://whats.fibe.gg/native/route-manifest.json), and [Compose JSON Schema](https://whats.fibe.gg/schemas/fibe-compose.v1.schema.json).
+This page summarizes core Fibe platform behavior across resources, Compose compilation, runtime environment variables, and authorization. For exact endpoint payloads and field types, consult the [OpenAPI specification](https://fibe.gg/native/openapi.json), [route manifest](https://fibe.gg/native/route-manifest.json), and [Compose JSON Schema](https://fibe.gg/schemas/fibe-compose.v1.schema.json).
 
 ## Product resources
 
@@ -81,8 +81,8 @@ Enterprise records workspace mutations and security events in [Audit Logs](/adva
 
 ## Related contracts and tools
 
-- [OpenAPI specification](https://whats.fibe.gg/native/openapi.json)
-- [Route manifest](https://whats.fibe.gg/native/route-manifest.json)
-- [Compose JSON Schema](https://whats.fibe.gg/schemas/fibe-compose.v1.schema.json)
-- [Source manifest](https://whats.fibe.gg/content-sources.json)
+- [OpenAPI specification](https://fibe.gg/native/openapi.json)
+- [Route manifest](https://fibe.gg/native/route-manifest.json)
+- [Compose JSON Schema](https://fibe.gg/schemas/fibe-compose.v1.schema.json)
+- [Source manifest](https://fibe.gg/content-sources.json)
 - [SDK tool catalog](/sdk/tools-catalog/)

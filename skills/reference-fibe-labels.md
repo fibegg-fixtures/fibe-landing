@@ -5,7 +5,7 @@ description: Use as the definitive reference for every supported `fibe.gg/*` Doc
 
 # Reference: `fibe.gg/*` labels
 
-Fibe uses the `fibe.gg/` label namespace on Compose services. Unknown `fibe.gg/*` labels are rejected during validation; non-Fibe Docker labels pass through untouched. Consult the [Fibe Compose schema](https://whats.fibe.gg/reference/json-schema/) for machine-readable constraints.
+Fibe uses the `fibe.gg/` label namespace on Compose services. Unknown `fibe.gg/*` labels are rejected during validation; non-Fibe Docker labels pass through untouched. Consult the [Fibe Compose schema](https://fibe.gg/reference/json-schema/) for machine-readable constraints.
 
 ## Supported labels
 

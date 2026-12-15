@@ -14,9 +14,9 @@ The Fibe Compose JSON Schema defines the Compose document structure, `fibe.gg/*`
 
 ## Download the schema
 
-- [Versioned Fibe Compose schema](https://whats.fibe.gg/schemas/fibe-compose.v1.schema.json)
-- [Schema alias](https://whats.fibe.gg/schema.json)
-- [OpenAPI specification](https://whats.fibe.gg/native/openapi.json)
+- [Versioned Fibe Compose schema](https://fibe.gg/schemas/fibe-compose.v1.schema.json)
+- [Schema alias](https://fibe.gg/schema.json)
+- [OpenAPI specification](https://fibe.gg/native/openapi.json)
 
 Use the versioned URL (`fibe-compose.v1.schema.json`) in projects that need a stable schema path.
 
@@ -27,7 +27,7 @@ In VS Code with the YAML extension, associate the schema with Compose filenames 
 ```json
 {
   "yaml.schemas": {
-    "https://whats.fibe.gg/schemas/fibe-compose.v1.schema.json": [
+    "https://fibe.gg/schemas/fibe-compose.v1.schema.json": [
       "compose.yml",
       "compose.yaml",
       "docker-compose.yml",
@@ -40,7 +40,7 @@ In VS Code with the YAML extension, associate the schema with Compose filenames 
 Or attach it to an individual Compose file with a language-server comment at the top:
 
 ```yaml
-# yaml-language-server: $schema=https://whats.fibe.gg/schemas/fibe-compose.v1.schema.json
+# yaml-language-server: $schema=https://fibe.gg/schemas/fibe-compose.v1.schema.json
 services:
   web:
     image: nginx:alpine
@@ -55,7 +55,7 @@ Run any JSON Schema validator supporting the schema dialect—for example, `chec
 
 ```sh
 pipx run check-jsonschema \
-  --schemafile https://whats.fibe.gg/schemas/fibe-compose.v1.schema.json \
+  --schemafile https://fibe.gg/schemas/fibe-compose.v1.schema.json \
   compose.yaml
 ```
 

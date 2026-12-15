@@ -5,8 +5,8 @@ import path from 'node:path';
 
 const SITE_TITLE = 'Fibe';
 const SITE_DESCRIPTION =
-  'Fibe is a self-hosted platform for running always-on 24/7 cloud Agents with totally configurable environments (backed by AI subscriptions or API keys, with custom skills, MCP servers, mounted files, and tools) alongside Docker Compose Playgrounds on your own hardware—accessible from web, iPhone, and Mac (Fibe Agents). Fibe Enterprise adds Teams, built-in Agent Schedules, Tasks, Presets, and Library. This file indexes the Fibe guide at https://whats.fibe.gg.';
-const SITE_URL = 'https://whats.fibe.gg';
+  'Fibe is a self-hosted platform for running always-on 24/7 cloud Agents with totally configurable environments (backed by AI subscriptions or API keys, with custom skills, MCP servers, mounted files, and tools) alongside Docker Compose Playgrounds on your own hardware—accessible from web, iPhone, and Mac (Fibe Agents). Fibe Enterprise adds Teams, built-in Agent Schedules, Tasks, Presets, and Library. This file indexes the Fibe guide at https://fibe.gg.';
+const SITE_URL = 'https://fibe.gg';
 
 const CATEGORIES = [
   {label: 'Getting started', dir: 'getting-started'},

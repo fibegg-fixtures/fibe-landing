@@ -66,8 +66,8 @@ const SOCIAL_LINKS = [
 ];
 
 const LEGAL_LINKS = [
-  {label: 'Terms of Service', href: 'https://tos.fibe.gg/'},
-  {label: 'Privacy Policy', href: 'https://privacy.fibe.gg/'},
+  {label: 'Terms of Service', href: '/terms/'},
+  {label: 'Privacy Policy', href: '/privacy/'},
 ];
 
 const COLUMNS = [
@@ -159,7 +159,7 @@ export default function Footer() {
           <p className={styles.copyright}>© {year} fibe.gg. All rights reserved.</p>
           <div className={styles.legal}>
             {LEGAL_LINKS.map((item) => (
-              <Link key={item.label} href={item.href} className={styles.link}>
+              <Link key={item.label} to={item.href} className={styles.link}>
                 {item.label}
               </Link>
             ))}

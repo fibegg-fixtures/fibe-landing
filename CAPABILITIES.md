@@ -13,7 +13,7 @@ Fibe installation, covering the API, React UI and SDK snapshots pinned in
 | Convert a Compose application into a reusable template | [Compose conversion](skills/convert-compose-to-fibe.md), [validation](skills/reference-validation-pipeline.md) |
 | Choose service exposure, source mounting, variables, Secrets (Enterprise) and Job ENV (Enterprise) | [Feature surface](skills/fibe-feature-surface.md), [template variables](skills/reference-template-variables.md) |
 | Prepare long-running services and Enterprise one-shot Tasks, schedules and VCS triggers | [Job mode](skills/mode-job-task.md), [schedule mode](skills/mode-schedule-cron.md), [VCS mode](skills/mode-trigger-vcs.md) |
-| Discover SDK, CLI and MCP commands | [Published tool catalog](https://whats.fibe.gg/sdk/tools-catalog/), [machine-readable schemas](static/native/sdk-tool-schemas.json) |
+| Discover SDK, CLI and MCP commands | [Published tool catalog](https://fibe.gg/sdk/tools-catalog/), [machine-readable schemas](static/native/sdk-tool-schemas.json) |
 | Inspect Fibe API request, response and security contracts | [API introduction](docs/api/intro.md), [OpenAPI](static/native/openapi.json) |
 
 The authoring guides cover Compose shapes for static images, source-backed

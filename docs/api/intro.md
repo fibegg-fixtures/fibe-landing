@@ -49,8 +49,8 @@ Choose **Community** or **Enterprise** in the edition selector on each interacti
 
 | Edition | OpenAPI | Route manifest |
 | --- | --- | --- |
-| Community | [Community OpenAPI](https://whats.fibe.gg/native/community/openapi.json) | [Community route manifest](https://whats.fibe.gg/native/community/route-manifest.json) |
-| Enterprise | [Enterprise OpenAPI](https://whats.fibe.gg/native/openapi.json) | [Enterprise route manifest](https://whats.fibe.gg/native/route-manifest.json) |
+| Community | [Community OpenAPI](https://fibe.gg/native/community/openapi.json) | [Community route manifest](https://fibe.gg/native/community/route-manifest.json) |
+| Enterprise | [Enterprise OpenAPI](https://fibe.gg/native/openapi.json) | [Enterprise route manifest](https://fibe.gg/native/route-manifest.json) |
 
 The server origin selector defaults to `https://fibe.example`. Replace it with the target installation's origin before running requests. For bearer endpoints, use **Authorize** with a disposable least-privilege API key. Confirm the selected origin before sending a write request.
 
@@ -58,4 +58,4 @@ Every running Fibe installation also serves its own live OpenAPI specification a
 
 ## CLI, SDK, and tool coverage
 
-Run `fibe --help` or `fibe doctor`, or browse the [SDK tool catalog](/sdk/tools-catalog/), to inspect commands and MCP tools exposed by the installed CLI. For machine-readable contract metadata used by this guide, see the [source manifest](https://whats.fibe.gg/content-sources.json).
+Run `fibe --help` or `fibe doctor`, or browse the [SDK tool catalog](/sdk/tools-catalog/), to inspect commands and MCP tools exposed by the installed CLI. For machine-readable contract metadata used by this guide, see the [source manifest](https://fibe.gg/content-sources.json).

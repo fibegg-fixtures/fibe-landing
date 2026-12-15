@@ -68,7 +68,7 @@ function renderSvg({title, description, eyebrow}) {
       ${titleLines.map((line, i) => `<text x="84" y="${titleY + i * 76}" font-size="68" font-weight="600" letter-spacing="-1.8" fill="${FG}">${escapeXml(line)}</text>`).join('')}
       ${descLines.map((line, i) => `<text x="86" y="${descY + i * 40}" font-size="30" fill="${MUTED}">${escapeXml(line)}</text>`).join('')}
       <text x="86" y="${H - 70}" font-size="26" fill="${MUTED}">${escapeXml(eyebrow || 'Fibe')}</text>
-      <text x="${W - 86}" y="${H - 70}" font-size="26" text-anchor="end" fill="${ACCENT}">whats.fibe.gg</text>
+      <text x="${W - 86}" y="${H - 70}" font-size="26" text-anchor="end" fill="${ACCENT}">fibe.gg</text>
     </g>
   </svg>`;
 }

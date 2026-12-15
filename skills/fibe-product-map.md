@@ -56,7 +56,7 @@ The selected workspace scopes resources and permissions. In Enterprise, a Team i
 
 ## Compose and service routing
 
-Fibe Specs extend standard Docker Compose with `fibe.gg/*` service labels and an optional `x-fibe.gg` block. Consult the [Fibe Compose schema](https://whats.fibe.gg/reference/json-schema/) and [label reference](reference-fibe-labels.md) for all valid fields. Keep service-to-service traffic on the Compose network and configure HTTP ingress with `fibe.gg/port` and `fibe.gg/visibility` rather than host port bindings.
+Fibe Specs extend standard Docker Compose with `fibe.gg/*` service labels and an optional `x-fibe.gg` block. Consult the [Fibe Compose schema](https://fibe.gg/reference/json-schema/) and [label reference](reference-fibe-labels.md) for all valid fields. Keep service-to-service traffic on the Compose network and configure HTTP ingress with `fibe.gg/port` and `fibe.gg/visibility` rather than host port bindings.
 
 ## Related skills
 

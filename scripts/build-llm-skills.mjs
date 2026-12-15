@@ -11,7 +11,7 @@ const OUT = path.join(ROOT, 'static', 'llm-skills.txt');
 const STATIC_SKILLS_DIR = path.join(ROOT, 'static', 'skills');
 const STATIC_SEED_DIR   = path.join(ROOT, 'static', 'seed-skills');
 
-const SITE_URL = 'https://whats.fibe.gg';
+const SITE_URL = 'https://fibe.gg';
 
 const SOURCES = [
   {dir: path.join(ROOT, 'skills'),      kind: 'skill', mirrorDir: STATIC_SKILLS_DIR},

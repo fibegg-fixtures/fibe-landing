@@ -59,10 +59,10 @@ Publish template versions to the [Bazaar](/concepts/bazaar/) with the [publishin
 Anyone with access to the installation's address can connect Claude, Codex or another local AI assistant to Fibe. Administrators share this starter prompt with teammates, substituting the installation's URL:
 
 ```text
-Hey, help me start working with https://fibe.example.com using whats.fibe.gg/llms.txt
+Hey, help me start working with https://fibe.example.com using fibe.gg/llms.txt
 ```
 
-The assistant installs the newest `fibe` CLI, guides the browser sign-in flow and saves a local profile for later chats while asking approval before each step. Because the assistant reads documentation only from `whats.fibe.gg`, the same setup works for installations on a private network reachable from the user's computer.
+The assistant installs the newest `fibe` CLI, guides the browser sign-in flow and saves a local profile for later chats while asking approval before each step. Because the assistant reads documentation only from `fibe.gg`, the same setup works for installations on a private network reachable from the user's computer.
 
 Standard browser sign-in covers the Personal workspace. To work in a Team workspace, teammates sign in with `fibe login --team` and choose the Team in the browser; the CLI saves each workspace under its own profile. See [Team sign-in](/sdk/authentication/#team-workspaces-enterprise).
 

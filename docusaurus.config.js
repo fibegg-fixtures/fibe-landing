@@ -12,10 +12,10 @@ const config = {
   tagline: 'Launch Docker Compose Playgrounds and 24/7 Cloud Agents together on your own servers.',
   favicon: 'img/favicon.ico',
 
-  url: 'https://whats.fibe.gg',
+  url: 'https://fibe.gg',
   baseUrl: '/',
   organizationName: 'fibegg-fixtures',
-  projectName: 'whats.fibe.gg',
+  projectName: 'fibe-landing',
   trailingSlash: true,
   onBrokenLinks: 'throw',
   markdown: {
@@ -47,13 +47,13 @@ const config = {
         '@graph': [
           {
             '@type': 'Organization',
-            '@id': 'https://whats.fibe.gg/#organization',
+            '@id': 'https://fibe.gg/#organization',
             name: 'Fibe',
-            url: 'https://whats.fibe.gg',
+            url: 'https://fibe.gg',
             email: 'support@fibe.gg',
             logo: {
               '@type': 'ImageObject',
-              url: 'https://whats.fibe.gg/img/icon-512.png',
+              url: 'https://fibe.gg/img/icon-512.png',
               width: 512,
               height: 512,
             },
@@ -63,14 +63,14 @@ const config = {
           },
           {
             '@type': 'WebSite',
-            '@id': 'https://whats.fibe.gg/#website',
+            '@id': 'https://fibe.gg/#website',
             name: 'Fibe',
             alternateName: 'Fibe user guide and skills',
-            url: 'https://whats.fibe.gg',
+            url: 'https://fibe.gg',
             inLanguage: 'en',
             description:
               'Launch Docker Compose Playgrounds and always-on 24/7 Cloud Agents on your own servers, from simple cloud setups to strict offline security.',
-            publisher: {'@id': 'https://whats.fibe.gg/#organization'},
+            publisher: {'@id': 'https://fibe.gg/#organization'},
           },
         ],
       }),

@@ -51,10 +51,10 @@ A Fibe Template is a Compose file with Fibe service labels and launch variables.
 Claude, Codex or another local AI assistant can configure the `fibe` CLI against a Community installation automatically. Start a new chat with this prompt, replacing the example address with the installation's URL:
 
 ```text
-Hey, help me start working with https://fibe.example.com using whats.fibe.gg/llms.txt
+Hey, help me start working with https://fibe.example.com using fibe.gg/llms.txt
 ```
 
-The assistant installs the newest `fibe` CLI, opens the browser sign-in flow for approval and saves a local profile for later chats. Because the assistant reads documentation only from `whats.fibe.gg`, the same setup works when the installation runs on a private network reachable from that computer.
+The assistant installs the newest `fibe` CLI, opens the browser sign-in flow for approval and saves a local profile for later chats. Because the assistant reads documentation only from `fibe.gg`, the same setup works when the installation runs on a private network reachable from that computer.
 
 ## Operate the installation
 

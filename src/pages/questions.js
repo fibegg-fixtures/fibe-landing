@@ -9,7 +9,7 @@ const stripHtml = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').tr
 
 const faqJsonLd = {
   '@type': 'FAQPage',
-  '@id': 'https://whats.fibe.gg/questions/#faq',
+  '@id': 'https://fibe.gg/questions/#faq',
   mainEntity: QUESTIONS.map(({q, a}) => ({
     '@type': 'Question',
     name: q,

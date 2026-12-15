@@ -7,4 +7,4 @@
 Contact: mailto:security@fibe.gg
 Expires: 2027-05-19T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://whats.fibe.gg/.well-known/security.txt
+Canonical: https://fibe.gg/.well-known/security.txt

@@ -1,6 +1,6 @@
 # Fibe public site
 
-Source for [whats.fibe.gg](https://whats.fibe.gg): the Fibe guide and the public
+Source for [fibe.gg](https://fibe.gg): the Fibe guide and the public
 product pages. The guide has two sections. **Community** covers everything both
 editions share (Community uses SQLite). **Enterprise** covers what Enterprise adds
 (PostgreSQL, Redis, S3, Teams, Tasks, Library and more) and links back to the shared
@@ -114,9 +114,8 @@ notes in `source-contracts/sdk/tool-guidance.json` before building.
 
 ## Publication
 
-The origin remains `fibegg-fixtures/whats.fibe.gg`. Its canonical branch is `main`.
-Pushes to `main` run the existing GitHub Pages workflow and publish the build to
-`whats.fibe.gg`; `static/CNAME` retains that domain. Publishing this site
+The origin is `fibegg-fixtures/fibe-landing`. Its canonical branch is `main`.
+Pushes to `main` publish the build to Cloudflare Pages (`fibe-landing`) on `fibe.gg` (`whats.fibe.gg` and legacy subdomains 301-redirect to `fibe.gg` via Cloudflare Redirect Rules). Publishing this site
 updates documentation only; it does not deploy or migrate Fibe installations.
 
 ## License
