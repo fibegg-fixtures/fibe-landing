@@ -4,7 +4,7 @@ description: The complete set of fibe.gg/* labels that can be added under labels
 slug: /authoring/service-labels
 sidebar_position: 3
 image: /img/og/authoring-service-labels.png
-keywords: [fibe.gg labels, repo_url, source_mount, create_branch, base_branch, port, visibility, subdomain, path_rule, healthcheck, job_watch]
+keywords: [fibe.gg labels, repo_url, source_mount, create_branch, base_branch, port, visibility, subdomain, path_rule, healthcheck, one_shot, job_watch]
 ---
 
 The complete set of `fibe.gg/*` labels supported under `labels:` on a service. Unrecognized `fibe.gg/*` labels are rejected during validation so typos surface immediately.
@@ -55,6 +55,29 @@ Set `fibe.gg/zerodowntime: "true"` when an exposed HTTP service can run multiple
 | `fibe.gg/healthcheck_retries` | Positive integer count of consecutive failures before marking a replica unhealthy. |
 | `fibe.gg/healthcheck_start_period` | Startup grace window as a duration matching the service's real boot time. |
 
+## Independent setup services
+
+Use `fibe.gg/one_shot: "true"` with `restart: "no"` for a setup service that
+runs alongside the application. The application can start immediately. Fibe
+waits for the setup service to exit with code 0 before marking the Playground
+ready. A nonzero exit fails deployment.
+
+```yaml
+services:
+  web:
+    image: nginx:alpine
+  setup:
+    image: alpine
+    command: ["sh", "-c", "echo setup complete"]
+    restart: "no"
+    labels:
+      fibe.gg/one_shot: "true"
+```
+
+Omit the label or use `"false"` for ordinary services. If another service must
+wait for setup, use `depends_on` with `condition: service_completed_successfully`.
+Fibe already recognizes that dependency as a one-shot service.
+
 ## Automation
 
 :::info[Enterprise]
@@ -67,7 +90,7 @@ Task automation labels are Enterprise-only; Community installations do not have 
 
 ## Booleans: quote them
 
-Write boolean label values (`fibe.gg/production`, `fibe.gg/zerodowntime`, `fibe.gg/create_branch`, `fibe.gg/job_watch`) as **quoted strings**: `"true"` or `"false"`. Values such as `yes`, `no`, `on`, `off`, `1`, or `0` are rejected.
+Write boolean label values (`fibe.gg/production`, `fibe.gg/zerodowntime`, `fibe.gg/create_branch`, `fibe.gg/one_shot`, `fibe.gg/job_watch`) as **quoted strings**: `"true"` or `"false"`. Values such as `yes`, `no`, `on`, `off`, `1`, or `0` are rejected.
 
 ```yaml
 labels:

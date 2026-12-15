@@ -32,6 +32,7 @@ Fibe uses the `fibe.gg/` label namespace on Compose services. Unknown `fibe.gg/*
 | `fibe.gg/healthcheck_start_period` | Duration `Nms` / `Ns` / `Nm` | `30s` | Custom zero-downtime startup grace period |
 | `fibe.gg/build_target` | Dockerfile stage name | unset | Multi-stage Docker build target |
 | `fibe.gg/build_args` | Comma-separated `KEY=value` pairs | unset | Pass `--build-arg` values to Docker builds |
+| `fibe.gg/one_shot` | `true` / `false` | unset | With `restart: "no"`, require independent setup to exit 0 before Playground readiness |
 | `fibe.gg/job_watch` *(Enterprise)* | `true` / `false` | unset | Required on at least one service when `job_mode: true` |
 
 For whole-label launch-time variables, keep a concrete literal placeholder in the label and bind it via `x-fibe.gg.variables.<NAME>.path` (using whole-node `$$var__NAME` triggers a `whole_node_inline_var` warning). Reserve inline `$$var__NAME` for fragments inside larger strings such as `fibe.gg/path_rule`. See [reference-template-variables](reference-template-variables.md).
@@ -158,6 +159,7 @@ Enforced by the label parser beyond JSON Schema shape checks:
 - `fibe.gg/create_branch: "true"` requires `fibe.gg/repo_url`, valid `fibe.gg/branch` and `fibe.gg/base_branch`, and `branch != base_branch`.
 - `fibe.gg/visibility` requires `fibe.gg/port`.
 - `fibe.gg/zerodowntime: "true"` requires `fibe.gg/port`, forbids `container_name:`, and forbids `ports:` when `x-fibe.gg.metadata.preserve_ports: true` is set.
+- `fibe.gg/one_shot: "true"` requires `restart: "no"`. The application can start alongside setup. Use `depends_on` with `service_completed_successfully` if another service needs to wait for setup.
 - `fibe.gg/job_watch: "true"` *(Enterprise)* is required on at least one service in a `job_mode: true` Spec, and no service may have `fibe.gg/port` enabled.
 - Any unknown `fibe.gg/*` key fails with `Service '<name>': unknown label '<key>'`.
 

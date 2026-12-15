@@ -17,6 +17,7 @@
       { "key": "env_file", "description_key": "desc_env_file", "example": "env.example", "value_key": "val_path", "required_key": "req_no", "required_code": false },
       { "key": "path_rule", "description_key": "desc_path_rule", "example": "PathPrefix(`/api`)", "value_key": "val_string", "required_key": "req_exposed", "required_code": true },
       { "key": "production", "description_key": "desc_production", "example": "true", "value_key": "val_boolean", "required_key": "req_no", "required_code": false },
+      { "key": "one_shot", "description_key": "desc_one_shot", "example": "true", "value_key": "val_boolean", "required_key": "req_no", "required_code": false },
       { "key": "zerodowntime", "description_key": "desc_zerodowntime", "example": "true", "value_key": "val_boolean", "required_key": "req_no", "required_code": false },
       { "key": "build_target", "description_key": "desc_build_target", "example": "production", "value_key": "val_string", "required_key": "req_no", "required_code": false },
       { "key": "build_args", "description_key": "desc_build_args", "example": "KEY=val,K2=v2", "value_key": "val_list", "required_key": "req_no", "required_code": false },
@@ -71,6 +72,10 @@
         },
         "fibe.gg/source_mount": {
           "$ref": "#/$defs/pathLabel"
+        },
+        "fibe.gg/one_shot": {
+          "$ref": "#/$defs/booleanLabel",
+          "description": "Set true with restart no for independent setup that must exit successfully."
         },
         "fibe.gg/job_watch": {
           "$ref": "#/$defs/booleanLabel"
@@ -156,6 +161,7 @@
           "enum": [
             "fibe.gg/repo_url",
             "fibe.gg/source_mount",
+            "fibe.gg/one_shot",
             "fibe.gg/job_watch",
             "fibe.gg/dockerfile",
             "fibe.gg/env_file",
@@ -197,7 +203,7 @@
           "pattern": "^fibe\\.gg/(?:source_mount|dockerfile|env_file)(?:=(?:|[A-Za-z0-9_./-]+))?$"
         },
         {
-          "pattern": "^fibe\\.gg/(?:job_watch|production|zerodowntime|create_branch)(?:=(?:|true|false))?$"
+          "pattern": "^fibe\\.gg/(?:one_shot|job_watch|production|zerodowntime|create_branch)(?:=(?:|true|false))?$"
         },
         {
           "pattern": "^fibe\\.gg/port(?:=(?:|[0-9]+))?$"
@@ -233,7 +239,7 @@
     },
     "templatedFibeLabelString": {
       "type": "string",
-      "pattern": "^fibe\\.gg/(?:repo_url|source_mount|job_watch|dockerfile|env_file|start_command|port|visibility|production|zerodowntime|branch|create_branch|base_branch|subdomain|path_rule|build_target|build_args|healthcheck_path|healthcheck_interval|healthcheck_timeout|healthcheck_retries|healthcheck_start_period)(?:=[^\\r\\n]*\\$\\$var__[A-Za-z0-9_]+[^\\r\\n]*)$"
+      "pattern": "^fibe\\.gg/(?:repo_url|source_mount|one_shot|job_watch|dockerfile|env_file|start_command|port|visibility|production|zerodowntime|branch|create_branch|base_branch|subdomain|path_rule|build_target|build_args|healthcheck_path|healthcheck_interval|healthcheck_timeout|healthcheck_retries|healthcheck_start_period)(?:=[^\\r\\n]*\\$\\$var__[A-Za-z0-9_]+[^\\r\\n]*)$"
     },
     "templatedString": {
       "type": "string",

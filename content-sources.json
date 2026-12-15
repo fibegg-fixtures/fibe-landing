@@ -1,8 +1,8 @@
 {
-  "reviewed_at": "2026-12-09",
+  "reviewed_at": "2026-12-15",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "8f129e353f11cba44e90f8f864fe57d1ab91b664"
+    "revision": "ff74fe16fbe60431e529f770bc561d989d641cdc"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
