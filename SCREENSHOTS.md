@@ -24,6 +24,12 @@ The iPhone captures use a disposable Debug build of Fibe Agents at `515df45dd0f6
 
 `ProductScreens` layers captures on the homepage, Agents, Cloud Agents, Use cases and Ecosystem. Keep each image independently zoomable. The older flat compositions in `scripts/hero-art.html` are historical. The Security hero is an illustrative hardware still life described in `DESIGN.md`.
 
+## Interactive screenshots
+
+The [interactive demo](https://fibe.gg/?demo=playgrounds) uses local sample data. The gallery loads it on demand for the Playground, Checkout Spec, service and Agent images listed in `src/components/explorer/entry.mjs`. Visitors can still select **View screenshot** to zoom the original image. Closing the dialog discards the session.
+
+Keep the rows in `model.mjs` in the same order as the captured list. If the table or graph moves, adjust the row measurements and node centers in `entry.mjs` and the matching tests in `scripts/explorer.test.mjs`. After recapturing, check all nine row clicks on the homepage and all five services in the Playgrounds guide. Verify that a branch combination launched in Use cases opens in checkout-qa, then inspect its rollout logs. Check touch, keyboard and full-size zoom.
+
 ## Earlier captures still in use
 
 The web product images were refreshed on 11 December 2026 from screened, synthetic fixture captures. Community images use Community API revision `50cb9c1b4ffcee8dcedaee1e55adbe83e91f07e1`; Enterprise images pair it with Enterprise API revision `73580c7a34e86969eb7e906cf2da0999dd5a94f5`. Both use UI revision `9b0dd62af8075c19e7163ae389e11a308f509523`. The captured UI states illustrate controls; they do not establish that every depicted operation was executed.

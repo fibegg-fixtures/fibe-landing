@@ -1,4 +1,5 @@
 import React from 'react';
+import {listRow, rowTop} from '../explorer/entry.mjs';
 import styles from './ProductScreens.module.css';
 
 const screens = {
@@ -45,6 +46,7 @@ const screens = {
 
 // Keep both captures available to the gallery, including the parts outside the viewport.
 export default function ProductScreens({back, front}) {
+  const [hovered, setHovered] = React.useState(null);
   return (
     <div className={styles.devices}>
       {[back, front].map((id, index) => {
@@ -52,12 +54,28 @@ export default function ProductScreens({back, front}) {
         return (
           <img
             key={id}
+            data-screen={id}
+            onPointerMove={id === 'playgrounds' ? e => setHovered(listRow(e.currentTarget, e.nativeEvent)) : undefined}
+            onPointerLeave={id === 'playgrounds' ? () => setHovered(null) : undefined}
             className={`${phone ? styles.phone : styles.screen} ${styles[id] || ''}`}
             fetchPriority={index === 0 ? 'high' : 'auto'}
             {...screens[id]}
           />
         );
       })}
+      {hovered !== null && (
+        <div className={styles.highlight} aria-hidden="true">
+          <div style={{top: rowTop(hovered)}} />
+        </div>
+      )}
+      {back !== 'machines' && (
+        <button type="button" className={styles.tryDemo} data-fibe-demo={back} aria-haspopup="dialog">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <path d="M4 3.3a1 1 0 0 1 1.53-.85l9 5.7a1 1 0 0 1 0 1.7l-9 5.7A1 1 0 0 1 4 14.7Z" />
+          </svg>
+          Try the demo
+        </button>
+      )}
     </div>
   );
 }

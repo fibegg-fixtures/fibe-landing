@@ -18,6 +18,7 @@
     "build-llm-skills": "node scripts/build-llm-skills.mjs",
     "prebuild-llm-skills": "npm run import-seed-skills -- --docs-only",
     "build-brand-assets": "node scripts/build-brand-assets.mjs",
+    "precheck-candidate": "node --test --test-concurrency=2 scripts/explorer.test.mjs",
     "check-candidate": "node scripts/check-candidate.mjs",
     "refresh-skills": "npm run import-seed-skills && node scripts/sync-skills.mjs && node scripts/build-llm-skills.mjs",
     "prepare-docs": "npm run sync-skills && node scripts/build-llm-skills.mjs",

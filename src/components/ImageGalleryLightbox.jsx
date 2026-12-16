@@ -1,5 +1,6 @@
 import React, {useCallback, useEffect, useId, useRef, useState} from 'react';
 import {useLocation} from '@docusaurus/router';
+import {destination, entryFor} from './explorer/entry.mjs';
 import styles from './ImageGalleryLightbox.module.css';
 
 const MIN_SCALE = 1;
@@ -64,15 +65,20 @@ function collectPageImages() {
 }
 
 export default function ImageGalleryLightbox() {
-  const {pathname} = useLocation();
+  const {pathname, search} = useLocation();
   const dialogRef = useRef(null);
   const stageRef = useRef(null);
   const closeBtnRef = useRef(null);
   const titleId = useId();
+  const [opening, setOpening] = useState(0);
 
   const [items, setItems] = useState([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
+  const [demo, setDemo] = useState(null);
+  const [Explorer, setExplorer] = useState(null);
+  const [loadError, setLoadError] = useState(false);
+  const exploring = demo?.visible;
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState({x: 0, y: 0});
   const [dragging, setDragging] = useState(false);
@@ -92,7 +98,7 @@ export default function ImageGalleryLightbox() {
   }, []);
 
   const openAtElement = useCallback(
-    (targetImg) => {
+    (targetImg, entry) => {
       const eligible = collectPageImages();
       if (eligible.length === 0) return;
 
@@ -100,23 +106,39 @@ export default function ImageGalleryLightbox() {
       const startIndex = idx >= 0 ? idx : 0;
       const galleryItems = eligible.map((img) => ({
         src: pickBestSrc(img),
+        entry: entryFor(img),
         thumbSrc: img.currentSrc || img.getAttribute('src') || '',
         alt: img.getAttribute('alt')?.trim() || 'Product screenshot',
         caption: getCaption(img),
       }));
 
+      setOpening(n => n + 1);
       setItems(galleryItems);
       setActiveIndex(startIndex);
       resetZoom();
+      setDemo(entry ? {entry, index: startIndex, visible: true} : null);
       setIsOpen(true);
-
-      const dialog = dialogRef.current;
-      if (dialog && !dialog.open) {
-        dialog.showModal();
-      }
+      // A second activation can precede the previous native close event.
+      if (!dialogRef.current.open) dialogRef.current.showModal();
     },
     [resetZoom],
   );
+
+  useEffect(() => {
+    if (!exploring || Explorer) return;
+    setLoadError(false);
+    import('./explorer/Explorer').then(
+      module => setExplorer(() => module.default),
+      () => setLoadError(true),
+    );
+  }, [exploring, Explorer]);
+
+  useEffect(() => {
+    if (pathname === '/' && new URLSearchParams(search).get('demo') === 'playgrounds') {
+      const img = document.querySelector('img[data-screen="playgrounds"]');
+      if (img) openAtElement(img, entryFor(img));
+    }
+  }, [pathname, search, openAtElement]);
 
   const closeGallery = useCallback(() => {
     const dialog = dialogRef.current;
@@ -166,6 +188,11 @@ export default function ImageGalleryLightbox() {
       for (const img of eligible) {
         if (img.dataset.fibeZoomable !== 'true') {
           img.dataset.fibeZoomable = 'true';
+          if (destination(img)) {
+            img.dataset.interactive = 'true';
+            img.setAttribute('role', 'button');
+            img.setAttribute('aria-label', 'Explore interactive demo. ' + img.alt);
+          }
           if (!img.hasAttribute('tabindex')) {
             img.setAttribute('tabindex', '0');
           }
@@ -173,7 +200,7 @@ export default function ImageGalleryLightbox() {
             img.setAttribute('aria-haspopup', 'dialog');
           }
           if (!img.hasAttribute('title')) {
-            img.setAttribute('title', 'Click to zoom');
+            img.setAttribute('title', destination(img) ? 'Explore interactive demo' : 'Click to zoom');
           }
         }
       }
@@ -186,10 +213,18 @@ export default function ImageGalleryLightbox() {
 
     const onClick = (e) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const img = e.target instanceof Element ? e.target.closest('img[data-fibe-zoomable="true"]') : null;
+      if (!(e.target instanceof Element)) return;
+      const trigger = e.target.closest('button[data-fibe-demo]');
+      const img = trigger
+        ? document.querySelector('img[data-screen="' + trigger.dataset.fibeDemo + '"]')
+        : e.target.closest('img[data-fibe-zoomable="true"]');
       if (!img || !isZoomableImage(img)) return;
       e.preventDefault();
-      openAtElement(img);
+      const entry = entryFor(img, trigger ? null : e);
+      if (entry && trigger?.dataset.web) {
+        entry.preview = {web: trigger.dataset.web, api: trigger.dataset.api};
+      }
+      openAtElement(img, entry);
     };
 
     const onKeyDown = (e) => {
@@ -198,7 +233,7 @@ export default function ImageGalleryLightbox() {
       if (!(active instanceof HTMLImageElement) || active.dataset.fibeZoomable !== 'true') return;
       if (!isZoomableImage(active)) return;
       e.preventDefault();
-      openAtElement(active);
+      openAtElement(active, entryFor(active));
     };
 
     document.addEventListener('click', onClick);
@@ -219,8 +254,11 @@ export default function ImageGalleryLightbox() {
     if (!dialog) return undefined;
 
     const handleClose = () => {
+      if (dialog.open) return;
       dialog.returnValue = '';
       setIsOpen(false);
+      setDemo(null);
+      setItems([]);
       resetZoom();
     };
     dialog.addEventListener('close', handleClose);
@@ -257,7 +295,7 @@ export default function ImageGalleryLightbox() {
 
   // Keyboard navigation & zoom shortcuts while gallery is open (Esc is handled natively by <dialog>).
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!isOpen || exploring) return undefined;
 
     const onKeyDown = (e) => {
       if (e.key === 'ArrowLeft' && items.length > 1) {
@@ -280,7 +318,7 @@ export default function ImageGalleryLightbox() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, items.length, goPrev, goNext, zoomIn, zoomOut, resetZoom]);
+  }, [isOpen, exploring, items.length, goPrev, goNext, zoomIn, zoomOut, resetZoom]);
 
   const handleWheel = (e) => {
     e.preventDefault();
@@ -347,6 +385,7 @@ export default function ImageGalleryLightbox() {
     <dialog
       ref={dialogRef}
       className={styles.dialog}
+      data-exploring={exploring || undefined}
       aria-labelledby={titleId}
       {...{closedby: 'any'}}
     >
@@ -354,9 +393,10 @@ export default function ImageGalleryLightbox() {
         <div className={styles.toolbar}>
           <div className={styles.meta}>
             <h1 id={titleId} className={styles.title}>
-              {current ? current.alt : 'Image gallery'}
+              {exploring ? 'Interactive demo' : current?.alt || 'Image gallery'}
             </h1>
-            {hasMultiple && (
+            {exploring && <span className={styles.sample}>Sample data<span> · Changes reset when you close</span></span>}
+            {!exploring && hasMultiple && (
               <span className={styles.counter} aria-live="polite">
                 {activeIndex + 1} / {items.length}
               </span>
@@ -364,48 +404,66 @@ export default function ImageGalleryLightbox() {
           </div>
 
           <div className={styles.controls}>
-            <button
-              type="button"
-              className={styles.toolBtn}
-              onClick={zoomOut}
-              disabled={scale <= MIN_SCALE}
-              aria-label="Zoom out"
-              title="Zoom out (-)"
-            >
-              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M6.5 9h5M13.5 13.5 17 17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className={styles.zoomReadout}
-              onClick={resetZoom}
-              disabled={scale === 1 && offset.x === 0 && offset.y === 0}
-              aria-label={`Reset zoom (${zoomPercent}%)`}
-              title="Reset zoom (0)"
-            >
-              {zoomPercent}%
-            </button>
-            <button
-              type="button"
-              className={styles.toolBtn}
-              onClick={zoomIn}
-              disabled={scale >= MAX_SCALE}
-              aria-label="Zoom in"
-              title="Zoom in (+)"
-            >
-              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M9 6.5v5M6.5 9h5M13.5 13.5 17 17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              </svg>
-            </button>
+            {current?.entry && (
+              <button
+                type="button"
+                className={styles.modeBtn}
+                onClick={() => {
+                  resetZoom();
+                  setDemo(previous => previous?.index === activeIndex
+                    ? {...previous, visible: !previous.visible}
+                    : {entry: current.entry, index: activeIndex, visible: true});
+                }}
+              >
+                {exploring ? 'View screenshot' : 'Try demo'}
+              </button>
+            )}
+            {!exploring && (
+              <>
+                <button
+                  type="button"
+                  className={styles.toolBtn}
+                  onClick={zoomOut}
+                  disabled={scale <= MIN_SCALE}
+                  aria-label="Zoom out"
+                  title="Zoom out (-)"
+                >
+                  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                    <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M6.5 9h5M13.5 13.5 17 17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className={styles.zoomReadout}
+                  onClick={resetZoom}
+                  disabled={scale === 1 && offset.x === 0 && offset.y === 0}
+                  aria-label={`Reset zoom (${zoomPercent}%)`}
+                  title="Reset zoom (0)"
+                >
+                  {zoomPercent}%
+                </button>
+                <button
+                  type="button"
+                  className={styles.toolBtn}
+                  onClick={zoomIn}
+                  disabled={scale >= MAX_SCALE}
+                  aria-label="Zoom in"
+                  title="Zoom in (+)"
+                >
+                  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                    <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M9 6.5v5M6.5 9h5M13.5 13.5 17 17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </>
+            )}
             <button
               ref={closeBtnRef}
               type="button"
               className={`${styles.toolBtn} ${styles.closeBtn}`}
               onClick={closeGallery}
-              aria-label="Close gallery"
+              aria-label={exploring ? 'Close demo' : 'Close gallery'}
               title="Close (Esc)"
               autoFocus
             >
@@ -416,89 +474,100 @@ export default function ImageGalleryLightbox() {
           </div>
         </div>
 
-        <div
-          ref={stageRef}
-          className={styles.stage}
-          onClick={handleStageClick}
-          onWheel={handleWheel}
-        >
-          {hasMultiple && (
-            <button
-              type="button"
-              className={`${styles.navBtn} ${styles.navPrev}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                goPrev();
-              }}
-              aria-label="Previous image"
-              title="Previous image (Left arrow)"
+        {demo && (
+          <div className={styles.explorer} hidden={!exploring}>
+            {Explorer
+              ? <Explorer key={opening + '-' + demo.index} entry={demo.entry} />
+              : <p role="status">{loadError ? 'Demo unavailable. Reload the page to try again.' : 'Opening demo…'}</p>}
+          </div>
+        )}
+        {!exploring && (
+          <>
+            <div
+              ref={stageRef}
+              className={styles.stage}
+              onClick={handleStageClick}
+              onWheel={handleWheel}
             >
-              <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">
-                <path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          )}
-
-          {current && (
-            <img
-              key={`${current.src}-${activeIndex}`}
-              src={current.src}
-              alt={current.alt}
-              className={`${styles.image} ${scale > 1 ? styles.imageZoomed : ''} ${dragging ? styles.imageDragging : ''}`}
-              style={{
-                transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
-              }}
-              draggable={false}
-              onClick={handleImageClick}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-            />
-          )}
-
-          {hasMultiple && (
-            <button
-              type="button"
-              className={`${styles.navBtn} ${styles.navNext}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                goNext();
-              }}
-              aria-label="Next image"
-              title="Next image (Right arrow)"
-            >
-              <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">
-                <path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          )}
-        </div>
-
-        <div className={styles.footer}>
-          {current?.caption && <p className={styles.caption}>{current.caption}</p>}
-
-          {hasMultiple && (
-            <div className={styles.thumbs} role="list" aria-label="Page images">
-              {items.map((item, idx) => (
+              {hasMultiple && (
                 <button
-                  key={`${item.src}-${idx}`}
                   type="button"
-                  role="listitem"
-                  className={`${styles.thumbBtn} ${idx === activeIndex ? styles.thumbActive : ''}`}
-                  onClick={() => {
-                    setActiveIndex(idx);
-                    resetZoom();
+                  className={`${styles.navBtn} ${styles.navPrev}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goPrev();
                   }}
-                  aria-label={`View image ${idx + 1} of ${items.length}: ${item.alt}`}
-                  aria-current={idx === activeIndex ? 'true' : undefined}
+                  aria-label="Previous image"
+                  title="Previous image (Left arrow)"
                 >
-                  <img src={item.thumbSrc || item.src} alt={item.alt} className={styles.thumbImg} loading="lazy" />
+                  <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">
+                    <path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </button>
-              ))}
+              )}
+
+              {current && (
+                <img
+                  key={`${current.src}-${activeIndex}`}
+                  src={current.src}
+                  alt={current.alt}
+                  className={`${styles.image} ${scale > 1 ? styles.imageZoomed : ''} ${dragging ? styles.imageDragging : ''}`}
+                  style={{
+                    transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
+                  }}
+                  draggable={false}
+                  onClick={handleImageClick}
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp}
+                  onPointerCancel={handlePointerUp}
+                />
+              )}
+
+              {hasMultiple && (
+                <button
+                  type="button"
+                  className={`${styles.navBtn} ${styles.navNext}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goNext();
+                  }}
+                  aria-label="Next image"
+                  title="Next image (Right arrow)"
+                >
+                  <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">
+                    <path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              )}
             </div>
-          )}
-        </div>
+
+            <div className={styles.footer}>
+              {current?.caption && <p className={styles.caption}>{current.caption}</p>}
+
+              {hasMultiple && (
+                <div className={styles.thumbs} role="list" aria-label="Page images">
+                  {items.map((item, idx) => (
+                    <button
+                      key={`${item.src}-${idx}`}
+                      type="button"
+                      role="listitem"
+                      className={`${styles.thumbBtn} ${idx === activeIndex ? styles.thumbActive : ''}`}
+                      onClick={() => {
+                        setActiveIndex(idx);
+                        resetZoom();
+                      }}
+                      aria-label={`View image ${idx + 1} of ${items.length}: ${item.alt}`}
+                      aria-current={idx === activeIndex ? 'true' : undefined}
+                    >
+                      <img src={item.thumbSrc || item.src} alt={item.alt} className={styles.thumbImg} loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </dialog>
   );

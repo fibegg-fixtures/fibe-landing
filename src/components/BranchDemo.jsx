@@ -40,6 +40,10 @@ export default function BranchDemo() {
           <p>{changed
             ? 'Launch the preview to apply your branch choices. QA still sees the versions above.'
             : 'QA can test this combination without merging either branch or changing the production Playground.'}</p>
+          <button type="button" className={styles.action} data-fibe-demo="service"
+            data-web={preview.web} data-api={preview.api} aria-haspopup="dialog">
+            Explore checkout-qa
+          </button>
         </div>
       </Flow>
     </section>
