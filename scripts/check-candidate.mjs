@@ -135,8 +135,9 @@ function checkPublicPages(dir) {
         assert(exists(`build${target}`), `Missing contract download ${target} in ${file}`);
       }
       for (const [imgTag] of html.matchAll(/<img\b[^>]*>/gi)) {
-        const altMatch = imgTag.match(/\balt="([^"]*)"/i);
-        assert(altMatch && altMatch[1].trim().length > 0, `Image missing descriptive alt in ${file}: ${imgTag}`);
+        const altMatch = imgTag.match(/\balt=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+        const altVal = altMatch ? (altMatch[1] ?? altMatch[2] ?? altMatch[3] ?? '') : '';
+        assert(altVal.trim().length > 0, `Image missing descriptive alt in ${file}: ${imgTag}`);
       }
     }
   }
