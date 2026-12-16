@@ -1,4 +1,6 @@
 import React, {useEffect} from 'react';
+import BranchDemo from '@site/src/components/BranchDemo';
+import ProductScreens from '@site/src/components/site/ProductScreens';
 import ProductHero from '@site/src/components/site/ProductHero';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
@@ -150,8 +152,7 @@ export default function UseCases() {
         <ProductHero
           title="Weekend project"
           subtitle="or team rollout?"
-          image="use-cases"
-          alt="An example Spec and running Playground in Fibe"
+          artwork={<ProductScreens back="launch" front="service" />}
         >
           <p className="fx-lede">
             Put a prototype online, give QA a fresh Playground for each branch, or have an Agent review pull
@@ -165,6 +166,9 @@ export default function UseCases() {
             <MoreLink to="/getting-started/">Get started</MoreLink>
           </div>
         </ProductHero>
+        <div className="fx-wrap">
+          <BranchDemo />
+        </div>
       </header>
 
       <main>

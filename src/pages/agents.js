@@ -1,4 +1,5 @@
 import React from 'react';
+import ProductScreens from '@site/src/components/site/ProductScreens';
 import ProductHero from '@site/src/components/site/ProductHero';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
@@ -44,8 +45,7 @@ export default function Agents() {
         <ProductHero
           title="Your coding Agent."
           subtitle="Ready for CI."
-          image="agents"
-          alt="Agent provider and API key setup in the web app, alongside Agent controls on iPhone"
+          artwork={<ProductScreens back="provider" front="controls" />}
         >
           <p className="fx-lede">
             Run your Agent on a Host with the provider, rules, files, skills and MCP servers you already use.
@@ -147,9 +147,8 @@ export default function Agents() {
                 <span className="fx-quiet"> Ready 24/7.</span>
               </h2>
               <p className="fx-lede">
-                Agents don&rsquo;t sit idle waiting for someone to type. Wire them into Git events, Sentry checks,
-                dependency updates, recurring schedules, webhooks, and external pipelines so engineering work keeps
-                moving around the clock.
+                On Enterprise, run tests when a pull request changes and give an Agent the logs if a test fails.
+                Schedule a morning check for Sentry errors or connect a pipeline you already use.
               </p>
               <PointList items={AUTOMATION_POINTS} />
               <div className="fx-actions">

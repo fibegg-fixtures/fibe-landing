@@ -4,16 +4,6 @@ import FibeIcon from './FibeIcons';
 import MoreLink from './site/MoreLink';
 import styles from './ComposeDemo.module.css';
 
-// The home page's proof: the three fibe.gg labels of a Compose service light up, the
-// launch line draws, and the Playground steps through its lifecycle states. Every
-// part links to the guide page that specifies it. The final state renders without
-// motion (no JavaScript, reduced motion, screenshots).
-const LABELS = [
-  {key: 'fibe.gg/port', value: '"80"'},
-  {key: 'fibe.gg/visibility', value: '"external"'},
-  {key: 'fibe.gg/subdomain', value: '"hello"'},
-];
-
 function ReplayIcon() {
   return (
     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
@@ -38,6 +28,22 @@ function RocketIcon() {
 export default function ComposeDemo() {
   const stage = useRef(null);
   const [run, setRun] = useState(0);
+  const [visibility, setVisibility] = useState('external');
+  const [domain, setDomain] = useState('hello');
+  const [launched, setLaunched] = useState({domain, visibility});
+  const changed = domain !== launched.domain || visibility !== launched.visibility;
+  const labels = [
+    {key: 'fibe.gg/port', value: '80'},
+    {key: 'fibe.gg/visibility', value: visibility},
+    {key: 'fibe.gg/subdomain', value: domain},
+  ];
+
+  function launch() {
+    setLaunched({domain, visibility});
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setRun((n) => n + 1);
+    }
+  }
 
   useEffect(() => {
     if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -52,8 +58,26 @@ export default function ComposeDemo() {
 
   return (
     <figure ref={stage} className={styles.demo} aria-labelledby="compose-demo-caption">
-      <div key={run} className={`${styles.stage} ${run ? styles.play : ''}`}>
-        <div className={styles.file}>
+      <div className={styles.controls}>
+        <strong>Try a sample launch</strong>
+        <label>
+          Subdomain
+          <select value={domain} onChange={(event) => setDomain(event.target.value)}>
+            <option>hello</option>
+            <option>checkout</option>
+            <option>qa</option>
+          </select>
+        </label>
+        <label>
+          Access
+          <select value={visibility} onChange={(event) => setVisibility(event.target.value)}>
+            <option value="external">Public</option>
+            <option value="internal">Basic Auth</option>
+          </select>
+        </label>
+      </div>
+      <div className={`${styles.stage} ${run ? styles.play : ''}`}>
+        <div key={`file-${run}`} className={styles.file}>
           <div className={styles.fileBar}>
             <span className={styles.fileName}>docker-compose.yml</span>
           </div>
@@ -65,7 +89,7 @@ export default function ComposeDemo() {
                 {'    '}image: <span className={styles.value}>nginx:alpine</span>
               </span>
               <span className={styles.line}>{'    '}labels:</span>
-              {LABELS.map((label, index) => (
+              {labels.map((label, index) => (
                 <Link
                   key={label.key}
                   to="/authoring/service-labels/"
@@ -74,23 +98,23 @@ export default function ComposeDemo() {
                   title={`${label.key} in the Service labels reference`}
                 >
                   {'      '}
-                  <span className={styles.labelKey}>{label.key}</span>: <span className={styles.value}>{label.value}</span>
+                  <span className={styles.labelKey}>{label.key}</span>: <span className={styles.value}>&quot;{label.value}&quot;</span>
                 </Link>
               ))}
             </code>
           </pre>
         </div>
 
-        <div className={styles.launch} aria-hidden="true">
+        <div className={styles.launch}>
           <span className={styles.wire} />
-          <span className={styles.launchPill}>
+          <button type="button" className={styles.launchPill} onClick={changed ? launch : undefined} aria-disabled={!changed}>
             <RocketIcon />
-            Launch
-          </span>
+            {changed ? 'Launch' : 'Launched'}
+          </button>
           <span className={`${styles.wire} ${styles.wireAfter}`} />
         </div>
 
-        <div className={styles.playground}>
+        <div key={`result-${run}`} className={styles.playground}>
           <div className={styles.pgHead}>
             <span className={styles.pgIcon} aria-hidden="true">
               <FibeIcon name="playgrounds" width={18} height={18} />
@@ -113,7 +137,7 @@ export default function ComposeDemo() {
               </span>
             </span>
           </div>
-          <dl className={styles.facts}>
+          <dl className={styles.facts} aria-live="polite">
             <div>
               <dt>Host</dt>
               <dd>
@@ -127,13 +151,17 @@ export default function ComposeDemo() {
               </dd>
             </div>
             <div>
+              <dt>Access</dt>
+              <dd>{launched.visibility === 'external' ? 'Public' : 'Basic Auth required'}</dd>
+            </div>
+            <div>
               <dt>URL</dt>
               <dd className={styles.url}>
                 <span className={styles.urlWait} aria-hidden="true">
                   Waiting for the service
                 </span>
                 <Link to="/concepts/playgrounds/" className={styles.urlLive}>
-                  https://hello.preview.example.com
+                  https://{launched.domain}.<wbr />preview.example.com
                 </Link>
               </dd>
             </div>
@@ -143,11 +171,13 @@ export default function ComposeDemo() {
 
       <figcaption id="compose-demo-caption" className={styles.caption}>
         <span>
-          These three <code>fibe.gg</code> labels give the web service an HTTPS address under the Host&rsquo;s domain.
+          {changed
+            ? 'Launch to apply your new labels. The Playground still shows the previous settings.'
+            : 'These three labels give the web service an HTTPS address under the Host’s domain.'}
         </span>
         <span className={styles.captionActions}>
           <MoreLink to="/authoring/service-labels/">How labels work</MoreLink>
-          <button type="button" className={styles.replay} onClick={() => setRun((n) => n + 1)}>
+          <button type="button" hidden={changed} className={styles.replay} onClick={launch}>
             <ReplayIcon />
             Replay
           </button>

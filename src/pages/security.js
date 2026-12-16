@@ -134,11 +134,11 @@ export default function Security() {
             <div className={styles.splitText}>
               <h2 id="local-heading" className={`fx-headline ${styles.twoLine}`}>
                 Local models.
-                <span className="fx-quiet"> Zero external calls.</span>
+                <span className="fx-quiet"> Your hardware.</span>
               </h2>
               <p className="fx-lede">
-                Point Fibe Agents at local models running on your own hardware alongside—or instead of—cloud providers.
-                Combine private VPC Hosts, scoped API keys, and local models for completely offline privacy.
+                Connect an Agent to a model server on your network.
+                For offline work, bring the rest of the toolchain inside your network too.
               </p>
               <PointList items={LOCAL_POINTS} />
               <div className="fx-actions">

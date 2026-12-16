@@ -1,223 +1,116 @@
-import React, {useEffect, useId, useRef, useState} from 'react';
-import Link from '@docusaurus/Link';
-import FibeIcon from './FibeIcons';
-import MoreLink from './site/MoreLink';
-import {WORKFLOWS} from '@site/src/data/agents';
-import styles from './CloudAgentDemo.module.css';
+import React, {useState} from 'react';
+import WorkflowDemo, {Choices, Facts, Flow, Heading} from './WorkflowDemo';
+import styles from './WorkflowDemo.module.css';
 
-const stroke = {
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.7,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-};
-
-function BridgeIcon({kind}) {
-  if (kind === 'phone') {
-    return (
-      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
-        <g {...stroke}>
-          <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
-          <path d="M10.5 18.2h3" />
-        </g>
-      </svg>
-    );
-  }
-  if (kind === 'bolt') {
-    return (
-      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
-        <path d="M13 2.5 4.8 13h6.4L10.6 21.5 19.2 11h-6.4L13 2.5Z" {...stroke} />
-      </svg>
-    );
-  }
+function MobileControl() {
+  const [running, setRunning] = useState(true);
   return (
-    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
-      <g {...stroke}>
-        <circle cx="12" cy="12" r="8.5" />
-        <path d="M12 7.5V12l3 2" />
-      </g>
-    </svg>
-  );
-}
-
-function WorkflowPanel({workflow, selected, tabId, onBeforeMatch}) {
-  const panelRef = useRef(null);
-
-  useEffect(() => {
-    const node = panelRef.current;
-    if (!node) return undefined;
-    // Keep non-selected panels discoverable by browser Find-in-page while hidden.
-    if (selected) {
-      node.removeAttribute('hidden');
-    } else {
-      node.setAttribute('hidden', 'until-found');
-    }
-    const handleBeforeMatch = () => onBeforeMatch(workflow.id);
-    node.addEventListener('beforematch', handleBeforeMatch);
-    return () => node.removeEventListener('beforematch', handleBeforeMatch);
-  }, [selected, workflow.id, onBeforeMatch]);
-
-  return (
-    <div
-      ref={panelRef}
-      role="tabpanel"
-      aria-labelledby={tabId}
-      className={styles.panel}
-      hidden={!selected}
+    <Flow
+      setup={
+        <>
+          <Heading icon="agents" status={running ? 'Running' : 'Stopped'} tone={running ? 'live' : 'idle'}>
+            checkout-agent
+          </Heading>
+          <Facts rows={[['Provider', 'Codex'], ['Host', 'dev-host'], ['Conversation', 'Fix checkout retries']]} />
+          <button type="button" className={styles.action} onClick={() => setRunning(!running)}>
+            {running ? 'Stop Agent' : 'Restart Agent'}
+          </button>
+        </>
+      }
+      note="Stopping keeps the workspace. Cleaning up volumes permanently removes the workspace and local chat history."
+      to="/concepts/agents/"
+      guide="Manage an Agent"
     >
-      <div className={styles.stage}>
-        <div className={styles.blueprint}>
-          <div className={styles.panelBar}>
-            <span className={styles.monoLabel}>{workflow.agentFile}</span>
-            <span className={`${styles.state} ${styles.live}`}>
-              <i aria-hidden="true" />
-              {workflow.uptimeLabel}
-            </span>
-          </div>
-          <dl className={styles.facts}>
-            {workflow.blueprintFacts.map((fact) => (
-              <div key={fact.term}>
-                <dt>{fact.term}</dt>
-                <dd>
-                  <Link to={fact.href}>{fact.value}</Link>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className={styles.bridge} aria-hidden="true">
-          <span className={styles.wire} />
-          <span className={styles.bridgePill}>
-            <BridgeIcon kind={workflow.bridgeKind} />
-            {workflow.bridgeLabel}
-          </span>
-          <span className={`${styles.wire} ${styles.wireAfter}`} />
-        </div>
-
-        <div className={styles.surface}>
-          <div className={styles.surfaceHead}>
-            <span className={styles.surfaceIcon} aria-hidden="true">
-              <FibeIcon name={workflow.surfaceIcon} width={18} height={18} />
-            </span>
-            <Link to={workflow.surfaceHref} className={styles.surfaceName}>
-              {workflow.surfaceTitle}
-            </Link>
-            <span
-              className={`${styles.state} ${workflow.surfaceTone === 'busy' ? styles.busy : styles.live}`}
-            >
-              <i aria-hidden="true" />
-              {workflow.surfaceStatus}
-            </span>
-          </div>
-          <dl className={styles.facts}>
-            {workflow.surfaceFacts.map((fact) => (
-              <div key={fact.term}>
-                <dt>{fact.term}</dt>
-                <dd>
-                  {fact.chips ? (
-                    <Link to={fact.href} className={styles.chipLink}>
-                      <span className={styles.chips}>
-                        {fact.chips.map((chip) => (
-                          <code key={chip} className={styles.chip}>
-                            {chip}
-                          </code>
-                        ))}
-                      </span>
-                    </Link>
-                  ) : fact.code ? (
-                    <code className={styles.inlineCode}>{fact.code}</code>
-                  ) : fact.href ? (
-                    <Link to={fact.href}>{fact.value}</Link>
-                  ) : (
-                    fact.value
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-
-      <figcaption className={styles.caption}>
-        <span>{workflow.caption}</span>
-        <MoreLink to="/concepts/agents/">Agent configuration guide</MoreLink>
-      </figcaption>
-    </div>
+      <Heading icon="playgrounds" status="Running">checkout-qa</Heading>
+      <Facts rows={[
+        ['App', 'https://qa.preview.example.com'],
+        ['Agent', running ? 'Ready for messages' : 'Stopped. Restart to continue the chat.'],
+        ['Workspace', running ? 'Available on dev-host' : 'Saved on dev-host'],
+      ]} />
+      <p>The Playground runs independently. QA can keep testing even when the Agent is stopped.</p>
+    </Flow>
   );
 }
+
+function GitTrigger() {
+  const [event, setEvent] = useState('Pull request');
+  const [branch, setBranch] = useState('fix/retry');
+  const pr = event === 'Pull request';
+  const matches = branch === (pr ? 'fix/retry' : 'main');
+  return (
+    <Flow
+      setup={
+        <>
+          <Heading icon="repositories">checkout-web</Heading>
+          <p>Trigger event</p>
+          <Choices label="Trigger event" options={['Pull request', 'Push']} value={event} onChange={setEvent} />
+          <p>Branch to watch</p>
+          <Choices label="Branch to watch" options={['main', 'fix/retry']} value={branch} onChange={setBranch} />
+        </>
+      }
+      note="Enterprise runs a Task from a job-mode Spec. If the Task fails, an optional Agent can use the logs to attempt a fix."
+      to="/reference/mode-trigger-vcs/"
+      guide="Configure Git triggers"
+    >
+      <Heading icon="tasks" status={matches ? 'Triggered' : 'Skipped'} tone={matches ? 'live' : 'idle'}>Test checkout</Heading>
+      <Facts rows={[
+        ['Event', pr ? 'PR opened from fix/retry into main' : 'Push to main'],
+        ['Branch', <code>{branch}</code>],
+        ['Task', matches ? 'Run the test suite' : 'No branch match'],
+        ['Job ENV', !matches ? 'No Task started' : pr ? 'Secret entries withheld' : 'Includes configured secrets'],
+      ]} />
+      <p>{pr ? 'Fibe checks the source branch of a pull request, even when it targets main.' : 'For a push, the updated branch must match the watched branch exactly.'}</p>
+    </Flow>
+  );
+}
+
+function Schedule() {
+  const [paused, setPaused] = useState(false);
+  const [time, setTime] = useState('Weekdays at 9am');
+  const [target, setTarget] = useState('Inbox');
+  return (
+    <Flow
+      setup={
+        <>
+          <Heading icon="agents">Release assistant</Heading>
+          <p>Send a prompt</p>
+          <Choices label="Frequency" options={['Weekdays at 9am', 'Every 5 minutes']} value={time} onChange={setTime} />
+          <p>Deliver to</p>
+          <Choices label="Destination" options={['Inbox', 'Release checks']} value={target} onChange={setTarget} />
+          <button type="button" className={styles.action} onClick={() => setPaused(!paused)}>
+            {paused ? 'Resume schedule' : 'Pause schedule'}
+          </button>
+        </>
+      }
+      note="On Enterprise, leave at least five minutes between scheduled prompts. The Agent must be reachable on its Host for delivery."
+      to="/concepts/agents/#schedules"
+      guide="Schedule a prompt"
+    >
+      <Heading icon="tasks" status={paused ? 'Paused' : 'Scheduled'} tone={paused ? 'idle' : 'live'}>Release checks</Heading>
+      <div className={styles.prompt}>Check for failing builds and list the pull requests they block.</div>
+      <Facts rows={[
+        ['Cron', <code>{time === 'Every 5 minutes' ? '*/5 * * * *' : '0 9 * * 1-5'}</code>],
+        ['Destination', target === 'Inbox' ? 'Inbox (default)' : 'Release checks conversation'],
+        ['Delivery', paused ? 'On hold until you resume' : time],
+      ]} />
+    </Flow>
+  );
+}
+
+const workflows = [
+  {id: 'mobile', label: 'Mobile', Example: MobileControl},
+  {id: 'git', label: 'Git triggers', Example: GitTrigger},
+  {id: 'schedules', label: 'Schedules', Example: Schedule},
+];
 
 export default function CloudAgentDemo() {
-  const [activeId, setActiveId] = useState(WORKFLOWS[0].id);
-  const tabRefs = useRef([]);
-  const baseId = useId();
-
-  const selectByIndex = (nextIndex) => {
-    const wrapped = (nextIndex + WORKFLOWS.length) % WORKFLOWS.length;
-    setActiveId(WORKFLOWS[wrapped].id);
-    const button = tabRefs.current[wrapped];
-    if (button) {
-      button.focus();
-      button.scrollIntoView({block: 'nearest', inline: 'nearest'});
-    }
-  };
-
-  const handleKeyDown = (event, index) => {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      selectByIndex(index + 1);
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      selectByIndex(index - 1);
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      selectByIndex(0);
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      selectByIndex(WORKFLOWS.length - 1);
-    }
-  };
-
   return (
-    <figure className={styles.demo} aria-label="Tailored cloud Agent control and automation modes">
-      <div className={styles.switcherWrap}>
-        <div className={styles.tablist} role="tablist" aria-label="Cloud Agent workflow">
-          {WORKFLOWS.map((workflow, index) => {
-            const selected = workflow.id === activeId;
-            return (
-              <button
-                key={workflow.id}
-                ref={(el) => {
-                  tabRefs.current[index] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`${baseId}-tab-${workflow.id}`}
-                aria-selected={selected}
-                tabIndex={selected ? 0 : -1}
-                className={styles.tab}
-                onClick={() => setActiveId(workflow.id)}
-                onKeyDown={(event) => handleKeyDown(event, index)}
-              >
-                {workflow.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className={styles.panels}>
-        {WORKFLOWS.map((workflow) => (
-          <WorkflowPanel
-            key={workflow.id}
-            workflow={workflow}
-            selected={workflow.id === activeId}
-            tabId={`${baseId}-tab-${workflow.id}`}
-            onBeforeMatch={setActiveId}
-          />
-        ))}
-      </div>
-    </figure>
+    <WorkflowDemo
+      title="What keeps running when you step away?"
+      hint="Stop a sample Agent, test a Git trigger or schedule a check. Nothing changes on your Host."
+      tabs={workflows}
+    >
+      {({Example}) => <Example />}
+    </WorkflowDemo>
   );
 }

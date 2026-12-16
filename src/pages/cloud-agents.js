@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import ProductScreens from '@site/src/components/site/ProductScreens';
 import ProductHero from '@site/src/components/site/ProductHero';
 import CloudWorkforceDemo from '@site/src/components/CloudWorkforceDemo';
 import MoreLink from '@site/src/components/site/MoreLink';
@@ -92,8 +93,7 @@ export default function CloudAgents() {
         <ProductHero
           title="AI Agents, 24/7."
           subtitle="On your server."
-          image="agents"
-          alt="Fibe web Agent configuration beside Fibe Agents on iPhone showing rich interactive reports and controls"
+          artwork={<ProductScreens back="provider" front="report" />}
         >
           <p className="fx-lede">
             Wake up to a summary of your inbox or a review of last night’s pull requests. Give Cloud Agents

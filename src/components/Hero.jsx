@@ -1,5 +1,6 @@
 import React from 'react';
 import MoreLink, {Chevron} from './site/MoreLink';
+import ProductScreens from './site/ProductScreens';
 import ProductHero from './site/ProductHero';
 import EarlyAccessForm from './site/EarlyAccessForm';
 import styles from './Hero.module.css';
@@ -33,27 +34,7 @@ export default function Hero() {
       <ProductHero
         title="Close your laptop."
         subtitle="Keep building."
-        artwork={
-          <div className={styles.devices}>
-            <img
-              className={styles.screen}
-              src="/img/heroes/playgrounds-960.webp"
-              srcSet="/img/heroes/playgrounds-960.webp 960w, /img/heroes/playgrounds-1600.webp 1600w"
-              sizes="(max-width: 760px) 125vw, (max-width: 1280px) 60vw, 750px"
-              width="1600"
-              height="622"
-              alt="A running Playground in Fibe Community"
-              fetchPriority="high"
-            />
-            <img
-              className={styles.phone}
-              src="/img/ecosystem/agents-rich.jpg"
-              width="460"
-              height="1000"
-              alt="Fibe Agents on iPhone reporting Playground health checks and disk usage"
-            />
-          </div>
-        }
+        artwork={<ProductScreens back="playgrounds" front="report" />}
       >
         <p className="fx-lede">
           Fibe runs your Docker Compose apps and AI Agents on your own server. Ask an Agent to fix a bug, then

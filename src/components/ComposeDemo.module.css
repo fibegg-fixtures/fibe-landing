@@ -269,9 +269,7 @@
 }
 .url > * {
   grid-area: 1 / 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .urlWait {
   color: var(--fx-ink-2);
@@ -386,12 +384,8 @@
     padding-inline: 0.4rem;
   }
   .facts > div {
-    grid-template-columns: 2.6rem minmax(0, 1fr);
+    grid-template-columns: 3.4rem minmax(0, 1fr);
     gap: 0.4rem;
-  }
-  .url > * {
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
   .code {
     font-size: 0.75rem;
@@ -399,5 +393,64 @@
   .line {
     white-space: pre-wrap;
     padding-inline: 0.65rem;
+  }
+}
+
+.controls,
+.controls label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.controls {
+  justify-content: center;
+  gap: 0.75rem 1.4rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.controls select {
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  background: var(--fx-ground);
+  border-radius: 0.6rem;
+  color: var(--fx-ink);
+  border: 1px solid var(--fx-ink-3);
+  font: inherit;
+  cursor: pointer;
+}
+
+.launchPill {
+  min-height: 44px;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.replay[hidden] {
+  display: none;
+}
+
+.launchPill[aria-disabled='true'] {
+  cursor: default;
+}
+
+.launchPill[aria-disabled='false']:hover {
+  background: var(--fx-accent-hover);
+}
+
+@media (max-width: 660px) {
+  .controls {
+    flex-direction: column;
+  }
+  .controls label {
+    width: min(100%, 19rem);
+    justify-content: space-between;
+  }
+  .controls select {
+    width: 9rem;
+    font-size: 1rem;
   }
 }

@@ -1,44 +1,10 @@
 .hero {
-  overflow-x: clip;
   padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 4vw, 3.75rem);
 }
 
 .hero h1 {
   font-size: clamp(2.5rem, 5.15vw, 4.55rem);
   letter-spacing: -0.035em;
-}
-
-/* Place the two original captures on independent planes so each opens at full size. */
-.devices {
-  position: relative;
-  aspect-ratio: 1.16;
-  width: 100%;
-  isolation: isolate;
-}
-
-.screen,
-.phone {
-  position: absolute;
-  height: auto;
-  box-shadow: var(--fx-shadow-lift);
-}
-
-.devices .screen {
-  top: 10%;
-  left: 0;
-  width: 143%;
-  max-width: none;
-  border-radius: var(--fx-radius-media);
-  rotate: -4deg;
-}
-
-.devices .phone {
-  bottom: 0;
-  right: -2%;
-  width: 34%;
-  border: clamp(4px, 0.45vw, 7px) solid var(--fx-shell-deep);
-  border-radius: 15% / 7%;
-  rotate: 6deg;
 }
 
 .heroForm {
@@ -110,11 +76,6 @@
   .heroForm {
     margin: 1.3rem auto 0;
     text-align: center;
-  }
-
-  .devices {
-    width: min(94%, 28rem);
-    margin-top: 0;
   }
 }
 

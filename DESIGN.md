@@ -250,7 +250,9 @@ The homepage opens with “Close your laptop. Keep building.” The two lines sc
 
 “Compose in. Playground out.” remains the signature line above the working example. Four links take visitors straight to the demo, Cloud Agents, network controls and editions.
 
-Agents, Ecosystem and Use cases pair public demo captures from the web and iPhone apps. Their source compositions in `scripts/hero-art.html` reference the original captures. These pages and Security serve a 600 or 1080 pixel WebP.
+Home, Agents, Cloud Agents, Ecosystem and Use cases layer two real captures in `ProductScreens`. The wider screen can extend past the right edge. Each capture opens separately in the gallery. Preserve the white page behind them.
+
+In workflow examples, let visitors change a real input and see its effect on a sample result. Name external tools and edition requirements, keep the example local and link to the matching guide. Use the same reading order on phones and with a keyboard.
 
 The Security hero is an illustrative still life created with ImageGen. Its subject is an unbranded fanless Linux mini PC and an unplugged indigo Ethernet cable on a cool grey tabletop.
 

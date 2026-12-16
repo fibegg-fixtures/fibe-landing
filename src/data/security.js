@@ -3,117 +3,30 @@
 export const MODES = [
   {
     id: 'offline',
-    label: 'Fully offline',
-    networkTitle: 'vpc · 10.24.0.0/16 (private)',
-    boundaryStatus: 'Air-gapped',
-    boundaryTone: 'live',
-    networkFacts: [
-      {
-        term: 'Host',
-        value: 'gpu-host-01 · 10.24.4.18 (no public IP)',
-        href: '/concepts/hosts/',
-      },
-      {
-        term: 'Security group',
-        value: 'Ingress: internal SSH · Egress: denied',
-        href: '/concepts/hosts/',
-      },
-      {
-        term: 'Git & images',
-        value: 'Managed Gitea + private registry',
-        href: '/concepts/repositories/',
-      },
-      {
-        term: 'Routing',
-        value: 'Internal HTTP or private CA',
-        href: '/authoring/service-labels/',
-      },
-    ],
-    bridgeLabel: 'Scoped API key',
-    agentName: 'offline-agent',
-    model: 'Local model (OpenCode · Ollama / vLLM)',
-    allowedScopes: ['playgrounds:read', 'playgrounds:write', 'specs:read'],
-    blockedScopes: ['hosts:delete', 'secrets:manage'],
-    egress: 'None — stays inside your private network',
-    egressSealed: true,
-    caption:
-      'Illustrative topology: Fibe, Hosts, private Git, and local models stay inside one air-gapped network.',
+    label: 'Offline',
+    host: 'gpu-host-01',
+    model: 'OpenCode via local Ollama',
+    sources: 'Internal Git and registry',
+    network: 'No internet access',
+    provider: 'Local model only',
   },
   {
     id: 'vpc',
     label: 'Private VPC',
-    networkTitle: 'vpc · 10.16.0.0/16 (corporate)',
-    boundaryStatus: 'VPC isolated',
-    boundaryTone: 'live',
-    networkFacts: [
-      {
-        term: 'Host',
-        value: 'team-host-02 · private subnet',
-        href: '/concepts/hosts/',
-      },
-      {
-        term: 'Security group',
-        value: 'Ingress: VPN CIDR · Egress: allowlisted APIs',
-        href: '/concepts/hosts/',
-      },
-      {
-        term: 'Git & images',
-        value: 'GitHub Enterprise Server or Gitea',
-        href: '/advanced/github-app-setup/',
-      },
-      {
-        term: 'Routing',
-        value: 'Internal exposure with Basic Auth',
-        href: '/authoring/service-labels/',
-      },
-    ],
-    bridgeLabel: 'Scoped API key',
-    agentName: 'staging-agent',
-    model: 'Private model gateway or local endpoint',
-    allowedScopes: ['playgrounds:manage', 'repositories:read', 'specs:read'],
-    blockedScopes: ['hosts:manage', 'secrets:manage'],
-    egress: 'Allowlisted endpoints only',
-    egressSealed: false,
-    caption:
-      'Illustrative topology: Hosts sit behind operator security groups, reaching private Git and allowlisted APIs.',
+    host: 'build-host-02',
+    model: 'Claude Code',
+    sources: 'Private Git and registry',
+    network: 'Allowlisted provider endpoints',
+    provider: 'Provider allowed',
   },
   {
     id: 'cloud',
-    label: 'Cloud',
-    networkTitle: 'host · dedicated linux vm',
-    boundaryStatus: 'Container isolated',
-    boundaryTone: 'busy',
-    networkFacts: [
-      {
-        term: 'Host',
-        value: 'dev-host · Docker over SSH',
-        href: '/concepts/hosts/',
-      },
-      {
-        term: 'Security group',
-        value: 'Operator firewall & SSH key access',
-        href: '/concepts/hosts/',
-      },
-      {
-        term: 'Git & images',
-        value: 'GitHub App or managed Gitea',
-        href: '/advanced/github-apps/',
-      },
-      {
-        term: 'Routing',
-        value: 'Automatic wildcard HTTPS',
-        href: '/concepts/hosts/',
-      },
-    ],
-    bridgeLabel: 'Scoped API key',
-    agentName: 'feature-agent',
-    model: 'Claude Code, Codex, Gemini, Antigravity, OpenCode',
-    allowedScopes: ['playgrounds:write', 'specs:read', 'agents:read'],
-    blockedScopes: ['hosts:delete', 'keys:manage'],
-    egress: 'Selected LLM provider only',
-    egressSealed: false,
-    caption:
-      'Illustrative topology: Agents run in isolated containers on your server, bound to the scopes you grant.',
+    label: 'Public cloud',
+    host: 'dev-host-03',
+    model: 'OpenAI Codex',
+    sources: 'GitHub and Docker Hub',
+    network: 'Outbound internet access',
+    provider: 'Provider allowed',
   },
 ];
 
@@ -127,8 +40,8 @@ export const VPC_POINTS = [
     'Connect GitHub Enterprise Server on a private network, run Enterprise’s built-in managed Gitea, and pull images from your own internal registry.',
   ],
   [
-    'Internal-only routes when needed',
-    'Configure Hosts for local HTTP without public certificates, and mark Playground services internal so they stay behind Basic Auth and off the public internet.',
+    'Choose who can reach the app',
+    'Set visibility to internal to require Basic Auth. To keep the address off the public internet, restrict access to the Host on your network.',
   ],
 ];
 
@@ -153,12 +66,12 @@ export const LOCAL_POINTS = [
     'Use OpenCode with local model servers such as Ollama or vLLM alongside—or instead of—Claude Code, OpenAI Codex, Gemini, and Antigravity.',
   ],
   [
-    'Containerized away from developer laptops',
-    'Each Agent runs inside its own container on a Host you select, with explicit system prompts, mounted files, and zero access to local SSH keys.',
+    'Choose a dedicated Host',
+    'Agents have full access to the Host they run on. Use a dedicated machine and review its files, credentials and network access.',
   ],
   [
     'End-to-end offline operation',
-    'Pair a self-hosted Fibe installation, private VPC Hosts, internal Git, scoped API keys, and local models so code and prompts never leave your perimeter.',
+    'Mirror Git repositories, container images and dependencies locally. Point tools at internal services and block outbound internet access on your network.',
   ],
 ];
 

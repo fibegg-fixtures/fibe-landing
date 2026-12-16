@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import ProductScreens from '@site/src/components/site/ProductScreens';
 import ProductHero from '@site/src/components/site/ProductHero';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
@@ -216,8 +217,7 @@ export default function Ecosystem() {
           <ProductHero
             title="Start on your Mac."
             subtitle="Check in by phone."
-            image="ecosystem"
-            alt="The Fibe Hosts machine inventory and a Fibe Agents Playground report on iPhone"
+            artwork={<ProductScreens back="machines" front="report" />}
           >
             <p className="fx-lede">
               Launch a server with Fibe Hosts. Follow an Agent’s work on iPhone, iPad or Mac with Fibe Agents.

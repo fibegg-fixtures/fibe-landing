@@ -4,118 +4,63 @@
 export const ROLES = [
   {
     id: 'email',
-    label: 'Read emails',
-    roleTitle: 'Inbox & Email Assistant',
-    status: 'Running 24/7',
-    editionNote: 'Community & Enterprise',
-    setup: [
-      {term: 'AI engine', value: 'Your existing Claude, Codex, or Gemini subscription—or an API key'},
-      {term: 'Connected tools', value: 'Email & calendar MCP integrations + priority rules'},
-      {term: 'Custom context', value: 'Tone guide, VIP sender list, and response templates'},
-      {term: 'Where you use it', value: 'Web browser + Fibe Agents on iPhone and Mac'},
+    label: 'Email',
+    name: 'Inbox assistant',
+    tools: 'Mail and calendar',
+    rule: 'Draft replies for my review. Never send them.',
+    prompts: [
+      ['Triage inbox', 'What needs my attention before lunch?', 'Maya needs a slot for a demo on Thursday. The other four messages are receipts.'],
+      ['Check calendar', 'When could I meet Maya on Thursday?', 'You have 30 minutes free at 10 and an hour at 2. Maya asked for a morning slot.'],
+      ['Draft reply', 'Draft a reply offering the morning slot.', 'Hi Maya, would Thursday from 10 to 10:30 work for a demo? I can walk you through the new checkout flow.'],
     ],
-    channelLabel: 'Web · iPhone · Mac',
-    outcomeTitle: 'Morning inbox briefing',
-    outcomeStatus: 'Always ready',
-    outcome: [
-      {term: 'You ask', value: '"Summarize unread client emails and draft replies for anything urgent."'},
-      {term: 'Result', value: 'Prioritized summary with ready-to-send drafts waiting in your chat.'},
-      {term: 'Autopilot', value: 'Add recurring morning runs automatically with Enterprise Schedules.'},
-    ],
-    caption:
-      'Illustrative workflow: connect an email integration once and check priorities from your phone in seconds.',
   },
   {
     id: 'marketing',
-    label: 'Analyze marketing',
-    roleTitle: 'Marketing Campaign Analyst',
-    status: 'Running 24/7',
-    editionNote: 'Community & Enterprise',
-    setup: [
-      {term: 'AI engine', value: 'Any supported AI subscription or API key on your own hardware'},
-      {term: 'Connected tools', value: 'Ad platform, analytics, and spreadsheet MCP integrations'},
-      {term: 'Custom context', value: 'Campaign goals, KPI targets, and weekly report format'},
-      {term: 'Where you use it', value: 'Web browser + Fibe Agents on iPhone and Mac'},
+    label: 'Campaigns',
+    name: 'Campaign analyst',
+    tools: 'Ad reports and signup data',
+    rule: 'Compare cost per signup. Leave budgets alone.',
+    prompts: [
+      ['Compare ads', 'Which ad brought in more signups?', 'Search brought in 40 signups for $200. The newsletter brought in 30 for $90.'],
+      ['Check cost', 'Where did we get the better deal?', 'Each newsletter signup cost $3. Search cost $5 per signup.'],
+      ['Plan a test', 'What would another $60 buy us?', 'At the same rates, about 20 newsletter signups or 12 from search. I’d test a second newsletter slot.'],
     ],
-    channelLabel: 'Rich mobile reports',
-    outcomeTitle: 'Weekly campaign health',
-    outcomeStatus: 'Live insight',
-    outcome: [
-      {term: 'You ask', value: '"Compare this week’s paid campaigns and flag anything underperforming."'},
-      {term: 'Result', value: 'Clean tables, trend breakdowns, and concrete budget recommendations.'},
-      {term: 'Autopilot', value: 'Deliver scheduled Monday briefings automatically on Enterprise.'},
-    ],
-    caption:
-      'Illustrative workflow: turn scattered marketing metrics into clear tables and next steps right on your phone.',
   },
   {
     id: 'prs',
     label: 'PRs & Sentry',
-    roleTitle: 'PR, Sentry & Dependency Agent',
-    status: 'Running 24/7',
-    editionNote: 'Community & Enterprise',
-    setup: [
-      {term: 'AI engine', value: 'Claude Code, OpenAI Codex, Gemini, Antigravity, or OpenCode'},
-      {term: 'Connected tools', value: 'Multiple GitHub repos, Sentry MCP, live Playgrounds & review skills'},
-      {term: 'Custom context', value: 'Architecture guidelines, security checklist, and upgrade rules'},
-      {term: 'Where you use it', value: 'Web browser + Fibe Agents on iPhone & Mac (Apple Watch coming soon)'},
+    name: 'Checkout reviewer',
+    tools: 'GitHub and Sentry',
+    rule: 'Trace errors to a change. Ask before pushing.',
+    prompts: [
+      ['Triage errors', 'What broke after the last release?', 'The checkout page errors on empty carts. The first report came in just after PR #42 shipped.'],
+      ['Inspect PR', 'What changed in #42?', 'Checkout now reads the first item’s price before checking whether the cart has any items.'],
+      ['Suggest a test', 'How can we catch this next time?', 'Remove the last item, then open checkout. Assert that the empty cart message appears and no payment request fires.'],
     ],
-    channelLabel: 'Playgrounds & PRs',
-    outcomeTitle: 'Live Playground fix & review',
-    outcomeStatus: 'Verified',
-    outcome: [
-      {term: 'You ask', value: '"Check new Sentry errors, review open PRs, and test dependency updates in staging."'},
-      {term: 'Result', value: 'Verified Playground changes, focused diff summaries, and ready-to-merge PRs.'},
-      {term: 'Autopilot', value: 'Run on recurring schedules or Git triggers automatically with Enterprise Tasks.'},
-    ],
-    caption:
-      'Illustrative workflow: pair live Playgrounds with automated Agents checking Sentry, pull requests, and dependencies around the clock.',
   },
   {
     id: 'org',
-    label: 'Update org state',
-    roleTitle: 'Organization Ops Assistant',
-    status: 'Running 24/7',
-    editionNote: 'Community & Enterprise',
-    setup: [
-      {term: 'AI engine', value: 'Subscription or API key—with live usage tracking built in'},
-      {term: 'Connected tools', value: 'Docs, issue tracker, CRM, and internal tool MCPs'},
-      {term: 'Custom context', value: 'Company handbook, OKRs, and status update checklist'},
-      {term: 'Where you use it', value: 'Web browser + Fibe Agents on iPhone and Mac'},
+    label: 'Project updates',
+    name: 'Release coordinator',
+    tools: 'Issue tracker and project notes',
+    rule: 'Flag blockers and name the person who can help.',
+    prompts: [
+      ['Check progress', 'Are we ready for Friday?', 'The release build passed. The one open item is testing refunds on mobile. Jules owns that check.'],
+      ['Find blocker', 'What does Jules need?', 'A test order in the preview store. The old one was already refunded.'],
+      ['Draft update', 'Write a short update for the team.', 'Friday’s build is ready. Could someone place a new test order so Jules can finish checking mobile refunds?'],
     ],
-    channelLabel: 'Always up to date',
-    outcomeTitle: 'Live organization snapshot',
-    outcomeStatus: 'Synced',
-    outcome: [
-      {term: 'You ask', value: '"Update our project tracker with this week’s shipped milestones."'},
-      {term: 'Result', value: 'Trackers, docs, and leadership summaries stay current automatically.'},
-      {term: 'Autopilot', value: 'Save durable reports and history in Enterprise Library.'},
-    ],
-    caption:
-      'Illustrative workflow: keep projects, internal docs, and team status current without manual copy-pasting.',
   },
   {
     id: 'team',
     label: 'Team requests',
-    roleTitle: 'Shared Team Desk Agent',
-    status: 'Enterprise',
-    editionNote: 'Fibe Enterprise · Teams',
-    setup: [
-      {term: 'AI engine', value: 'Shared Team Agent backed by your chosen provider and limits'},
-      {term: 'Connected tools', value: 'Internal knowledge base, ticketing, and company MCP tools'},
-      {term: 'Custom context', value: 'Reusable Agent Preset with role-based Team visibility'},
-      {term: 'Where you use it', value: 'Every approved teammate on web, iPhone, and Mac'},
+    name: 'Team desk',
+    tools: 'Team docs and Fibe MCP',
+    rule: 'Read Playground status. Leave deployments alone.',
+    prompts: [
+      ['Find preview', 'Where can QA test the new checkout?', 'Use checkout-qa on dev-host. The Playground is running and the web service requires Basic Auth.'],
+      ['Check status', 'Is the main demo still up?', 'Yes. Both checkout-qa and checkout-main are running on dev-host.'],
+      ['Request restart', 'Can you restart checkout-qa?', 'My key only lets me read Playground status. Ask the owner to restart it from Playgrounds.'],
     ],
-    channelLabel: 'Shared Team workspace',
-    outcomeTitle: 'On-demand team help',
-    outcomeStatus: 'Shared access',
-    outcome: [
-      {term: 'Team asks', value: '"Pull the latest launch status and prepare a customer-ready update."'},
-      {term: 'Result', value: 'Teammates get answers directly—no bottlenecks, full Audit Logs.'},
-      {term: 'Governance', value: 'Control exactly which Agents each teammate can see and use.'},
-    ],
-    caption:
-      'Enterprise workflow: give everyone on your team direct access to specialized 24/7 Agents with clear boundaries.',
   },
 ];
 
@@ -130,7 +75,7 @@ export const CONFIG_POINTS = [
   ],
   [
     'On your own hardware, completely under your control',
-    'Every cloud Agent runs in its own isolated workspace on servers you own—whether a home box, office machine, or private cloud server. Your data, files, and credentials stay with you.',
+    'Run Agents on a home server, office machine or private cloud Host. Choose which model providers and tools can receive data from your workflows.',
   ],
 ];
 

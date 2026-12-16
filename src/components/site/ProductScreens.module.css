@@ -1,0 +1,80 @@
+header:global(.fx-band):has(.devices) {
+  overflow-x: clip;
+}
+
+/* Place the two original captures on independent planes so each opens at full size. */
+.devices {
+  position: relative;
+  aspect-ratio: 1.16;
+  width: 100%;
+  isolation: isolate;
+}
+
+.screen,
+.phone {
+  position: absolute;
+  height: auto;
+  box-shadow: var(--fx-shadow-lift);
+}
+
+.devices .screen {
+  object-fit: cover;
+  object-position: top left;
+  top: 10%;
+  left: 0;
+  width: 143%;
+  max-width: none;
+  border-radius: var(--fx-radius-media);
+  rotate: -4deg;
+}
+
+.devices .phone {
+  bottom: 0;
+  right: -2%;
+  width: 34%;
+  border: clamp(4px, 0.45vw, 7px) solid var(--fx-shell-deep);
+  border-radius: 15% / 7%;
+  rotate: 6deg;
+}
+
+.devices .launch {
+  height: 76%;
+  top: 5%;
+}
+
+/* Let the service diagram sit below the last lines of the Compose file. */
+.devices:has(.service) {
+  margin-bottom: 7%;
+}
+
+.devices .service {
+  inset: auto -2% -10% auto;
+  width: 74%;
+  height: 43%;
+  rotate: 5deg;
+}
+
+.devices .provider {
+  object-position: center;
+  height: 58%;
+  top: 14%;
+}
+
+.devices .machines {
+  width: 39%;
+  left: 9%;
+  top: 0;
+  bottom: auto;
+  rotate: -7deg;
+}
+
+.machines + .phone {
+  width: 39%;
+  right: 7%;
+}
+
+@media (max-width: 760px) {
+  .devices {
+    width: min(94%, 28rem);
+  }
+}
