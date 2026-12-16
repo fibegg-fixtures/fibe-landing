@@ -1,6 +1,6 @@
 .demo {
   max-width: 1080px;
-  margin: clamp(3rem, 7vw, 5rem) auto 0;
+  margin: clamp(2rem, 4vw, 3.25rem) auto 0;
   text-align: left;
 }
 
@@ -207,7 +207,7 @@
     stateOut 0.25s ease-out 4s forwards;
 }
 .busy i {
-  animation: blink 0.8s ease-in-out infinite;
+  animation: blink 0.8s ease-in-out 2.85s 2;
 }
 .live {
   background: var(--fx-live-tint);
@@ -274,7 +274,7 @@
   white-space: nowrap;
 }
 .urlWait {
-  color: var(--fx-ink-3);
+  color: var(--fx-ink-2);
   animation: stateOut 0.25s ease-out 4s both;
 }
 .facts .urlLive {
@@ -308,6 +308,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
@@ -358,5 +359,45 @@
   }
   .line {
     padding: 0 1rem;
+  }
+}
+
+/* Show the complete example before hydration and without motion. */
+.stage:not(.play) * {
+  animation: none;
+}
+.stage:not(.play) :is(.pending, .busy, .urlWait) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .playground {
+    padding-inline: 0.9rem;
+  }
+  .pgHead {
+    gap: 0.4rem;
+  }
+  .state {
+    font-size: 0.75rem;
+    padding-inline: 0.4rem;
+  }
+  .facts > div {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+  .url > * {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .code {
+    font-size: 0.75rem;
+  }
+  .line {
+    white-space: pre-wrap;
+    padding-inline: 0.65rem;
   }
 }

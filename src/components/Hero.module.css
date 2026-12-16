@@ -1,89 +1,140 @@
 .hero {
   overflow-x: clip;
-  padding-top: clamp(3rem, 7vw, 5.5rem);
-  padding-bottom: clamp(4rem, 9vw, 7rem);
+  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 4vw, 3.75rem);
 }
 
-/* Continue the screenshot through the band gutter to the viewport edge. */
-.edge {
-  margin-inline-end: min(calc(-1 * var(--fx-gutter)), calc((var(--fx-wide) - 100vw) / 2));
+.hero h1 {
+  font-size: clamp(2.5rem, 5.15vw, 4.55rem);
+  letter-spacing: -0.035em;
 }
 
-.screen {
-  display: block;
-  width: max(calc(100% + 6rem), min(155%, 66rem));
-  max-width: none;
+/* Place the two original captures on independent planes so each opens at full size. */
+.devices {
+  position: relative;
+  aspect-ratio: 1.16;
+  width: 100%;
+  isolation: isolate;
+}
+
+.screen,
+.phone {
+  position: absolute;
   height: auto;
+  box-shadow: var(--fx-shadow-lift);
+}
+
+.devices .screen {
+  top: 10%;
+  left: 0;
+  width: 143%;
+  max-width: none;
   border-radius: var(--fx-radius-media);
-  box-shadow: var(--fx-shadow-media);
-  transform: rotate(-4deg);
-  transform-origin: 30% 50%;
+  rotate: -4deg;
+}
+
+.devices .phone {
+  bottom: 0;
+  right: -2%;
+  width: 34%;
+  border: clamp(4px, 0.45vw, 7px) solid var(--fx-shell-deep);
+  border-radius: 15% / 7%;
+  rotate: 6deg;
 }
 
 .heroForm {
-  margin-top: 1.75rem;
+  margin-top: 1.7rem;
 }
 
 .heroLinks {
-  margin-top: 1.15rem;
+  margin-top: 1.1rem;
 }
 
-/* 4-pillar proof strip: open hairline grid, no boxes. */
-.pillars {
+.highlights {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.75rem clamp(1.25rem, 3vw, 2.5rem);
-  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
-  padding: clamp(1.5rem, 3vw, 2rem) 0 0;
+  gap: 1.5rem clamp(1.25rem, 3.4vw, 3rem);
+  margin: clamp(3rem, 5.5vw, 5rem) 0 0;
+  padding: clamp(1.65rem, 3vw, 2.25rem) 0 0;
   border-top: 1px solid var(--fx-hairline);
   list-style: none;
 }
 
-.pillarEyebrow {
-  margin: 0;
-  color: var(--fx-accent);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.pillarTitle {
-  margin: 0.4rem 0 0;
-  color: var(--fx-ink);
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-
-.pillarDesc {
-  margin: 0.35rem 0 0;
+.highlights a {
+  display: block;
   color: var(--fx-ink-2);
-  font-size: 0.9rem;
-  line-height: 1.48;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.highlights strong {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.4rem;
+  color: var(--fx-ink);
+  font: 600 1.14rem/1.2 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.highlights svg {
+  width: 0.45em;
+  height: 0.75em;
+  color: var(--fx-accent);
+  transition: transform 0.2s var(--fx-ease);
+}
+
+.highlights a:is(:hover, :focus-visible) strong {
+  color: var(--fx-accent);
+}
+
+.highlights a:hover svg {
+  transform: translateX(3px);
 }
 
 @media (max-width: 996px) {
-  .pillars {
+  .highlights {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
-  .edge {
-    grid-row: 2;
-    justify-self: stretch;
-    margin-block: 0.75rem;
-    margin-inline-start: 4vw;
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 10.1vw, 3.75rem);
+  }
+
+  .heroForm {
+    margin: 1.3rem auto 0;
+    text-align: center;
+  }
+
+  .devices {
+    width: min(94%, 28rem);
+    margin-top: 0;
   }
 }
 
-@media (max-width: 560px) {
-  .pillars {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.35rem;
+@media (max-width: 540px) {
+  .highlights {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+    margin-top: 2.5rem;
+  }
+
+  .highlights a {
+    padding-block: 1.05rem;
+  }
+
+  .highlights li + li {
+    border-top: 1px solid var(--fx-hairline-soft);
+  }
+
+  .highlights strong {
+    justify-content: space-between;
   }
 }

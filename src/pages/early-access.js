@@ -6,21 +6,6 @@ import ProductBadge from '@site/src/components/site/ProductBadge';
 import PageSeo from '@site/src/components/site/PageSeo';
 import styles from './early-access.module.css';
 
-const BENEFITS = [
-  [
-    'Apple app beta invites',
-    'Early access to Fibe Hosts and Fibe Agents on iPhone, iPad, and Mac (Apple Watch coming soon).',
-  ],
-  [
-    'Hands-on invites & previews',
-    'Occasional early access drops and new capabilities before general release.',
-  ],
-  [
-    'Release updates, zero noise',
-    'Major Community, Enterprise, and self-hosted cloud marketplace milestones only.',
-  ],
-];
-
 export default function EarlyAccess() {
   return (
     <Layout
@@ -39,33 +24,24 @@ export default function EarlyAccess() {
       <main>
         <section className={`fx-band ${styles.band}`} aria-labelledby="early-access-heading">
           <div className={`fx-wrap ${styles.heroSplit}`}>
-            <div className={styles.heroCopy}>
-              <p className="fx-eyebrow">Early access</p>
+            <div>
               <h1 id="early-access-heading" className={`fx-display ${styles.title}`}>
-                Early access.
-                <span className="fx-quiet"> Apps, access &amp; updates.</span>
+                Early access to
+                <span className="fx-quiet"> the Fibe apps.</span>
               </h1>
               <p className="fx-lede">
-                Leave your email for Fibe Hosts and Fibe Agents invites on iPhone, iPad, and Mac (Apple Watch coming
-                soon), hands-on access, and upcoming platform releases.
+                Sign up for TestFlight invites to Fibe Hosts and Fibe Agents on iPhone, iPad and Mac.
+                Apple Watch support is coming soon.
               </p>
 
               <div className={styles.formWrap}>
-                <EarlyAccessForm
-                  variant="light"
-                  note="No spam, unsubscribe anytime"
-                  showPoweredBy
-                />
+                <EarlyAccessForm showPoweredBy />
               </div>
 
-              <ul className={styles.benefits}>
-                {BENEFITS.map(([term, desc]) => (
-                  <li key={term}>
-                    <strong>{term}</strong>
-                    <span>{desc}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className={styles.updates}>
+                We’ll also email you about hands-on previews, major Community and Enterprise releases, and
+                cloud marketplace availability.
+              </p>
             </div>
 
             <div className={styles.showcase}>
@@ -97,7 +73,7 @@ export default function EarlyAccess() {
           <div className={`fx-wrap ${styles.paths}`}>
             <div className={styles.path}>
               <h2 id="request-heading" className={styles.pathTitle}>
-                Request app beta access
+                Request a beta invite by email
               </h2>
               <p>Tell us briefly what you&rsquo;re building and which Apple devices you use. We read every request.</p>
               <a className="fx-more" href="mailto:beta@fibe.gg?subject=Fibe%20app%20beta%20access%20request">
@@ -106,15 +82,13 @@ export default function EarlyAccess() {
               </a>
             </div>
             <div className={styles.path}>
-              <ProductBadge product="community" size={22} />
               <h2 className={styles.pathTitle}>Self-host Community</h2>
-              <p>Free single-container install on any Linux server with SQLite and built-in storage.</p>
+              <p>Get started free on Linux with a single container, SQLite and local storage. No invitation needed.</p>
               <div className={styles.pathLinks}>
                 <MoreLink to="/getting-started/docker-compose-community/">Community install</MoreLink>
               </div>
             </div>
             <div className={styles.path}>
-              <ProductBadge product="enterprise" size={22} />
               <h2 className={styles.pathTitle}>Self-host Enterprise</h2>
               <p>Deploy Enterprise on Linux for Teams, Tasks, Library, and Audit Logs. Pay only per Host and per Team.</p>
               <div className={styles.pathLinks}>

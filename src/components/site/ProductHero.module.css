@@ -6,7 +6,7 @@
 }
 
 .title {
-  font-size: clamp(2.65rem, 4.6vw, 4.25rem);
+  font-size: clamp(2.3rem, 4.55vw, 4rem);
 }
 
 .title span {
@@ -20,6 +20,15 @@
   border-radius: var(--fx-radius-media);
 }
 
+.details :global(.fx-lede) {
+  max-width: 32rem;
+  line-height: 1.48;
+}
+
+.details :global(.fx-actions) {
+  gap: 0.65rem 1.35rem;
+}
+
 @media (max-width: 760px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -29,26 +38,41 @@
   }
 
   .copy {
-    display: contents;
+    min-width: 0;
   }
 
   .title {
-    max-width: 17ch;
-    font-size: clamp(2.15rem, 6.3vw, 2.9rem);
+    font-size: clamp(1.95rem, 9.2vw, 3rem);
   }
 
   .art {
-    grid-row: 2;
     max-width: 26rem;
   }
 
   .details :global(.fx-lede) {
-    max-width: 35rem;
-    margin: 0 auto;
+    margin: 1rem auto 0;
   }
 
   .details :global(.fx-actions) {
     justify-content: center;
-    margin-top: 1.25rem;
+    margin-top: 1rem;
+    column-gap: 1rem;
+  }
+
+  .details :global(.fx-actions):has(:global(.button):first-child) {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-items: center;
+    row-gap: 0.35rem;
+  }
+
+  .details :global(.button):first-child,
+  .details :global(.button) + :global(.fx-more):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .details :global(.fx-more) {
+    min-height: 44px;
+    font-size: 0.9375rem;
   }
 }

@@ -214,15 +214,14 @@ export default function Ecosystem() {
       <main>
         <header className={`fx-band ${styles.hero}`}>
           <ProductHero
-            eyebrow="Fibe Ecosystem"
-            title="Fibe everywhere you work."
-            subtitle="Phone, Mac, terminal, and AI assistants."
+            title="Start on your Mac."
+            subtitle="Check in by phone."
             image="ecosystem"
             alt="The Fibe Hosts machine inventory and a Fibe Agents Playground report on iPhone"
           >
             <p className="fx-lede">
-              Run Docker Compose apps and AI coding Agents on your own servers—spin up a machine from your phone, steer
-              Agents from your Mac, and automate everything else from the command line or MCP.
+              Launch a server with Fibe Hosts. Follow an Agent’s work on iPhone, iPad or Mac with Fibe Agents.
+              Connect the CLI, Go SDK or an AI assistant over MCP to the same self-hosted installation.
             </p>
             <div className="fx-actions">
               <Link className="button button--primary button--lg" to="/early-access/">

@@ -7,15 +7,16 @@ import styles from './EarlyAccessForm.module.css';
 export default function EarlyAccessForm({
   variant = 'light',
   align = 'left',
-  compact = false,
   buttonLabel = 'Join early access',
-  placeholder = 'name@email.com',
-  note = 'Free self-hosted Community · Apple app invites · No spam',
+  placeholder = 'you@example.com',
+  note = 'Unsubscribe at any time.',
   showPoweredBy = false,
   className = '',
 }) {
   const inputId = useId();
+  const noteId = `${inputId}-note`;
   const errorId = `${inputId}-error`;
+  const hasNote = Boolean(note || showPoweredBy);
   const [invalid, setInvalid] = useState(false);
 
   const syncValidity = (input, forceShow = false) => {
@@ -30,7 +31,6 @@ export default function EarlyAccessForm({
         styles.wrap,
         variant === 'dark' ? styles.dark : styles.light,
         align === 'center' ? styles.center : '',
-        compact ? styles.compact : '',
         className,
       ]
         .filter(Boolean)
@@ -56,7 +56,7 @@ export default function EarlyAccessForm({
             autoComplete="email"
             inputMode="email"
             aria-invalid={invalid ? 'true' : 'false'}
-            aria-describedby={invalid ? errorId : undefined}
+            aria-describedby={invalid ? errorId : hasNote ? noteId : undefined}
             onBlur={(e) => syncValidity(e.target)}
             onInput={(e) => {
               if (invalid) syncValidity(e.target);
@@ -68,11 +68,11 @@ export default function EarlyAccessForm({
           </button>
         </div>
         <p id={errorId} className={styles.error} role="alert" aria-live="polite">
-          Error: Enter an email address in the format name@email.com.
+          Enter an email address like name@example.com.
         </p>
       </form>
-      {(note || showPoweredBy) && (
-        <p className={styles.note}>
+      {hasNote && (
+        <p id={noteId} className={styles.note}>
           {note}
           {note && showPoweredBy ? ' · ' : null}
           {showPoweredBy && (

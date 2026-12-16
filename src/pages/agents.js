@@ -42,23 +42,21 @@ export default function Agents() {
 
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero
-          eyebrow="Developer & CI/CD Agents"
-          title="Tailored in the cloud."
-          subtitle="Steered from anywhere."
+          title="Your coding Agent."
+          subtitle="Ready for CI."
           image="agents"
           alt="Agent provider and API key setup in the web app, alongside Agent controls on iPhone"
         >
           <p className="fx-lede">
-            Pair live multi-repository Playgrounds with your exact local Agent setup—providers, skills, rules, mounted
-            files, and MCP servers—running 24/7 on your own Hosts, steered from web, iPhone, or Mac (Apple Watch coming
-            soon), and wired straight into CI/CD.
+            Run your Agent on a Host with the provider, rules, files, skills and MCP servers you already use.
+            Connect it to CI, then review changes in a live, multi-repository Playground from your browser or phone.
           </p>
           <div className="fx-actions">
             <Link className="button button--primary button--lg" to="/early-access/">
               Join early access
             </Link>
             <MoreLink to="/concepts/agents/">Configure an Agent</MoreLink>
-            <MoreLink to="/ecosystem/">See mobile apps</MoreLink>
+            <MoreLink to="/ecosystem/">Apple apps</MoreLink>
           </div>
         </ProductHero>
         <div className="fx-wrap">
@@ -203,8 +201,8 @@ export default function Agents() {
           <div className="fx-wrap">
             <EarlyAccessBand
               id="close-heading"
-              title="Put your Agents to work 24/7."
-              lede="Leave your email for Fibe Agents app invites (iPhone, Mac; Apple Watch coming soon), hands-on access, and new releases."
+              title="Check on a build from your phone."
+              lede="Get Fibe Agents beta invites for iPhone, iPad and Mac, hands-on previews and release news. Apple Watch support is coming soon."
               links={[
                 {label: 'Get started', to: '/getting-started/'},
                 {label: 'Read the Agents guide', to: '/concepts/agents/'},

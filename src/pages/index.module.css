@@ -11,19 +11,12 @@
 .splitText :global(.fx-lede) {
   max-width: 32rem;
 }
-.twoLine span {
-  display: block;
-}
 .splitMedia {
   justify-self: center;
   width: 100%;
 }
 .portrait {
-  max-width: 30rem;
-}
-.wideMedia {
-  max-width: 62rem;
-  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+  max-width: 18rem;
 }
 
 /* Install command: Fibe dark code surface (#131120) with green prompt. */
@@ -79,14 +72,17 @@
 .editions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2.5rem, 7vw, 6rem);
+  column-gap: clamp(2.5rem, 7vw, 6rem);
   max-width: 58rem;
   margin: clamp(3rem, 6vw, 4.5rem) auto 0;
 }
 .edition {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 6;
+  row-gap: 0;
+  justify-items: start;
+  align-items: start;
 }
 .editionHeader {
   display: flex;
@@ -99,16 +95,11 @@
   font-size: 1.0625rem;
   line-height: 1.45;
 }
-.pricingCallout {
-  margin: 0.75rem 0 0;
-  padding: 0.55rem 0.85rem;
-  border-left: 2px solid var(--fx-accent);
-  border-radius: 0 6px 6px 0;
-  background: var(--fx-accent-tint);
-  color: var(--fx-accent-hover);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.45;
+.price {
+  margin: 0.9rem 0 0;
+  font-size: 1.15rem;
+  color: var(--fx-ink);
+  font-weight: 600;
 }
 .stack {
   margin: 0.65rem 0 0;
@@ -117,6 +108,7 @@
   font-size: 0.78rem;
 }
 .rows {
+  justify-self: stretch;
   align-self: stretch;
   margin: 1.75rem 0 2rem;
   padding: 0;
@@ -130,9 +122,6 @@
 }
 .rows .rowLead {
   font-weight: 600;
-}
-.edition :global(.button) {
-  margin-top: auto;
 }
 
 /* Ecosystem tile: Night Shell (#1B1B42) with Brand Book shell radius. */
@@ -165,7 +154,6 @@
   display: flex;
   justify-content: center;
   gap: 1.25rem;
-  height: 100%;
   min-height: 26rem;
 }
 .phones img {
@@ -182,9 +170,8 @@
   transform: translateY(-2.5rem);
 }
 
-/* Close: Night Shell Early Access panel followed by two quiet pointers. */
-.closeBand {
-  margin-top: clamp(4rem, 8vw, 6.5rem);
+.signup {
+  margin-top: 1.75rem;
 }
 .moreLinks {
   display: grid;
@@ -194,22 +181,6 @@
   padding-top: clamp(2rem, 4vw, 2.75rem);
   border-top: 1px solid var(--fx-hairline-soft);
 }
-.close {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 5vw, 4rem);
-  margin-top: clamp(5rem, 10vw, 8rem);
-}
-.closeLead p,
-.closeItem p {
-  margin: 0.75rem 0 0;
-  color: var(--fx-ink-2);
-  font-size: 1.0625rem;
-  line-height: 1.5;
-}
-.closeLead :global(.fx-actions) {
-  margin-top: 1.5rem;
-}
 .closeItem h3 {
   margin: 0.4rem 0 0;
   font-size: 1.1875rem;
@@ -217,7 +188,9 @@
   letter-spacing: -0.02em;
 }
 .closeItem p {
-  margin-bottom: 1rem;
+  margin: 0.75rem 0 1rem;
+  color: var(--fx-ink-2);
+  line-height: 1.5;
   font-size: 0.9375rem;
 }
 
@@ -242,18 +215,14 @@
   .phones img {
     margin-bottom: -22%;
   }
-  .close {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .closeLead {
-    grid-column: 1 / -1;
-  }
 }
 @media (max-width: 640px) {
   .editions,
-  .close,
   .moreLinks {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .edition + .edition {
+    margin-top: 3rem;
   }
   .command {
     padding-left: 1rem;
@@ -265,6 +234,9 @@
     display: none;
   }
   .copy {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0.5rem;
   }
   .copy span {

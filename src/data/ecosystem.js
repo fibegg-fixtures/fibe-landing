@@ -2,7 +2,7 @@
 // Screenshots come from each app's built-in demo data (no real Hosts or accounts).
 
 export const STRENGTHS = [
-  {title: 'Your servers, your rules', desc: 'Run everything on your own infrastructure—code, containers, and secrets never leave your control.'},
+  {title: 'Your servers, your rules', desc: 'Choose where your apps run and which services your Agents can reach.'},
   {title: 'Every leading Agent', desc: 'Run Claude Code, OpenAI Codex, Gemini, Antigravity, and OpenCode side by side.'},
   {title: 'Everywhere you work', desc: 'iPhone, iPad, Mac, web, CLI, or MCP—control the exact same workspace from any screen.'},
   {title: 'Open-source tools', desc: 'The CLI, Go SDK, Agent runtime, and sign-in service are open source on GitHub.'},
@@ -30,10 +30,10 @@ export const APPS = [
   {
     id: 'agents',
     name: 'Fibe Agents',
-    platforms: ['iPhone', 'Mac'],
+    platforms: ['iPhone', 'iPad', 'Mac'],
     status: 'Early access',
     tagline: 'Your 24/7 Cloud Agents, one tap away.',
-    desc: 'Steer your always-on 24/7 Cloud Agents from iPhone or Mac (Apple Watch coming soon), powered by your AI subscriptions or API keys and equipped with your skills and MCP tools. Make live changes in Playgrounds, check Sentry, review pull requests, update dependencies, and manage every Agent in one tap.',
+    desc: 'Follow a fix in a live Playground, answer a question or review a pull request from iPhone, iPad or Mac. Your Agents can keep checking Sentry and updating dependencies with your AI subscription or API key, skills and MCP tools. Apple Watch support is coming soon.',
     points: [
       'One-tap server setup and updates over SSH',
       'Multi-pane Mac workspace with fast sign-in',

@@ -26,7 +26,7 @@ const FEATURES = [
   },
   {
     title: 'Agents',
-    blurb: 'Claude Code, Codex, Gemini, Antigravity, and OpenCode running safely in isolated containers.',
+    blurb: 'Claude Code, Codex, Gemini, Antigravity, and OpenCode running in containers on your Host.',
     href: '/concepts/agents/',
   },
   {
@@ -61,9 +61,27 @@ export default function FeatureGrid() {
       <div className={`fx-wrap ${styles.layout}`}>
         <div className={styles.head}>
           <h2 id="key-concepts-heading" className="fx-headline">
-            Everything built in.
+            Inside Fibe.
           </h2>
-          <p className="fx-lede">The core tools included in every edition, plus what Enterprise adds for teams.</p>
+          <p className="fx-lede">Open the guide for any feature. Enterprise additions are marked below.</p>
+          <figure className={`fx-media ${styles.preview}`}>
+            <picture>
+              <source
+                media="(max-width: 640px)"
+                srcSet="/img/screens/community/spec-mobile.jpg"
+                width="1440"
+                height="1000"
+              />
+              <img
+                src="/img/screens/community/spec.jpg"
+                alt="Spec editor showing an example web service and Compose, Registry, Files, Playgrounds and Diff controls"
+                width="1440"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
         </div>
         <ul className={styles.index}>
           {FEATURES.map(({title, blurb, href, enterprise}) => (

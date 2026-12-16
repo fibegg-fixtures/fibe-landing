@@ -122,17 +122,6 @@
 .contactBand {
   padding-top: clamp(4.5rem, 10vw, 7.5rem);
 }
-.contactLede {
-  max-width: 34rem;
-}
-.out svg {
-  width: 0.7em;
-  height: 0.7em;
-  margin-left: 0.1em;
-}
-.out:hover svg {
-  transform: translate(1px, -1px);
-}
 
 @media (max-width: 640px) {
   .summary {

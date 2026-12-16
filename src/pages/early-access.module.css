@@ -11,6 +11,10 @@
   gap: clamp(2.5rem, 6vw, 5rem);
 }
 
+.title {
+  font-size: clamp(2.15rem, 5vw, 4.5rem);
+}
+
 .title span {
   display: block;
 }
@@ -19,32 +23,12 @@
   margin-top: 2rem;
 }
 
-.benefits {
-  margin: 2rem 0 0;
-  padding: 0;
-  border-top: 1px solid var(--fx-hairline);
-  list-style: none;
-}
-
-.benefits li {
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--fx-hairline-soft);
-}
-
-.benefits strong {
-  display: block;
-  color: var(--fx-ink);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.benefits span {
-  display: block;
-  margin-top: 0.2rem;
+.updates {
+  margin: 1.5rem 0 0;
+  max-width: 32rem;
   color: var(--fx-ink-2);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 /* Night Shell product showcase beside the form */
@@ -125,6 +109,11 @@
 @media (max-width: 960px) {
   .heroSplit {
     grid-template-columns: minmax(0, 1fr);
+    max-width: 34rem;
+  }
+
+  .title {
+    font-size: clamp(2rem, 10.5vw, 3.8rem);
   }
 
   .phones img {

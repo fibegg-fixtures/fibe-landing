@@ -4,8 +4,8 @@ import Link from '@docusaurus/Link';
 import Hero from '@site/src/components/Hero';
 import FeatureGrid from '@site/src/components/FeatureGrid';
 import MoreLink from '@site/src/components/site/MoreLink';
-import ProductBadge from '@site/src/components/site/ProductBadge';
-import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
+import EarlyAccessForm from '@site/src/components/site/EarlyAccessForm';
+import ComposeDemo from '@site/src/components/ComposeDemo';
 import PageSeo from '@site/src/components/site/PageSeo';
 import styles from './index.module.css';
 
@@ -51,8 +51,9 @@ const EDITIONS = [
   {
     id: 'community',
     name: 'Community',
-    pitch: 'Free and self-hosted for solo builders. Everything you need to run Playgrounds and Agents on your own server.',
-    stack: 'Single container · Built-in storage (SQLite)',
+    pitch: 'A Personal workspace for running your own Playgrounds and Agents.',
+    pricing: 'Free to self-host',
+    stack: 'Single container · SQLite · Local storage',
     rows: [
       'Personal workspace',
       'Hosts and Playgrounds',
@@ -67,14 +68,14 @@ const EDITIONS = [
   {
     id: 'enterprise',
     name: 'Enterprise',
-    pitch: 'For engineering teams that share infrastructure, automate jobs, and need full governance.',
-    callout: 'Pay only per Host and per Team — never per team member or CPU core.',
-    stack: 'Scales with PostgreSQL · Redis · S3',
+    pitch: 'Shared infrastructure, scheduled jobs and a record of what changed across your Teams.',
+    pricing: 'Per Host and per Team',
+    stack: 'PostgreSQL · Redis · S3-compatible storage',
     lead: 'Everything in Community',
     rows: [
       'Everything in Community',
       'Teams and shared ownership',
-      'Pay only per Host and per Team (no seat or core fees)',
+      'Agent Presets and Defaults',
       'Library and Bazaar',
       'Tasks with schedules and triggers',
       'ENV packs, Secret Vault, Webhooks and Audit Logs',
@@ -151,22 +152,40 @@ export default function Home() {
       />
       <Hero />
       <main>
-        <section className="fx-band fx-band--alt" aria-labelledby="hosts-heading">
+        <section id="playgrounds" className="fx-band fx-band--alt" aria-labelledby="specs-heading">
+          <div className="fx-wrap fx-center">
+            <h2 id="specs-heading" className="fx-headline">
+              Compose in. <span className="fx-quiet">Playground out.</span>
+            </h2>
+            <p className="fx-lede">
+              Save your Docker Compose setup as a Spec, even when your services span several GitHub repositories.
+              Launch an isolated Playground for each branch, with its own HTTPS address, live logs and terminals.
+            </p>
+            <ComposeDemo />
+            <div className="fx-actions">
+              <MoreLink to="/authoring/compose-to-fibe/">Use your Compose file</MoreLink>
+              <MoreLink to="/concepts/specs/">Specs</MoreLink>
+              <MoreLink to="/concepts/playgrounds/">Playgrounds</MoreLink>
+            </div>
+          </div>
+        </section>
+
+        <section className="fx-band" aria-labelledby="hosts-heading">
           <div className={`fx-wrap ${styles.split}`}>
             <div className={styles.splitText}>
               <h2 id="hosts-heading" className="fx-headline">
-                Runs on any Linux server.
+                Use the server you already have.
               </h2>
               <p className="fx-lede">
-                Any Linux server with Docker and SSH becomes a Host, from a cloud VM to a private VPC or the machine
-                running Fibe itself. Get automatic HTTPS when public, or keep everything behind your own firewall rules.
+                Use the Linux machine running Fibe as your Host, or connect another Linux server with Docker over
+                SSH. A cloud VM or a machine on your private network works too.
               </p>
               <div className="fx-actions">
                 <MoreLink to="/concepts/hosts/">Connect a Host</MoreLink>
                 <MoreLink to="/security/">Private VPCs</MoreLink>
               </div>
             </div>
-            <figure className={`fx-media ${styles.splitMedia} ${styles.portrait}`}>
+            <figure className={`fx-media ${styles.splitMedia}`}>
               <img
                 src="/img/screens/community/host-autoconnect.jpg"
                 alt="Automatic connection dialog with certificate email, domain and Host IPv4 address fields"
@@ -179,53 +198,19 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="fx-band" aria-labelledby="specs-heading">
-          <div className="fx-wrap fx-center">
-            <h2 id="specs-heading" className="fx-headline">
-              Describe it once.
-              <span className="fx-quiet"> Launch it again and again.</span>
-            </h2>
-            <p className="fx-lede">
-              Save your Docker Compose setup once as a Spec, from a single app to multiple GitHub repositories and
-              services of arbitrary complexity. Spin up as many isolated Playgrounds as you need, each with automatic
-              HTTPS, live logs, and terminals.
-            </p>
-            <div className="fx-actions">
-              <MoreLink to="/concepts/specs/">Specs</MoreLink>
-              <MoreLink to="/concepts/playgrounds/">Playgrounds</MoreLink>
-              <MoreLink to="/authoring/compose-to-fibe/">Docker Compose to Fibe</MoreLink>
-            </div>
-            <figure className={`fx-media ${styles.wideMedia}`}>
-              <picture>
-                <source
-                  media="(max-width: 640px)"
-                  srcSet="/img/screens/community/spec-mobile.jpg"
-                  width="1440"
-                  height="1000"
-                />
-                <img
-                  src="/img/screens/community/spec.jpg"
-                  alt="Spec editor showing an example web service and Compose, Registry, Files, Playgrounds and Diff controls"
-                  width="1440"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </figure>
-          </div>
-        </section>
-
         <section id="cloud-agents" className="fx-band fx-band--dark" aria-labelledby="agents-heading">
           <div className={`fx-wrap ${styles.split} ${styles.splitReverse}`}>
             <div className={styles.splitText}>
               <h2 id="agents-heading" className="fx-headline">
-                Playgrounds and 24/7 Agents, better together.
+                Give your Agent a running app to test.
               </h2>
               <p className="fx-lede">
-                Launch a Playground and steer an always-on Agent to make live changes inside it from web, iPhone, or Mac
-                (Apple Watch coming soon). Run automated Agents to check Sentry, review pull requests, update
-                dependencies, analyze marketing, or handle team requests using your own AI subscriptions or API keys.
+                Ask an Agent to reproduce a Sentry error, make a fix and check it in a live Playground. Follow
+                along in your browser or in Fibe Agents on iPhone, iPad and Mac.
+              </p>
+              <p className="fx-lede">
+                Agents can also review pull requests, update dependencies, analyze campaigns and answer team requests
+                around the clock. Use your own AI subscription, API key or local model.
               </p>
               <div className="fx-actions">
                 <Link className="button button--primary" to="/early-access/">
@@ -248,17 +233,16 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="fx-band" aria-labelledby="isolation-heading">
+        <section id="isolation" className="fx-band" aria-labelledby="isolation-heading">
           <div className={`fx-wrap ${styles.split}`}>
             <div className={styles.splitText}>
-              <h2 id="isolation-heading" className={`fx-headline ${styles.twoLine}`}>
-                Your trade-off.
-                <span className="fx-quiet"> Cloud simplicity to fully offline.</span>
+              <h2 id="isolation-heading" className="fx-headline">
+                Decide what each Agent can reach.
               </h2>
               <p className="fx-lede">
-                You control the exact balance between speed and security. Use automatic HTTPS on a cloud server, or lock
-                Hosts inside a private VPC with resource-scoped Fibe API keys and local models so code and prompts never
-                leave your network.
+                Give each Agent a Fibe API key scoped to the resources it needs. Use automatic HTTPS on a public
+                Host or keep your Hosts in a private VPC. For offline work, bring your models, repositories,
+                images and dependencies inside your network.
               </p>
               <div className="fx-actions">
                 <MoreLink to="/security/">Explore Security &amp; Isolation</MoreLink>
@@ -281,11 +265,11 @@ export default function Home() {
         <section className="fx-band fx-band--alt" aria-labelledby="sdk-heading">
           <div className="fx-wrap fx-wrap--narrow fx-center">
             <h2 id="sdk-heading" className="fx-headline">
-              Scriptable, end to end.
+              Launch from your terminal.
             </h2>
             <p className="fx-lede">
-              Everything you can do in the app also works from the fibe CLI, the Go SDK, and the built-in MCP
-              server—ready for your scripts, CI pipelines, and local AI assistants.
+              Install the Fibe CLI with Homebrew. Script deployments with the Go SDK, or connect your AI assistant
+              to Fibe through the built-in MCP server.
             </p>
             <InstallCommand />
             <div className="fx-actions">
@@ -295,26 +279,26 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="fx-band" aria-labelledby="editions-heading">
+        <section id="editions" className="fx-band" aria-labelledby="editions-heading">
           <div className="fx-wrap">
             <div className="fx-center">
               <h2 id="editions-heading" className="fx-headline">
-                Two editions. One core.
+                Which edition fits?
               </h2>
               <p className="fx-lede">
-                Start free with Community on a single server, or scale up to Enterprise when your team needs shared
-                workspaces, automation, and audit trails.
+                Both editions run on your infrastructure. With Enterprise, you pay only for Hosts and Teams.
+                There are no per-seat or CPU core fees.
               </p>
             </div>
             <div className={styles.editions}>
               {EDITIONS.map((edition) => (
                 <article key={edition.id} className={styles.edition} aria-labelledby={`${edition.id}-name`}>
-                  <ProductBadge product={edition.id} />
-                  <h3 id={`${edition.id}-name`} className="fx-title">
+                  <h3 id={`${edition.id}-name`} className={`fx-title ${styles.editionHeader}`}>
+                    <img src={`/img/fibe-${edition.id}.svg`} alt={`Fibe ${edition.name} logo`} aria-hidden="true" width="34" height="34" />
                     {edition.name}
                   </h3>
+                  <p className={styles.price}>{edition.pricing}</p>
                   <p className={styles.pitch}>{edition.pitch}</p>
-                  {edition.callout && <p className={styles.pricingCallout}>{edition.callout}</p>}
                   <p className={styles.stack}>{edition.stack}</p>
                   <ul className={styles.rows}>
                     {edition.rows.map((row) => (
@@ -323,9 +307,7 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <Link className="button button--primary" to={edition.href}>
-                    {edition.cta}
-                  </Link>
+                  <MoreLink to={edition.href}>{edition.cta}</MoreLink>
                 </article>
               ))}
             </div>
@@ -342,13 +324,15 @@ export default function Home() {
                   Fibe on iPhone, iPad and Mac.
                 </h2>
                 <p className="fx-lede">
-                  Spin up virtual machines and servers with Fibe Hosts, steer every 24/7 Agent with Fibe Agents on
-                  iPhone and Mac (Apple Watch coming soon), and automate the rest from the CLI or MCP.
+                  Start a virtual machine with Fibe Hosts. Check a reply or change direction with Fibe Agents.
+                  Join early access for Apple app beta invites, hands-on previews and release news.
+                  Apple Watch support is coming soon.
                 </p>
+                <EarlyAccessForm variant="dark" className={styles.signup} />
                 <div className="fx-actions">
-                  <MoreLink to="/early-access/">Join early access</MoreLink>
-                  <MoreLink to="/ecosystem/">Explore the ecosystem</MoreLink>
-                  <MoreLink to="/cloud-agents/">24/7 Cloud Agents</MoreLink>
+                  <MoreLink to="/early-access/">About early access</MoreLink>
+                  <MoreLink to="/ecosystem/">Explore the apps and tools</MoreLink>
+                  <MoreLink to="/enterprise/">Explore Enterprise</MoreLink>
                 </div>
               </div>
               <div className={styles.phones}>
@@ -369,18 +353,6 @@ export default function Home() {
                   decoding="async"
                 />
               </div>
-            </div>
-
-            <div className={styles.closeBand}>
-              <EarlyAccessBand
-                id="home-early-access"
-                title="Ready to try Fibe?"
-                lede="Leave your email for Apple app beta invites (iPhone, iPad, Mac; Apple Watch coming soon), hands-on access, and new releases."
-                links={[
-                  {label: 'Get started self-hosting', to: '/getting-started/'},
-                  {label: 'Explore Enterprise', to: '/enterprise/'},
-                ]}
-              />
             </div>
 
             <div className={styles.moreLinks}>

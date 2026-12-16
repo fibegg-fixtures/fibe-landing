@@ -1,30 +1,29 @@
 import React from 'react';
-import MoreLink from './site/MoreLink';
+import MoreLink, {Chevron} from './site/MoreLink';
 import ProductHero from './site/ProductHero';
 import EarlyAccessForm from './site/EarlyAccessForm';
-import ComposeDemo from './ComposeDemo';
 import styles from './Hero.module.css';
 
-const PILLARS = [
+const HIGHLIGHTS = [
   {
-    eyebrow: 'Multi-repo Compose',
-    title: 'Arbitrary complexity, one Spec.',
-    desc: 'Launch single apps or multi-repository Docker Compose stacks with automatic HTTPS.',
+    title: 'Docker Compose',
+    desc: 'Launch a live Playground from one GitHub repository or several.',
+    href: '#playgrounds',
   },
   {
-    eyebrow: '24/7 Cloud Agents',
-    title: 'Your hardware & subscriptions.',
-    desc: 'Steer live Playground changes and automate Sentry checks, PRs, and dependency updates.',
+    title: '24/7 Cloud Agents',
+    desc: 'Review pull requests and fix bugs with your own AI subscription.',
+    href: '#cloud-agents',
   },
   {
-    eyebrow: 'Your trade-off',
-    title: 'Simple cloud to fully offline.',
-    desc: 'Pick fast cloud HTTPS or strict private VPCs, scoped API keys, and local GPUs.',
+    title: 'Private networks',
+    desc: 'Run Agents in a private VPC or take them fully offline.',
+    href: '#isolation',
   },
   {
-    eyebrow: 'Fair licensing',
-    title: 'Never pay per seat or core.',
-    desc: 'Free self-hosted Community. Enterprise is licensed only per Host and per Team.',
+    title: 'Compare editions',
+    desc: 'Community is free. Enterprise pricing is per Host and per Team.',
+    href: '#editions',
   },
 ];
 
@@ -32,56 +31,58 @@ export default function Hero() {
   return (
     <header className={`fx-band ${styles.hero}`}>
       <ProductHero
-        eyebrow="Self-hosted Playgrounds & 24/7 Agents"
-        title="Compose in."
-        subtitle="Playground out."
+        title="Close your laptop."
+        subtitle="Keep building."
         artwork={
-          <div className={styles.edge}>
+          <div className={styles.devices}>
             <img
               className={styles.screen}
               src="/img/heroes/playgrounds-960.webp"
               srcSet="/img/heroes/playgrounds-960.webp 960w, /img/heroes/playgrounds-1600.webp 1600w"
-              sizes="(max-width: 760px) 145vw, (max-width: 1700px) 70vw, 66rem"
-              width="1440"
-              height="560"
-              alt="Fibe Community Playgrounds list showing a running example Playground"
+              sizes="(max-width: 760px) 125vw, (max-width: 1280px) 60vw, 750px"
+              width="1600"
+              height="622"
+              alt="A running Playground in Fibe Community"
               fetchPriority="high"
+            />
+            <img
+              className={styles.phone}
+              src="/img/ecosystem/agents-rich.jpg"
+              width="460"
+              height="1000"
+              alt="Fibe Agents on iPhone reporting Playground health checks and disk usage"
             />
           </div>
         }
       >
         <p className="fx-lede">
-          Turn any Docker Compose file into live Playgrounds, even across multiple GitHub repositories and complex
-          services. Pair them with 24/7 Cloud Agents on your own hardware and AI subscriptions.
+          Fibe runs your Docker Compose apps and AI Agents on your own server. Ask an Agent to fix a bug, then
+          check the running app from your phone.
         </p>
-        <div className={styles.heroForm}>
-          <EarlyAccessForm
-            variant="light"
-            compact
-            note="Early access to Apple apps, hands-on invites & releases · Free self-hosted Community"
-          />
-        </div>
+        <EarlyAccessForm
+          className={styles.heroForm}
+          note="Get Apple app beta invites and release updates."
+        />
         <div className={`fx-actions ${styles.heroLinks}`}>
-          <MoreLink to="/getting-started/">Get started self-hosting</MoreLink>
+          <MoreLink to="/getting-started/">Self-host for free</MoreLink>
           <MoreLink to="/cloud-agents/">Explore Cloud Agents</MoreLink>
         </div>
       </ProductHero>
-
-      <div className="fx-wrap">
-        <ul className={styles.pillars} aria-label="Core capabilities">
-          {PILLARS.map((item) => (
-            <li key={item.eyebrow}>
-              <p className={styles.pillarEyebrow}>{item.eyebrow}</p>
-              <p className={styles.pillarTitle}>{item.title}</p>
-              <p className={styles.pillarDesc}>{item.desc}</p>
+      <nav className="fx-wrap" aria-label="Explore Fibe">
+        <ul className={styles.highlights}>
+          {HIGHLIGHTS.map(({title, desc, href}) => (
+            <li key={href}>
+              <a href={href}>
+                <strong>
+                  {title}
+                  <Chevron />
+                </strong>
+                <span>{desc}</span>
+              </a>
             </li>
           ))}
         </ul>
-      </div>
-
-      <div className="fx-wrap">
-        <ComposeDemo />
-      </div>
+      </nav>
     </header>
   );
 }

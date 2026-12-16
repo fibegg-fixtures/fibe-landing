@@ -3,7 +3,7 @@
 export const QUESTIONS = [
   {
     q: 'What is Fibe?',
-    a: '<p>Fibe pairs Docker Compose Playgrounds with always-on 24/7 Cloud Agents on your own servers. Launch apps spanning one service or multiple GitHub repositories of arbitrary complexity, steer an Agent from web, iPhone, or Mac (Apple Watch coming soon) to make live changes inside a Playground, and run automated Agents to check Sentry, review pull requests, and update dependencies—using your own hardware and AI subscriptions.</p><p>You choose the exact trade-off between cloud simplicity and strict security, all the way to completely offline operation. For the longer answer, see <a href="/use-cases/">Use cases</a>.</p>',
+    a: '<p>Fibe runs your Docker Compose apps and AI Agents on your own servers. A Playground is a running copy of your app, whether it uses one service or several GitHub repositories.</p><p>Ask an Agent to test a fix in that Playground, check Sentry, review pull requests or update dependencies. It can keep working after you close your laptop. Use your own AI subscription, API key or local model.</p><p>Follow along in the browser or try Fibe Agents on iPhone, iPad and Mac through <a href="/early-access/">early access</a>. Apple Watch support is coming soon. See <a href="/use-cases/">use cases</a> for examples, including offline setups.</p>',
   },
   {
     q: 'Who is Fibe for?',
@@ -35,11 +35,11 @@ export const QUESTIONS = [
   },
   {
     q: 'Is my code and data private?',
-    a: '<p>Yes. Fibe is self-hosted, so your code, containers, databases, and secrets stay on your own Hosts—inside any VPC or private network under your own security groups. Each Agent can be restricted to a dedicated, resource-level <a href="/advanced/api-keys/">Fibe API key</a>.</p><p>See <a href="/security/">Security &amp; Isolation</a> for the full architecture, or email <a href="mailto:support@fibe.gg?subject=Privacy%20question">support@fibe.gg</a>.</p>',
+    a: '<p>You control the Hosts, storage and network rules. A remote AI provider or external tool may receive prompts and code you send it. For private workflows, use local models and tools and restrict outbound access. Each Agent can be restricted to a dedicated, resource-level <a href="/advanced/api-keys/">Fibe API key</a>.</p><p>See <a href="/security/">Security &amp; Isolation</a> for the full architecture, or email <a href="mailto:support@fibe.gg?subject=Privacy%20question">support@fibe.gg</a>.</p>',
   },
   {
     q: 'Can Fibe run completely offline with local models?',
-    a: '<p>Yes. Operators can place Fibe and Docker Hosts inside a fully private VPC or local network with strict security groups, connect internal Git (GitHub Enterprise Server or Enterprise&rsquo;s built-in managed Gitea) and a private container registry, issue resource-scoped Fibe API keys for Agents, and pair OpenCode Agents with local models (such as Ollama or vLLM) on their own GPUs.</p><p>Explore the full topology on <a href="/security/">Security &amp; Isolation</a>.</p>',
+    a: '<p>Yes. Operators can place Fibe and Docker Hosts inside a fully private VPC or local network with strict security groups, connect internal Git (GitHub Enterprise Server or Enterprise&rsquo;s built-in managed Gitea) and a private container registry, issue resource-scoped Fibe API keys for Agents, and pair OpenCode Agents with local models (such as Ollama or vLLM) on their own GPUs. Make images and dependencies available locally too. Workflows that need a remote provider or browser approval still require access to that service.</p><p>Explore the full topology on <a href="/security/">Security &amp; Isolation</a>.</p>',
   },
   {
     q: 'Can I mirror my local coding Agent setup in the cloud and steer it from mobile?',

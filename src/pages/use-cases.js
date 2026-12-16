@@ -148,22 +148,20 @@ export default function UseCases() {
       />
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero
-          eyebrow="Use cases"
-          title="Software, made to measure."
-          subtitle="For every kind of builder."
+          title="Weekend project"
+          subtitle="or team rollout?"
           image="use-cases"
           alt="An example Spec and running Playground in Fibe"
         >
           <p className="fx-lede">
-            Turn any Docker Compose file into live Playgrounds, even across multiple GitHub repositories and complex
-            services. Pair them with 24/7 Cloud Agents on your own hardware and AI subscriptions, with full control from
-            cloud simplicity to completely offline security.
+            Put a prototype online, give QA a fresh Playground for each branch, or have an Agent review pull
+            requests. Use Docker Compose across repositories and run everything on your own hardware.
           </p>
           <div className="fx-actions">
             <Link className="button button--primary button--lg" to="/early-access/">
               Join early access
             </Link>
-            <MoreLink href="#reasons">Explore use cases</MoreLink>
+            <MoreLink href="#reasons">Find a workflow</MoreLink>
             <MoreLink to="/getting-started/">Get started</MoreLink>
           </div>
         </ProductHero>
@@ -277,7 +275,7 @@ export default function UseCases() {
             <EarlyAccessBand
               id="close-heading"
               title="Ready to try it?"
-              lede="Leave your email for early access to Apple apps, hands-on invites, and releases—or self-host Community for free today."
+              lede="Get Apple app beta invites, hands-on previews and release news. You can also self-host Community for free today."
               links={[
                 {label: 'Get started', to: '/getting-started/'},
                 {label: 'Read the guide', to: '/community/'},

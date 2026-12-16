@@ -90,23 +90,21 @@ export default function CloudAgents() {
 
       <header className={`fx-band ${styles.hero}`}>
         <ProductHero
-          eyebrow="24/7 Cloud Agents"
-          title="Your 24/7 AI team."
-          subtitle="On your own hardware."
+          title="AI Agents, 24/7."
+          subtitle="On your server."
           image="agents"
           alt="Fibe web Agent configuration beside Fibe Agents on iPhone showing rich interactive reports and controls"
         >
           <p className="fx-lede">
-            Launch a live Playground and steer always-on Cloud Agents from web, iPhone, or Mac (Apple Watch coming
-            soon). Powered by your existing AI subscriptions or API keys, equipped with your skills and MCP tools, on
-            hardware you control.
+            Wake up to a summary of your inbox or a review of last night’s pull requests. Give Cloud Agents
+            your skills, MCP tools and an AI subscription or API key. Check in from the web or the Fibe Agents app.
           </p>
           <div className="fx-actions">
             <Link className="button button--primary button--lg" to="/early-access/">
               Join early access
             </Link>
             <MoreLink to="/getting-started/cloud-agents/">Set up a Cloud Agent</MoreLink>
-            <MoreLink to="/ecosystem/">See iPhone &amp; Mac app</MoreLink>
+            <MoreLink to="/ecosystem/">Apple apps</MoreLink>
           </div>
         </ProductHero>
         <div className="fx-wrap">
@@ -123,8 +121,8 @@ export default function CloudAgents() {
           <div className={`fx-wrap ${styles.split}`}>
             <div className={styles.splitText}>
               <h2 id="configurable-heading" className={`fx-headline ${styles.twoLine}`}>
-                Totally configurable.
-                <span className="fx-quiet"> Completely yours.</span>
+                Choose the model.
+                <span className="fx-quiet"> Give it your tools.</span>
               </h2>
               <p className="fx-lede">
                 Shape every cloud Agent around the work you actually do—whether you run a business, lead marketing,
@@ -278,8 +276,8 @@ export default function CloudAgents() {
           <div className="fx-wrap">
             <EarlyAccessBand
               id="close-heading"
-              title="Put your first cloud Agent to work today."
-              lede="Leave your email for Apple app invites (iPhone, iPad, Mac; Apple Watch coming soon), hands-on access, and new releases."
+              title="Try Fibe Agents on your phone."
+              lede="Get Apple app beta invites for iPhone, iPad and Mac, hands-on previews and release news. Apple Watch support is coming soon."
               links={[
                 {label: 'Set up a Cloud Agent', to: '/getting-started/cloud-agents/'},
                 {label: 'Developer & CI/CD view', to: '/agents/'},

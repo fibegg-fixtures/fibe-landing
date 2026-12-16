@@ -26,21 +26,6 @@ function PlusIcon() {
   );
 }
 
-function ArrowOut() {
-  return (
-    <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-      <path
-        d="M3.25 8.75 8.75 3.25M4.25 3.25h4.5v4.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export default function Questions() {
   return (
     <Layout
@@ -64,8 +49,7 @@ export default function Questions() {
               Questions.
             </h1>
             <p className={`fx-lede ${styles.lede}`}>
-              Quick answers to the most common questions—what Fibe is, pricing, self-hosting, privacy, and how to get
-              started.
+              Find out what’s free, what you’ll need to run Fibe and where your data goes.
             </p>
 
             <div className={styles.list}>
@@ -86,8 +70,8 @@ export default function Questions() {
           <div className="fx-wrap">
             <EarlyAccessBand
               id="contact-heading"
-              title="Ready for early access or still have a question?"
-              lede="Leave your email for Apple app invites, hands-on access, and updates—or reach out directly."
+              title="Still have a question?"
+              lede="Contact us directly for help, or sign up for Apple app beta invites, hands-on previews and release news."
               links={[
                 {label: 'Email support@fibe.gg', href: 'mailto:support@fibe.gg'},
                 {label: 'Open an issue on GitHub', href: 'https://github.com/fibegg'},

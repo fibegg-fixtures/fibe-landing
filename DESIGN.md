@@ -77,7 +77,7 @@ rounded:
   pill: "980px"
 spacing:
   gutter: "clamp(1rem, 4vw, 2.75rem)"
-  band: "clamp(4.5rem, 10vw, 8.5rem)"
+  band: "clamp(4.5rem, 9.5vw, 8rem)"
   wide: "1180px"
   narrow: "980px"
 components:
@@ -126,7 +126,7 @@ components:
     backgroundColor: "{colors.ground}"
     textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
-    height: "3.75rem"
+    height: "3.6rem"
 ---
 
 # Design System: fibe.gg
@@ -135,7 +135,7 @@ components:
 
 **Creative direction: "The Platform Statement"**
 
-One declarative sentence per screen, set huge, with the product's own artifact beside it as proof. The world was pinned by the owner as Apple-like: simple yet elegant. Full-bleed white and soft-grey bands alternate; each page has at most one black band, for its Agent or device moment, and the home page has one rounded black product tile for the apps. Text sections have no boxes or rules around them; structure is the only ornament, and every artifact part links to its guide line.
+One declarative sentence per screen, set huge, with the product's own artifact beside it as proof. The world was pinned by the owner as Apple-like: simple yet elegant. Full-bleed white and soft-grey bands alternate; each page has at most one Night Shell band, for its Agent or device moment, and the home page has one rounded Night Shell tile for the apps. Text sections have no boxes or rules around them; structure is the only ornament, and every artifact part links to its guide line.
 
 The guide pages take the same world in their frame (sidebar, markdown, code, admonitions) and never restyle documentation meaning.
 
@@ -177,10 +177,10 @@ Use the exported Flourish SVG for each product. The tile and folded tilde use th
 **Character:** large, tight, confident headings at weight 600; calm 17px reading text. The scale is fluid with `clamp()`.
 
 ### Hierarchy
-- **Display** (600, 3rem to 5.75rem, 1.03, -0.03em): the hero statement, two lines, second line in Quiet Grey (`fx-quiet`).
-- **Headline** (600, 2.25rem to 3.75rem, 1.06, -0.025em): one per band.
-- **Title** (600, 1.75rem to 2.5rem, 1.12): step names and sub-statements.
-- **Lede** (400, 1.19rem to 1.5rem, 1.4, Secondary Grey, max 44rem): one sentence under a statement.
+- **Display** (600, 3rem to 5.5rem, 1.03, -0.03em): the hero statement, two lines, second line in Quiet Grey (`fx-quiet`).
+- **Headline** (600, 2.25rem to 3.65rem, 1.06, -0.025em): one per band.
+- **Title** (600, 1.75rem to 2.45rem, 1.12): step names and sub-statements.
+- **Lede** (400, 1.125rem to 1.4rem, 1.4, Secondary Grey, max 44rem): one sentence under a statement.
 - **Body** (400, 17px base, 1.6): guide prose at 48rem max measure; item blurbs 0.9375rem.
 - **Label** (mono 0.75rem): file names and code only.
 
@@ -190,10 +190,10 @@ Use the exported Flourish SVG for each product. The tile and folded tilde use th
 
 ## Layout
 
-Bands are full-bleed (`fx-band`, padding clamp 4.5rem to 8.5rem vertical, fluid gutter) holding a centered wrap of 1180px (`fx-wrap`) or 980px (`narrow`). Hero and demo content center; split bands pair statement and product at 0.9fr/1.1fr and can reverse; the concept index sits beside a sticky headline at 0.85fr/1.6fr (stacked at 996px). Editions are two columns of rows at 58rem. The Compose demo is a three-column stage (file, launch line, Playground) that stacks at 900px. Spacing is fluid `clamp()` rather than a fixed scale. Navbar is 3.25rem tall.
+Bands are full-bleed (`fx-band`, padding clamp 4.5rem to 8rem vertical, fluid gutter) holding a centered wrap of 1180px (`fx-wrap`) or 980px (`narrow`). Product pages pair copy with imagery and stack the copy first at 760px. The demo is centered. Other split bands pair statement and product at 0.9fr/1.1fr and can reverse. The concept index sits beside a sticky headline at 0.85fr/1.6fr (stacked at 996px). Editions are two columns of rows at 58rem. The Compose demo is a three-column stage (file, launch line, Playground) that stacks at 900px. Spacing is fluid `clamp()` rather than a fixed scale. Navbar is 3.25rem tall.
 
 ### Named Rules
-**The Band Rhythm Rule.** Alternate white and grey bands; at most one black band per page, for its Agent or device moment (home: Agents); the home page's app tile is the one dark object on a light band.
+**The Band Rhythm Rule.** Alternate white and grey bands; at most one Night Shell band per page, for its Agent or device moment (home: Agents); the home page's app tile is the one dark object on a light band.
 
 ## Elevation & Depth
 
@@ -212,22 +212,22 @@ Soft and consistent: pills (980px) for actions, status and fields; 18px media fr
 ## Components
 
 ### Buttons and links
-Pill, 400 weight, 1rem. **Primary** indigo fill, white text; on black it inverts to white with black text. **Secondary** indigo outline that fills on hover. **Chevron link** (`MoreLink`, `fx-more`): indigo text plus a small drawn chevron that slides 2px on hover. Color changes take 0.2s on `--fx-ease` (cubic-bezier(0.22, 1, 0.36, 1)). Focus is a 2px indigo outline at 3px offset.
+Pill, 400 weight, 1rem. **Primary** indigo fill, white text; the fill stays indigo on Night Shell. **Secondary** indigo outline that fills on hover. **Chevron link** (`MoreLink`, `fx-more`): indigo text plus a small drawn chevron that slides 2px on hover. Color changes take 0.2s on `--fx-ease` (cubic-bezier(0.22, 1, 0.36, 1)). Focus is a 2px indigo outline at 3px offset.
 
 ### Compose demo (signature)
-A grey file panel (18px) shows three `fibe.gg` labels in indigo 600; a launch line with an indigo pill draws between it and a white Playground panel that lifts. Status steps pending, in progress (blinking dot), running; the URL appears last. Every part is a link to its guide page. A replay control resets it. Animation is choreographed in one sequence; reduced motion collapses it.
+A dark Compose file panel shows three linked `fibe.gg` labels in JetBrains Mono. An indigo launch line connects them to a white Playground panel. Status steps pending, in progress (blinking dot), running; the URL appears last. Every part is a link to its guide page. A replay control resets it. Play once as the example comes into view. Render the running state for reduced motion and without JavaScript.
 
 ### Feature list
 A typographic index: one hairline row per concept with a 600 title, its one-line grey definition and an indigo chevron; an Enterprise marker is quiet grey text under the title. No icons, no tiles.
 
 ### Editions
-Two columns, each a headline, pitch, stack line and rows between hairlines (the Enterprise lead row, "Everything in Community", bold), a button at the foot.
+Align each edition’s mark, name, price basis, pitch, stack, feature list and guide link across two columns. Stack at 640px.
 
 ### Inputs and the install command
-Pill field, hairline border, white, inner button; focus is indigo border plus a 4px indigo 16% ring. The install command is a pill with a copy button.
+The Early Access email field has a control border and an indigo submit button. Stack them at 19rem of available form width. Focus adds an indigo ring. Explain what subscribers receive and keep free self-hosting accessible without signing up. The install command is a pill with a copy button.
 
 ### Navigation and footer
-Thin translucent bar with a 0.82rem link size, an indigo period after the brand, and an indigo pill CTA on wide screens that becomes a plain link in the drawer. Footer is the grey ground, 0.75rem text, three link columns above a hairline, support note and legal links.
+Thin translucent bar with a 0.875rem link size (0.82rem on smaller desktops), an indigo period after the brand, and an indigo-tinted Early Access link on wide screens that becomes a plain link in the drawer. Footer is the grey ground, 0.75rem text, three link columns above a hairline, support note and legal links.
 
 ## Do's and Don'ts
 
@@ -246,7 +246,11 @@ Thin translucent bar with a 0.82rem link size, an indigo period after the brand,
 
 ### Product hero artwork
 
-The homepage uses a 960 or 1600 pixel WebP of the Playgrounds list. CSS tilts the screenshot and clips it at the right viewport edge. Agents, Ecosystem and Use cases pair public demo captures from the web and iPhone apps. Their source compositions in `scripts/hero-art.html` reference the original captures. These pages and Security serve a 600 or 1080 pixel WebP.
+The homepage opens with “Close your laptop. Keep building.” The two lines scale to fit beside a 960 or 1600 pixel WebP of the Playgrounds list and the Fibe Agents iPhone report (`static/img/ecosystem/agents-rich.jpg`). Keep the Running status readable behind the phone. Each capture opens independently. On mobile, show the headline, explanation, signup and links before the images.
+
+“Compose in. Playground out.” remains the signature line above the working example. Four links take visitors straight to the demo, Cloud Agents, network controls and editions.
+
+Agents, Ecosystem and Use cases pair public demo captures from the web and iPhone apps. Their source compositions in `scripts/hero-art.html` reference the original captures. These pages and Security serve a 600 or 1080 pixel WebP.
 
 The Security hero is an illustrative still life created with ImageGen. Its subject is an unbranded fanless Linux mini PC and an unplugged indigo Ethernet cable on a cool grey tabletop.
 

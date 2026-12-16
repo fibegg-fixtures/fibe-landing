@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import FibeIcon from './FibeIcons';
 import MoreLink from './site/MoreLink';
@@ -36,10 +36,23 @@ function RocketIcon() {
 }
 
 export default function ComposeDemo() {
+  const stage = useRef(null);
   const [run, setRun] = useState(0);
+
+  useEffect(() => {
+    if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.4) return;
+      observer.disconnect();
+      setRun((current) => current || 1);
+    }, {threshold: 0.4});
+    observer.observe(stage.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <figure className={styles.demo} aria-labelledby="compose-demo-caption">
-      <div key={run} className={styles.stage}>
+    <figure ref={stage} className={styles.demo} aria-labelledby="compose-demo-caption">
+      <div key={run} className={`${styles.stage} ${run ? styles.play : ''}`}>
         <div className={styles.file}>
           <div className={styles.fileBar}>
             <span className={styles.fileName}>docker-compose.yml</span>
@@ -130,8 +143,7 @@ export default function ComposeDemo() {
 
       <figcaption id="compose-demo-caption" className={styles.caption}>
         <span>
-          Example: three <code>fibe.gg</code> labels give the web service its own HTTPS address under the Host&rsquo;s
-          root domain.
+          These three <code>fibe.gg</code> labels give the web service an HTTPS address under the Host&rsquo;s domain.
         </span>
         <span className={styles.captionActions}>
           <MoreLink to="/authoring/service-labels/">How labels work</MoreLink>

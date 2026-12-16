@@ -12,16 +12,6 @@
   --fx-accent: var(--fx-accent-on-dark);
 }
 
-.eyebrow {
-  margin: 0 0 0.7rem;
-  color: var(--fx-accent-on-dark);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .title {
   color: #ffffff;
 }
@@ -42,8 +32,7 @@
 }
 
 .formCol {
-  display: flex;
-  justify-content: flex-end;
+  width: 100%;
 }
 
 @media (max-width: 900px) {
@@ -51,7 +40,4 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .formCol {
-    justify-content: flex-start;
-  }
 }
