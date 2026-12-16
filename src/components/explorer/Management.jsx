@@ -63,7 +63,7 @@ export function Teams() {
           )}
         </Pane>
         <Pane title="Team resources">
-          <Facts rows={[['Playgrounds', state.items.length + ' of ' + state.limit], ['Hosts', '3'], ['Agent', 'checkout-agent']]} />
+          <Facts rows={[['Playgrounds', state.items.length + ' of ' + state.limit], ['Hosts', '3'], ['Agents', state.agents.length]]} />
           <p>Everyone in this demo works in the Storefront Team. New launches count against its quota.</p>
           <button className={styles.link} onClick={() => go('Audit Logs')}>Review Team changes ›</button>
         </Pane>
@@ -110,7 +110,7 @@ export function Settings() {
           <Facts rows={[['Workspace', 'Storefront'], ['Used by', 'checkout-agent'], ['Scopes', 'playgrounds:read · specs:read']]} />
           <label className={styles.check}><input type="checkbox" checked={state.allowRollout} onChange={e => send({type: 'allowRollout', value: e.target.checked})} />Also grant playgrounds:write</label>
           <p role="status">{state.allowRollout ? 'The key can now change Playgrounds. Delete access stays off.' : 'The Agent can inspect Playgrounds and Specs with this key.'}</p>
-          <button className={styles.link} onClick={() => go('Bridge', {tab: 'Agent settings'})}>Check Agent settings ›</button>
+          <button className={styles.link} onClick={() => go('Bridge', {agent: 0, tab: 'Agent settings'})}>Check Agent settings ›</button>
         </Pane>
       )}
       {tab === 'Webhooks' && (
@@ -144,7 +144,7 @@ export function Settings() {
       )}
       {tab === 'Limits & Quotas' && (
         <Pane title="Storefront">
-          <Facts rows={[['Playgrounds', state.items.length + ' of ' + state.limit], ['Hosts', '3 of 5'], ['Agents', '1 of 5']]} />
+          <Facts rows={[['Playgrounds', state.items.length + ' of ' + state.limit], ['Hosts', '3 of 5'], ['Agents', state.agents.length + ' of 5']]} />
           <button className={styles.link} onClick={() => go('Admin')}>Manage quotas in Admin ›</button>
         </Pane>
       )}

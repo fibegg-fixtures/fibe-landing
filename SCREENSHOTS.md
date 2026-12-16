@@ -26,9 +26,9 @@ The iPhone captures use a disposable Debug build of Fibe Agents at `515df45dd0f6
 
 ## Interactive screenshots
 
-The [interactive demo](https://fibe.gg/?demo=playgrounds) uses local sample data. Product images open the corresponding Enterprise demo section on demand. The mapping lives in `src/components/explorer/entry.mjs`. Other guide figures open the full-size image in a new tab. Direct links use the lower-case section name, for example [Bridge](https://fibe.gg/?demo=bridge) or [Audit Logs](https://fibe.gg/?demo=audit-logs). Closing the dialog discards the session.
+The [interactive demo](https://fibe.gg/?demo=playgrounds) uses local sample data. Only previews with a **Try the demo** badge launch the demo. `ProductScreens` assigns the same explicit target to the badge and its image. Other marketing captures are static. Guide screenshots open the full-size image in a new tab, even when they reuse a badged preview’s file. Direct links use the lower-case section name, for example [Bridge](https://fibe.gg/?demo=bridge) or [Audit Logs](https://fibe.gg/?demo=audit-logs). Closing the dialog discards the session.
 
-Keep the rows in `model.mjs` in the same order as the captured list. If the table or graph moves, adjust the row measurements and node centers in `entry.mjs` and the matching tests in `scripts/explorer.test.mjs`. After recapturing, check all nine row clicks on the homepage and all five services in the Playgrounds guide. Verify that a branch combination launched in Use cases opens in checkout-qa, then inspect its rollout logs. Check touch, keyboard, small-screen navigation and direct demo links.
+Keep the rows in `model.mjs` in the same order as the captured list. If the table or graph moves, adjust the row measurements and node centers in `entry.mjs` and the matching tests in `scripts/explorer.test.mjs`. After recapturing, check all nine row clicks on the homepage and all five services on the badged Use cases preview. Verify that a branch combination launched in Use cases opens in checkout-qa, then inspect its rollout logs. Check touch, keyboard, small-screen navigation and direct demo links.
 
 ## Earlier captures still in use
 

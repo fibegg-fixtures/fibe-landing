@@ -1045,11 +1045,11 @@ img[data-fibe-action] {
   cursor: zoom-in;
   transition: transform 0.2s var(--fx-ease), box-shadow 0.2s var(--fx-ease);
 }
-img[data-fibe-action='demo'] { cursor: pointer; }
-img[data-fibe-action]:hover {
+img[data-fibe-demo] { cursor: pointer; }
+img[data-fibe-demo]:hover, img[data-fibe-action]:hover {
   transform: translateY(-1px);
 }
-img[data-fibe-action]:focus-visible {
+img[data-fibe-demo]:focus-visible, img[data-fibe-action]:focus-visible {
   outline: 2px solid var(--fx-accent);
   outline-offset: 4px;
 }

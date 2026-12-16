@@ -1,3 +1,4 @@
+import {appendReply, initialAgents, newAgent, providers, replyTo, samplePrompts, startConversation} from './conversations.mjs';
 import {createPlayground, createPlaygrounds, specs, updatePlayground} from './model.mjs';
 
 export const hosts = {
@@ -10,10 +11,10 @@ export const repositories = Object.fromEntries(Object.values(specs).flat()
   .filter(service => service.repo).map(service => [service.repo, service.branches]));
 
 export function createWorkspace(preview, now = Date.now()) {
-  return {
+  const state = {
     items: createPlaygrounds(preview, now),
     disabled: [], version: 3, limit: 15, role: 'Member', autoUpdate: false,
-    allowRollout: false, agent: true, trigger: true, schedule: 'Off', delivery: false,
+    allowRollout: false, agents: initialAgents(), activeAgent: 0, trigger: true, schedule: 'Off', delivery: false,
     inbox: true, notices: [],
     runs: [
       {id: 42, branch: 'fix/retry', host: 'dev-host', source: 'Pull request', exit: 1},
@@ -25,6 +26,11 @@ export function createWorkspace(preview, now = Date.now()) {
       {time: now - 820000, action: 'spec.update', resource: 'Checkout', channel: 'API', actor: 'Sam Rivera'},
     ],
   };
+  state.agents = state.agents.map((agent, index) => {
+    const message = [samplePrompts.status, samplePrompts.failure, samplePrompts.preview][index];
+    return startConversation(agent, {message, reply: replyTo(state, message), time: now - 60000});
+  });
+  return state;
 }
 
 export function launchError(state, {name, host}) {
@@ -43,6 +49,8 @@ export function change(state, event) {
     return {...state, ...patch, audit: [entry, ...state.audit].slice(0, 100)};
   }
 
+  const agent = state.agents[state.activeAgent];
+  const replaceAgent = updated => state.agents.map(a => a === agent ? updated : a);
   switch (type) {
     case 'launch': {
       if (launchError(state, event)) return state;
@@ -86,8 +94,37 @@ export function change(state, event) {
     case 'trigger':
       if (state.disabled.includes('dev-host')) return state;
       return record({trigger: value}, 'spec.update', 'Checkout tests · CI ' + (value ? 'on' : 'off'));
-    case 'agent':
-      return record({agent: value}, value ? 'agent.start' : 'agent.stop', 'checkout-agent');
+    case 'chooseAgent':
+      return state.agents[value] ? {...state, activeAgent: value} : state;
+    case 'createAgent': {
+      if (!/^[a-z][a-z0-9-]{0,29}$/.test(name) || state.agents.some(a => a.name === name) ||
+        state.agents.length >= 5 || !providers.includes(event.provider) ||
+        !Object.hasOwn(hosts, event.host) || state.disabled.includes(event.host)) return state;
+      const agents = [...state.agents, newAgent(name, event.provider, event.host)];
+      return record({agents, activeAgent: agents.length - 1}, 'agent.create', name);
+    }
+    case 'agent': {
+      if (agent.running === value || (value && state.disabled.includes(agent.host))) return state;
+      const agents = replaceAgent({...agent, running: value});
+      return record({agents}, value ? 'agent.start' : 'agent.stop', agent.name);
+    }
+    case 'openThread':
+      if (!agent.threads[value]) return state;
+      return {...state, agents: replaceAgent({...agent, current: value})};
+    case 'newThread':
+      return {...state, agents: replaceAgent(startConversation(agent))};
+    case 'review': {
+      const message = 'Why did Checkout tests #' + event.run.id + ' fail?';
+      const turn = {message, reply: replyTo(state, message, event.run), time: now};
+      const [checkout, ...others] = state.agents;
+      return {...state, activeAgent: 0, agents: [startConversation(checkout, turn), ...others]};
+    }
+    case 'message': {
+      const message = value.trim().slice(0, 500);
+      if (!message || !agent.running) return state;
+      const turn = {message, reply: replyTo(state, message), time: now};
+      return {...state, agents: replaceAgent(appendReply(agent, turn))};
+    }
     case 'role':
       return record({role: value}, 'team.update', 'Storefront · Sam Rivera · ' + value);
     case 'limit':

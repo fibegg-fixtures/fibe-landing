@@ -2,7 +2,7 @@ header:global(.fx-band):has(.devices) {
   overflow-x: clip;
 }
 
-/* Place the two original captures on independent planes so each opens at full size. */
+/* Layer the captures without merging their click targets. */
 .devices {
   position: relative;
   aspect-ratio: 1.16;
@@ -131,7 +131,8 @@ header:global(.fx-band):has(.devices) {
 
 .devices:has(.service) .tryDemo {
   left: 0;
-  bottom: 0;
+  bottom: -10%;
+  transform: translateY(28%);
 }
 
 @media (max-width: 1000px) {

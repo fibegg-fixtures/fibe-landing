@@ -1,6 +1,6 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {useLocation} from '@docusaurus/router';
-import {destination, entryFor, entryFromSearch} from './explorer/entry.mjs';
+import {entryFor, entryFromSearch} from './explorer/entry.mjs';
 import styles from './DemoDialog.module.css';
 
 export default function DemoDialog() {
@@ -28,19 +28,15 @@ export default function DemoDialog() {
   }, [pathname, search, open]);
 
   useEffect(() => {
-    // Marketing pages and MDX guides share the same product captures.
+    const selector = 'article figure.screenshot img';
     const enhance = img => {
-      if (img.closest('a, button, dialog, [data-no-zoom], [data-fibe-action]')) return;
-      const demo = destination(img);
-      if (!demo && !img.closest('article figure.screenshot')) return;
-      img.dataset.fibeAction = demo ? 'demo' : 'original';
+      if (img.closest('a, button, dialog, [data-no-zoom], [data-fibe-action], [data-fibe-demo]')) return;
+      img.dataset.fibeAction = 'original';
       img.tabIndex = 0;
-      img.setAttribute('role', demo ? 'button' : 'link');
-      if (demo) img.setAttribute('aria-haspopup', 'dialog');
-      img.title = demo ? 'Explore the interactive demo' : 'Open full-size image in a new tab';
+      img.setAttribute('role', 'link');
+      img.title = 'Open full-size image in a new tab';
       img.setAttribute('aria-label', img.title + '. ' + img.alt);
     };
-    const selector = 'img[src*="/img/screens/"], img[src*="/img/ecosystem/"], img[data-screen]';
     document.querySelectorAll(selector).forEach(enhance);
     const observer = new MutationObserver(records => {
       for (const record of records) {
@@ -55,19 +51,18 @@ export default function DemoDialog() {
 
     const activate = e => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !(e.target instanceof Element)) return;
-      const button = e.target.closest('button[data-fibe-demo]');
-      const img = button
-        ? document.querySelector('img[data-screen="' + button.dataset.fibeDemo + '"]')
-        : e.target.closest('img[data-fibe-action]');
-      if (!img) return;
-      if (e.type === 'keydown' && (button || !['Enter', ' '].includes(e.key))) return;
+      const target = e.target.closest('button[data-fibe-demo], img[data-fibe-demo], img[data-fibe-action="original"]');
+      if (!target) return;
+      const image = target instanceof HTMLImageElement;
+      if (e.type === 'keydown' && (!image || !['Enter', ' '].includes(e.key))) return;
       e.preventDefault();
-      const entry = entryFor(img, !button && e.type === 'click' ? e : null);
-      if (!entry) {
-        window.open(img.src, '_blank', 'noopener');
+      if (target.dataset.fibeAction === 'original') {
+        window.open(target.src, '_blank', 'noopener');
         return;
       }
-      if (button?.dataset.web) entry.preview = {web: button.dataset.web, api: button.dataset.api};
+      const entry = entryFor(target, image && e.type === 'click' ? e : null);
+      if (!entry) return;
+      if (target.dataset.web) entry.preview = {web: target.dataset.web, api: target.dataset.api};
       open(entry);
     };
     document.addEventListener('click', activate);

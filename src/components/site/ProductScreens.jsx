@@ -44,8 +44,9 @@ const screens = {
   },
 };
 
-// Each capture opens its own part of the sample workspace.
+// Only the image carrying the visible demo badge is interactive.
 export default function ProductScreens({back, front}) {
+  const demo = front === 'service' ? front : back === 'machines' ? null : back;
   const [hovered, setHovered] = React.useState(null);
   return (
     <div className={styles.devices}>
@@ -55,6 +56,10 @@ export default function ProductScreens({back, front}) {
           <img
             key={id}
             data-screen={id}
+            {...(id === demo && {
+              'data-fibe-demo': id, role: 'button', tabIndex: 0, 'aria-haspopup': 'dialog',
+              'aria-label': 'Try the demo. ' + screens[id].alt,
+            })}
             onPointerMove={id === 'playgrounds' ? e => setHovered(listRow(e.currentTarget, e.nativeEvent)) : undefined}
             onPointerLeave={id === 'playgrounds' ? () => setHovered(null) : undefined}
             className={`${phone ? styles.phone : styles.screen} ${styles[id] || ''}`}
@@ -68,8 +73,8 @@ export default function ProductScreens({back, front}) {
           <div style={{top: rowTop(hovered)}} />
         </div>
       )}
-      {back !== 'machines' && (
-        <button type="button" className={styles.tryDemo} data-fibe-demo={back} aria-haspopup="dialog">
+      {demo && (
+        <button type="button" className={styles.tryDemo} data-fibe-demo={demo} aria-haspopup="dialog">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
             <path d="M4 3.3a1 1 0 0 1 1.53-.85l9 5.7a1 1 0 0 1 0 1.7l-9 5.7A1 1 0 0 1 4 14.7Z" />
           </svg>

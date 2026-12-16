@@ -1,6 +1,6 @@
 import React, {useRef, useState} from 'react';
 import {hosts, repositories} from './workspace.mjs';
-import {Facts, Grid, Head, Pane, Pick, Previews, Tabs, useDemo} from './UI';
+import {Facts, Grid, Head, Pane, Pick, Tabs, useDemo} from './UI';
 import styles from './Explorer.module.css';
 
 export function Tasks() {
@@ -66,80 +66,10 @@ export function Tasks() {
               : 'PASS cart.test.js\n12 tests passed. No duplicate orders.')}</pre>
           </div>
           <p>Containers removed. The watched service’s logs stay with this result.</p>
-          {run.exit ? <button className={styles.primary} onClick={() => go('Bridge', {run})}>Review failure in Bridge</button>
+          {run.exit ? <button className={styles.primary} onClick={() => {send({type: 'review', run}); go('Bridge');}}>Review failure in Bridge</button>
             : <button className={styles.link} onClick={() => go('Audit Logs', {query: '#' + run.id})}>View audit event ›</button>}
         </Pane>
       </Grid>
-    </>
-  );
-}
-
-export function Bridge() {
-  const {state, route, send, go, open} = useDemo();
-  const [qa, main, cart] = state.items;
-  const previews = [main, cart, qa, ...state.items.slice(3).filter(pg => pg.spec === 'Checkout' && pg.host === 'dev-host')];
-  const [tab, select] = useState(route.tab || 'Conversation');
-  const [question, ask] = useState(route.run ? 'Review failure' : 'Check status');
-  const failed = route.run || state.runs.find(run => run.exit);
-  const questions = ['Check status', 'Compare branches', 'Check QA logs'];
-  if (failed) questions.push('Review failure');
-  return (
-    <>
-      <Head />
-      <Tabs options={['Conversation', 'Agent settings']} current={tab} onChange={select} />
-      {tab === 'Agent settings' || !state.agent ? (
-        <Grid>
-          <Pane title="checkout-agent">
-            <Facts rows={[['Status', state.agent ? 'Running' : 'Stopped'], ['Provider', 'Codex'], ['Host', 'dev-host'], ['API key', state.allowRollout ? 'Read and write Playgrounds' : 'Read Playgrounds and Specs']]} />
-            <p>Stopping the Agent keeps its workspace and Conversations.</p>
-            <button disabled={!state.agent && state.disabled.includes('dev-host')} className={styles.secondary}
-              onClick={() => send({type: 'agent', value: !state.agent})}>{state.agent ? 'Stop Agent' : 'Start Agent'}</button>
-            {!state.agent && state.disabled.includes('dev-host') && <button className={styles.link} onClick={() => go('Hosts')}>Enable dev-host</button>}
-          </Pane>
-          <Pane title="System prompt">
-            <p>Check checkout-qa for the empty cart issue. Run the checkout tests and report any failure before recommending a merge.</p>
-            <button className={styles.link} onClick={() => go('Settings')}>Inspect API key permissions ›</button>
-          </Pane>
-        </Grid>
-      ) : (
-        <div className={styles.chat}>
-          <div className={styles.prompts}>
-            <strong>Ask checkout-agent</strong>
-            <Tabs options={questions} current={question} onChange={ask} />
-          </div>
-          <div className={styles.reply} aria-live="polite">
-            <strong><img alt="" src="/img/fibe-agents.svg" width="26" height="26" />checkout-agent</strong>
-            {question === 'Check status' && (
-              <>
-                <p>{previews.filter(pg => !pg.stopped && !pg.pending).length} of {previews.length} Checkout previews on dev-host are running. Open one to inspect its services.</p>
-                <Previews items={previews} />
-              </>
-            )}
-            {question === 'Compare branches' && (
-              <>
-                <p>Here’s how checkout-qa compares with checkout-main.</p>
-                <Facts rows={qa.services.filter(s => s.repo).map(s => {
-                  const other = main.services.find(m => m.name === s.name);
-                  return [s.name, s.branch === other.branch ? 'Both on ' + s.branch : s.branch + ' vs. ' + other.branch];
-                })} />
-              </>
-            )}
-            {question === 'Check QA logs' && (
-              <>
-                <p>Latest messages from checkout-qa</p>
-                <Facts rows={qa.services.map(s => [s.name, qa.logs.findLast(line => line.service === s.name)?.message || 'No recent output'])} />
-              </>
-            )}
-            {question === 'Review failure' && (
-              <>
-                <p>Checkout tests #{failed.id} failed on {failed.branch}. Retrying the payment created a second order. Check that the retry reuses the original request ID, then compare with a run on main.</p>
-                <button className={styles.primary} onClick={() => go('Tasks')}>Back to Tasks</button>
-              </>
-            )}
-            {['Compare branches', 'Check QA logs'].includes(question) && <button className={styles.primary} onClick={() => open(qa)}>Open checkout-qa</button>}
-          </div>
-        </div>
-      )}
     </>
   );
 }

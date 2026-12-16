@@ -250,7 +250,7 @@ The homepage opens with “Close your laptop. Keep building.” The two lines sc
 
 “Compose in. Playground out.” remains the signature line above the working example. Four links take visitors straight to the demo, Cloud Agents, network controls and editions.
 
-Home, Agents, Cloud Agents, Ecosystem and Use cases layer two real captures in `ProductScreens`. The wider screen can extend past the right edge. Each product capture opens its part of the interactive demo directly. Preserve the white page behind them.
+Home, Agents, Cloud Agents, Ecosystem and Use cases layer two real captures in `ProductScreens`. The wider screen can extend past the right edge. Only the preview marked **Try the demo** opens the interactive workspace. Other marketing images stay static. Preserve the white page behind them.
 
 In workflow examples, let visitors change a real input and see its effect on a sample result. Name external tools and edition requirements, keep the example local and link to the matching guide. Use the same reading order on phones and with a keyboard.
 
@@ -266,4 +266,4 @@ Editorial product still life for Fibe's Security web page. Landscape 5:4 close-u
 
 ### Enterprise demo
 
-The demo uses the product’s Inter typography, deep navy sidebar, compact tables and connected service diagram. Keep the sample data label and the close and reset controls visible. On phones, reserve the bottom bar for Playgrounds, Bridge, Tasks and the full menu. Each section gives a short explanation first and expands with a real example under **How it works**. State belongs to the current demo session. See [SCREENSHOTS.md](SCREENSHOTS.md) for image mappings.
+The demo uses the product’s Inter typography, deep navy sidebar, compact tables and connected service diagram. Keep the sample data label and the close and reset controls visible. On phones, reserve the bottom bar for Playgrounds, Bridge, Tasks and the full menu. Sections expand with a real example under **How it works**. Bridge keeps its Agent list and chat visible, with help in Agent actions. State belongs to the current demo session. See [SCREENSHOTS.md](SCREENSHOTS.md) for image mappings.

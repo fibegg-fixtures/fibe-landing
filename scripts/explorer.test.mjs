@@ -6,7 +6,7 @@ import {createPlaygrounds, updatePlayground} from '../src/components/explorer/mo
 
 test('each row opens its own Playground in both list exports', () => {
   for (const width of [960, 1600]) {
-    const img = {src: '/img/heroes/playgrounds-' + width + '.webp', clientWidth: width, clientHeight: width * 660 / 1344};
+    const img = {dataset: {fibeDemo: 'playgrounds'}, src: '/img/heroes/playgrounds-' + width + '.webp', clientWidth: width, clientHeight: width * 660 / 1344};
     assert.deepEqual(entryFor(img), {section: 'Playgrounds'});
     assert.deepEqual(entryFor(img, {offsetX: 10, offsetY: 210}), {section: 'Playgrounds'});
     createPlaygrounds().forEach((_, row) => {
@@ -18,7 +18,7 @@ test('each row opens its own Playground in both list exports', () => {
 
 test('the cropped service screenshot uses the same nodes as the full capture', () => {
   for (const clientHeight of [220, 260]) {
-    const img = {src: '/img/screens/community/open-service.jpg', clientWidth: 500, clientHeight};
+    const img = {dataset: {fibeDemo: 'service'}, src: '/img/screens/community/open-service.jpg', clientWidth: 500, clientHeight};
     assert.equal(entryFor(img, {offsetX: 228, offsetY: 121}).service, 'api');
     assert.equal(entryFor(img, {offsetX: 140, offsetY: 190}).service, 'cache');
     assert.equal(entryFor(img, {offsetX: 30, offsetY: 10}).service, undefined);
@@ -69,9 +69,13 @@ test('all sample sections have direct links and screenshots open the relevant fl
     assert.equal(entryFromSearch('?demo=' + section.toLowerCase().replace(' ', '-')).section, section);
   }
   assert.equal(entryFromSearch('?demo=unknown'), undefined);
-  assert.deepEqual(entryFor({src: '/schedule.jpg'}), {section: 'Tasks', tab: 'Schedule & Triggers'});
-  assert.deepEqual(entryFor({src: '/inbox.jpg'}), {section: 'Settings', tab: 'Inbox'});
-  assert.equal(entryFor({src: '/library.jpg'}), null);
+  assert.deepEqual(entryFor({dataset: {fibeDemo: 'agent'}}), {section: 'Bridge'});
+});
+
+test('unbadged captures never open a demo, even if they reuse a hero asset', () => {
+  for (const name of ['schedule.jpg', 'inbox.jpg', 'checkout-agent.jpg', 'open-service.jpg', 'playgrounds-960.webp', 'agents-rich.jpg']) {
+    assert.equal(entryFor({src: '/img/' + name, dataset: {}}), null);
+  }
 });
 
 test('Template versions apply to new launches only and quotas leave existing copies intact', () => {
@@ -128,4 +132,49 @@ test('only accepted operations appear in the audit history, without duplicate co
   const completed = change(pending, {...action, operation: {type: 'finish'}});
   assert.equal(completed.items[0].services[0].branch, 'main');
   assert.equal(completed.audit, pending.audit);
+});
+
+test('Bridge keeps conversations separate and snapshots replies at send time', () => {
+  const state = createWorkspace();
+  const question = {type: 'message', value: 'Compare branches', now: 300};
+  const first = change(state, question);
+  assert.equal(first.agents[0].threads[0][1].reply.rows[0][1], 'new-cart vs. main');
+  const event = {type: 'playground', name: 'checkout-qa', now: 400};
+  const pending = change(first, {...event, operation: {type: 'rollout', name: 'web', branch: 'main'}});
+  const done = change(pending, {...event, operation: {type: 'finish'}});
+  const second = change(change(done, {type: 'newThread'}), question);
+  assert.equal(second.agents[0].threads[0][0].reply.rows[0][1], 'Both on main');
+  assert.equal(second.agents[0].threads[1][1].reply.rows[0][1], 'new-cart vs. main');
+  assert.equal(second.audit, done.audit);
+  const switched = change(second, {type: 'chooseAgent', value: 1});
+  const answer = change(switched, {type: 'message', value: 'Show QA logs', now: 500});
+  assert.equal(answer.agents[0], second.agents[0]);
+  assert.match(answer.agents[1].threads[0].at(-1).reply.rows[0][1], /main is healthy/);
+});
+
+test('Bridge creates sample Agents, respects Host availability and preserves stopped chat', () => {
+  const state = createWorkspace();
+  const create = {type: 'createAgent', name: 'test-agent', host: 'dev-host', provider: 'Gemini', now: 100};
+  const created = change(state, create);
+  assert.equal(created.activeAgent, 3);
+  assert.equal(created.audit[0].action, 'agent.create');
+  assert.equal(change(created, create), created);
+  const start = {type: 'agent', value: true, now: 200};
+  const paused = change(created, {type: 'host', name: 'dev-host', now: 150});
+  assert.equal(change(paused, start), paused);
+  const question = {type: 'message', value: 'Show status', now: 300};
+  assert.equal(change(created, question), created);
+  const answer = change(change(created, start), question);
+  const stopped = change(answer, {...start, value: false});
+  assert.equal(stopped.agents[3].threads[0][0].message, question.value);
+  assert.equal(stopped.agents[3].running, false);
+  assert.equal(stopped.agents[0].running, true);
+});
+
+test('a failed Task opens its own conversation on checkout-agent', () => {
+  const state = change(createWorkspace(), {type: 'chooseAgent', value: 1});
+  const review = change(state, {type: 'review', run: state.runs[0], now: 100});
+  assert.equal(review.activeAgent, 0);
+  assert.match(review.agents[0].threads[0][0].reply.text, /#42 failed on fix\/retry/);
+  assert.equal(review.agents[0].threads[1], state.agents[0].threads[0]);
 });

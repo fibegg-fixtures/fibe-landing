@@ -5,7 +5,8 @@ import {sections} from './entry.mjs';
 import {specs} from './model.mjs';
 import {Console, PlaygroundList} from './Playgrounds';
 import {Hosts, Repositories, Templates, Specs, Launch} from './Infrastructure';
-import {Tasks, Bridge} from './Automation';
+import {Tasks} from './Automation';
+import Bridge from './Bridge';
 import {AuditLogs, Teams, Admin, Settings} from './Management';
 import styles from './Explorer.module.css';
 
@@ -22,7 +23,7 @@ function Navigation({active, menu}) {
     ...Object.keys(hosts).map(host => [host, 'Hosts', {host}]),
     ...Object.keys(repositories).map(repo => [repo, 'Repositories', {repo}]),
     ...Object.keys(specs).map(spec => [spec, 'Specs', {spec}]),
-    ['checkout-agent', 'Bridge'], ['Checkout tests', 'Tasks'],
+    ...state.agents.map((a, agent) => [a.name, 'Bridge', {agent}]), ['Checkout tests', 'Tasks'],
   ].filter(([name]) => name.toLowerCase().includes(term));
   useEffect(() => {
     if (!menu) search('');
@@ -76,6 +77,7 @@ function Session({entry, reset, close}) {
   const panel = useRef(null);
   const go = (section, options) => {
     setMenu(false);
+    if (section === 'Bridge' && options?.agent !== undefined) send({type: 'chooseAgent', value: options.agent});
     setRoute(previous => ({section, ...options, visit: previous.visit + 1}));
   };
   const open = pg => go('Configuration', {row: state.items.indexOf(pg)});
@@ -109,7 +111,7 @@ function Session({entry, reset, close}) {
           <button onClick={reset} aria-label="Reset demo" title="Reset demo"><Icon name="Reset" /> Reset</button>
           <button onClick={close} aria-label="Close demo" title="Close demo"><Icon name="Close" /></button>
         </div>
-        <div ref={panel} className={styles.panel} data-menu={menu}>
+        <div ref={panel} className={styles.panel} data-menu={menu} data-page={route.section}>
           <Page key={route.visit} />
         </div>
         <nav className={styles.dock} aria-label="Demo shortcuts">
