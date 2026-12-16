@@ -250,7 +250,7 @@ The homepage opens with “Close your laptop. Keep building.” The two lines sc
 
 “Compose in. Playground out.” remains the signature line above the working example. Four links take visitors straight to the demo, Cloud Agents, network controls and editions.
 
-Home, Agents, Cloud Agents, Ecosystem and Use cases layer two real captures in `ProductScreens`. The wider screen can extend past the right edge. Each capture opens separately in the gallery. Preserve the white page behind them.
+Home, Agents, Cloud Agents, Ecosystem and Use cases layer two real captures in `ProductScreens`. The wider screen can extend past the right edge. Each product capture opens its part of the interactive demo directly. Preserve the white page behind them.
 
 In workflow examples, let visitors change a real input and see its effect on a sample result. Name external tools and edition requirements, keep the example local and link to the matching guide. Use the same reading order on phones and with a keyboard.
 
@@ -262,3 +262,8 @@ The Security hero is an illustrative still life created with ImageGen. Its subje
 Editorial product still life for Fibe's Security web page. Landscape 5:4 close-up of a small unbranded brushed aluminium fanless Linux mini PC with finely machined heat sink fins and a clearly empty Ethernet jack facing the viewer. An indigo Ethernet cable sweeps in a single loose curve in the foreground, its clear RJ45 plug visibly unplugged and resting a few centimetres from the jack. Matte very pale cool-grey studio tabletop and seamless background, quiet directional daylight and soft contact shadows. Precise tactile industrial photography, three-quarter angle. Only the computer and one cable. Balanced centered framing. No typography, logos, locks, shields or glowing effects.
 
 </details>
+
+
+### Enterprise demo
+
+The demo uses the product’s Inter typography, deep navy sidebar, compact tables and connected service diagram. Keep the sample data label and the close and reset controls visible. On phones, reserve the bottom bar for Playgrounds, Bridge, Tasks and the full menu. Each section gives a short explanation first and expands with a real example under **How it works**. State belongs to the current demo session. See [SCREENSHOTS.md](SCREENSHOTS.md) for image mappings.

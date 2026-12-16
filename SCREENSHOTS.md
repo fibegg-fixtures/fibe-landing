@@ -22,13 +22,13 @@ The screenshots below use Fibe UI revision `d82ba8b0198a47e75c57bac0c7bea97ff705
 
 The iPhone captures use a disposable Debug build of Fibe Agents at `515df45dd0f687cafd5625401669426360f0b758` with checkout-specific fixture data on an iPhone 17 simulator running iOS 26.5. The production app and test fixtures in the app repository are unchanged. `static/img/ecosystem/agents-rich.jpg` shows checkout status, CPU usage, recent activity and an action to open the QA preview. `agents-list.jpg` lists seven Agents, including the inbox assistant and release checks. `agents-manage.jpg` shows the running checkout-agent menu.
 
-`ProductScreens` layers captures on the homepage, Agents, Cloud Agents, Use cases and Ecosystem. Keep each image independently zoomable. The older flat compositions in `scripts/hero-art.html` are historical. The Security hero is an illustrative hardware still life described in `DESIGN.md`.
+`ProductScreens` layers captures on the homepage, Agents, Cloud Agents, Use cases and Ecosystem. Keep each interactive image tied to the relevant demo screen. The older flat compositions in `scripts/hero-art.html` are historical. The Security hero is an illustrative hardware still life described in `DESIGN.md`.
 
 ## Interactive screenshots
 
-The [interactive demo](https://fibe.gg/?demo=playgrounds) uses local sample data. The gallery loads it on demand for the Playground, Checkout Spec, service and Agent images listed in `src/components/explorer/entry.mjs`. Visitors can still select **View screenshot** to zoom the original image. Closing the dialog discards the session.
+The [interactive demo](https://fibe.gg/?demo=playgrounds) uses local sample data. Product images open the corresponding Enterprise demo section on demand. The mapping lives in `src/components/explorer/entry.mjs`. Other guide figures open the full-size image in a new tab. Direct links use the lower-case section name, for example [Bridge](https://fibe.gg/?demo=bridge) or [Audit Logs](https://fibe.gg/?demo=audit-logs). Closing the dialog discards the session.
 
-Keep the rows in `model.mjs` in the same order as the captured list. If the table or graph moves, adjust the row measurements and node centers in `entry.mjs` and the matching tests in `scripts/explorer.test.mjs`. After recapturing, check all nine row clicks on the homepage and all five services in the Playgrounds guide. Verify that a branch combination launched in Use cases opens in checkout-qa, then inspect its rollout logs. Check touch, keyboard and full-size zoom.
+Keep the rows in `model.mjs` in the same order as the captured list. If the table or graph moves, adjust the row measurements and node centers in `entry.mjs` and the matching tests in `scripts/explorer.test.mjs`. After recapturing, check all nine row clicks on the homepage and all five services in the Playgrounds guide. Verify that a branch combination launched in Use cases opens in checkout-qa, then inspect its rollout logs. Check touch, keyboard, small-screen navigation and direct demo links.
 
 ## Earlier captures still in use
 

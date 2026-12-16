@@ -44,7 +44,7 @@ const screens = {
   },
 };
 
-// Keep both captures available to the gallery, including the parts outside the viewport.
+// Each capture opens its own part of the sample workspace.
 export default function ProductScreens({back, front}) {
   const [hovered, setHovered] = React.useState(null);
   return (

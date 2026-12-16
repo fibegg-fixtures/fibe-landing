@@ -58,15 +58,24 @@ function stamp(entries, now) {
 export function createPlaygrounds(preview = {}, now = Date.now()) {
   return rows.map(([name, spec, host, days, overrides, stopped = false]) => {
     const branches = name === 'checkout-qa' ? preview : overrides;
-    const services = specs[spec].map(service => {
-      if (!service.repo) return service;
-      const branch = branches?.[service.name];
-      return {...service, branch: service.branches.includes(branch) ? branch : service.branches[0]};
-    });
-    const entries = services.slice().reverse().flatMap(startup);
-    if (stopped) entries.push(...shutdown(services));
-    return {name, spec, host, days, services, stopped, logs: stamp(entries, now - 120000)};
+    return createPlayground({name, spec, host, days, branches, stopped}, now - 120000);
   });
+}
+
+export function servicesFor(spec, version) {
+  // Checkout v2 preceded the asynchronous worker. v3 added it.
+  return spec === 'Checkout' && version === 2 ? specs.Checkout.filter(s => s.name !== 'worker') : specs[spec];
+}
+
+export function createPlayground({name, spec, host, days, branches, stopped = false, version = spec === 'Checkout' ? 3 : null}, now) {
+  const services = servicesFor(spec, version).map(service => {
+    if (!service.repo) return service;
+    const branch = branches?.[service.name];
+    return {...service, branch: service.branches.includes(branch) ? branch : service.branches[0]};
+  });
+  const entries = services.slice().reverse().flatMap(startup);
+  if (stopped) entries.push(...shutdown(services));
+  return {name, spec, host, version, days, services, stopped, logs: stamp(entries, now)};
 }
 
 // Each Playground owns its own pending rollout and bounded log history.

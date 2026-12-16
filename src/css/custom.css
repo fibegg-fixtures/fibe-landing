@@ -1040,15 +1040,16 @@ article header h1 {
   }
 }
 
-/* Zoomable screenshots and illustrations opened in ImageGalleryLightbox */
-img[data-fibe-zoomable='true'] {
+/* Interactive product captures and full-size guide images */
+img[data-fibe-action] {
   cursor: zoom-in;
   transition: transform 0.2s var(--fx-ease), box-shadow 0.2s var(--fx-ease);
 }
-img[data-fibe-zoomable='true']:hover {
+img[data-fibe-action='demo'] { cursor: pointer; }
+img[data-fibe-action]:hover {
   transform: translateY(-1px);
 }
-img[data-fibe-zoomable='true']:focus-visible {
+img[data-fibe-action]:focus-visible {
   outline: 2px solid var(--fx-accent);
   outline-offset: 4px;
 }

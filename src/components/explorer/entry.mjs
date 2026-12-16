@@ -1,4 +1,23 @@
+export const sections = ['Bridge', 'Hosts', 'Repositories', 'Templates', 'Specs', 'Playgrounds', 'Tasks', 'Audit Logs', 'Teams', 'Admin', 'Settings'];
+
+export function entryFromSearch(search) {
+  const page = new URLSearchParams(search).get('demo');
+  const section = sections.find(s => s.toLowerCase().replace(' ', '-') === page);
+  return section && {section};
+}
+
 const screens = {
+  'host-autoconnect.jpg': 'Hosts',
+  'hosts-machines.jpg': 'Hosts',
+  'hosts-detail.jpg': 'Hosts',
+  'attach-github.jpg': 'Repositories',
+  'configure-agent.jpg': 'Bridge',
+  'opencode.jpg': 'Bridge',
+  'inbox.jpg': 'Settings',
+  'schedule.jpg': 'Tasks',
+  'launch.jpg': 'Launch',
+  'api-key.jpg': 'Settings',
+  'webhook-setup.jpg': 'Settings',
   'playgrounds-list.jpg': 'Playgrounds',
   'playgrounds-960.webp': 'Playgrounds',
   'playgrounds-1600.webp': 'Playgrounds',
@@ -6,14 +25,15 @@ const screens = {
   'service-settings.jpg': 'Configuration',
   'spec.jpg': 'Specs',
   'spec-mobile.jpg': 'Specs',
-  'checkout-agent.jpg': 'Agents',
-  'agents-rich.jpg': 'Agents',
-  'agents-list.jpg': 'Agents',
-  'agents-manage.jpg': 'Agents',
+  'checkout-agent.jpg': 'Bridge',
+  'agents-rich.jpg': 'Bridge',
+  'agents-list.jpg': 'Bridge',
+  'agents-manage.jpg': 'Bridge',
 };
 
 export function destination(img) {
-  return screens[img.src.split('/').pop()];
+  const name = img.src.split('/').pop();
+  return Object.hasOwn(screens, name) ? screens[name] : null;
 }
 
 // The two list exports use the same 1344 × 660 frame. offsetX/Y follow the
@@ -37,6 +57,12 @@ const nodes = [
 export function entryFor(img, event) {
   const section = destination(img);
   if (!section) return null;
+  if (/\/(checkout-agent|configure-agent|opencode|agents-manage)\.jpg$/.test(img.src)) {
+    return {section, tab: 'Agent settings'};
+  }
+  if (img.src.endsWith('/inbox.jpg')) return {section, tab: 'Inbox'};
+  if (img.src.endsWith('/schedule.jpg')) return {section, tab: 'Schedule & Triggers'};
+  if (img.src.endsWith('/webhook-setup.jpg')) return {section, tab: 'Webhooks'};
   if (section === 'Playgrounds' && event) {
     const row = listRow(img, event);
     if (row !== null) return {section: 'Configuration', row};
