@@ -52,8 +52,8 @@ Keys marked for Agent use store an encrypted value that can be attached to an Ag
 On Enterprise, Personal accounts have a default quota of 20 undeleted API keys, including expired keys. Deleting a key frees a slot, and administrators can inspect or adjust owner quotas under [Limits & Quotas](/advanced/limits/). Community installations do not apply API key quotas.
 
 <figure className="screenshot">
-  <img src="/img/screens/community/api-key.jpg" alt="Create API Key dialog with label, expiry and per-resource scopes" loading="lazy" />
-  <figcaption>Create API Key: grant only the scopes an integration needs.</figcaption>
+  <img src="/img/screens/community/api-key.jpg" alt="Checkout Agent key with only specs:read and playgrounds:read selected" loading="lazy" />
+  <figcaption>This Agent can read Specs and Playgrounds in its workspace. Its key grants no write or delete scopes.</figcaption>
 </figure>
 
 ## Use a key

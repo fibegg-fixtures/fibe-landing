@@ -26,7 +26,7 @@ Playground operations require a reachable [Host](/concepts/hosts/) whose state a
 | **stopped** | Containers are stopped while data and configuration remain. **Start** brings the Playground back up. |
 
 <figure className="screenshot">
-  <img src="/img/screens/community/playgrounds-list.jpg" alt="Playgrounds list with status, Host, Spec, expiry and actions columns" loading="lazy" />
+  <img src="/img/screens/community/playgrounds-list.jpg" alt="Checkout QA and main running on dev-host alongside a stopped cart and other preview environments" loading="lazy" />
   <figcaption>Playgrounds list: status, Host, Spec and expiry at a glance.</figcaption>
 </figure>
 
@@ -58,8 +58,8 @@ If a Playground expires while it has uncommitted Git changes, Fibe keeps it runn
 - **Status timeline:** step-by-step progress from build to ready.
 
 <figure className="screenshot">
-  <img src="/img/screens/community/open-service.jpg" alt="Playground configuration showing an example running web service" loading="lazy" />
-  <figcaption>Playground configuration shows the running service and its controls.</figcaption>
+  <img src="/img/screens/community/open-service.jpg" alt="Running checkout-qa Playground with five services and an internal web address" loading="lazy" />
+  <figcaption>The checkout-qa Playground shows its service dependencies, expiry and password-protected web address.</figcaption>
 </figure>
 
 ## Plain Docker Compose

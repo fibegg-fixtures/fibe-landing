@@ -93,7 +93,7 @@ export default function CloudAgents() {
         <ProductHero
           title="AI Agents, 24/7."
           subtitle="On your server."
-          artwork={<ProductScreens back="provider" front="report" />}
+          artwork={<ProductScreens back="agent" front="report" />}
         >
           <p className="fx-lede">
             Wake up to a summary of your inbox or a review of last night’s pull requests. Give Cloud Agents
@@ -137,9 +137,9 @@ export default function CloudAgents() {
             <figure className={`fx-media ${styles.splitMedia}`}>
               <img
                 src="/img/screens/community/configure-agent.jpg"
-                alt="Create Agent dialog choosing between Claude, OpenAI Codex, Gemini, Antigravity, and OpenCode with subscription or API key options"
-                width="1440"
-                height="1000"
+                alt="Codex selected with a Fibe API key for reading Playgrounds and Specs"
+                width="1800"
+                height="1025"
                 loading="lazy"
                 decoding="async"
               />

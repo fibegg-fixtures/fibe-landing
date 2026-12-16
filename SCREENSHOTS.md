@@ -1,28 +1,43 @@
 # Screenshot provenance
 
+## Checkout examples, 16 December 2026
+
+The public site and guides show one fictional project across the web app, Fibe Agents and the interactive examples. Use consistent names and data when refreshing these images. Keep production data and credentials out of captures.
+
+The screenshots below use Fibe UI revision `d82ba8b0198a47e75c57bac0c7bea97ff70511c0` in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
+
+| Image under `static/img/screens/` | Screen and sample data |
+| --- | --- |
+| `community/playgrounds-list.jpg` | Playgrounds at 1344 × 660. Nine rows across three Hosts. On dev-host, checkout-qa and checkout-main are running and cart-v1 is stopped. Export the same frame at 960 and 1600 px for the homepage WebPs. |
+| `community/attach-github.jpg` | New Repository with acme/checkout-web on main. |
+| `community/launch.jpg` | Launch → Docker Compose. Use new-cart from checkout-web and main from checkout-api on dev-host. Both Repositories are ready. |
+| `community/spec.jpg`, `community/spec-mobile.jpg` | Edit Checkout. Show web, API, worker, PostgreSQL and Redis. Both sizes use the same graph. |
+| `community/open-service.jpg` | checkout-qa configuration with five connected services, expiration and an internal web URL. |
+| `community/service-settings.jpg` | Configure web. Show the running branch, environment, port 3000 and internal visibility at qa.preview.example.com. |
+| `community/host-autoconnect.jpg` | Hosts → Autoconnect. Use preview.example.com and the documentation address 192.0.2.24. |
+| `community/api-key.jpg` | Create API Key dialog. Select specs:read, playgrounds:read and Available to Agents. Stop before key creation. |
+| `community/configure-agent.jpg`, `community/opencode.jpg` | Bridge → Create Agent. Select Codex or OpenCode with the read-only checkout key. |
+| `community/checkout-agent.jpg` | Edit Agent → System Prompt. Ask checkout-agent to check the empty cart on checkout-qa and run tests before recommending a merge. |
+| `enterprise/schedule.jpg` | Checkout tests → Schedule & Triggers. Pull requests from fix/retry on checkout-web run on dev-host. Send failure logs to checkout-agent. |
+
+The iPhone captures use a disposable Debug build of Fibe Agents at `515df45dd0f687cafd5625401669426360f0b758` with checkout-specific fixture data on an iPhone 17 simulator running iOS 26.5. The production app and test fixtures in the app repository are unchanged. `static/img/ecosystem/agents-rich.jpg` shows checkout status, CPU usage, recent activity and an action to open the QA preview. `agents-list.jpg` lists seven Agents, including the inbox assistant and release checks. `agents-manage.jpg` shows the running checkout-agent menu.
+
+`ProductScreens` layers captures on the homepage, Agents, Cloud Agents, Use cases and Ecosystem. Keep each image independently zoomable. The older flat compositions in `scripts/hero-art.html` are historical. The Security hero is an illustrative hardware still life described in `DESIGN.md`.
+
+## Earlier captures still in use
+
 The web product images were refreshed on 11 December 2026 from screened, synthetic fixture captures. Community images use Community API revision `50cb9c1b4ffcee8dcedaee1e55adbe83e91f07e1`; Enterprise images pair it with Enterprise API revision `73580c7a34e86969eb7e906cf2da0999dd5a94f5`. Both use UI revision `9b0dd62af8075c19e7163ae389e11a308f509523`. The captured UI states illustrate controls; they do not establish that every depicted operation was executed.
 
 On 13 December 2026, the publication images were rebuilt with Flourish. Where a Fibe mark is visible, the new artwork is rendered over the screened capture at the original size and position. The dates and revisions describe the original captures. This visual refresh does not verify new product behavior. The handbook crops and website figures use the same source images.
 
 | Site image | Capture |
 | --- | --- |
-| `static/img/screens/community/api-key.jpg` | `community/current-api-key-create.png` |
-| `static/img/screens/community/launch.jpg` | `community/current-launch-compose-populated.png` |
-| `static/img/screens/community/host-autoconnect.jpg` | `community/current-host-autoconnect.png` |
-| `static/img/screens/community/open-service.jpg` | `community/current-running-playground.png` |
 | `static/img/screens/community/cli.jpg` | `community/current-cli-authorized.png` |
-| `static/img/screens/community/spec-mobile.jpg` | `community/current-spec-edit.png` |
-| `static/img/screens/community/configure-agent.jpg` | `community/current-agent-create.png` |
-| `static/img/screens/community/spec.jpg` | `community/current-spec-edit.png` |
-| `static/img/screens/community/service-settings.jpg` | `community/current-playground-service-configuration.png` |
-| `static/img/screens/community/playgrounds-list.jpg` | `community/current-interactions-playgrounds-list.png` |
-| `static/img/screens/community/attach-github.jpg` | `community/current-repository-staged.png` |
-| `static/img/screens/enterprise/schedule.jpg` | `enterprise/current-team-spec-triggers.png` |
 | `static/img/screens/enterprise/transfer.jpg` | `enterprise/current-data-backup-history.png` |
 | `static/img/screens/enterprise/library.jpg` | `enterprise/current-library.png` |
 | `static/img/screens/enterprise/webhook-setup.jpg` | `enterprise/current-team-webhook-new.png` |
 | `static/img/screens/enterprise/inbox.jpg` | `enterprise/current-profile-advanced-notifications.png` |
 
-The Playgrounds, Home, Agents and Use Cases hero images are derived from these captures and the separate mobile-app demo images; `scripts/hero-art.html` records the compositions. The Security hero is a device photograph. The Hosts Machines and detail phone images were recaptured on 11 December 2026 from clean Hosts revision `958b182a7e5aa5871abc93519e553dc5a4aa6af9` using the in-memory Premium demo on an iPhone simulator; the ecosystem hero was regenerated from the refreshed Machines image. The Machines and detail screens were visually rechecked against clean Hosts revision `9f538737488a976479dcc4402ea771b766b39a73` on the same date; their product content and layout still match. The Agents management and rich-answer phone images were recaptured on the same date from clean Agents revision `dbf8e148` using synthetic Premium demo fixtures on an iPhone simulator; the Agents and ecosystem heroes were regenerated from the refreshed phone images. The management and rich-answer screens were visually rechecked against clean Agents revision `b0494d4749cda6ba1a554c291c50d186cad53db7` on the same date; their product content and layout still match.
+The Hosts Machines and detail phone images were recaptured on 11 December 2026 from clean Hosts revision `958b182a7e5aa5871abc93519e553dc5a4aa6af9` using the in-memory Premium demo on an iPhone simulator; the ecosystem hero was regenerated from the refreshed Machines image. The Machines and detail screens were visually rechecked against clean Hosts revision `9f538737488a976479dcc4402ea771b766b39a73` on the same date; their product content and layout still match.
 
-Editable handbook bundles are in `handbook-sources/`. Each contains its own screenshot inventory and build instructions. The handbook text retains its previous product review; this update replaces its figures and adjusts figure captions.
+Editable handbook bundles in `handbook-sources/` retain separate screenshot inventories and build instructions. The checkout examples above apply to the site and online guide.

@@ -35,7 +35,7 @@ services:
 ```
 
 <figure className="screenshot">
-  <img src="/img/screens/community/launch.jpg" alt="Launch Docker Compose form showing Host and Source selection and an example Compose file" loading="lazy" />
+  <img src="/img/screens/community/launch.jpg" alt="Launch checkout-qa from checkout-web and checkout-api on dev-host" loading="lazy" />
   <figcaption>Launch → Docker Compose: select a Host and supply a Compose file.</figcaption>
 </figure>
 
@@ -67,7 +67,7 @@ See [Compose → Fibe](/authoring/compose-to-fibe/) and [Playbooks](/authoring/p
 5. Optionally add a system prompt, mounted files (`AGENTS.md`, `CLAUDE.md`, docs), a `post_init` setup script, or extra MCP servers.
 
 <figure className="screenshot">
-  <img src="/img/screens/community/configure-agent.jpg" alt="Configure AI Agent dialog with Gemini, Antigravity, Claude, Codex, and OpenCode providers alongside a Fibe API key selector" loading="lazy" />
+  <img src="/img/screens/community/configure-agent.jpg" alt="Codex selected with a Fibe API key for reading Playgrounds and Specs" loading="lazy" />
   <figcaption>Bridge → Create Agent: pick a provider, credentials, and a resource-scoped Fibe API key.</figcaption>
 </figure>
 

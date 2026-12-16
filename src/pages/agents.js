@@ -45,7 +45,7 @@ export default function Agents() {
         <ProductHero
           title="Your coding Agent."
           subtitle="Ready for CI."
-          artwork={<ProductScreens back="provider" front="controls" />}
+          artwork={<ProductScreens back="agent" front="directory" />}
         >
           <p className="fx-lede">
             Run your Agent on a Host with the provider, rules, files, skills and MCP servers you already use.
@@ -85,9 +85,9 @@ export default function Agents() {
             <figure className={`fx-media ${styles.splitMedia}`}>
               <img
                 src="/img/screens/community/configure-agent.jpg"
-                alt="Configure Your AI Agent dialog with Gemini, Antigravity, Claude, Codex, and OpenCode providers alongside a Fibe API key selector"
-                width="1440"
-                height="1000"
+                alt="Codex selected with a Fibe API key for reading Playgrounds and Specs"
+                width="1800"
+                height="1025"
                 loading="lazy"
                 decoding="async"
               />
@@ -159,9 +159,9 @@ export default function Agents() {
             <figure className={`fx-media ${styles.splitMedia}`}>
               <img
                 src="/img/screens/enterprise/schedule.jpg"
-                alt="Schedule and Triggers dialog configuring a Git event CI trigger with Watch Repository, Trigger Host, Trigger Agent, and Agent prompt template"
-                width="1440"
-                height="1000"
+                alt="A pull request from fix/retry triggers checkout-web tests on dev-host, with checkout-agent assigned to failures"
+                width="2016"
+                height="1650"
                 loading="lazy"
                 decoding="async"
               />

@@ -88,7 +88,7 @@ You can also create and customize a cloud Agent directly in Fibe's interface—n
 4. Optionally attach a least-privilege [Fibe API key](/advanced/api-keys/) so the Agent can inspect or manage selected Fibe resources.
 
 <figure className="screenshot">
-  <img src="/img/screens/community/configure-agent.jpg" alt="Configure AI Agent dialog with Gemini, Antigravity, Claude, Codex, and OpenCode providers alongside a Fibe API key selector" loading="lazy" />
+  <img src="/img/screens/community/configure-agent.jpg" alt="Codex selected with a Fibe API key for reading Playgrounds and Specs" loading="lazy" />
   <figcaption>Bridge → Create Agent: pick your AI provider, authentication mode, and optional Fibe API key.</figcaption>
 </figure>
 

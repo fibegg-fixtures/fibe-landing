@@ -74,7 +74,7 @@ PATs are scoped to one Repository and are not shared across Repositories. Rotate
 When both a GitHub App installation and a PAT are present, the PAT takes precedence; leaving the `credentials` field blank falls back to the App installation token.
 
 <figure className="screenshot">
-  <img src="/img/screens/community/attach-github.jpg" alt="Attach GitHub Repository form with name, repository URL, default branch and token fields" loading="lazy" />
+  <img src="/img/screens/community/attach-github.jpg" alt="Attaching checkout-web from GitHub with main as its default branch" loading="lazy" />
   <figcaption>Repositories → New Repository: attach a GitHub repository by URL.</figcaption>
 </figure>
 

@@ -6,32 +6,40 @@ const screens = {
     src: '/img/heroes/playgrounds-960.webp',
     srcSet: '/img/heroes/playgrounds-960.webp 960w, /img/heroes/playgrounds-1600.webp 1600w',
     sizes: '(max-width: 760px) 125vw, (max-width: 1280px) 60vw, 750px',
-    width: 1600, height: 622,
-    alt: 'A running Playground in Fibe Community',
+    width: 1600, height: 786,
+    alt: 'Checkout QA and main running alongside seven other Playgrounds in Fibe Community',
   },
-  launch: {
-    src: '/img/screens/community/launch.jpg',
-    alt: 'Launching a web service from Docker Compose on a Community Host',
+  spec: {
+    src: '/img/screens/community/spec-mobile.jpg',
+    srcSet: '/img/screens/community/spec-mobile.jpg 1120w, /img/screens/community/spec.jpg 2100w',
+    sizes: '(max-width: 760px) 125vw, (max-width: 1280px) 60vw, 750px',
+    width: 2100, height: 1490,
+    alt: 'Checkout Spec with checkout-web and checkout-api ready to launch together',
   },
   service: {
     src: '/img/screens/community/open-service.jpg',
-    alt: 'The running Playground with its web service and rollout controls',
+    width: 2205, height: 1146,
+    alt: 'Running checkout-qa Playground with five connected services and a password-protected web address',
   },
-  provider: {
-    src: '/img/screens/community/configure-agent.jpg',
-    alt: 'Configure an AI Agent with a provider and a Fibe API key',
+  agent: {
+    src: '/img/screens/community/checkout-agent.jpg',
+    width: 2016, height: 1230,
+    alt: 'System prompt for checkout-agent asking Codex to check the QA Playground and run the checkout tests',
   },
   machines: {
+    width: 460, height: 1000,
     src: '/img/ecosystem/hosts-machines.jpg',
     alt: 'Virtual machines in Fibe Hosts on iPhone',
   },
   report: {
+    width: 460, height: 1000,
     src: '/img/ecosystem/agents-rich.jpg',
-    alt: 'Fibe Agents on iPhone reporting Playground health checks and disk usage',
+    alt: 'Fibe Agents on iPhone reporting two healthy checkout previews and one stopped cart',
   },
-  controls: {
-    src: '/img/ecosystem/agents-manage.jpg',
-    alt: 'Agent settings and runtime controls on iPhone',
+  directory: {
+    width: 460, height: 1000,
+    src: '/img/ecosystem/agents-list.jpg',
+    alt: 'Fibe Agents on iPhone with checkout-agent, release-checks and five other Agents',
   },
 };
 
@@ -45,8 +53,6 @@ export default function ProductScreens({back, front}) {
           <img
             key={id}
             className={`${phone ? styles.phone : styles.screen} ${styles[id] || ''}`}
-            width={phone ? 460 : 1440}
-            height="1000"
             fetchPriority={index === 0 ? 'high' : 'auto'}
             {...screens[id]}
           />

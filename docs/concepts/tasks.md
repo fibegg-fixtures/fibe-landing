@@ -93,8 +93,8 @@ Click the gear icon on any `/tasks` row to open the Spec's Triggers modal and at
 See [Authoring → Execution modes](/authoring/execution-modes/), [`mode-schedule-cron`](/reference/mode-schedule-cron/), and [`mode-trigger-vcs`](/reference/mode-trigger-vcs/).
 
 <figure className="screenshot">
-  <img src="/img/screens/enterprise/schedule.jpg" alt="Schedule and Triggers dialog with Git event trigger, branch, repository, Host, Agent and prompt template" loading="lazy" />
-  <figcaption>Spec → Schedule & Triggers: run a Task on a schedule or on a Git push.</figcaption>
+  <img src="/img/screens/enterprise/schedule.jpg" alt="A pull request from fix/retry triggers checkout-web tests on dev-host, with checkout-agent assigned to failures" loading="lazy" />
+  <figcaption>This Spec runs a Task for pull requests from fix/retry. If a test fails, checkout-agent receives the logs.</figcaption>
 </figure>
 
 ## Job ENV: credentials for Task runs

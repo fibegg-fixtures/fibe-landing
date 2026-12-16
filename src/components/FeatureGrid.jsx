@@ -69,14 +69,14 @@ export default function FeatureGrid() {
               <source
                 media="(max-width: 640px)"
                 srcSet="/img/screens/community/spec-mobile.jpg"
-                width="1440"
-                height="1000"
+                width="1120"
+                height="794"
               />
               <img
                 src="/img/screens/community/spec.jpg"
-                alt="Spec editor showing an example web service and Compose, Registry, Files, Playgrounds and Diff controls"
-                width="1440"
-                height="1000"
+                alt="Checkout Spec with two Repositories, web, API and worker services, PostgreSQL and Redis"
+                width="2100"
+                height="1490"
                 loading="lazy"
                 decoding="async"
               />

@@ -39,7 +39,7 @@ For a remote Linux machine, guided setup prepares the machine in one step:
 3. Run the generated one-time connection script on the target machine as root or as the SSH user with passwordless `sudo`. The script prepares `/opt/fibe`, authorizes the SSH key, and connects the Host back to Fibe.
 
 <figure className="screenshot">
-  <img src="/img/screens/community/host-autoconnect.jpg" alt="Automatic connection dialog with certificate email, domain and Host IPv4 address fields" loading="lazy" />
+  <img src="/img/screens/community/host-autoconnect.jpg" alt="Automatic connection for preview.example.com with a certificate email and an example Host address" loading="lazy" />
   <figcaption>Hosts → Autoconnect: the Server step generates a one-time connection command.</figcaption>
 </figure>
 

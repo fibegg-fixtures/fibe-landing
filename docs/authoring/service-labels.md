@@ -39,8 +39,8 @@ Always use credential-free HTTPS URLs in `fibe.gg/repo_url`. Fibe resolves Git a
 | `fibe.gg/path_rule` | Share a subdomain across multiple services with Traefik path matchers (`Path`, `PathPrefix`, `PathRegexp`), combined with `&&` or `||`. Other matchers such as `Host` or `Headers` are rejected. |
 
 <figure className="screenshot">
-  <img src="/img/screens/community/service-settings.jpg" alt="Playground service settings with image, web access and environment overrides" loading="lazy" />
-  <figcaption>Playground configuration: edit the service image, web access and environment overrides.</figcaption>
+  <img src="/img/screens/community/service-settings.jpg" alt="A healthy checkout-web service on new-cart with an internal route and environment overrides" loading="lazy" />
+  <figcaption>The web service runs the new-cart branch on port 3000. Internal visibility requires a password.</figcaption>
 </figure>
 
 ## Rolling updates

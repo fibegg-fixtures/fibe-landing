@@ -165,11 +165,11 @@ export const PERSONAS = [
     ],
     example: {
       action: 'Coordinate parallel work from anywhere.',
-      text: 'Launch three Playgrounds of an app on separate subdomains and steer Agents across them from iPhone or Mac.',
+      text: 'Ask your Agent which checkout previews are healthy, then open the QA link from your iPhone or Mac.',
     },
     media: {
       src: '/img/ecosystem/agents-rich.jpg',
-      alt: 'Fibe Agents on iPhone: an Agent answer listing three Playgrounds, Orion, Lyra and Vega, with their status, CPU use and recent activity',
+      alt: 'Fibe Agents on iPhone: an Agent answer listing three Playgrounds, checkout-main, cart-v1 and checkout-qa, with their status, CPU use and recent activity',
     },
   },
   {

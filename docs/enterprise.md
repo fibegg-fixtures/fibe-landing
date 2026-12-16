@@ -44,8 +44,8 @@ Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname
 4. Read the watched exit result, and send events to other systems with [webhooks](/advanced/webhooks/).
 
 <figure className="screenshot">
-  <img src="/img/screens/enterprise/schedule.jpg" alt="Schedule and Triggers dialog with Git event trigger, branch, repository, Host, Agent and prompt template" loading="lazy" />
-  <figcaption>Spec → Schedule & Triggers: start a Task on a schedule or on a Git push, and hand failures to an Agent.</figcaption>
+  <img src="/img/screens/enterprise/schedule.jpg" alt="A pull request from fix/retry triggers checkout-web tests on dev-host, with checkout-agent assigned to failures" loading="lazy" />
+  <figcaption>This Spec runs a Task for pull requests from fix/retry. If a test fails, checkout-agent receives the logs.</figcaption>
 </figure>
 
 Task acceptance, run state, watched exit status and cleanup are tracked separately, so a completed run can still record a failed check.

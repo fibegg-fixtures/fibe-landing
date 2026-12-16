@@ -188,9 +188,9 @@ export default function Home() {
             <figure className={`fx-media ${styles.splitMedia}`}>
               <img
                 src="/img/screens/community/host-autoconnect.jpg"
-                alt="Automatic connection dialog with certificate email, domain and Host IPv4 address fields"
-                width="1440"
-                height="1000"
+                alt="Automatic connection for preview.example.com with a certificate email and an example Host address"
+                width="1830"
+                height="1230"
                 loading="lazy"
                 decoding="async"
               />
@@ -223,9 +223,9 @@ export default function Home() {
             <figure className={`fx-media ${styles.splitMedia}`}>
               <img
                 src="/img/screens/community/configure-agent.jpg"
-                alt="Configure AI Agent dialog with Gemini, Antigravity, Claude, Codex and OpenCode providers"
-                width="1440"
-                height="1000"
+                alt="Codex selected with a Fibe API key for reading Playgrounds and Specs"
+                width="1800"
+                height="1025"
                 loading="lazy"
                 decoding="async"
               />
@@ -252,9 +252,9 @@ export default function Home() {
             <figure className={`fx-media ${styles.splitMedia} ${styles.portrait}`}>
               <img
                 src="/img/screens/community/api-key.jpg"
-                alt="Create API Key dialog with label, expiry and granular per-resource scopes"
-                width="512"
-                height="968"
+                alt="Checkout Agent key with only specs:read and playgrounds:read selected"
+                width="768"
+                height="1929"
                 loading="lazy"
                 decoding="async"
               />

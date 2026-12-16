@@ -37,27 +37,33 @@ header:global(.fx-band):has(.devices) {
   rotate: 6deg;
 }
 
-.devices .launch {
+.devices .spec {
   height: 76%;
   top: 5%;
 }
 
-/* Let the service diagram sit below the last lines of the Compose file. */
+/* Leave both Repository names visible above the running Playground. */
 .devices:has(.service) {
   margin-bottom: 7%;
 }
 
 .devices .service {
   inset: auto -2% -10% auto;
-  width: 74%;
-  height: 43%;
+  width: 78%;
+  height: 45%;
   rotate: 5deg;
 }
 
-.devices .provider {
-  object-position: center;
-  height: 58%;
-  top: 14%;
+.devices .agent {
+  width: 130%;
+  height: 89%;
+  top: 6%;
+}
+
+@media (min-width: 1280px) {
+  .agent + .phone {
+    right: max(-15%, (1180px - 100vw) / 2 + 20px);
+  }
 }
 
 .devices .machines {

@@ -85,9 +85,9 @@ export default function Security() {
             <figure className={`fx-media ${styles.splitMedia} ${styles.portrait}`}>
               <img
                 src="/img/screens/community/host-autoconnect.jpg"
-                alt="Automatic connection dialog with certificate email, domain and Host IPv4 address fields"
-                width="1440"
-                height="1000"
+                alt="Automatic connection for preview.example.com with a certificate email and an example Host address"
+                width="1830"
+                height="1230"
                 loading="lazy"
                 decoding="async"
               />
@@ -115,9 +115,9 @@ export default function Security() {
             <figure className={`fx-media ${styles.splitMedia} ${styles.portrait}`}>
               <img
                 src="/img/screens/community/api-key.jpg"
-                alt="Create API Key dialog with label, expiry, and granular per-resource scopes including hosts:read, hosts:write, hosts:delete, and hosts:manage"
-                width="512"
-                height="968"
+                alt="Checkout Agent key with only specs:read and playgrounds:read selected"
+                width="768"
+                height="1929"
                 loading="lazy"
                 decoding="async"
               />
@@ -148,10 +148,10 @@ export default function Security() {
             </div>
             <figure className={`fx-media ${styles.splitMedia}`}>
               <img
-                src="/img/screens/community/configure-agent.jpg"
-                alt="Configure Your AI Agent dialog showing Gemini, Antigravity, Claude, Codex, and OpenCode providers alongside a Fibe API key selector"
-                width="1440"
-                height="1000"
+                src="/img/screens/community/opencode.jpg"
+                alt="OpenCode selected with a read-only Fibe API key for the checkout project"
+                width="1680"
+                height="1025"
                 loading="lazy"
                 decoding="async"
               />

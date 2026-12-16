@@ -152,7 +152,7 @@ export default function UseCases() {
         <ProductHero
           title="Weekend project"
           subtitle="or team rollout?"
-          artwork={<ProductScreens back="launch" front="service" />}
+          artwork={<ProductScreens back="spec" front="service" />}
         >
           <p className="fx-lede">
             Put a prototype online, give QA a fresh Playground for each branch, or have an Agent review pull

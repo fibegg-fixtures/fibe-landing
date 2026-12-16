@@ -29,7 +29,7 @@ Prefer a printable walkthrough? Download the [Fibe Community handbook](pathname:
 | 7. Automate | The CLI, Go library and MCP server drive the same workflows. | [SDK, CLI & MCP](/sdk/intro/) |
 
 <figure className="screenshot">
-  <img src="/img/screens/community/playgrounds-list.jpg" alt="Playgrounds list with status, Host, Spec, expiry and actions columns" loading="lazy" />
+  <img src="/img/screens/community/playgrounds-list.jpg" alt="Checkout QA and main running on dev-host alongside a stopped cart and other preview environments" loading="lazy" />
   <figcaption>Playgrounds in a Community installation: each one runs a Spec on a Host.</figcaption>
 </figure>
 
@@ -42,7 +42,7 @@ A Fibe Template is a Compose file with Fibe service labels and launch variables.
 - [Recipes](/authoring/recipes/) and [Playbooks](/authoring/playbooks/): copyable shapes for common apps.
 
 <figure className="screenshot">
-  <img src="/img/screens/community/launch.jpg" alt="Launch Docker Compose form with Host, Source and an example Compose file" loading="lazy" />
+  <img src="/img/screens/community/launch.jpg" alt="Launch checkout-qa from checkout-web and checkout-api on dev-host" loading="lazy" />
   <figcaption>Launch → Docker Compose: choose a Host and supply a Compose file.</figcaption>
 </figure>
 

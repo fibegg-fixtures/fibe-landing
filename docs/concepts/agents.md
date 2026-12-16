@@ -16,7 +16,7 @@ Open **Bridge** and click **Create Agent** below the Agent list (or use the floa
 On Enterprise, a guided setup wizard walks through Hosts, Specs, Playgrounds, and Agents: open **Profile → Advanced Settings → Setup guide** and click **Start setup wizard** (`/wizard`). Clicking **Exit** returns to the Setup guide, and finishing the final step opens the new Agent in Bridge.
 
 <figure className="screenshot">
-  <img src="/img/screens/community/configure-agent.jpg" alt="Configure Your AI Agent dialog with Gemini, Antigravity, Claude, Codex and OpenCode providers" loading="lazy" />
+  <img src="/img/screens/community/configure-agent.jpg" alt="Codex selected with a Fibe API key for reading Playgrounds and Specs" loading="lazy" />
   <figcaption>Bridge → Create Agent: choose a provider and the API key the Agent uses.</figcaption>
 </figure>
 
