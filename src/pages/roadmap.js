@@ -8,7 +8,7 @@ import styles from './roadmap.module.css';
 
 const title = 'Roadmap 2027';
 const description =
-  'See what’s planned for Fibe in 2027, including Playground SSO, push notifications in Fibe Agents, reusable skills and prompts, Template files and Host permissions.';
+  'See what’s planned for Fibe in 2027, including Playground SSO, push notifications in Fibe Agents, reusable skills, inbound webhooks, Git Agent triggers and wake-on-trigger.';
 
 function Milestones() {
   const [active, setActive] = useState(ROADMAP[0].id);
@@ -91,7 +91,7 @@ export default function Roadmap() {
             alt="An indigo Ethernet cable winds through a white paper landscape to two miniature servers."
           >
             <p className="fx-lede">
-              We’re making it easier to share private Playgrounds, reuse Agent skills and control who can deploy to each Host.
+              We’re making it easier to share private Playgrounds, reuse Agent skills, trigger Agents from external and Git events and control who can deploy to each Host.
             </p>
             <div className="fx-actions">
               <a className="button button--primary" href="#milestones">Explore milestones</a>

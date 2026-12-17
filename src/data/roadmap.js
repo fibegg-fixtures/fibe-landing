@@ -56,4 +56,31 @@ export const ROADMAP = [
     ),
     planned: 'Support for more identity providers will let your team sign in to Fibe with the accounts they already use at work.',
   },
+  {
+    id: 'inbound-webhooks',
+    label: 'Inbound webhooks',
+    title: 'Inbound webhooks for Agents and Tasks',
+    today: (
+      <>Enterprise sends <Link to="/advanced/webhooks/">outbound webhooks</Link>, while inbound triggers are limited to GitHub, Gitea and API calls.</>
+    ),
+    planned: 'Signed inbound webhook URLs will let external tools start or prompt an Agent or trigger a Task from any HTTP payload.',
+  },
+  {
+    id: 'git-agent-triggers',
+    label: 'Git triggers for Agents',
+    title: 'Direct Git event triggers for Agents',
+    today: (
+      <>GitHub and Gitea webhooks run <Link to="/concepts/tasks/#schedules--triggers">CI Tasks</Link> and notify an Agent only when a watched service fails.</>
+    ),
+    planned: 'You’ll be able to trigger an Agent directly on pushes, pull requests, comments or labels, so an Agent can review every pull request automatically.',
+  },
+  {
+    id: 'agent-wake-on-trigger',
+    label: 'Wake Agents on trigger',
+    title: 'Auto-start stopped Agents on trigger',
+    today: (
+      <>Enterprise <Link to="/concepts/agents/#schedules">Agent schedules</Link> and CI failure notifications deliver only to Agents that are already running.</>
+    ),
+    planned: 'Triggers and schedules will wake a stopped Agent on its Host automatically and deliver the prompt once the runtime is ready.',
+  },
 ];
