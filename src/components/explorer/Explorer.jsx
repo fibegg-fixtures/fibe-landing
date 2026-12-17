@@ -49,7 +49,7 @@ function Navigation({active, menu}) {
           {name === 'Hosts' && <span>Infrastructure</span>}
           {name === 'Audit Logs' && <span>Manage</span>}
           <button aria-current={active === name ? 'page' : undefined} onClick={() => visit(name)}>
-            <Icon name={name} />{name}
+            <Icon name={name === 'More' ? 'Menu' : name} />{name}
           </button>
         </React.Fragment>
       ))}
@@ -115,11 +115,11 @@ function Session({entry, reset, close}) {
           <Page key={route.visit} />
         </div>
         <nav className={styles.dock} aria-label="Demo shortcuts">
-          {['Playgrounds', 'Bridge', 'Tasks', 'Menu'].map(name => (
-            <button key={name} aria-current={(menu ? name === 'Menu' : active === name) ? 'page' : undefined}
-              aria-expanded={name === 'Menu' ? menu : undefined}
-              onClick={() => name === 'Menu' ? setMenu(!menu) : go(name)}>
-              <Icon name={name} />{name}
+          {['Bridge', 'Hosts', 'Specs', 'Playgrounds', 'More'].map(name => (
+            <button key={name} aria-current={(menu ? name === 'More' : active === name) ? 'page' : undefined}
+              aria-expanded={name === 'More' ? menu : undefined}
+              onClick={() => name === 'More' ? setMenu(!menu) : go(name)}>
+              <Icon name={name === 'More' ? 'Menu' : name} />{name}
             </button>
           ))}
         </nav>

@@ -120,7 +120,7 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.45rem 0.85rem;
-  border-radius: 980px;
+  border-radius: 8px;
   background: var(--fx-accent);
   color: #ffffff;
   font-size: 0.8125rem;
@@ -454,3 +454,6 @@
     font-size: 1rem;
   }
 }
+
+.demo :is(button, input:not([type=checkbox]), select) { min-height: 44px; }
+.demo :is(button, input, select):focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }

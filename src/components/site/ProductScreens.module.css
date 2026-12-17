@@ -31,16 +31,14 @@ header:global(.fx-band):has(.devices) {
 
 .devices .highlight {
   position: absolute;
-  aspect-ratio: 1600 / 786;
+  aspect-ratio: 1600 / 869;
   pointer-events: none;
   transform: translateY(-1px);
 }
 
 .highlight div {
   position: absolute;
-  left: 20%;
-  width: 77%;
-  height: 6.2%;
+
   background: rgb(79 70 229 / 10%);
   box-shadow: inset 3px 0 var(--fx-accent);
 }
@@ -142,4 +140,11 @@ header:global(.fx-band):has(.devices) {
     font-size: 0.9rem;
     padding-inline: 0.8rem;
   }
+}
+
+/* Keep the badge below the final visible row even on narrow hero frames. */
+.devices:has(.playgrounds) .tryDemo {
+  left: 1%;
+  bottom: 0;
+  transform: translateY(52%);
 }

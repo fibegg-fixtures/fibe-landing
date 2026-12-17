@@ -60,7 +60,7 @@ Use the filter bar at the top of **Audit Logs** to narrow the timeline:
 
 Audit Logs record history silently. Live alerts use a separate notification path:
 
-- **Agent messages**: in-app toast notifications, unread badge and Inbox tab in the floating Agent drawer (FAB), and browser push notifications when enabled on **Profile**.
+- **Agent messages**: in-app toast notifications, unread badge and Inbox tab in the Agent drawer, and browser push notifications when enabled on **Profile**.
 - **Commit notifications**: alerts for Repositories with **Notifications** enabled.
 - **Selected workspace activity**: per-event alerts enabled under [Inbox Notifications](/advanced/notifications/).
 

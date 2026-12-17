@@ -1,3 +1,4 @@
+import {list, graph} from '../src/components/explorer/targets.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {entryFor, entryFromSearch, sections} from '../src/components/explorer/entry.mjs';
@@ -6,11 +7,11 @@ import {createPlaygrounds, updatePlayground} from '../src/components/explorer/mo
 
 test('each row opens its own Playground in both list exports', () => {
   for (const width of [960, 1600]) {
-    const img = {dataset: {fibeDemo: 'playgrounds'}, src: '/img/heroes/playgrounds-' + width + '.webp', clientWidth: width, clientHeight: width * 660 / 1344};
+    const img = {dataset: {fibeDemo: 'playgrounds'}, src: '/img/heroes/playgrounds-' + width + '.webp', clientWidth: width, clientHeight: width * 730 / 1344};
     assert.deepEqual(entryFor(img), {section: 'Playgrounds'});
     assert.deepEqual(entryFor(img, {offsetX: 10, offsetY: 210}), {section: 'Playgrounds'});
     createPlaygrounds().forEach((_, row) => {
-      const event = {offsetX: width * 0.3, offsetY: (211 + row * 41) * img.clientHeight / 660};
+      const event = {offsetX: width * 0.3, offsetY: (227 + row * 51) * img.clientHeight / 730};
       assert.deepEqual(entryFor(img, event), {section: 'Configuration', row});
     });
   }
@@ -20,7 +21,7 @@ test('the cropped service screenshot uses the same nodes as the full capture', (
   for (const clientHeight of [220, 260]) {
     const img = {dataset: {fibeDemo: 'service'}, src: '/img/screens/community/open-service.jpg', clientWidth: 500, clientHeight};
     assert.equal(entryFor(img, {offsetX: 228, offsetY: 121}).service, 'api');
-    assert.equal(entryFor(img, {offsetX: 140, offsetY: 190}).service, 'cache');
+    assert.equal(entryFor(img, {offsetX: 140, offsetY: 194}).service, 'cache');
     assert.equal(entryFor(img, {offsetX: 30, offsetY: 10}).service, undefined);
   }
 });
@@ -177,4 +178,24 @@ test('a failed Task opens its own conversation on checkout-agent', () => {
   assert.equal(review.activeAgent, 0);
   assert.match(review.agents[0].threads[0][0].reply.text, /#42 failed on fix\/retry/);
   assert.equal(review.agents[0].threads[1], state.agents[0].threads[0]);
+});
+
+test('exported targets match the sample project and every service opens by name', () => {
+  const rows = createPlaygrounds();
+  assert.deepEqual(list.targets.map(([name]) => name), rows.map(pg => pg.name));
+  assert.deepEqual(graph.targets.map(([name]) => name).sort(), rows[0].services.map(s => s.name).sort());
+  const img = {dataset: {fibeDemo: 'service'}, clientWidth: graph.width, clientHeight: graph.height};
+  for (const [service, x, y, w, h] of graph.targets) {
+    assert.equal(entryFor(img, {offsetX: x + w / 2, offsetY: y + h / 2}).service, service);
+  }
+});
+
+test('demo email changes stay local to the session and Audit Logs omit field values', () => {
+  const mail = {relay: 'smtp+starttls://smtp.example.com:587', sender: 'team@example.com'};
+  const initial = createWorkspace();
+  const next = change(initial, {type: 'mail', value: mail, now: 1});
+  assert.deepEqual(next.mail, mail);
+  assert.equal(next.audit[0].channel, 'Admin');
+  assert.equal(JSON.stringify(next.audit).includes('example.com'), false);
+  assert.deepEqual(createWorkspace().mail, initial.mail);
 });

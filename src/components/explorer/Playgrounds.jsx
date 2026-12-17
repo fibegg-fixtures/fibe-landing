@@ -7,9 +7,12 @@ export function PlaygroundList() {
   const {state: {items}, open, go} = useDemo();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('');
+  const [picked, pick] = useState('');
+  const [inspection, show] = useState(true);
   const matches = items.filter(pg =>
     pg.name.includes(query.trim().toLowerCase()) &&
     (!filter || status(pg) === filter));
+  const current = matches.find(pg => pg.name === picked) || matches[0];
   return (
     <>
       <Head count={matches.length}>
@@ -24,22 +27,53 @@ export function PlaygroundList() {
           <option>In progress</option>
         </select>
       </div>
+      <div className={styles.strip}>
+        <small>{matches.filter(pg => status(pg) === 'Running').length} running · {matches.length} shown</small>
+        <button className={styles.secondary} aria-pressed={inspection} onClick={() => show(!inspection)}>{inspection ? 'Hide' : 'Show'} inspector</button>
+      </div>
+      <div className={styles.directory} data-split={Boolean(inspection && current)}>
       <div className={styles.list}>
         <div className={styles.columns} aria-hidden="true">
           <span>Playground</span><span>Status</span><span>Host</span><span>Spec</span><span>Expires</span>
         </div>
         {matches.map(pg => (
-          <button key={pg.name} className={styles.columns} onClick={() => open(pg)} aria-label={'Open ' + pg.name}>
+          <div className={styles.resource} key={pg.name} data-selected={inspection && pg === current}>
+          <button className={styles.columns} onClick={() => open(pg)} aria-label={'Open ' + pg.name}>
             <strong><FibeIcon name="playgrounds" />{pg.name}</strong>
             <Status pg={pg} />
             <span>{pg.host}</span><span>{pg.spec}</span>
             <span>{pg.days ? pg.days + (pg.days === 1 ? ' day' : ' days') : 'Never'}</span>
             <span className={styles.arrow}>Console ›</span>
           </button>
+          {inspection && <button className={styles.inspect} aria-pressed={current === pg} aria-label={'Inspect ' + pg.name} onClick={() => pick(pg.name)}>◎</button>}
+          </div>
         ))}
         {!matches.length && <p role="status">No Playgrounds match. <button className={styles.link} onClick={() => {setQuery(''); setFilter('');}}>Clear filters</button></p>}
       </div>
+      {inspection && current && <DirectoryInspector key={current.name} pg={current} open={open} />}
+      </div>
     </>
+  );
+}
+
+function DirectoryInspector({pg, open}) {
+  const [service, select] = useState(pg.services[0]);
+  const [logs, toggle] = useState(false);
+  return (
+    <aside className={styles.peek} aria-label="Playground inspector">
+      <div className={styles.strip}><h3>{pg.name}</h3><Status pg={pg} /></div>
+      <small>{pg.spec} · {pg.host}</small>
+      <div className={styles.strip}>
+        <button className={styles.primary} onClick={() => open(pg)}>Open console</button>
+        <button className={styles.secondary} aria-expanded={logs} onClick={() => toggle(!logs)}>{logs ? 'Hide logs' : 'Live logs'}</button>
+      </div>
+      <div className={styles.nodes}>{pg.services.map(s => (
+        <button key={s.name} aria-pressed={service.name === s.name} onClick={() => select(s)}>{s.name}</button>
+      ))}</div>
+      <strong>{service.repo ? service.repo + ' @ ' + service.branch : service.image}</strong>
+      <small>{service.needs ? 'Depends on ' + service.needs.join(', ') : 'No dependencies'}</small>
+      {logs && <pre role="log">{pg.logs.filter(line => line.service === service.name).map(line => line.message).join('\n')}</pre>}
+    </aside>
   );
 }
 

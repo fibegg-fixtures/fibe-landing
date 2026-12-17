@@ -12,7 +12,7 @@ Fibe Community is the free self-hosted edition for solo builders. It ships as on
 
 :::tip[Handbook]
 
-Prefer a printable walkthrough? Download the [Fibe Community handbook](pathname:///handbooks/fibe-community-handbook.pdf) (PDF, 21 pages): connect a Host, launch a Compose app, write templates, deploy from GitHub, configure 24/7 cloud Agents, and use Fibe Agents on iPhone and Mac.
+Prefer a printable walkthrough? Download the [Fibe Community handbook](pathname:///handbooks/fibe-community-handbook.pdf) (PDF, 22 pages): connect a Host, launch a Compose app, write templates, deploy from GitHub, configure 24/7 cloud Agents, and use Fibe Agents on iPhone and Mac.
 
 :::
 

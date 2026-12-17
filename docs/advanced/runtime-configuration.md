@@ -9,6 +9,10 @@ keywords: [runtime configuration, admin settings, integration, inherit, clear, d
 
 Installation administrators configure installation-wide behavior under **Admin → Settings** (`/admin/settings`). Settings are organized into sections (`/admin/settings/<section>`) alongside a runtime diagnostics view (`/admin/settings/diagnostics`).
 
+Press **/** in Settings to search across sections. Try `smtp` or a configuration key. Turn on **Show keys** to match a deployment variable to its field. **Esc** clears the search. On wide screens the section list stays beside the form. Use **Browse sections** on smaller screens where available.
+
+In **Email**, choose **Guided setup** to work through delivery settings. **All fields** returns to the full section. Test the draft where supported and open **Review & save** to compare values before saving. On phones the draft controls sit above quick navigation. **Discard** clears the draft across sections.
+
 Edits made across sections accumulate in a single draft until reviewed and committed with **Review & save**, which writes each changed configuration group atomically with optimistic revision checks.
 
 ## Value precedence and overrides

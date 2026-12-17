@@ -13,7 +13,7 @@ export const repositories = Object.fromEntries(Object.values(specs).flat()
 export function createWorkspace(preview, now = Date.now()) {
   const state = {
     items: createPlaygrounds(preview, now),
-    disabled: [], version: 3, limit: 15, role: 'Member', autoUpdate: false,
+    disabled: [], version: 3, limit: 15, role: 'Member', autoUpdate: false, mail: {relay: '', sender: ''},
     allowRollout: false, agents: initialAgents(), activeAgent: 0, trigger: true, schedule: 'Off', delivery: false,
     inbox: true, notices: [],
     runs: [
@@ -127,6 +127,8 @@ export function change(state, event) {
     }
     case 'role':
       return record({role: value}, 'team.update', 'Storefront · Sam Rivera · ' + value);
+    case 'mail':
+      return record({mail: value}, 'configuration.update', 'Email delivery', 'Admin');
     case 'limit':
       return record({limit: value}, 'quota.update', 'Storefront · ' + value + ' Playgrounds', 'Admin');
     case 'autoUpdate':

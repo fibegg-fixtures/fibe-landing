@@ -1,7 +1,7 @@
 # Product Marketing Context
 
-**Document version:** v3
-**Last updated:** 2026-12-13
+**Document version:** v4
+**Last updated:** 2026-12-17
 
 ## Product Overview
 **One-liner:** Run Docker Compose Playgrounds and AI Agents on your own servers. Guide the work from your browser, iPhone, iPad, or Mac.
@@ -205,7 +205,13 @@ We state our public support for Ukraine quietly and consistently, without perfor
 | Date | Learning | Evidence | Applies to | Status |
 |------|----------|----------|------------|--------|
 
+## Demonstration sequence
+
+Open checkout-qa in Playgrounds. Select web, follow its API dependency and inspect live logs. On a phone expand Service details. For an operator, open Admin → Settings, search for SMTP and review the draft. The public demo uses sample values and simulates its check. It sends no email. Use the reviewed release captures for presentations.
+
 ## Changelog
+
+- v4 (2026-12-17) — Added the Playground inspector and guided Settings walkthrough for the new web release.
 *Newest first. One line per revision: what changed and why.*
 - v3 (2026-12-13) — Separated the website goal from the mobile workflow, clarified Apple Watch availability, and qualified privacy, setup, and offline claims.
 - v2 (2026-12-13) — Made Early Access email capture the primary website funnel (with internal demo-VM provisioning note), marked Apple Watch as coming soon, and noted not to directly name competitors on the public site yet.

@@ -1,5 +1,5 @@
 import React from 'react';
-import {listRow, rowTop} from '../explorer/entry.mjs';
+import {listRow, rowStyle} from '../explorer/entry.mjs';
 import styles from './ProductScreens.module.css';
 
 const screens = {
@@ -7,12 +7,12 @@ const screens = {
     src: '/img/heroes/playgrounds-960.webp',
     srcSet: '/img/heroes/playgrounds-960.webp 960w, /img/heroes/playgrounds-1600.webp 1600w',
     sizes: '(max-width: 760px) 125vw, (max-width: 1280px) 60vw, 750px',
-    width: 1600, height: 786,
+    width: 1600, height: 869,
     alt: 'Checkout QA and main running alongside seven other Playgrounds in Fibe Community',
   },
   spec: {
     src: '/img/screens/community/spec-mobile.jpg',
-    srcSet: '/img/screens/community/spec-mobile.jpg 1120w, /img/screens/community/spec.jpg 2100w',
+    srcSet: '/img/screens/community/spec-mobile.jpg 780w, /img/screens/community/spec.jpg 2100w',
     sizes: '(max-width: 760px) 125vw, (max-width: 1280px) 60vw, 750px',
     width: 2100, height: 1490,
     alt: 'Checkout Spec with checkout-web and checkout-api ready to launch together',
@@ -70,7 +70,7 @@ export default function ProductScreens({back, front}) {
       })}
       {hovered !== null && (
         <div className={styles.highlight} aria-hidden="true">
-          <div style={{top: rowTop(hovered)}} />
+          <div style={rowStyle(hovered)} />
         </div>
       )}
       {demo && (

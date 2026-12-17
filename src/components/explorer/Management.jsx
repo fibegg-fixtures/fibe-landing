@@ -72,28 +72,100 @@ export function Teams() {
   );
 }
 
+const areas = [
+  ['Resource quotas', 'Playground limit · Storefront'],
+  ['Email', 'SMTP relay URL · Sender address'],
+  ['Updates', 'Automatic updates · Official releases'],
+];
+
+function MailSetup() {
+  const {state: {mail}, send} = useDemo();
+  const [draft, set] = useState(mail);
+  const [step, move] = useState(0);
+  const [saved, confirm] = useState(false);
+  const [tested, test] = useState(false);
+  const changed = Object.keys(mail).filter(k => draft[k] !== mail[k]);
+  const valid = /^smtp\+starttls:\/\/[a-z0-9.-]+:587$/i.test(draft.relay) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.sender);
+  const field = (key, label, sample) => (
+    <label>{label}
+      <input placeholder={sample} value={draft[key]} onChange={e => {
+        set({...draft, [key]: e.target.value});
+        test(false);
+        confirm(false);
+      }}/>
+    </label>
+  );
+  return (
+    <Pane title="Email">
+      <p>Guided setup · Step {step + 1} of 3</p>
+      {step === 0 && <>
+        {field('relay', 'SMTP relay URL', 'smtp+starttls://smtp.example.com:587')}
+        <button className={styles.link} onClick={() => {
+          set({relay: 'smtp+starttls://smtp.example.com:587', sender: 'team@example.com'});
+          test(false);
+          confirm(false);
+        }}>Use sample values</button>
+        <p>Try the sample STARTTLS relay on port 587. Use fictional details only.</p>
+      </>}
+      {step === 1 && field('sender', 'Sender address', 'team@example.com')}
+      {step === 2 && <>
+        <h3>Test & review</h3>
+        <Facts rows={Object.entries(draft).map(([k, value]) => [k === 'relay' ? 'SMTP relay URL' : 'Sender address', value])}/>
+        <button className={styles.secondary} onClick={() => test(true)}>Simulate connection test</button>
+        {tested && <p role="status">{valid ? 'Example check passed. No mail was sent.' : 'Check the sender and use the sample relay format.'}</p>}
+      </>}
+      <div className={styles.strip}>
+        {step > 0 && <button className={styles.secondary} onClick={() => move(step - 1)}>Back</button>}
+        {step < 2 ? <button className={styles.primary} onClick={() => move(step + 1)}>Continue</button> :
+          <button className={styles.primary} disabled={!valid || !tested || !changed.length} onClick={() => {
+            send({type: 'mail', value: draft});
+            confirm(true);
+            move(0);
+          }}>Save in demo</button>}
+      </div>
+      {changed.length > 0 && <div className={styles.strip}>{changed.length} unsaved
+        <button className={styles.link} onClick={() => {set(mail); test(false); move(0);}}>Discard</button>
+      </div>}
+      {saved && <p role="status">Saved to this demo. You can review it in Audit Logs.</p>}
+    </Pane>
+  );
+}
+
 export function Admin() {
   const {state, send, go} = useDemo();
   const [limit, setLimit] = useState(state.limit);
+  const [query, search] = useState('');
+  const [active, select] = useState(0);
+  const results = areas.filter(area => area.join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+  const index = results.includes(areas[active]) ? active : areas.indexOf(results[0]);
   return (
     <>
       <Head />
-      <Grid>
-        <Pane title="Storefront · Resource quotas">
+      <div className={styles.settings}>
+        <div className={styles.sectionList}>
+          <h3>Installation settings</h3>
+          <input type="search" aria-label="Search settings" placeholder="Search settings" value={query} onChange={e => search(e.target.value)} />
+          {results.map(area => <button key={area[0]} aria-pressed={areas[index] === area} onClick={() => select(areas.indexOf(area))}>
+            <strong>{area[0]}</strong><small>{area[1]}</small>
+          </button>)}
+          {!results.length && <button onClick={() => search('')}>No results · Clear search</button>}
+        </div>
+        <div hidden={index !== 1}><MailSetup /></div>
+        {index === 0 && <Pane title="Storefront · Resource quotas">
           <p role="status">{state.items.length} of {state.limit} Playgrounds used. {state.items.length >= state.limit && 'New launches are blocked.'}</p>
           <progress aria-label="Playground usage" value={state.items.length} max={Math.max(1, state.limit)} />
           <label>Playground limit<input type="number" min="0" max="100" value={limit} onChange={e => setLimit(e.target.value)} /></label>
           <button className={styles.primary} disabled={limit === '' || !Number.isInteger(Number(limit)) || limit < 0 || limit > 100 || Number(limit) === state.limit}
             onClick={() => send({type: 'limit', value: Number(limit)})}>Save limit</button>
           <button className={styles.link} onClick={() => go('Launch')}>Try a launch ›</button>
-        </Pane>
-        <Pane title="Installation · Updates">
+        </Pane>}
+        {index === 2 && <Pane title="Installation · Updates">
           <p>Enterprise runs the API and workers with PostgreSQL, Redis and object storage. The updater can install signed releases on this installation.</p>
           <label className={styles.check}><input type="checkbox" checked={state.autoUpdate} onChange={e => send({type: 'autoUpdate', value: e.target.checked})} />Install official releases automatically</label>
           <p role="status">{state.autoUpdate ? 'Automatic updates enabled in this example. Backups are managed separately.' : 'Automatic updates are off.'}</p>
           <button className={styles.link} onClick={() => go('Audit Logs')}>Review changes ›</button>
-        </Pane>
-      </Grid>
+        </Pane>}
+      </div>
     </>
   );
 }

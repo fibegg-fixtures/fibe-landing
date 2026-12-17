@@ -1,3 +1,4 @@
+import {list, graph} from './targets.mjs';
 export const sections = ['Bridge', 'Hosts', 'Repositories', 'Templates', 'Specs', 'Playgrounds', 'Tasks', 'Audit Logs', 'Teams', 'Admin', 'Settings'];
 
 export function entryFromSearch(search) {
@@ -9,23 +10,22 @@ export function entryFromSearch(search) {
 // Demo launchers opt in explicitly. The same file in a guide is an ordinary screenshot.
 const screens = {playgrounds: 'Playgrounds', service: 'Configuration', agent: 'Bridge'};
 
-// The two list exports use the same 1344 × 660 frame. offsetX/Y follow the
-// unrotated image, including when the right edge of the hero is clipped.
+// Measurements are exported from the same DOM as the hero images.
+function hit(frame, x, y) {
+  return frame.targets.findIndex(([, left, top, width, height]) =>
+    x >= left && x < left + width && y >= top && y < top + height);
+}
+
 export function listRow(img, event) {
-  if (event.offsetX / img.clientWidth < 0.2 || event.offsetX / img.clientWidth > 0.97) return null;
-  const row = Math.floor((event.offsetY / img.clientHeight * 660 - 191) / 41);
-  return row >= 0 && row < 9 ? row : null;
+  const row = hit(list, event.offsetX / img.clientWidth * list.width, event.offsetY / img.clientHeight * list.height);
+  return row < 0 ? null : row;
 }
 
-export function rowTop(row) {
-  return (191 + row * 41) / 660 * 100 + '%';
+export function rowStyle(row) {
+  const [, x, y, w, h] = list.targets[row];
+  return {left: x / list.width * 100 + '%', top: y / list.height * 100 + '%',
+    width: w / list.width * 100 + '%', height: h / list.height * 100 + '%'};
 }
-
-// Normalized centers in open-service.jpg. The smaller hero crops from top left.
-const nodes = [
-  ['db', 0.275, 0.445], ['cache', 0.275, 0.73], ['api', 0.455, 0.465],
-  ['worker', 0.455, 0.73], ['web', 0.635, 0.545],
-];
 
 export function entryFor(target, event) {
   const name = target.dataset?.fibeDemo;
@@ -36,11 +36,9 @@ export function entryFor(target, event) {
     if (row !== null) return {section: 'Configuration', row};
   }
   if (name === 'service' && event) {
-    const scale = Math.max(target.clientWidth / 2205, target.clientHeight / 1146);
-    const x = event.offsetX / (scale * 2205);
-    const y = event.offsetY / (scale * 1146);
-    const node = nodes.find(([, cx, cy]) => Math.abs(cx - x) <= 0.07 && Math.abs(cy - y) <= 0.05);
-    if (node) return {section, service: node[0]};
+    const scale = Math.max(target.clientWidth / graph.width, target.clientHeight / graph.height);
+    const index = hit(graph, event.offsetX / scale, event.offsetY / scale);
+    if (index >= 0) return {section, service: graph.targets[index][0]};
   }
   return {section};
 }

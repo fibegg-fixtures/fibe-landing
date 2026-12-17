@@ -9,6 +9,8 @@ keywords: [Playground, rollout, hard restart, lifecycle, maintenance mode, Docke
 
 A **Playground** is a running environment launched from a [Spec](/concepts/specs/). It includes running Compose services, routed HTTPS URLs, live logs, in-browser terminals, environment overrides, and lifecycle controls.
 
+Select a Playground in the directory to inspect its services. Choose a service to see its dependencies and open **Live logs** in place. **Open console** opens the full Playground. Use **Hide inspector** for the full table and **Show inspector** to return. On phones, expand **Service details** above quick navigation.
+
 Playground operations require a reachable [Host](/concepts/hosts/) whose state allows the requested action. A disabled Host cannot accept new launches. If an operation is rejected, check Host connection and runtime status; the API returns the specific validation or availability error.
 
 ## Lifecycle states

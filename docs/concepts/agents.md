@@ -11,7 +11,7 @@ An **Agent** is a configured AI assistant that runs on its own Host runtime and 
 
 ## Create an Agent
 
-Open **Bridge** and click **Create Agent** below the Agent list (or use the floating Agent button from any screen). With no Agents yet, Bridge shows **No agents yet** alongside the same **Create Agent** action. A new Agent that still needs credentials displays **Authenticate** in its pane.
+Open **Bridge** and click **Create Agent** below the Agent list (or use the Agent launcher above the desktop profile, in the compact list header or floating on other views). With no Agents yet, Bridge shows **No agents yet** alongside the same **Create Agent** action. A new Agent that still needs credentials displays **Authenticate** in its pane.
 
 On Enterprise, a guided setup wizard walks through Hosts, Specs, Playgrounds, and Agents: open **Profile → Advanced Settings → Setup guide** and click **Start setup wizard** (`/wizard`). Clicking **Exit** returns to the Setup guide, and finishing the final step opens the new Agent in Bridge.
 

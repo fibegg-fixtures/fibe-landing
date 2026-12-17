@@ -31,7 +31,7 @@ Both editions share the same core—Hosts, Repositories, Specs, Playgrounds, Age
 
 :::tip[Printable handbooks]
 
-Prefer a complete offline walkthrough? Download the [Fibe Community handbook](pathname:///handbooks/fibe-community-handbook.pdf) (PDF, 21 pages) or the [Fibe Enterprise handbook](pathname:///handbooks/fibe-enterprise-handbook.pdf) (PDF, 35 pages).
+Prefer a complete offline walkthrough? Download the [Fibe Community handbook](pathname:///handbooks/fibe-community-handbook.pdf) (PDF, 22 pages) or the [Fibe Enterprise handbook](pathname:///handbooks/fibe-enterprise-handbook.pdf) (PDF, 36 pages).
 
 :::
 
