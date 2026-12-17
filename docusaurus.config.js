@@ -36,8 +36,6 @@ const config = {
     {tagName: 'meta', attributes: {name: 'theme-color', content: '#ffffff'}},
     {tagName: 'meta', attributes: {property: 'og:site_name', content: 'Fibe'}},
     {tagName: 'meta', attributes: {property: 'og:type', content: 'website'}},
-    {tagName: 'meta', attributes: {property: 'og:image:width', content: '1200'}},
-    {tagName: 'meta', attributes: {property: 'og:image:height', content: '630'}},
     {tagName: 'link', attributes: {rel: 'alternate', type: 'text/plain', title: 'LLMs index', href: '/llms.txt'}},
     {
       tagName: 'script',
@@ -131,6 +129,8 @@ const config = {
         {name: 'description', content: 'Launch Docker Compose Playgrounds and always-on 24/7 Cloud Agents on your own servers, from simple cloud setups to strict offline security.'},
         {name: 'keywords', content: 'Fibe, fibe.gg, Docker, Docker Compose, dev environment, AI agent, Agent, Host, Playground, Task, Bazaar, template, developer tools'},
         {name: 'author', content: 'Fibe'},
+        {property: 'og:image:width', content: '1200'},
+        {property: 'og:image:height', content: '630'},
         {name: 'twitter:image:alt', content: 'Fibe user guide'},
         {name: 'robots', content: 'index, follow, max-image-preview:large'},
       ],

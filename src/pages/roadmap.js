@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {PageMetadata} from '@docusaurus/theme-common';
 import Layout from '@theme/Layout';
 import MoreLink from '@site/src/components/site/MoreLink';
 import PageSeo from '@site/src/components/site/PageSeo';
@@ -6,6 +7,7 @@ import {ROADMAP} from '@site/src/data/roadmap';
 import styles from './roadmap.module.css';
 
 const title = 'Roadmap 2027';
+const heroAlt = 'An indigo Ethernet cable winds through a white paper landscape to two miniature servers.';
 const description =
   'See what’s planned for Fibe in 2027, including Playground SSO, push notifications in Fibe Agents, reusable skills and prompts, Template files and Host permissions.';
 
@@ -82,6 +84,13 @@ export default function Roadmap() {
           {name: title, path: '/roadmap/'},
         ]}
       />
+      <PageMetadata image="/img/heroes/roadmap-social.png">
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="800" />
+        <meta property="og:image:alt" content={heroAlt} />
+        <meta name="twitter:image:alt" content={heroAlt} />
+      </PageMetadata>
       <main>
         <header className={`fx-band ${styles.band}`}>
           <div className={`fx-wrap ${styles.hero}`}>
@@ -104,7 +113,7 @@ export default function Roadmap() {
               width="600"
               height="400"
               fetchPriority="high"
-              alt="An indigo Ethernet cable winds through a white paper landscape to two miniature servers."
+              alt={heroAlt}
             />
           </div>
         </header>

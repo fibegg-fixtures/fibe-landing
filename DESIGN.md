@@ -268,6 +268,8 @@ Editorial product still life for Fibe's Security web page. Landscape 5:4 close-u
 
 The Roadmap hero uses an indigo Ethernet cable as the route through a paper landscape. The 600 and 1200 pixel WebP files in `static/img/heroes/` share the same 3:2 composition.
 
+The Roadmap social preview uses the same artwork at 1200 × 800. When the hero changes, refresh the PNG with `dwebp static/img/heroes/roadmap-1200.webp -o static/img/heroes/roadmap-social.png`.
+
 <details>
 <summary>Roadmap image generation prompt</summary>
 

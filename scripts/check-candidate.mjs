@@ -217,6 +217,21 @@ for (const file of ['static/img/og-default.png', ...actualCards.map(name => `bui
 }
 checks.push(`Default and all ${actualCards.length} per-page cards are valid 1200×630 PNGs`);
 
+const roadmapPreview = 'img/heroes/roadmap-social.png';
+const roadmapImage = read(`build/${roadmapPreview}`);
+const roadmapMeta = read('build/roadmap/index.html').toString().match(/<meta\b[^>]*>/g);
+for (const [key, value] of [
+  ['og:image', `https://fibe.gg/${roadmapPreview}`],
+  ['twitter:image', `https://fibe.gg/${roadmapPreview}`],
+  ['og:image:width', String(roadmapImage.readUInt32BE(16))],
+  ['og:image:height', String(roadmapImage.readUInt32BE(20))],
+]) {
+  const tags = roadmapMeta.filter(tag => new RegExp(`(?:property|name)=["']?${key}["']?\\s`).test(tag));
+  assert.equal(tags.length, 1, `Expected one ${key} on the Roadmap`);
+  assert(tags[0].includes(value), `Incorrect Roadmap ${key}`);
+}
+checks.push('Roadmap social previews use the hero image and its actual dimensions');
+
 const icons = read('src/components/FibeIcons.jsx').toString();
 assert(icons.includes('...props'), 'Generic React props were lost');
 for (const name of ['host', 'specs', 'playgrounds', 'repositories', 'agents', 'tasks']) {
