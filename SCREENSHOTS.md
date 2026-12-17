@@ -24,6 +24,14 @@ The iPhone captures use a disposable Debug build of Fibe Agents at `515df45dd0f6
 
 `ProductScreens` layers captures on the homepage, Agents, Cloud Agents, Use cases and Ecosystem. Keep each interactive image tied to the relevant demo screen. The older flat compositions in `scripts/hero-art.html` are historical. See `DESIGN.md` for the Security, Questions and Roadmap still lifes.
 
+## Hero alignment
+
+The right edge of every hero meets the viewport, including when the artwork stacks below the text. The desktop captures behind the interactive demos extend through that edge. Check a running build at mobile, tablet and desktop widths with Playwright and Chrome.
+
+```sh
+NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/check-hero-layout.mjs http://127.0.0.1:3000
+```
+
 ## Social previews
 
 `ProductHero` points Open Graph and Twitter to `static/img/heroes/<page>-social.png`. Keep the 1200 × 800 PNGs for sharing only. The live pages use the original image layers and demo controls.

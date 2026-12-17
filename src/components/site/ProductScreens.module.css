@@ -15,9 +15,10 @@
 
 .devices .highlight,
 .devices .screen {
-  top: 10%;
-  left: 5%;
-  width: 90%;
+  /* Let the tilted capture run through the right edge of the viewport. */
+  top: 6%;
+  left: 4%;
+  width: 100%;
   border-radius: clamp(6px, 2cqw, 12px);
   rotate: -3deg;
 }
@@ -39,7 +40,7 @@
 .devices .phone {
   z-index: 1;
   bottom: 6%;
-  right: 6%;
+  right: 9%;
   width: 26%;
   border: clamp(3px, 0.9cqw, 6px) solid var(--fx-shell-deep);
   border-radius: 15% / 7%;
@@ -47,16 +48,16 @@
 }
 
 .devices .spec {
-  width: 78%;
+  width: 86%;
   height: 70%;
   object-fit: cover;
   object-position: top left;
 }
 
-/* Keep the full service diagram so its targets match the source capture. */
+/* Only the inspector margin crosses the edge. Keep every service in view. */
 .devices .service {
-  inset: auto 5% 7% auto;
-  width: 63%;
+  inset: auto -3% 6% auto;
+  width: 67%;
   rotate: 4deg;
 }
 
@@ -111,11 +112,6 @@
 
 /* Leave the last Playground row and the cache service available for taps. */
 @container (max-width: 380px) {
-  .devices .playgrounds,
-  .devices .highlight {
-    top: 5.5%;
-  }
-
   .tryDemo {
     padding-inline: 0.6rem;
   }

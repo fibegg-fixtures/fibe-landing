@@ -5,7 +5,7 @@ import styles from './ProductHero.module.css';
 export default function ProductHero({title, subtitle, image, alt, artwork, imageWidth = 1200, children}) {
   const src = `/img/heroes/${image}`;
   return (
-    <div className={`fx-wrap ${styles.layout}`}>
+    <div className={styles.layout}>
       <PageMetadata image={`${src}-social.png`}>
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@ export default function ProductHero({title, subtitle, image, alt, artwork, image
           <img
             src={`${src}-600.webp`}
             srcSet={`${src}-600.webp 600w, ${src}-${imageWidth}.webp ${imageWidth}w`}
-            sizes="(max-width: 760px) min(92vw, 30rem), (max-width: 1280px) 44vw, 560px"
+            sizes="(max-width: 760px) 96vw, 48vw"
             width="600"
             height="400"
             alt={alt}

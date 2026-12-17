@@ -1,8 +1,17 @@
 .layout {
+  --hero-gap: clamp(2rem, 5vw, 4rem);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: var(--hero-gap);
+  /* Use the full band width, including its gutters, without counting the scrollbar. */
+  margin-inline: calc(-1 * var(--fx-gutter));
+}
+
+.copy {
+  justify-self: end;
+  width: calc(100% - var(--fx-gutter));
+  max-width: calc((var(--fx-wide) - var(--hero-gap)) / 2);
 }
 
 .title {
@@ -18,7 +27,7 @@
   aspect-ratio: 3 / 2;
   overflow: hidden;
   background: var(--fx-hairline-soft);
-  border-radius: var(--fx-radius-media);
+  border-radius: var(--fx-radius-media) 0 0 var(--fx-radius-media);
 }
 
 .art > img {
@@ -46,7 +55,9 @@
   }
 
   .copy {
-    min-width: 0;
+    justify-self: center;
+    width: calc(100% - 2 * var(--fx-gutter));
+    max-width: none;
   }
 
   .title {
@@ -54,7 +65,8 @@
   }
 
   .art {
-    max-width: 30rem;
+    justify-self: end;
+    width: calc(100% - var(--fx-gutter));
   }
 
   .details :global(.fx-lede) {
