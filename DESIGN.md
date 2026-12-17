@@ -264,6 +264,17 @@ Editorial product still life for Fibe's Security web page. Landscape 5:4 close-u
 </details>
 
 
+### Roadmap hero artwork
+
+The Roadmap hero uses an indigo Ethernet cable as the route through a paper landscape. The 600 and 1200 pixel WebP files in `static/img/heroes/` share the same 3:2 composition.
+
+<details>
+<summary>Roadmap image generation prompt</summary>
+
+Create a landscape 3:2 hero photograph for Fibe’s 2027 product roadmap. An impeccably crafted physical topographic model built from thin layers of bright white museum board. A single vivid indigo Ethernet cable sweeps like a winding road through the white valley, from its crisply detailed clear RJ45 plug in the lower left foreground to a miniature pair of brushed silver server racks with dark vented fronts on a plateau in the upper right. The cable is the only route and forms one graceful, broad S curve. A few sculpted hills, clean concentric contour steps and exquisite shadows. High three-quarter view, architectural still life, soft cool daylight, premium product photography. Bold legible silhouette, frame the whole composition with breathing room, visually striking even at phone size. No words, letters, logos, people, maps labels, graphic overlays, glowing lights or watermark.
+
+</details>
+
 ### Enterprise demo
 
 The demo uses the product’s Inter typography, deep navy sidebar, compact tables and connected service diagram. Keep the sample data label and the close and reset controls visible. On phones, reserve the bottom bar for Playgrounds, Bridge, Tasks and the full menu. Sections expand with a real example under **How it works**. Bridge keeps its Agent list and chat visible, with help in Agent actions. State belongs to the current demo session. See [SCREENSHOTS.md](SCREENSHOTS.md) for image mappings.

@@ -1,7 +1,24 @@
 .band {
-  padding-block: clamp(3rem, 7vw, 5.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
 }
-.header,
+.hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 4.875rem);
+}
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--fx-radius-media);
+}
+.hero :global(.fx-lede) {
+  max-width: 29rem;
+}
 .more {
   display: flex;
   flex-wrap: wrap;
@@ -9,79 +26,171 @@
   justify-content: space-between;
   gap: 0.75rem 2rem;
 }
-.roadmap {
-  display: table;
-  width: 100%;
-  margin: clamp(2.5rem, 5vw, 4rem) 0;
-  table-layout: fixed;
-  text-align: left;
+
+/* The linked timeline stays in view as each milestone reaches the reading position. */
+.timeline {
+  --marker: 0.8rem;
+  --indent: 2rem;
+  --offset: calc(var(--ifm-navbar-height) + 2.5rem);
+  display: grid;
+  grid-template-columns: 1fr 2.3fr;
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
 }
-.roadmap tr {
-  border: 0;
-  border-bottom: 1px solid var(--fx-hairline);
+.guide {
+  position: sticky;
+  top: var(--offset);
 }
-.roadmap th,
-.roadmap td {
-  vertical-align: top;
-  border: 0;
-  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
-  line-height: 1.5;
-  text-align: left;
-  text-wrap: pretty;
+.guide ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.roadmap th:first-child {
-  width: 28%;
+.guide li {
+  position: relative;
+  margin: 0;
 }
-.roadmap th:nth-child(2) {
-  width: 34%;
-}
-.roadmap :is(th, td):not(:last-child) {
-  padding-right: clamp(2rem, 4vw, 4rem);
-}
-.roadmap thead th {
-  padding-block: 0 1rem;
+.guide a {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding-left: var(--indent);
   color: var(--fx-ink-2);
-  font-size: 0.9375rem;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.2s var(--fx-ease);
+}
+.guide a:hover,
+.guide a[aria-current] {
+  color: var(--fx-accent);
+  text-decoration: none;
+}
+.guide a[aria-current] {
   font-weight: 600;
 }
-.roadmap h2 {
+.guide li:not(:last-child)::before,
+.milestone:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--marker) / 2 - 1px);
+  top: 50%;
+  height: 100%;
+  width: 2px;
+  background: var(--fx-hairline);
+}
+.guide a::before,
+.milestone h2 a::before {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  left: 0;
+  width: var(--marker);
+  height: var(--marker);
+  border: 2px solid var(--fx-ink-3);
+  border-radius: 50%;
+  background: var(--fx-ground-alt);
+  transition: background 0.2s var(--fx-ease), border-color 0.2s var(--fx-ease), box-shadow 0.2s var(--fx-ease);
+}
+.guide a:hover::before,
+.guide a[aria-current]::before,
+.milestone h2 a[data-active='true']::before {
+  border-color: var(--fx-accent);
+  background: var(--fx-accent);
+  box-shadow: 0 0 0 0.35rem var(--fx-accent-tint);
+}
+
+.milestone {
+  scroll-margin-top: var(--offset);
+}
+.milestone:not(:last-child) {
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.milestone h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.milestone h2 a:hover,
+.milestone h2 a:focus-visible {
+  color: var(--fx-accent);
+}
+.milestone:not(:last-child)::before,
+.milestone h2 a::before {
+  display: none;
+}
+.milestone dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem 1.75rem;
+  margin: 1.25rem 0 0;
+  line-height: 1.55;
+}
+.milestone dt {
+  font-weight: 600;
+}
+.milestone dd {
   margin: 0;
-  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  text-wrap: pretty;
 }
 .today {
   color: var(--fx-ink-2);
 }
 
-@media (max-width: 800px) {
-  .roadmap,
-  .roadmap tbody,
-  .roadmap tr,
-  .roadmap th,
-  .roadmap td {
+@media (max-height: 480px) {
+  .guide {
+    position: static;
+  }
+}
+@media (max-width: 900px) {
+  .timeline {
     display: block;
   }
-  .roadmap thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .guide {
+    display: none;
   }
-  .roadmap tbody {
-    border-top: 1px solid var(--fx-hairline);
+  .milestone {
+    position: relative;
+    padding-left: var(--indent);
   }
-  .roadmap tr {
-    padding-block: 1.75rem;
+  .milestone:not(:last-child)::before,
+  .milestone h2 a::before {
+    display: block;
+    top: 0.95rem;
   }
-  .roadmap th:first-child,
-  .roadmap td,
-  .roadmap :is(th, td):not(:last-child) {
-    width: auto;
-    padding: 0;
+  .milestone h2 a::before {
+    transform: translateY(-50%);
   }
-  .roadmap td {
-    margin-top: 0.65rem;
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.25rem, 12vw, 3.75rem);
+  }
+  .hero :global(.fx-lede) {
+    margin: 1rem auto 0;
+  }
+  .hero :global(.fx-actions) {
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .hero img {
+    max-width: 30rem;
+    justify-self: center;
+  }
+}
+@media (max-width: 560px) {
+  .milestone dl {
+    display: block;
+    margin-top: 1rem;
+  }
+  .milestone dt {
+    margin-bottom: 0.2rem;
+  }
+  .milestone dd + dt {
+    margin-top: 0.85rem;
   }
 }

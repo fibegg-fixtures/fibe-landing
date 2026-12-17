@@ -165,6 +165,7 @@ const config = {
           {to: '/security/', label: 'Security', position: 'left'},
           {to: '/ecosystem/', label: 'Ecosystem', position: 'left'},
           {to: '/questions/', label: 'Questions', position: 'left'},
+          {to: '/roadmap/', label: 'Roadmap', position: 'left'},
           {type: 'search', position: 'right'},
           {
             to: '/early-access/',
