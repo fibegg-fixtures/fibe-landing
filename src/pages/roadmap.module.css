@@ -1,0 +1,87 @@
+.band {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+.header,
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+.roadmap {
+  display: table;
+  width: 100%;
+  margin: clamp(2.5rem, 5vw, 4rem) 0;
+  table-layout: fixed;
+  text-align: left;
+}
+.roadmap tr {
+  border: 0;
+  border-bottom: 1px solid var(--fx-hairline);
+}
+.roadmap th,
+.roadmap td {
+  vertical-align: top;
+  border: 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
+}
+.roadmap th:first-child {
+  width: 28%;
+}
+.roadmap th:nth-child(2) {
+  width: 34%;
+}
+.roadmap :is(th, td):not(:last-child) {
+  padding-right: clamp(2rem, 4vw, 4rem);
+}
+.roadmap thead th {
+  padding-block: 0 1rem;
+  color: var(--fx-ink-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.roadmap h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.today {
+  color: var(--fx-ink-2);
+}
+
+@media (max-width: 800px) {
+  .roadmap,
+  .roadmap tbody,
+  .roadmap tr,
+  .roadmap th,
+  .roadmap td {
+    display: block;
+  }
+  .roadmap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .roadmap tbody {
+    border-top: 1px solid var(--fx-hairline);
+  }
+  .roadmap tr {
+    padding-block: 1.75rem;
+  }
+  .roadmap th:first-child,
+  .roadmap td,
+  .roadmap :is(th, td):not(:last-child) {
+    width: auto;
+    padding: 0;
+  }
+  .roadmap td {
+    margin-top: 0.65rem;
+  }
+}

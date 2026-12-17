@@ -98,6 +98,12 @@ const MORE = [
     href: '/questions/',
     cta: 'Read the answers',
   },
+  {
+    title: 'Roadmap 2027',
+    blurb: 'See what’s planned for Playground access, Fibe Agents, Templates and Teams.',
+    href: '/roadmap/',
+    cta: 'View the roadmap',
+  },
 ];
 
 function CopyIcon() {

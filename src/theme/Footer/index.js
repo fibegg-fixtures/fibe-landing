@@ -90,6 +90,7 @@ const COLUMNS = [
       {name: 'Security', href: '/security/'},
       {name: 'Ecosystem', href: '/ecosystem/'},
       {name: 'Questions', href: '/questions/'},
+      {name: 'Roadmap 2027', href: '/roadmap/'},
       {name: 'Early access', href: '/early-access/'},
     ],
   },

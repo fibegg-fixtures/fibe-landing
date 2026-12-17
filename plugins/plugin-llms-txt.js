@@ -94,6 +94,7 @@ export default function pluginLlmsTxt() {
         ['Security & Isolation', '/security/', 'Private VPCs, operator security groups, resource-scoped Fibe API keys, local models, and offline operation.'],
         ['Ecosystem', '/ecosystem/', 'Fibe Hosts and Fibe Agents on iPhone, iPad, and Mac, plus the fibe CLI, Go SDK, and MCP server.'],
         ['Questions', '/questions/', 'Answers on pricing, self-hosting, privacy, offline models, and getting started.'],
+        ['Roadmap 2027', '/roadmap/', 'Current capabilities and planned changes to Playground access, Fibe Agents, Templates, Team permissions and single sign-on.'],
         ['Early access', '/early-access/', 'Sign up for Fibe Hosts and Fibe Agents Apple app invites, hands-on previews, and release updates.'],
       ];
       for (const [title, route, desc] of overviewPages) {

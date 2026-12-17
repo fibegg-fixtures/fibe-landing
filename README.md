@@ -14,6 +14,7 @@ core. Operators supply their own installation URL, Hosts and integrations.
 | `/use-cases/` | Why builders use Fibe (formerly why.fibe.gg), copy in `src/data/useCases.js` |
 | `/ecosystem/` | Fibe apps, CLI and open source tools, copy in `src/data/ecosystem.js` |
 | `/questions/` | Frequently asked questions (formerly faq.fibe.gg), copy in `src/data/questions.js` |
+| `/roadmap/` | Roadmap 2027 compares current capabilities with planned changes, with copy in `src/data/roadmap.js` |
 | `/early-access/` | Newsletter sign-up and Apple app beta early-access request (formerly when.fibe.gg) |
 
 The site's look is recorded in [DESIGN.md](DESIGN.md) and built in `src/css/custom.css`:

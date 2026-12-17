@@ -21,7 +21,7 @@ for (const name of ['marquees', 'playspecs', 'props', 'tricks', 'scrolls', 'bill
   assert(!exists(`build/concepts/${name}`), `Stale removed page ${name}`);
 }
 assert(exists('build/advanced/runtime-configuration/index.html'));
-for (const page of ['getting-started', 'community', 'enterprise', 'cloud-agents', 'use-cases', 'agents', 'security', 'ecosystem', 'questions', 'early-access', 'privacy', 'terms']) {
+for (const page of ['getting-started', 'community', 'enterprise', 'cloud-agents', 'use-cases', 'agents', 'security', 'ecosystem', 'questions', 'roadmap', 'early-access', 'privacy', 'terms']) {
   assert(exists(`build/${page}/index.html`), `Missing section page ${page}`);
 }
 for (const page of [
