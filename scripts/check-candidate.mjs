@@ -209,28 +209,45 @@ for (const category of categories) {
 }
 const actualCards = fs.readdirSync(path.join(root, 'build/img/og')).filter(name => name.endsWith('.png')).sort();
 assert.deepEqual(actualCards, expectedCards.sort(), 'Per-page artwork is missing or stale');
-for (const file of ['static/img/og-default.png', ...actualCards.map(name => `build/img/og/${name}`)]) {
+function checkArtwork(file, height) {
   const bytes = read(file);
   assert(bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])), `Invalid PNG ${file}`);
   assert.equal(bytes.readUInt32BE(16), 1200, `Artwork width ${file}`);
-  assert.equal(bytes.readUInt32BE(20), 630, `Artwork height ${file}`);
+  assert.equal(bytes.readUInt32BE(20), height, `Artwork height ${file}`);
+}
+for (const file of ['static/img/og-default.png', ...actualCards.map(name => `build/img/og/${name}`)]) {
+  checkArtwork(file, 630);
 }
 checks.push(`Default and all ${actualCards.length} per-page cards are valid 1200×630 PNGs`);
 
-const roadmapPreview = 'img/heroes/roadmap-social.png';
-const roadmapImage = read(`build/${roadmapPreview}`);
-const roadmapMeta = read('build/roadmap/index.html').toString().match(/<meta\b[^>]*>/g);
-for (const [key, value] of [
-  ['og:image', `https://fibe.gg/${roadmapPreview}`],
-  ['twitter:image', `https://fibe.gg/${roadmapPreview}`],
-  ['og:image:width', String(roadmapImage.readUInt32BE(16))],
-  ['og:image:height', String(roadmapImage.readUInt32BE(20))],
-]) {
-  const tags = roadmapMeta.filter(tag => new RegExp(`(?:property|name)=["']?${key}["']?\\s`).test(tag));
-  assert.equal(tags.length, 1, `Expected one ${key} on the Roadmap`);
-  assert(tags[0].includes(value), `Incorrect Roadmap ${key}`);
+const landingPages = ['home', 'cloud-agents', 'use-cases', 'agents', 'security', 'ecosystem', 'questions', 'roadmap', 'early-access'];
+const demos = {home: 'playgrounds', 'cloud-agents': 'agent', 'use-cases': 'service', agents: 'agent'};
+for (const name of landingPages) {
+  const html = read(name === 'home' ? 'build/index.html' : `build/${name}/index.html`).toString();
+  const preview = `img/heroes/${name}-social.png`;
+  checkArtwork(`build/${preview}`, 800);
+  const hero = html.match(/<header\b[^>]*\bfx-hero\b[^>]*>[\s\S]*?<\/header>/)?.[0] ?? '';
+  assert.match(hero, new RegExp(`data-hero-art=["']?${name}["']?[\\s>]`), `Missing hero on ${name}`);
+
+  const tags = html.match(/<meta\b[^>]*>/g);
+  for (const [key, value] of [
+    ['og:image', `https://fibe.gg/${preview}`],
+    ['twitter:image', `https://fibe.gg/${preview}`],
+    ['og:image:width', '1200'],
+    ['og:image:height', '800'],
+    ['og:image:type', 'image/png'],
+  ]) {
+    const matches = tags.filter(tag => new RegExp(`(?:property|name)=["']?${key}["']?\\s`).test(tag));
+    assert.equal(matches.length, 1, `Expected one ${key} on ${name}`);
+    assert(matches[0].includes(value), `Incorrect ${name} ${key}`);
+  }
+  if (demos[name]) {
+    for (const tag of ['button', 'img']) {
+      assert.match(hero, new RegExp(`<${tag} [^>]*data-fibe-demo=["']?${demos[name]}["']?\\s`), `Missing demo ${tag} on ${name}`);
+    }
+  }
 }
-checks.push('Roadmap social previews use the hero image and its actual dimensions');
+checks.push(`All ${landingPages.length} marketing pages share their own hero and retain their demo launchers`);
 
 const icons = read('src/components/FibeIcons.jsx').toString();
 assert(icons.includes('...props'), 'Generic React props were lost');

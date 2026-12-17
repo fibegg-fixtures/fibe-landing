@@ -41,10 +41,12 @@ export default function Agents() {
         ]}
       />
 
-      <header className={`fx-band ${styles.hero}`}>
+      <header className="fx-band fx-hero">
         <ProductHero
           title="Your coding Agent."
           subtitle="Ready for CI."
+          image="agents"
+          alt="The checkout Agent’s configuration in Fibe and a list of coding Agents on iPhone."
           artwork={<ProductScreens back="agent" front="directory" />}
         >
           <p className="fx-lede">

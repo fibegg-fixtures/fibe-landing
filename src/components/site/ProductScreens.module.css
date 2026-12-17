@@ -1,13 +1,9 @@
-header:global(.fx-band):has(.devices) {
-  overflow-x: clip;
-}
-
-/* Layer the captures without merging their click targets. */
+/* Each capture stays independently addressable inside the shared hero frame. */
 .devices {
   position: relative;
-  aspect-ratio: 1.16;
-  width: 100%;
+  height: 100%;
   isolation: isolate;
+  container-type: inline-size;
 }
 
 .screen,
@@ -19,16 +15,14 @@ header:global(.fx-band):has(.devices) {
 
 .devices .highlight,
 .devices .screen {
-  object-fit: cover;
-  object-position: top left;
   top: 10%;
-  left: 0;
-  width: 143%;
-  max-width: none;
-  border-radius: var(--fx-radius-media);
-  rotate: -4deg;
+  left: 5%;
+  width: 90%;
+  border-radius: clamp(6px, 2cqw, 12px);
+  rotate: -3deg;
 }
 
+/* Mirror the list's intrinsic proportions so the hovered row and click agree. */
 .devices .highlight {
   position: absolute;
   aspect-ratio: 1600 / 869;
@@ -38,73 +32,53 @@ header:global(.fx-band):has(.devices) {
 
 .highlight div {
   position: absolute;
-
   background: rgb(79 70 229 / 10%);
   box-shadow: inset 3px 0 var(--fx-accent);
 }
 
 .devices .phone {
   z-index: 1;
-  bottom: 0;
-  right: -2%;
-  width: 34%;
-  border: clamp(4px, 0.45vw, 7px) solid var(--fx-shell-deep);
+  bottom: 6%;
+  right: 6%;
+  width: 26%;
+  border: clamp(3px, 0.9cqw, 6px) solid var(--fx-shell-deep);
   border-radius: 15% / 7%;
-  rotate: 6deg;
-}
-
-.devices .spec {
-  height: 76%;
-  top: 5%;
-}
-
-/* Leave both Repository names visible above the running Playground. */
-.devices:has(.service) {
-  margin-bottom: 7%;
-}
-
-.devices .service {
-  inset: auto -2% -10% auto;
-  width: 78%;
-  height: 45%;
   rotate: 5deg;
 }
 
-.devices .agent {
-  width: 130%;
-  height: 89%;
-  top: 6%;
+.devices .spec {
+  width: 78%;
+  height: 70%;
+  object-fit: cover;
+  object-position: top left;
 }
 
-@media (min-width: 1280px) {
-  .agent + .phone {
-    right: max(-15%, (1180px - 100vw) / 2 + 20px);
-  }
+/* Keep the full service diagram so its targets match the source capture. */
+.devices .service {
+  inset: auto 5% 7% auto;
+  width: 63%;
+  rotate: 4deg;
 }
 
 .devices .machines {
-  width: 39%;
-  left: 9%;
-  top: 0;
+  width: 34%;
+  left: 14%;
+  top: 9%;
   bottom: auto;
-  rotate: -7deg;
+  rotate: -6deg;
 }
 
 .machines + .phone {
-  width: 39%;
-  right: 7%;
-}
-
-@media (max-width: 760px) {
-  .devices {
-    width: min(94%, 28rem);
-  }
+  width: 34%;
+  right: 14%;
+  top: 14%;
+  bottom: auto;
 }
 
 .tryDemo {
   position: absolute;
-  bottom: 4%;
-  left: 6%;
+  bottom: 5%;
+  left: 5%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -113,12 +87,12 @@ header:global(.fx-band):has(.devices) {
   min-height: 44px;
   font: 600 1rem/1.2 var(--font-sans);
   cursor: pointer;
-  background: white;
+  background: var(--fx-ground);
   color: var(--fx-accent);
   border: 1px solid var(--fx-hairline);
-  border-radius: 999px;
+  border-radius: 980px;
   box-shadow: var(--fx-shadow-media);
-  transition: color 160ms ease, background 160ms ease;
+  transition: color 160ms var(--fx-ease), background 160ms var(--fx-ease);
 }
 
 .tryDemo:hover,
@@ -127,24 +101,26 @@ header:global(.fx-band):has(.devices) {
   color: white;
 }
 
-.devices:has(.service) .tryDemo {
-  left: 0;
-  bottom: -10%;
-  transform: translateY(28%);
-}
-
-@media (max-width: 1000px) {
+@container (max-width: 440px) {
   .tryDemo {
-    left: 1%;
-    bottom: 0;
-    font-size: 0.9rem;
-    padding-inline: 0.8rem;
+    bottom: 3%;
+    font-size: 0.875rem;
+    padding-inline: 0.75rem;
   }
 }
 
-/* Keep the badge below the final visible row even on narrow hero frames. */
-.devices:has(.playgrounds) .tryDemo {
-  left: 1%;
-  bottom: 0;
-  transform: translateY(52%);
+/* Leave the last Playground row and the cache service available for taps. */
+@container (max-width: 380px) {
+  .devices .playgrounds,
+  .devices .highlight {
+    top: 5.5%;
+  }
+
+  .tryDemo {
+    padding-inline: 0.6rem;
+  }
+
+  .tryDemo svg {
+    display: none;
+  }
 }

@@ -1,10 +1,6 @@
 /* Ecosystem: a centred statement, one band per app with its phones, an open
    three-column list of tools, a quiet coming-soon row and the home page close. */
 
-/* Hero */
-.hero {
-  padding-top: clamp(3rem, 7vw, 5.5rem);
-}
 .strengths {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

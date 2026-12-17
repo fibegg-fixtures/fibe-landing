@@ -213,10 +213,12 @@ export default function Ecosystem() {
         ]}
       />
       <main>
-        <header className={`fx-band ${styles.hero}`}>
+        <header className="fx-band fx-hero">
           <ProductHero
             title="Start on your Mac."
             subtitle="Check in by phone."
+            image="ecosystem"
+            alt="Fibe Hosts showing virtual machines and Fibe Agents reporting on Playgrounds on two iPhones."
             artwork={<ProductScreens back="machines" front="report" />}
           >
             <p className="fx-lede">

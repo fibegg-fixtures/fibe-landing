@@ -40,11 +40,12 @@ export default function Security() {
         ]}
       />
 
-      <header className={`fx-band ${styles.hero}`}>
+      <header className="fx-band fx-hero">
         <ProductHero
           title="Your network."
           subtitle="Your boundaries."
           image="security"
+          imageWidth={1080}
           alt="A compact Host with an Ethernet cable unplugged beside its network port"
         >
           <p className="fx-lede">

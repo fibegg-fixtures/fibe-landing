@@ -22,7 +22,19 @@ The screenshots below use Fibe UI revision `995b6d92b35343be19fcf08f9c35c8c547e5
 
 The iPhone captures use a disposable Debug build of Fibe Agents at `515df45dd0f687cafd5625401669426360f0b758` with checkout-specific fixture data on an iPhone 17 simulator running iOS 26.5. The production app and test fixtures in the app repository are unchanged. `static/img/ecosystem/agents-rich.jpg` shows checkout status, CPU usage, recent activity and an action to open the QA preview. `agents-list.jpg` lists seven Agents, including the inbox assistant and release checks. `agents-manage.jpg` shows the running checkout-agent menu.
 
-`ProductScreens` layers captures on the homepage, Agents, Cloud Agents, Use cases and Ecosystem. Keep each interactive image tied to the relevant demo screen. The older flat compositions in `scripts/hero-art.html` are historical. The Security hero is an illustrative hardware still life described in `DESIGN.md`.
+`ProductScreens` layers captures on the homepage, Agents, Cloud Agents, Use cases and Ecosystem. Keep each interactive image tied to the relevant demo screen. The older flat compositions in `scripts/hero-art.html` are historical. See `DESIGN.md` for the Security, Questions and Roadmap still lifes.
+
+## Social previews
+
+`ProductHero` points Open Graph and Twitter to `static/img/heroes/<page>-social.png`. Keep the 1200 × 800 PNGs for sharing only. The live pages use the original image layers and demo controls.
+
+After changing a capture, its layout or the Security crop, build and serve the site locally. From this checkout, refresh the seven rendered images with Playwright and an installed Chrome browser. The example uses the neighboring test checkout for Playwright. Adjust the URL to match the local server.
+
+```sh
+NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/export-hero-previews.mjs http://127.0.0.1:3000
+```
+
+Questions and Roadmap already have full-size 3:2 images. Convert each directly with `dwebp static/img/heroes/questions-1200.webp -o static/img/heroes/questions-social.png`, substituting `roadmap` for the other page. Check the images, rebuild and run `npm run check-candidate` to validate the metadata and the demo launchers.
 
 ## Interactive screenshots
 

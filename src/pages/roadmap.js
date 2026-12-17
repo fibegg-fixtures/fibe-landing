@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {PageMetadata} from '@docusaurus/theme-common';
+import ProductHero from '@site/src/components/site/ProductHero';
 import Layout from '@theme/Layout';
 import MoreLink from '@site/src/components/site/MoreLink';
 import PageSeo from '@site/src/components/site/PageSeo';
@@ -7,7 +7,6 @@ import {ROADMAP} from '@site/src/data/roadmap';
 import styles from './roadmap.module.css';
 
 const title = 'Roadmap 2027';
-const heroAlt = 'An indigo Ethernet cable winds through a white paper landscape to two miniature servers.';
 const description =
   'See what’s planned for Fibe in 2027, including Playground SSO, push notifications in Fibe Agents, reusable skills and prompts, Template files and Host permissions.';
 
@@ -84,38 +83,21 @@ export default function Roadmap() {
           {name: title, path: '/roadmap/'},
         ]}
       />
-      <PageMetadata image="/img/heroes/roadmap-social.png">
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="800" />
-        <meta property="og:image:alt" content={heroAlt} />
-        <meta name="twitter:image:alt" content={heroAlt} />
-      </PageMetadata>
       <main>
-        <header className={`fx-band ${styles.band}`}>
-          <div className={`fx-wrap ${styles.hero}`}>
-            <div>
-              <h1 className="fx-display">
-                Roadmap <span className="fx-quiet">2027</span>
-              </h1>
-              <p className="fx-lede">
-                We’re making it easier to share private Playgrounds, reuse Agent skills and control who can deploy to each Host.
-              </p>
-              <div className="fx-actions">
-                <a className="button button--primary" href="#milestones">Explore milestones</a>
-                <MoreLink to="/early-access/">Get release updates</MoreLink>
-              </div>
+        <header className="fx-band fx-hero">
+          <ProductHero
+            title={<>Roadmap <span className="fx-quiet">2027</span></>}
+            image="roadmap"
+            alt="An indigo Ethernet cable winds through a white paper landscape to two miniature servers."
+          >
+            <p className="fx-lede">
+              We’re making it easier to share private Playgrounds, reuse Agent skills and control who can deploy to each Host.
+            </p>
+            <div className="fx-actions">
+              <a className="button button--primary" href="#milestones">Explore milestones</a>
+              <MoreLink to="/early-access/">Get release updates</MoreLink>
             </div>
-            <img
-              src="/img/heroes/roadmap-600.webp"
-              srcSet="/img/heroes/roadmap-600.webp 600w, /img/heroes/roadmap-1200.webp 1200w"
-              sizes="(max-width: 760px) 92vw, (max-width: 1280px) 44vw, 560px"
-              width="600"
-              height="400"
-              fetchPriority="high"
-              alt={heroAlt}
-            />
-          </div>
+          </ProductHero>
         </header>
         <Milestones />
         <div className={`fx-band ${styles.band}`}>

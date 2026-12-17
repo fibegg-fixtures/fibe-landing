@@ -6,14 +6,12 @@ const screens = {
   playgrounds: {
     src: '/img/heroes/playgrounds-960.webp',
     srcSet: '/img/heroes/playgrounds-960.webp 960w, /img/heroes/playgrounds-1600.webp 1600w',
-    sizes: '(max-width: 760px) 125vw, (max-width: 1280px) 60vw, 750px',
+    sizes: '(max-width: 760px) min(83vw, 27rem), (max-width: 1280px) 40vw, 505px',
     width: 1600, height: 869,
     alt: 'Checkout QA and main running alongside seven other Playgrounds in Fibe Community',
   },
   spec: {
-    src: '/img/screens/community/spec-mobile.jpg',
-    srcSet: '/img/screens/community/spec-mobile.jpg 780w, /img/screens/community/spec.jpg 2100w',
-    sizes: '(max-width: 760px) 125vw, (max-width: 1280px) 60vw, 750px',
+    src: '/img/screens/community/spec.jpg',
     width: 2100, height: 1490,
     alt: 'Checkout Spec with checkout-web and checkout-api ready to launch together',
   },

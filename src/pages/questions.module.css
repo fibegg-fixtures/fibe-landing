@@ -1,27 +1,17 @@
-/* Questions: a big title, an accordion separated by hairlines and answers set
-   for reading, then a calm contact band. */
 .band {
-  padding-top: clamp(3rem, 7vw, 5.5rem);
+  padding-block: clamp(2rem, 4vw, 4rem);
 }
 .wrap {
   max-width: 52rem;
   margin: 0 auto;
 }
-.title {
-  font-size: clamp(3rem, 6.4vw, 5rem);
-}
-.lede {
-  max-width: 38rem;
-}
 
 /* Accordion */
 .list {
-  margin-top: clamp(2.75rem, 6vw, 4.5rem);
-  border-top: 1px solid var(--fx-hairline);
   interpolate-size: allow-keywords;
 }
-.item {
-  border-bottom: 1px solid var(--fx-hairline);
+.item + .item {
+  border-top: 1px solid var(--fx-hairline);
 }
 .summary {
   display: flex;
@@ -116,11 +106,11 @@
 }
 
 /* Contact: a calm centred statement on the white ground, so the grey footer stays separate. */
-.band {
-  padding-bottom: 0;
-}
 .contactBand {
-  padding-top: clamp(4.5rem, 10vw, 7.5rem);
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+.contactBand h2 {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 4rem);
 }
 
 @media (max-width: 640px) {

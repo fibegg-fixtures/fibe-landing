@@ -30,10 +30,12 @@ const HIGHLIGHTS = [
 
 export default function Hero() {
   return (
-    <header className={`fx-band ${styles.hero}`}>
+    <header className="fx-band fx-hero">
       <ProductHero
         title="Close your laptop."
         subtitle="Keep building."
+        image="home"
+        alt="Running Playgrounds in Fibe Community alongside a checkout report in Fibe Agents on iPhone."
         artwork={<ProductScreens back="playgrounds" front="report" />}
       >
         <p className="fx-lede">

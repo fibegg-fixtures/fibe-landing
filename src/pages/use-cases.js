@@ -148,10 +148,12 @@ export default function UseCases() {
           {name: 'Use cases', path: '/use-cases/'},
         ]}
       />
-      <header className={`fx-band ${styles.hero}`}>
+      <header className="fx-band fx-hero">
         <ProductHero
           title="Weekend project"
           subtitle="or team rollout?"
+          image="use-cases"
+          alt="A checkout Spec and the connected services in its running Playground."
           artwork={<ProductScreens back="spec" front="service" />}
         >
           <p className="fx-lede">

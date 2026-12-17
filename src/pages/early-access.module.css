@@ -1,22 +1,5 @@
-/* Early access: split conversion hero with inline capture, concise benefits,
-   real product showcase in Night Shell, and self-hosting paths below. */
 .band {
-  padding-top: clamp(3rem, 7vw, 5.5rem);
-}
-
-.heroSplit {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  align-items: center;
-  gap: clamp(2.5rem, 6vw, 5rem);
-}
-
-.title {
-  font-size: clamp(2.15rem, 5vw, 4.5rem);
-}
-
-.title span {
-  display: block;
+  padding-top: 0;
 }
 
 .formWrap {
@@ -31,49 +14,31 @@
   line-height: 1.55;
 }
 
-/* Night Shell product showcase beside the form */
 .showcase {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.75rem, 4vw, 2.5rem) clamp(1.5rem, 3.5vw, 2.25rem) 0;
-  border-radius: var(--fx-radius-tile);
-  background: var(--fx-shell);
-  color: var(--fx-on-dark-2);
-  overflow: hidden;
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto 1fr;
+  padding: 5% 10% 0;
 }
 
-.showcaseHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.35rem;
-  margin-bottom: 1.25rem;
-}
-
-.showcaseHead :global(span) {
-  color: var(--fx-on-dark-2);
+.showcaseHead,
+.phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 7%;
 }
 
 .phones {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 1.15rem;
-  padding-top: 1rem;
+  padding-top: 2%;
 }
 
 .phones img {
-  width: min(46%, 13.75rem);
+  width: 100%;
   height: auto;
-  margin-bottom: -14%;
-  border: 6px solid #2c2c3e;
-  border-radius: 2rem;
-  background: #131120;
-  box-shadow: 0 28px 60px -20px rgb(0 0 0 / 0.72);
-}
-
-.phones img:first-child {
-  transform: translateY(-1.75rem);
+  border: clamp(4px, 0.45vw, 7px) solid var(--fx-shell-deep);
+  border-radius: 15% / 7%;
+  box-shadow: var(--fx-shadow-lift);
 }
 
 /* The other ways in */
@@ -81,7 +46,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem clamp(2rem, 5vw, 4rem);
-  margin-top: clamp(4rem, 8vw, 6.5rem);
   padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--fx-hairline-soft);
 }
@@ -107,19 +71,6 @@
 }
 
 @media (max-width: 960px) {
-  .heroSplit {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 34rem;
-  }
-
-  .title {
-    font-size: clamp(2rem, 10.5vw, 3.8rem);
-  }
-
-  .phones img {
-    margin-bottom: -18%;
-  }
-
   .paths {
     grid-template-columns: minmax(0, 1fr);
     max-width: 34rem;

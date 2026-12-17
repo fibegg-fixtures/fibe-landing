@@ -89,10 +89,12 @@ export default function CloudAgents() {
         ]}
       />
 
-      <header className={`fx-band ${styles.hero}`}>
+      <header className="fx-band fx-hero">
         <ProductHero
           title="AI Agents, 24/7."
           subtitle="On your server."
+          image="cloud-agents"
+          alt="An Agent’s instructions in Fibe alongside its checkout report on iPhone."
           artwork={<ProductScreens back="agent" front="report" />}
         >
           <p className="fx-lede">

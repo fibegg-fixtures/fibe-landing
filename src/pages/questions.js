@@ -2,6 +2,8 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
 import PageSeo from '@site/src/components/site/PageSeo';
+import ProductHero from '@site/src/components/site/ProductHero';
+import MoreLink from '@site/src/components/site/MoreLink';
 import styles from './questions.module.css';
 import {QUESTIONS} from '@site/src/data/questions';
 
@@ -43,15 +45,24 @@ export default function Questions() {
         jsonLd={faqJsonLd}
       />
       <main>
-        <section className={`fx-band ${styles.band}`} aria-labelledby="faq-heading">
-          <div className={styles.wrap}>
-            <h1 id="faq-heading" className={`fx-display ${styles.title}`}>
-              Questions.
-            </h1>
-            <p className={`fx-lede ${styles.lede}`}>
+        <header className="fx-band fx-hero">
+          <ProductHero
+            title="Questions"
+            subtitle="about Fibe?"
+            image="questions"
+            alt="An indigo Ethernet cable curls into a question mark on a pale grey tabletop."
+          >
+            <p className="fx-lede">
               Find out what’s free, what you’ll need to run Fibe and where your data goes.
             </p>
-
+            <div className="fx-actions">
+              <a className="button button--primary" href="#answers">Browse answers</a>
+              <MoreLink href="#contact-heading">Ask a question</MoreLink>
+            </div>
+          </ProductHero>
+        </header>
+        <section id="answers" className={`fx-band fx-band--alt ${styles.band}`} aria-label="Frequently asked questions">
+          <div className={styles.wrap}>
             <div className={styles.list}>
               {QUESTIONS.map(({q, a}, index) => (
                 <details key={q} className={styles.item} open={index === 0}>

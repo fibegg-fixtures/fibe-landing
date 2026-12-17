@@ -246,11 +246,13 @@ Thin translucent bar with a 0.875rem link size (0.82rem on smaller desktops), an
 
 ### Product hero artwork
 
-The homepage opens with “Close your laptop. Keep building.” The two lines scale to fit beside a 960 or 1600 pixel WebP of the Playgrounds list and the Fibe Agents iPhone report (`static/img/ecosystem/agents-rich.jpg`). Keep the Running status readable behind the phone. Each capture opens independently. On mobile, show the headline, explanation, signup and links before the images.
+The homepage opens with “Close your laptop. Keep building.” The two lines scale to fit beside a 960 or 1600 pixel WebP of the Playgrounds list and the Fibe Agents iPhone report (`static/img/ecosystem/agents-rich.jpg`). Keep the Running status readable behind the phone. On mobile, show the headline, explanation, signup and links before the images.
 
 “Compose in. Playground out.” remains the signature line above the working example. Four links take visitors straight to the demo, Cloud Agents, network controls and editions.
 
-Home, Agents, Cloud Agents, Ecosystem and Use cases layer two real captures in `ProductScreens`. The wider screen can extend past the right edge. Only the preview marked **Try the demo** opens the interactive workspace. Other marketing images stay static. Preserve the white page behind them.
+Use `ProductHero` on marketing pages. Align a 3:2 image with the right edge of the content on desktop and center it below the copy on mobile. Layer product captures on the cool grey backdrop inside the same rounded frame as the photographs. Keep the surrounding page white.
+
+Home, Agents, Cloud Agents, Ecosystem and Use cases layer two real captures in `ProductScreens`. Only the preview marked **Try the demo** opens the interactive workspace. Keep the Playground rows and service diagram clickable. Each page shares its own artwork at 1200 × 800 as described in `SCREENSHOTS.md`.
 
 In workflow examples, let visitors change a real input and see its effect on a sample result. Name external tools and edition requirements, keep the example local and link to the matching guide. Use the same reading order on phones and with a keyboard.
 
@@ -263,6 +265,17 @@ Editorial product still life for Fibe's Security web page. Landscape 5:4 close-u
 
 </details>
 
+
+### Questions hero artwork
+
+The Questions hero uses the same indigo Ethernet cable as the Security and Roadmap illustrations. The curve and separate cap form a question mark.
+
+<details>
+<summary>Questions image generation prompt</summary>
+
+Create a 3:2 landscape photograph for the Questions page of Fibe, a self-hosted developer platform. A minimal, beautifully lit physical still life on a very pale cool grey studio tabletop. Seen from directly overhead, a single substantial, rich indigo Ethernet patch cable is carefully laid in the shape of the upper hook and short vertical stem of a perfectly readable question mark. The cable begins with a transparent RJ45 plug pointing downward on the upper left and curves clockwise across the top and down into the stem which ends in another small transparent RJ45 plug pointing straight down. A single round low indigo cable cap just below that end forms the separate dot of the question mark. The unmistakable question mark is the hero. Precisely centered, full shape and both connectors comfortably inside the frame, generous even margins, occupies about 76 percent of the picture height. Tactile rubber jacket, clear molded connectors with gold contacts, soft angled daylight casting elegant soft-edged contact shadows towards the lower right. Refined premium product photography, tactile and realistic, clean pale surface with a very subtle paper texture. No people, no text, no typography, no logo, no extra cables, nothing else in the scene.
+
+</details>
 
 ### Roadmap hero artwork
 

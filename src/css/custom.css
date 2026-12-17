@@ -473,6 +473,9 @@ textarea {
 .fx-band[id] {
   scroll-margin-top: var(--ifm-navbar-height);
 }
+.fx-hero {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
 .fx-band--alt {
   background: var(--fx-ground-alt);
 }
