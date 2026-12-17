@@ -61,19 +61,22 @@
   rotate: 4deg;
 }
 
-.devices .machines {
-  width: 34%;
-  left: 14%;
-  top: 9%;
+/* Keep both phones whole against the open white background. */
+.devices .machines,
+.machines + .phone {
+  width: 27%;
   bottom: auto;
+}
+
+.devices .machines {
+  left: 19%;
+  top: 3%;
   rotate: -6deg;
 }
 
 .machines + .phone {
-  width: 34%;
-  right: 14%;
-  top: 14%;
-  bottom: auto;
+  right: 19%;
+  top: 10%;
 }
 
 .tryDemo {

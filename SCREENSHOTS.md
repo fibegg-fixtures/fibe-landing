@@ -26,7 +26,7 @@ The iPhone captures use a disposable Debug build of Fibe Agents at `515df45dd0f6
 
 ## Hero alignment
 
-The right edge of every hero meets the viewport, including when the artwork stacks below the text. The desktop captures behind the interactive demos extend through that edge. Check a running build at mobile, tablet and desktop widths with Playwright and Chrome.
+The right edge of every hero meets the viewport, including when the artwork stacks below the text. The desktop captures behind the interactive demos extend through that edge. Check the slide from the right, reduced motion and final alignment on a running build with Playwright and Chrome.
 
 ```sh
 NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/check-hero-layout.mjs http://127.0.0.1:3000

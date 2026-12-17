@@ -16,6 +16,10 @@ try {
       await document.fonts.ready;
       await Promise.all([...frame.querySelectorAll('img')].map(img => img.decode()));
     });
+    assert.equal(await art.evaluate(frame => getComputedStyle(frame).animationName), 'none',
+      `${route} should skip the entrance with reduced motion`);
+    assert.equal(await art.evaluate(frame => getComputedStyle(frame).backgroundColor), 'rgb(255, 255, 255)',
+      `${route} should use the white page background`);
     for (const width of widths) {
       await page.setViewportSize({width, height: 900});
       const {gap, overflow, captureGap} = await art.evaluate(frame => {
@@ -33,8 +37,30 @@ try {
       assert(captureGap < 1, `${label} image ends ${captureGap}px before the edge`);
       assert.equal(overflow, 0, `${label} scrolls horizontally`);
     }
+
+    // Sample the real CSS animation without relying on wall-clock timing.
+    await page.emulateMedia({reducedMotion: 'no-preference'});
+    const positions = await art.evaluate(frame => {
+      const [slide] = frame.getAnimations();
+      if (!slide) return [];
+      slide.pause();
+      const duration = slide.effect.getComputedTiming().duration;
+      return [0, 0.25, 1].map(progress => {
+        slide.currentTime = duration * progress;
+        const {left, right} = frame.getBoundingClientRect();
+        const {clientWidth, scrollWidth} = document.documentElement;
+        return {left, right, overflow: scrollWidth - clientWidth, edge: clientWidth};
+      });
+    });
+    assert.equal(positions.length, 3, `${route} is missing the hero entrance`);
+    const [start, middle, end] = positions;
+    assert(Math.abs(start.left - start.edge) < 1 && start.left > middle.left && middle.left > end.left,
+      `${route} should slide in from the right`);
+    assert(Math.abs(end.right - end.edge) < 1, `${route} should settle flush with the viewport`);
+    assert(positions.every(p => p.overflow === 0), `${route} scrolls horizontally during entry`);
+    await page.emulateMedia({reducedMotion: 'reduce'});
   }
-  console.log(`Verified right viewport alignment on ${routes.length} pages at ${widths.length} widths`);
+  console.log(`Verified hero motion and reduced motion on ${routes.length} pages, alignment at ${widths.length} widths`);
 } finally {
   await browser.close();
 }

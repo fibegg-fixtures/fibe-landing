@@ -17,8 +17,8 @@
 .showcase {
   display: grid;
   height: 100%;
-  grid-template-rows: auto 1fr;
-  padding: 5% 10% 0;
+  align-content: center;
+  padding-inline: 12%;
 }
 
 .showcaseHead,
@@ -34,7 +34,7 @@
 }
 
 .phones img {
-  width: 100%;
+  width: 72%;
   height: auto;
   border: clamp(4px, 0.45vw, 7px) solid var(--fx-shell-deep);
   border-radius: 15% / 7%;

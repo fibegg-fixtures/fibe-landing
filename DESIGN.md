@@ -250,7 +250,9 @@ The homepage opens with “Close your laptop. Keep building.” The two lines sc
 
 “Compose in. Playground out.” remains the signature line above the working example. Four links take visitors straight to the demo, Cloud Agents, network controls and editions.
 
-Use `ProductHero` on marketing pages. Keep the copy aligned with the page content. The 3:2 artwork extends through the gutter to the right edge of the browser viewport, with square corners at that edge. On mobile, stack the artwork below the copy and keep it flush right. Tilted desktop screenshots continue off the right edge, as in `f7b8319`. Use a cool grey backdrop for product captures and keep the surrounding page white.
+Use `ProductHero` on marketing pages. Keep the copy aligned with the page content. The 3:2 artwork extends through the gutter to the right edge of the browser viewport, with square corners at that edge. On mobile, stack the artwork below the copy and keep it flush right. Tilted desktop screenshots continue off the right edge, as in `f7b8319`. Place product captures directly on white with soft shadows. Show paired phones in full. Keep the photographic backgrounds on Security, Questions and Roadmap.
+
+On page entry, slide the artwork in from the right as a single composition over 700 ms with `--fx-ease`. Hold the text and signup controls still. With reduced motion, show the artwork in its final position immediately.
 
 Home, Agents, Cloud Agents, Ecosystem and Use cases layer two real captures in `ProductScreens`. Only the preview marked **Try the demo** opens the interactive workspace. Keep the Playground rows and service diagram clickable. Each page shares its own artwork at 1200 × 800 as described in `SCREENSHOTS.md`.
 

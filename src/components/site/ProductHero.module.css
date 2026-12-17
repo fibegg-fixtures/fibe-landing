@@ -6,6 +6,7 @@
   gap: var(--hero-gap);
   /* Use the full band width, including its gutters, without counting the scrollbar. */
   margin-inline: calc(-1 * var(--fx-gutter));
+  overflow-x: clip;
 }
 
 .copy {
@@ -25,9 +26,7 @@
 .art {
   width: 100%;
   aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background: var(--fx-hairline-soft);
-  border-radius: var(--fx-radius-media) 0 0 var(--fx-radius-media);
+  background: var(--fx-ground);
 }
 
 .art > img {
@@ -35,6 +34,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: var(--fx-radius-media) 0 0 var(--fx-radius-media);
+}
+
+/* Keep the device layers, demo targets and their shadows together on entry. */
+@media (prefers-reduced-motion: no-preference) {
+  .art {
+    animation: slideIn 700ms var(--fx-ease);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
 }
 
 .details :global(.fx-lede) {
