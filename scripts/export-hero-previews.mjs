@@ -11,7 +11,7 @@ try {
     deviceScaleFactor: 2,
     reducedMotion: 'reduce',
   });
-  for (const name of ['home', 'cloud-agents', 'use-cases', 'agents', 'security', 'ecosystem', 'early-access']) {
+  for (const name of ['home', 'cloud-agents', 'use-cases', 'agents', 'security', 'ecosystem', 'questions', 'roadmap', 'early-access']) {
     await page.goto(new URL(name === 'home' ? '/' : `/${name}/`, origin).href);
     const art = page.locator(`[data-hero-art="${name}"]`);
     // Export the real layers at 2x. The demo control belongs only on the live page.

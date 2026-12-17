@@ -50,7 +50,7 @@ export default function Questions() {
             title="Questions"
             subtitle="about Fibe?"
             image="questions"
-            alt="An indigo Ethernet cable curls into a question mark on a pale grey tabletop."
+            alt="An indigo Ethernet cable curls into a question mark with a matching blue dot."
           >
             <p className="fx-lede">
               Find out what’s free, what you’ll need to run Fibe and where your data goes.

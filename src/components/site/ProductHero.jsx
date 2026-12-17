@@ -2,7 +2,7 @@ import React from 'react';
 import {PageMetadata} from '@docusaurus/theme-common';
 import styles from './ProductHero.module.css';
 
-export default function ProductHero({title, subtitle, image, alt, artwork, imageWidth = 1200, children}) {
+export default function ProductHero({title, subtitle, image, alt, artwork, children}) {
   const src = `/img/heroes/${image}`;
   return (
     <div className={styles.layout}>
@@ -24,7 +24,7 @@ export default function ProductHero({title, subtitle, image, alt, artwork, image
         {artwork ?? (
           <img
             src={`${src}-600.webp`}
-            srcSet={`${src}-600.webp 600w, ${src}-${imageWidth}.webp ${imageWidth}w`}
+            srcSet={`${src}-600.webp 600w, ${src}-1200.webp 1200w`}
             sizes="(max-width: 760px) 96vw, 48vw"
             width="600"
             height="400"

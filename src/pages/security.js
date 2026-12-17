@@ -45,7 +45,6 @@ export default function Security() {
           title="Your network."
           subtitle="Your boundaries."
           image="security"
-          imageWidth={1080}
           alt="A compact Host with an Ethernet cable unplugged beside its network port"
         >
           <p className="fx-lede">

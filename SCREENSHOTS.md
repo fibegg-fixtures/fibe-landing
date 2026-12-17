@@ -36,13 +36,13 @@ NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/chec
 
 `ProductHero` points Open Graph and Twitter to `static/img/heroes/<page>-social.png`. Keep the 1200 × 800 PNGs for sharing only. The live pages use the original image layers and demo controls.
 
-After changing a capture, its layout or the Security crop, build and serve the site locally. From this checkout, refresh the seven rendered images with Playwright and an installed Chrome browser. The example uses the neighboring test checkout for Playwright. Adjust the URL to match the local server.
+After changing a capture, an illustration or its layout, build and serve the site locally. From this checkout, refresh all nine images with Playwright and an installed Chrome browser. The example uses the neighboring test checkout for Playwright. Adjust the URL to match the local server.
 
 ```sh
 NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/export-hero-previews.mjs http://127.0.0.1:3000
 ```
 
-Questions and Roadmap already have full-size 3:2 images. Convert each directly with `dwebp static/img/heroes/questions-1200.webp -o static/img/heroes/questions-social.png`, substituting `roadmap` for the other page. Check the images, rebuild and run `npm run check-candidate` to validate the metadata and the demo launchers.
+Keep the 600 and 1200 pixel WebP illustrations transparent. The export places them on white for sharing. Rebuild, run `npm run check-candidate` and repeat the hero check above. It samples the pixels around both image sizes and their social previews to catch any visible background.
 
 ## Interactive screenshots
 

@@ -20,6 +20,42 @@ try {
       `${route} should skip the entrance with reduced motion`);
     assert.equal(await art.evaluate(frame => getComputedStyle(frame).backgroundColor), 'rgb(255, 255, 255)',
       `${route} should use the white page background`);
+    // A white container can still hide behind a grey rectangle in the artwork.
+    // Check both responsive sources composited on white, plus the shared PNG.
+    const edges = await art.evaluate(async frame => {
+      const photo = frame.querySelector(':scope > img');
+      if (!photo) return [];
+      const urls = photo.srcset.split(',').map(source => source.trim().split(/\s+/)[0]);
+      urls.push(new URL(document.querySelector('meta[property="og:image"]').content).pathname);
+      return Promise.all(urls.map(async url => {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = 150;
+        canvas.height = 100;
+        const {width, height} = canvas;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        const {data} = ctx.getImageData(0, 0, width, height);
+        let white = 0;
+        let sampled = 0;
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            if (x && y && x < width - 1 && y < height - 1) continue;
+            const i = 4 * (y * width + x);
+            if (Math.min(data[i], data[i + 1], data[i + 2]) >= 250) white++;
+            sampled++;
+          }
+        }
+        return {url, fraction: white / sampled};
+      }));
+    });
+    for (const {url, fraction} of edges) {
+      assert(fraction > 0.95, `${url} blends into white along only ${Math.round(fraction * 100)}% of its edge`);
+    }
     for (const width of widths) {
       await page.setViewportSize({width, height: 900});
       const {gap, overflow, captureGap} = await art.evaluate(frame => {

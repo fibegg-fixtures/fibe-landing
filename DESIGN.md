@@ -250,7 +250,7 @@ The homepage opens with “Close your laptop. Keep building.” The two lines sc
 
 “Compose in. Playground out.” remains the signature line above the working example. Four links take visitors straight to the demo, Cloud Agents, network controls and editions.
 
-Use `ProductHero` on marketing pages. Keep the copy aligned with the page content. The 3:2 artwork extends through the gutter to the right edge of the browser viewport, with square corners at that edge. On mobile, stack the artwork below the copy and keep it flush right. Tilted desktop screenshots continue off the right edge, as in `f7b8319`. Place product captures directly on white with soft shadows. Show paired phones in full. Keep the photographic backgrounds on Security, Questions and Roadmap.
+Use `ProductHero` on marketing pages. Keep the copy aligned with the page content. The 3:2 artwork extends through the gutter to the right edge of the browser viewport, with square corners at that edge. On mobile, stack the artwork below the copy and keep it flush right. Tilted desktop screenshots continue off the right edge, as in `f7b8319`. Place product captures directly on white with soft shadows. Show paired phones in full. Use transparent artwork for Security, Questions and Roadmap so that the white page shows through around each object. Check the actual image edges at both resolutions.
 
 On page entry, slide the artwork in from the right as a single composition over 700 ms with `--fx-ease`. Hold the text and signup controls still. With reduced motion, show the artwork in its final position immediately.
 
@@ -258,12 +258,14 @@ Home, Agents, Cloud Agents, Ecosystem and Use cases layer two real captures in `
 
 In workflow examples, let visitors change a real input and see its effect on a sample result. Name external tools and edition requirements, keep the example local and link to the matching guide. Use the same reading order on phones and with a keyboard.
 
-The Security hero is an illustrative still life created with ImageGen. Its subject is an unbranded fanless Linux mini PC and an unplugged indigo Ethernet cable on a cool grey tabletop.
+The Security hero is an illustrative still life created with ImageGen. Its subject is an unbranded fanless Linux mini PC and an unplugged indigo Ethernet cable on white.
 
 <details>
-<summary>Security image generation prompt</summary>
+<summary>Security background removal prompt</summary>
 
-Editorial product still life for Fibe's Security web page. Landscape 5:4 close-up of a small unbranded brushed aluminium fanless Linux mini PC with finely machined heat sink fins and a clearly empty Ethernet jack facing the viewer. An indigo Ethernet cable sweeps in a single loose curve in the foreground, its clear RJ45 plug visibly unplugged and resting a few centimetres from the jack. Matte very pale cool-grey studio tabletop and seamless background, quiet directional daylight and soft contact shadows. Precise tactile industrial photography, three-quarter angle. Only the computer and one cable. Balanced centered framing. No typography, logos, locks, shields or glowing effects.
+ImageGen edited `static/img/heroes/security-social.png` at commit `065ec5c`.
+
+Edit this exact product photo for a white web page. Remove the entire grey tabletop and background. Deliver a clean photorealistic cutout with a genuinely transparent alpha background, preserving the existing brushed silver finned fanless mini PC, black feet, ports, unplugged dark indigo Ethernet lead and its transparent plug, from precisely the same camera viewpoint. Preserve the existing shapes, colors, realism and layout. The Ethernet socket is empty. Keep a subtle soft translucent contact shadow directly under the object and cable that falls off quickly to full transparency. Absolutely no visible floor, border, vignette, haze, or panel. Maintain landscape 3:2 proportions with the complete cable and unit fully inside the frame, scaled to occupy about 88% of the width, centered horizontally with clear transparent margin on all four sides. No text or branding.
 
 </details>
 
@@ -273,9 +275,11 @@ Editorial product still life for Fibe's Security web page. Landscape 5:4 close-u
 The Questions hero uses the same indigo Ethernet cable as the Security and Roadmap illustrations. The curve and separate cap form a question mark.
 
 <details>
-<summary>Questions image generation prompt</summary>
+<summary>Questions background removal prompt</summary>
 
-Create a 3:2 landscape photograph for the Questions page of Fibe, a self-hosted developer platform. A minimal, beautifully lit physical still life on a very pale cool grey studio tabletop. Seen from directly overhead, a single substantial, rich indigo Ethernet patch cable is carefully laid in the shape of the upper hook and short vertical stem of a perfectly readable question mark. The cable begins with a transparent RJ45 plug pointing downward on the upper left and curves clockwise across the top and down into the stem which ends in another small transparent RJ45 plug pointing straight down. A single round low indigo cable cap just below that end forms the separate dot of the question mark. The unmistakable question mark is the hero. Precisely centered, full shape and both connectors comfortably inside the frame, generous even margins, occupies about 76 percent of the picture height. Tactile rubber jacket, clear molded connectors with gold contacts, soft angled daylight casting elegant soft-edged contact shadows towards the lower right. Refined premium product photography, tactile and realistic, clean pale surface with a very subtle paper texture. No people, no text, no typography, no logo, no extra cables, nothing else in the scene.
+ImageGen edited `static/img/heroes/questions-social.png` at commit `065ec5c`.
+
+Remove the pale grey tabletop and entire background from this specific still life to produce a real transparent alpha cutout for a white website. Exactly preserve the centered rich blue Ethernet cable in the shape of the question mark, both clear connectors and the separate round blue dot beneath it. Preserve its proportions, direction and photographic realism. Keep only a delicate, soft translucent contact shadow right under the objects. The space inside the question mark and every area around the objects should be fully transparent with absolutely no color field, floor, border or vignette. Retain the 3:2 landscape canvas, object height about 86% of the image with breathing room all around it. No text, no new elements.
 
 </details>
 
@@ -283,12 +287,14 @@ Create a 3:2 landscape photograph for the Questions page of Fibe, a self-hosted 
 
 The Roadmap hero uses an indigo Ethernet cable as the route through a paper landscape. The 600 and 1200 pixel WebP files in `static/img/heroes/` share the same 3:2 composition.
 
-The Roadmap social preview uses the same artwork at 1200 × 800. When the hero changes, refresh the PNG with `dwebp static/img/heroes/roadmap-1200.webp -o static/img/heroes/roadmap-social.png`.
+The Roadmap social preview shows the same paper model against a white background at 1200 × 800.
 
 <details>
-<summary>Roadmap image generation prompt</summary>
+<summary>Roadmap background removal prompt</summary>
 
-Create a landscape 3:2 hero photograph for Fibe’s 2027 product roadmap. An impeccably crafted physical topographic model built from thin layers of bright white museum board. A single vivid indigo Ethernet cable sweeps like a winding road through the white valley, from its crisply detailed clear RJ45 plug in the lower left foreground to a miniature pair of brushed silver server racks with dark vented fronts on a plateau in the upper right. The cable is the only route and forms one graceful, broad S curve. A few sculpted hills, clean concentric contour steps and exquisite shadows. High three-quarter view, architectural still life, soft cool daylight, premium product photography. Bold legible silhouette, frame the whole composition with breathing room, visually striking even at phone size. No words, letters, logos, people, maps labels, graphic overlays, glowing lights or watermark.
+ImageGen edited `static/img/heroes/roadmap-social.png` at commit `065ec5c`.
+
+Edit the existing 3:2 landscape roadmap still life for seamless display on a pure white webpage. Transform this same composition into a single isolated physical miniature topographic model with a natural undulating die-cut outline made of layered white paper. Pull back a little to show the entire object, including the front edge of the paper. Keep the existing indigo Ethernet cable in the same sweeping S curve from the transparent disconnected plug in the lower left through the valley up to two silver servers on the top right. Preserve the distinctive white layered paper hills, camera angle, lighting, quality and dimensional relief, the clear plug and both silver servers. The shape of the outside contour should be organic, irregular and gently rounded following the hills, never a rectangular base or frame. Keep the landscape large and legible occupying about 91% of the width. The entire model must be contained in the canvas, every edge and corner surrounded by fully transparent space. Remove all background, sky and grey floor. Output real clear alpha transparency outside the model with just a small natural soft translucent contact shadow beneath the white paper edges. No logos, labels or text.
 
 </details>
 
