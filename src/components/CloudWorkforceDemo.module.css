@@ -1,0 +1,1714 @@
+/* Interactive fibe-ui Bridge replica for /cloud-agents/.
+   Visual tokens, layout proportions, agent rows, chat bubbles, thinking state,
+   progress drawer, and composer mirror fibe-ui + fibe-agent/apps/chat. */
+
+.section {
+  max-width: var(--fx-wide);
+  margin: clamp(2.2rem, 4.5vw, 3.5rem) auto 0;
+  text-align: left;
+}
+
+.intro {
+  max-width: 44rem;
+  margin: 0 auto 1.35rem;
+  text-align: center;
+}
+
+.introTitle {
+  margin: 0 0 0.45rem;
+  color: var(--fx-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.introHint {
+  margin: 0;
+  color: var(--fx-ink-2);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* =========================================================================
+   Outer Fibe App Shell (mirrors fibe-ui dark navy rail + rounded workspace)
+   ========================================================================= */
+
+.shell {
+  display: grid;
+  grid-template-columns: 174px minmax(0, 1fr);
+  height: 650px;
+  padding: 8px 8px 8px 0;
+  border-radius: 18px;
+  background: #1b1b42;
+  color: #eef0ff;
+  box-shadow:
+    0 24px 56px -18px rgb(20 22 48 / 0.28),
+    0 4px 16px -4px rgb(20 22 48 / 0.12),
+    0 0 0 1px rgb(27 27 66 / 0.9);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.appRail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 10px 10px 12px;
+  color: #c8cbe4;
+  user-select: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px 12px;
+}
+
+.brandMark {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 6px;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brandWord {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.brandEdition {
+  margin-top: 2px;
+  color: #a9add4;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.railSearch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  padding: 6px 8px;
+  border: 1px solid rgb(255 255 255 / 0.13);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.05);
+  color: #9da2cb;
+  font-size: 0.74rem;
+}
+
+.railKbd {
+  margin-left: auto;
+  padding: 1px 5px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 4px;
+  color: #b4b8dd;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+}
+
+.railList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.railItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  color: #c2c6e2;
+  font-size: 0.79rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.railItem svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  opacity: 0.85;
+}
+
+.railItemActive {
+  background: #e7e6ff;
+  color: #3730a3;
+  font-weight: 650;
+}
+
+.railItemActive svg {
+  color: #4f46e5;
+  opacity: 1;
+}
+
+.railGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 0 9px;
+  color: #8f94bf;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.railGroup::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.railFooter {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.railOwner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 7px;
+  border-radius: 8px;
+}
+
+.railOwnerBadge {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 7px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.railOwnerText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.railOwnerName {
+  color: #f4f5ff;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.railOwnerScope {
+  color: #9da2cb;
+  font-size: 0.67rem;
+}
+
+/* =========================================================================
+   Bridge Workspace (white rounded card inside dark shell)
+   ========================================================================= */
+
+.workspace {
+  display: grid;
+  grid-template-columns: 278px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #20242e;
+  overflow: hidden;
+}
+
+/* =========================================================================
+   Bridge Agents Sidebar (mirrors fibe-ui BridgeSidebar & BridgeAgentTab)
+   ========================================================================= */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #ffffff;
+  border-right: 1px solid #dce0e8;
+}
+
+.sidebarHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 14px 10px;
+}
+
+.sidebarTitle {
+  margin: 0;
+  color: #20242e;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.sidebarCount {
+  color: #5e6676;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.searchWrap {
+  position: relative;
+  margin: 0 12px 10px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: #6b7385;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 34px;
+  padding: 0 28px 0 30px;
+  border: 1px solid #dce0e8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #20242e;
+  font-family: inherit;
+  font-size: 0.79rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.searchInput::placeholder {
+  color: #6b7385;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgb(79 70 229 / 0.12);
+}
+
+.searchClear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #5e6676;
+  cursor: pointer;
+}
+
+.searchClear:hover {
+  background: #f0f2f6;
+  color: #20242e;
+}
+
+.agentList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 10px 10px;
+}
+
+.agentTab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #20242e;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.agentTab:hover {
+  background: #f0f2f6;
+}
+
+.agentTab:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: -2px;
+}
+
+.agentTabActive {
+  background: #eeedff;
+  border-color: rgb(79 70 229 / 0.24);
+  color: #4338ca;
+}
+
+.agentTabActive:hover {
+  background: #e6e4ff;
+}
+
+.agentAvatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 8px;
+}
+
+.agentAvatar svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Exact fibe-ui decorative hue tints (--fibe-decor-1..6 mixed 16% on white) */
+.hueRose {
+  background: #f8e4ec;
+  color: #9e1b52;
+}
+
+.hueAmber {
+  background: #fbefd9;
+  color: #9a5308;
+}
+
+.hueIndigo {
+  background: #e7e6ff;
+  color: #4338ca;
+}
+
+.hueTeal {
+  background: #def2ef;
+  color: #0f766e;
+}
+
+.hueBlue {
+  background: #e2ecff;
+  color: #1d4ed8;
+}
+
+.agentInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+
+.agentName {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agentStatusRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: #5e6676;
+}
+
+.agentTabActive .agentStatusRow {
+  color: #4b47a8;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.statusDotWorking {
+  background: #d97706;
+}
+
+.statusTextWorking {
+  color: #805800;
+  font-weight: 600;
+}
+
+/* Compact fibe-ui ProviderUsageBadge micro-pill */
+.usagePill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  flex: none;
+  min-width: 38px;
+  padding: 3px 6px 4px;
+  border: 1px solid #dce0e8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #20242e;
+}
+
+.agentTabActive .usagePill {
+  border-color: rgb(79 70 229 / 0.22);
+}
+
+.usageLabel {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.usageTrack {
+  height: 3px;
+  border-radius: 99px;
+  background: #e6e8ef;
+  overflow: hidden;
+}
+
+.usageFill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: #17643b;
+}
+
+.noMatch {
+  margin: 14px 6px;
+  color: #5e6676;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.sidebarFoot {
+  padding: 8px 12px 12px;
+  border-top: 1px solid #eef0f5;
+}
+
+.createBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 36px;
+  border: 1px dashed #828b9d;
+  border-radius: 8px;
+  background: transparent;
+  color: #20242e;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.createBtn:hover {
+  border-color: #4f46e5;
+  background: #f5f4ff;
+  color: #4338ca;
+  text-decoration: none;
+}
+
+/* =========================================================================
+   Mobile Agent Switcher Strip (shown <= 780px instead of side-by-side rail)
+   ========================================================================= */
+
+.mobileStrip {
+  display: none;
+}
+
+/* =========================================================================
+   Right Chat Workspace (mirrors fibe-agent/apps/chat)
+   ========================================================================= */
+
+.chatPane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #fafafa;
+  color: #18181b;
+  position: relative;
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #e4e4e7;
+  background: #fafafa;
+  flex: none;
+}
+
+.chatHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.chatHeaderIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 7px;
+}
+
+.chatHeaderIcon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.chatHeaderMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chatTitleRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chatAgentName {
+  color: #18181b;
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chatModelSep {
+  color: #a1a1aa;
+  font-size: 0.78rem;
+  flex: none;
+}
+
+.chatModel {
+  color: #63636e;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chatSubline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+  color: #63636e;
+  font-size: 0.71rem;
+  line-height: 1.2;
+}
+
+.chatSublineWorking {
+  color: #805800;
+  font-weight: 550;
+}
+
+.chatHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.headerProviderPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid #e4e4e7;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #27272a;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.headerProviderPct {
+  color: #17643b;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.replayBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #e4e4e7;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #27272a;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.replayBtn:hover {
+  border-color: #4f46e5;
+  color: #4338ca;
+  background: #f5f4ff;
+}
+
+.replayBtn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 1px;
+}
+
+.replayBtn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* =========================================================================
+   TurnProgressRow (collapsible MCP tools bar matching fibe-agent)
+   ========================================================================= */
+
+.progressBar {
+  flex: none;
+  border-bottom: 1px solid #e4e4e7;
+  background: #f4f4f6;
+  font-size: 0.74rem;
+}
+
+.progressSummary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  color: #52525b;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.progressSummary::-webkit-details-marker {
+  display: none;
+}
+
+.progressSummary:hover {
+  background: #ececf0;
+}
+
+.progressChevron {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: #71717a;
+  transition: transform 0.18s ease;
+}
+
+.progressBar[open] .progressChevron {
+  transform: rotate(180deg);
+}
+
+.progressTitle {
+  color: #18181b;
+  font-weight: 600;
+  flex: none;
+}
+
+.progressLiveText {
+  min-width: 0;
+  flex: 1;
+  color: #52525b;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progressCount {
+  flex: none;
+  color: #63636e;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressFailBadge {
+  flex: none;
+  color: #b42338;
+  font-weight: 600;
+}
+
+.progressBody {
+  padding: 2px 16px 10px 36px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.toolTraceList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toolTraceItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 8px;
+  padding: 5px 0;
+  border-top: 1px solid rgb(228 228 231 / 0.8);
+  font-size: 0.72rem;
+}
+
+.toolTraceItem:first-child {
+  border-top: none;
+}
+
+.toolName {
+  color: #18181b;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.toolArgs {
+  color: #52525b;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+}
+
+.toolResult {
+  color: #17643b;
+  font-size: 0.71rem;
+}
+
+.toolResultFailed {
+  color: #b42338;
+  font-weight: 550;
+}
+
+.toolDuration {
+  margin-left: auto;
+  color: #71717a;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================================
+   Scrollable Message History (mirrors fibe-agent MessageList)
+   ========================================================================= */
+
+.messagesWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Subtle custom scrollbars inside Bridge */
+.messages::-webkit-scrollbar,
+.agentList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages::-webkit-scrollbar-track,
+.agentList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages::-webkit-scrollbar-thumb,
+.agentList::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: #d8dce5;
+}
+
+/* Assistant message (editorial prose directly on #fafafa canvas, matching fibe-agent) */
+.assistantMsg {
+  max-width: 100%;
+  color: #18181b;
+  font-size: 0.865rem;
+  line-height: 1.62;
+}
+
+.msgLead {
+  margin: 0 0 10px;
+  color: #18181b;
+}
+
+.msgClosing {
+  margin: 10px 0 0;
+  color: #27272a;
+}
+
+.introSections {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 10px;
+}
+
+.introBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.introHeading {
+  margin: 0;
+  color: #18181b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.monoChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border: 1px solid #e4e4e7;
+  border-radius: 5px;
+  background: #f1f2f6;
+  color: #27272a;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.factGrid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #e4e4e7;
+  border-radius: 9px;
+  background: #ffffff;
+  font-size: 0.79rem;
+}
+
+.factGrid dt {
+  margin: 0;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.factGrid dd {
+  margin: 0;
+  color: #3f3f46;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.permGranted {
+  color: #17643b;
+}
+
+.permBlocked {
+  color: #b42338;
+}
+
+.msgBullets {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: #27272a;
+}
+
+.msgBullets li {
+  margin: 3px 0;
+}
+
+.lastTaskBox {
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid #dcdbf8;
+  border-radius: 9px;
+  background: #f5f5ff;
+  color: #27272a;
+  font-size: 0.81rem;
+  line-height: 1.55;
+}
+
+.draftCallout {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #dce0e8;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(23 25 31 / 0.04);
+}
+
+.draftLabel {
+  margin: 0 0 5px;
+  color: #5e6676;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.draftText {
+  margin: 0;
+  color: #18181b;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.codeBlock {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #f4f4f6;
+  color: #18181b;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+.tableWrap {
+  margin: 8px 0 0;
+  border: 1px solid #e4e4e7;
+  border-radius: 9px;
+  background: #ffffff;
+  overflow-x: auto;
+}
+
+.dataTable {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.dataTable tbody tr {
+  background: #ffffff;
+}
+
+.dataTable th,
+.dataTable td {
+  padding: 6px 10px;
+  border: none;
+  border-bottom: 1px solid #eef0f5;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dataTable th {
+  background: #f6f7fa;
+  color: #52525b;
+  font-size: 0.71rem;
+  font-weight: 650;
+}
+
+.dataTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* Message footer (timestamp · tokens · copy · model badge, matching fibe-agent) */
+.msgFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 0.71rem;
+  line-height: 1.2;
+}
+
+.msgFooterLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msgTokens {
+  font-variant-numeric: tabular-nums;
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.69rem;
+  cursor: pointer;
+}
+
+.copyBtn:hover {
+  background: rgb(24 24 27 / 0.08);
+  color: #18181b;
+}
+
+.copyBtn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.modelTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #71717a;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.modelTag svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* User message bubble (right-aligned #18181b pill + circular avatar, matching fibe-agent) */
+.userRow {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.userBubble {
+  max-width: min(500px, 84%);
+  padding: 10px 14px 7px;
+  border-radius: 18px 18px 4px 18px;
+  background: #18181b;
+  color: #fafafa;
+  font-size: 0.865rem;
+  line-height: 1.5;
+}
+
+.userBubbleBody {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.userFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 5px;
+  color: #c7c7d1;
+  font-size: 0.69rem;
+}
+
+.userFooter .copyBtn:hover {
+  background: rgb(255 255 255 / 0.14);
+  color: #ffffff;
+}
+
+.userAvatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: #eceef3;
+  color: #27272a;
+}
+
+.userAvatar svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ThinkingState (exact 3 bouncing indigo dots from fibe-agent/thinking-state.tsx) */
+.thinkingRow {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px 0;
+}
+
+.thinkingTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.thinkingDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.thinkingDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4f46e5;
+}
+
+.thinkingText {
+  color: #52525b;
+  font-size: 0.84rem;
+}
+
+.thinkingTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.thinkingToolChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid rgb(79 70 229 / 0.2);
+  border-radius: 6px;
+  background: #f5f4ff;
+  color: #3730a3;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.jumpLatest {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid rgb(79 70 229 / 0.3);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #4338ca;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgb(24 24 27 / 0.14);
+  cursor: pointer;
+}
+
+.jumpLatest:hover {
+  background: #f5f4ff;
+}
+
+/* =========================================================================
+   Composer Area (mirrors fibe-agent ChatInputArea)
+   ========================================================================= */
+
+.composerArea {
+  flex: none;
+  padding: 8px 18px 14px;
+  border-top: 1px solid #ececef;
+  background: #fafafa;
+}
+
+.followUps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.followUpLabel {
+  color: #63636e;
+  font-size: 0.71rem;
+  font-weight: 550;
+  margin-right: 2px;
+}
+
+.followUpBtn {
+  padding: 4px 10px;
+  border: 1px solid #dce0e8;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #27272a;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.followUpBtn:hover {
+  border-color: #4f46e5;
+  background: #f5f4ff;
+  color: #4338ca;
+}
+
+.followUpBtn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 1px;
+}
+
+.composerCard {
+  border: 1px solid #dcdce2;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgb(79 70 229 / 0.05);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.composerCard:focus-within {
+  border-color: #4f46e5;
+  box-shadow: 0 6px 22px rgb(79 70 229 / 0.1);
+}
+
+.composerCardWorking {
+  border-color: rgb(79 70 229 / 0.38);
+}
+
+.workingBar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px 0;
+  color: #52525b;
+  font-size: 0.72rem;
+}
+
+.workingDotWrap {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  flex: none;
+}
+
+.workingDotPing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgb(79 70 229 / 0.55);
+}
+
+.workingDotCore {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4f46e5;
+}
+
+.workingElapsed {
+  color: #27272a;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.workingHint {
+  margin-left: auto;
+  color: #71717a;
+  font-size: 0.69rem;
+}
+
+.composerForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 11px;
+}
+
+.attachIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  color: #63636e;
+}
+
+.attachIcon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.composerInput {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  color: #18181b;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.composerInput::placeholder {
+  color: #71717a;
+}
+
+.composerInput:focus {
+  outline: none;
+}
+
+.sendBtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: #18181b;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.sendBtn:hover:enabled {
+  background: #4f46e5;
+}
+
+.sendBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.sendBtn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.stopBtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  padding: 0;
+  border: 1px solid #dcdce2;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #52525b;
+  cursor: pointer;
+}
+
+.stopBtn:hover {
+  border-color: rgb(180 35 56 / 0.45);
+  background: #fff0f1;
+  color: #b42338;
+}
+
+.stopBtn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* =========================================================================
+   Below-widget caption bar (matches ComposeDemo footer craft)
+   ========================================================================= */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+  color: var(--fx-ink-2);
+  font-size: 0.86rem;
+}
+
+.footNote {
+  margin: 0;
+  max-width: 44rem;
+}
+
+/* =========================================================================
+   Motion (opt-in only; explicit longhands for LightningCSS safety)
+   ========================================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .msgEnter {
+    animation-name: bridgeMsgIn;
+    animation-duration: 0.24s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: backwards;
+  }
+
+  .thinkingDot {
+    animation-name: bridgeDotWave;
+    animation-duration: 1.15s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .thinkingDot2 {
+    animation-delay: 150ms;
+  }
+
+  .thinkingDot3 {
+    animation-delay: 300ms;
+  }
+
+  .workingDotPing {
+    animation-name: bridgePing;
+    animation-duration: 1.4s;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    animation-iteration-count: infinite;
+  }
+
+  .avatarWorking svg {
+    animation-name: bridgePulse;
+    animation-duration: 1.3s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes bridgeMsgIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bridgeDotWave {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes bridgePing {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes bridgePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* =========================================================================
+   Responsive breakpoints
+   ========================================================================= */
+
+@media (max-width: 1060px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px;
+  }
+
+  .appRail {
+    display: none;
+  }
+
+  .workspace {
+    grid-template-columns: 266px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .shell {
+    height: auto;
+    padding: 6px;
+    border-radius: 15px;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 11px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobileStrip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #dce0e8;
+    background: #ffffff;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobileChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    padding: 6px 10px 6px 7px;
+    border: 1px solid #dce0e8;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #20242e;
+    font-family: inherit;
+    font-size: 0.79rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .mobileChipActive {
+    background: #eeedff;
+    border-color: rgb(79 70 229 / 0.34);
+    color: #4338ca;
+  }
+
+  .mobileAvatar {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+  }
+
+  .mobileAvatar svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .chatPane {
+    height: 560px;
+  }
+
+  .chatHeader {
+    padding: 8px 12px;
+  }
+
+  .headerProviderPill,
+  .workingHint,
+  .chatModelSep,
+  .chatModel {
+    display: none;
+  }
+
+  .messages {
+    padding: 16px 14px 20px;
+  }
+
+  .userAvatar {
+    display: none;
+  }
+
+  .userBubble {
+    max-width: 90%;
+  }
+
+  .composerArea {
+    padding: 8px 12px 12px;
+  }
+
+  .factGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .factGrid dd {
+    margin-bottom: 5px;
+  }
+}
