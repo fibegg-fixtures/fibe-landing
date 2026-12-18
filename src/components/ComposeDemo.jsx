@@ -1,6 +1,4 @@
 import React, {useEffect, useId, useRef, useState} from 'react';
-import Link from '@docusaurus/Link';
-import FibeIcon from './FibeIcons';
 import MoreLink from './site/MoreLink';
 import styles from './ComposeDemo.module.css';
 
@@ -8,33 +6,25 @@ const HOST_ROOT = 'preview.example.com';
 
 const DEFAULT_DRAFT = {
   appTitle: 'Storefront Preview',
-  appEnv: 'staging',
   frontendRepo: 'https://github.com/acme/react-frontend',
-  frontendBranch: 'feat/checkout',
-  frontendPort: '3000',
+  frontendBranch: 'main',
   frontendSubdomain: 'store',
-  frontendVisibility: 'external',
   frontendZerodowntime: 'true',
   backendRepo: 'https://github.com/acme/fastapi-backend',
-  backendBranch: 'main',
-  backendPort: '8000',
+  backendBranch: 'feat/checkout',
   backendSubdomain: 'api',
-  backendZerodowntime: 'true',
+  backendZerodowntime: 'false',
   backendHealthcheck: '/health',
 };
 
 const FIELD_ORDER = [
   'appTitle',
-  'appEnv',
   'frontendRepo',
   'frontendBranch',
-  'frontendPort',
   'frontendSubdomain',
-  'frontendVisibility',
   'frontendZerodowntime',
   'backendRepo',
   'backendBranch',
-  'backendPort',
   'backendSubdomain',
   'backendZerodowntime',
   'backendHealthcheck',
@@ -65,15 +55,8 @@ function validateDraft(draft) {
   if (!clean.frontendBranch) {
     errors.frontendBranch = 'frontend fibe.gg/branch cannot be empty.';
   }
-  const fPort = Number(clean.frontendPort);
-  if (!/^\d+$/.test(clean.frontendPort) || fPort < 1 || fPort > 65535) {
-    errors.frontendPort = 'frontend fibe.gg/port must be a number from 1 to 65535.';
-  }
   if (!SUBDOMAIN_RE.test(clean.frontendSubdomain)) {
     errors.frontendSubdomain = 'frontend fibe.gg/subdomain must use lowercase letters, digits, hyphens, or @.';
-  }
-  if (clean.frontendVisibility !== 'external' && clean.frontendVisibility !== 'internal') {
-    errors.frontendVisibility = 'fibe.gg/visibility must be "external" or "internal".';
   }
   if (clean.frontendZerodowntime !== 'true' && clean.frontendZerodowntime !== 'false') {
     errors.frontendZerodowntime = 'frontend fibe.gg/zerodowntime must be "true" or "false".';
@@ -83,10 +66,6 @@ function validateDraft(draft) {
   }
   if (!clean.backendBranch) {
     errors.backendBranch = 'backend fibe.gg/branch cannot be empty.';
-  }
-  const bPort = Number(clean.backendPort);
-  if (!/^\d+$/.test(clean.backendPort) || bPort < 1 || bPort > 65535) {
-    errors.backendPort = 'backend fibe.gg/port must be a number from 1 to 65535.';
   }
   if (!SUBDOMAIN_RE.test(clean.backendSubdomain)) {
     errors.backendSubdomain = 'backend fibe.gg/subdomain must use lowercase letters, digits, hyphens, or @.';
@@ -159,10 +138,12 @@ function ChevronIcon({direction = 'right'}) {
   );
 }
 
-function CheckPulseIcon() {
+function GlobeIcon() {
   return (
-    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
-      <path d="M2.2 8.5h2.5l1.6-4.2 2.4 7.4 1.6-3.2h3.5" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">
+      <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.35" />
+      <ellipse cx="8" cy="8" rx="2.7" ry="6" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <line x1="2.2" y1="8" x2="13.8" y2="8" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   );
 }
@@ -210,7 +191,6 @@ function InlineField({
   hint,
   error,
   errorId,
-  inputMode,
   isProse = false,
   maxLength = 64,
   inputRef,
@@ -237,7 +217,6 @@ function InlineField({
         name={name}
         type="text"
         value={value}
-        inputMode={inputMode}
         autoCorrect={isProse ? undefined : 'off'}
         autoCapitalize={isProse ? undefined : 'none'}
         spellCheck={isProse ? undefined : false}
@@ -262,16 +241,18 @@ export default function ComposeDemo() {
   const stage = useRef(null);
   const inputRefs = useRef({});
   const tabRefs = useRef({});
+  const timers = useRef([]);
   const [run, setRun] = useState(0);
   const [browserReload, setBrowserReload] = useState(0);
   const [draft, setDraft] = useState(DEFAULT_DRAFT);
   const [launched, setLaunched] = useState(DEFAULT_DRAFT);
+  const [deploying, setDeploying] = useState(null); // null | {phase: 'pending'|'deploying', target}
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [activeTab, setActiveTab] = useState('frontend');
-  const [unlocked, setUnlocked] = useState(false);
-  const [bag, setBag] = useState(['keys']);
-  const [orderNotice, setOrderNotice] = useState(false);
+  const [cart, setCart] = useState(['keys']);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [orderPlaced, setOrderPlaced] = useState(false);
   const [announcement, setAnnouncement] = useState('');
 
   const errors = validateDraft(draft);
@@ -279,19 +260,40 @@ export default function ComposeDemo() {
   const visibleError = visibleErrorKey ? errors[visibleErrorKey] : '';
   const errorBarId = `${baseId}-error`;
 
+  const targetConfig = deploying ? deploying.target : launched;
   const normalizedDraft = normalizeDraft(draft);
-  const changed = FIELD_ORDER.some((key) => normalizedDraft[key] !== launched[key]);
+  const changed = FIELD_ORDER.some((key) => normalizedDraft[key] !== targetConfig[key]);
   const isDefault = FIELD_ORDER.every((key) => normalizedDraft[key] === DEFAULT_DRAFT[key]);
 
   const frontendHost = formatHost(launched.frontendSubdomain);
   const backendHost = formatHost(launched.backendSubdomain);
   const backendSlug = formatRepoSlug(launched.backendRepo);
   const backendShort = formatRepoName(launched.backendRepo, 'backend');
-  const frontendZero = launched.frontendZerodowntime === 'true';
   const backendZero = launched.backendZerodowntime === 'true';
-  const anyZeroDowntime = frontendZero || backendZero;
-  const isInternal = launched.frontendVisibility === 'internal';
-  const showAuthGate = activeTab === 'frontend' && isInternal && !unlocked;
+
+  const activeServiceZero =
+    deploying !== null
+      ? activeTab === 'frontend'
+        ? deploying.target.frontendZerodowntime === 'true'
+        : deploying.target.backendZerodowntime === 'true'
+      : activeTab === 'frontend'
+        ? launched.frontendZerodowntime === 'true'
+        : launched.backendZerodowntime === 'true';
+
+  const showFrontend503 =
+    deploying?.phase === 'deploying' && deploying.target.frontendZerodowntime !== 'true';
+  const showBackend503 =
+    deploying?.phase === 'deploying' && deploying.target.backendZerodowntime !== 'true';
+  const showActive503 = activeTab === 'frontend' ? showFrontend503 : showBackend503;
+
+  function clearTimers() {
+    for (const id of timers.current) {
+      clearTimeout(id);
+    }
+    timers.current = [];
+  }
+
+  useEffect(() => clearTimers, []);
 
   function updateField(name, value) {
     setDraft((prev) => ({...prev, [name]: value}));
@@ -301,15 +303,33 @@ export default function ComposeDemo() {
     setTouched((prev) => (prev[name] ? prev : {...prev, [name]: true}));
   }
 
-  function toggleBagItem(id) {
-    setOrderNotice(false);
-    setBag((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+  function toggleCartItem(id) {
+    setOrderPlaced(false);
+    setCart((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   }
 
-  function triggerAnimation() {
+  function startDeploy(cleanConfig, message) {
+    clearTimers();
+    setBrowserReload(0);
+    setCartOpen(false);
+    setOrderPlaced(false);
+
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setRun((n) => n + 1);
     }
+    setDeploying({phase: 'pending', target: cleanConfig});
+
+    const t1 = setTimeout(() => {
+      setDeploying({phase: 'deploying', target: cleanConfig});
+    }, 650);
+
+    const t2 = setTimeout(() => {
+      setLaunched(cleanConfig);
+      setDeploying(null);
+      setAnnouncement(message);
+    }, 2250);
+
+    timers.current = [t1, t2];
   }
 
   function applyLaunch(nextDraft = draft) {
@@ -322,13 +342,9 @@ export default function ComposeDemo() {
     }
     const clean = normalizeDraft(nextDraft);
     setDraft(clean);
-    setLaunched(clean);
     setSubmitted(false);
-    setUnlocked(false);
-    setOrderNotice(false);
-    setBrowserReload(0);
-    triggerAnimation();
-    setAnnouncement(
+    startDeploy(
+      clean,
       `Playground running at https://${formatHost(clean.frontendSubdomain)} with title ${clean.appTitle}.`,
     );
   }
@@ -339,7 +355,8 @@ export default function ComposeDemo() {
   }
 
   function handleBrowserReload() {
-    setOrderNotice(false);
+    setCartOpen(false);
+    setOrderPlaced(false);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setBrowserReload((n) => n + 1);
     }
@@ -347,17 +364,15 @@ export default function ComposeDemo() {
   }
 
   function handleReset() {
+    clearTimers();
     setDraft(DEFAULT_DRAFT);
     setTouched({});
     setSubmitted(false);
     setActiveTab('frontend');
-    setUnlocked(false);
-    setBag(['keys']);
-    setOrderNotice(false);
-    setBrowserReload(0);
-    setLaunched(DEFAULT_DRAFT);
-    triggerAnimation();
-    setAnnouncement('Compose file reset to defaults and relaunched.');
+    setCart(['keys']);
+    setCartOpen(false);
+    setOrderPlaced(false);
+    startDeploy(DEFAULT_DRAFT, 'Compose file reset to defaults and relaunched.');
   }
 
   function handleTabKeyDown(event, current) {
@@ -397,7 +412,6 @@ export default function ComposeDemo() {
       service: 'backend',
       repository: backendSlug,
       branch: launched.backendBranch,
-      port: Number(launched.backendPort),
       endpoint: launched.backendHealthcheck,
       zerodowntime: backendZero,
     },
@@ -405,13 +419,29 @@ export default function ComposeDemo() {
     2,
   );
 
+  const launchLabel = deploying ? 'Launching' : changed ? 'Launch' : 'Launched';
+  const statusTone =
+    deploying?.phase === 'pending'
+      ? 'pending'
+      : deploying?.phase === 'deploying'
+        ? 'busy'
+        : 'live';
+  const statusText =
+    deploying?.phase === 'pending'
+      ? 'Pending'
+      : deploying?.phase === 'deploying'
+        ? activeServiceZero
+          ? 'Rolling'
+          : 'Restarting'
+        : 'Running';
+
   function fieldProps(name) {
     const fieldError = submitted || touched[name] ? errors[name] : '';
     return {
       id: `${baseId}-${name}`,
       name,
       value: draft[name],
-      launchedValue: launched[name],
+      launchedValue: targetConfig[name],
       error: fieldError,
       errorId: errorBarId,
       inputRef: (node) => {
@@ -425,7 +455,7 @@ export default function ComposeDemo() {
   return (
     <figure ref={stage} className={styles.demo} aria-labelledby="compose-demo-caption">
       <form onSubmit={handleSubmit} noValidate aria-label="Interactive Docker Compose Playground demo">
-        <div className={`${styles.stage} ${run ? styles.play : ''} ${anyZeroDowntime ? styles.zeroMode : ''}`}>
+        <div className={`${styles.stage} ${run ? styles.play : ''}`}>
           <div className={styles.file}>
             <div className={styles.fileBar}>
               <span className={styles.fileName}>docker-compose.yml</span>
@@ -455,13 +485,6 @@ export default function ComposeDemo() {
                   isProse
                   maxLength={40}
                 />
-                <InlineField
-                  {...fieldProps('appEnv')}
-                  indent={'      '}
-                  labelKey="APP_ENV"
-                  serviceName="frontend"
-                  maxLength={20}
-                />
                 <span className={styles.line}>{'    '}labels:</span>
                 <InlineField
                   {...fieldProps('frontendRepo')}
@@ -482,33 +505,13 @@ export default function ComposeDemo() {
                   maxLength={32}
                 />
                 <InlineField
-                  {...fieldProps('frontendPort')}
-                  indent={'      '}
-                  labelKey="fibe.gg/port"
-                  serviceName="frontend"
-                  isFibeLabel
-                  labelIndex={2}
-                  inputMode="numeric"
-                  maxLength={5}
-                />
-                <InlineField
                   {...fieldProps('frontendSubdomain')}
                   indent={'      '}
                   labelKey="fibe.gg/subdomain"
                   serviceName="frontend"
                   isFibeLabel
-                  labelIndex={3}
+                  labelIndex={2}
                   maxLength={32}
-                />
-                <InlineField
-                  {...fieldProps('frontendVisibility')}
-                  indent={'      '}
-                  labelKey="fibe.gg/visibility"
-                  serviceName="frontend"
-                  isFibeLabel
-                  labelIndex={4}
-                  hint="external | internal"
-                  maxLength={12}
                 />
                 <InlineField
                   {...fieldProps('frontendZerodowntime')}
@@ -516,7 +519,7 @@ export default function ComposeDemo() {
                   labelKey="fibe.gg/zerodowntime"
                   serviceName="frontend"
                   isFibeLabel
-                  labelIndex={5}
+                  labelIndex={3}
                   hint="true | false"
                   maxLength={8}
                 />
@@ -535,7 +538,7 @@ export default function ComposeDemo() {
                   labelKey="fibe.gg/repo_url"
                   serviceName="backend"
                   isFibeLabel
-                  labelIndex={6}
+                  labelIndex={4}
                   maxLength={56}
                 />
                 <InlineField
@@ -544,18 +547,8 @@ export default function ComposeDemo() {
                   labelKey="fibe.gg/branch"
                   serviceName="backend"
                   isFibeLabel
-                  labelIndex={7}
+                  labelIndex={5}
                   maxLength={32}
-                />
-                <InlineField
-                  {...fieldProps('backendPort')}
-                  indent={'      '}
-                  labelKey="fibe.gg/port"
-                  serviceName="backend"
-                  isFibeLabel
-                  labelIndex={8}
-                  inputMode="numeric"
-                  maxLength={5}
                 />
                 <InlineField
                   {...fieldProps('backendSubdomain')}
@@ -563,7 +556,7 @@ export default function ComposeDemo() {
                   labelKey="fibe.gg/subdomain"
                   serviceName="backend"
                   isFibeLabel
-                  labelIndex={9}
+                  labelIndex={6}
                   maxLength={32}
                 />
                 <InlineField
@@ -572,7 +565,8 @@ export default function ComposeDemo() {
                   labelKey="fibe.gg/zerodowntime"
                   serviceName="backend"
                   isFibeLabel
-                  labelIndex={10}
+                  labelIndex={7}
+                  hint="true | false"
                   maxLength={8}
                 />
                 <InlineField
@@ -581,7 +575,7 @@ export default function ComposeDemo() {
                   labelKey="fibe.gg/healthcheck_path"
                   serviceName="backend"
                   isFibeLabel
-                  labelIndex={11}
+                  labelIndex={8}
                   maxLength={28}
                 />
               </div>
@@ -602,12 +596,12 @@ export default function ComposeDemo() {
               className={`${styles.launchPill} ${changed ? styles.launchDirty : ''}`}
             >
               <RocketIcon />
-              {changed ? 'Launch' : 'Launched'}
+              {launchLabel}
             </button>
             <span key={`wire-out-${run}`} className={`${styles.wire} ${styles.wireAfter}`} />
           </div>
 
-          <div key={`browser-${run}`} className={styles.browser}>
+          <div className={styles.browser}>
             <div className={styles.browserTabBar}>
               <span className={styles.windowDots} aria-hidden="true">
                 <i />
@@ -631,9 +625,11 @@ export default function ComposeDemo() {
                   onKeyDown={(event) => handleTabKeyDown(event, 'frontend')}
                 >
                   <span className={styles.tabFavicon} aria-hidden="true">
-                    <FibeIcon name="playgrounds" width={12} height={12} />
+                    <GlobeIcon />
                   </span>
-                  <span className={styles.tabTitle}>{launched.appTitle}</span>
+                  <span className={styles.tabTitle}>
+                    {showFrontend503 ? '503 Service Unavailable' : launched.appTitle}
+                  </span>
                 </button>
                 <button
                   ref={(node) => {
@@ -649,23 +645,15 @@ export default function ComposeDemo() {
                   onClick={() => setActiveTab('backend')}
                   onKeyDown={(event) => handleTabKeyDown(event, 'backend')}
                 >
-                  <span className={styles.tabTitle}>{backendShort}</span>
+                  <span className={styles.tabTitle}>
+                    {showBackend503 ? '503 Service Unavailable' : backendShort}
+                  </span>
                 </button>
               </div>
 
-              <span className={styles.status}>
-                <span className={`${styles.state} ${styles.pending}`} aria-hidden="true">
-                  <i />
-                  Pending
-                </span>
-                <span className={`${styles.state} ${styles.busy}`} aria-hidden="true">
-                  <i />
-                  {anyZeroDowntime ? 'Rolling' : 'Starting'}
-                </span>
-                <span className={`${styles.state} ${styles.live}`}>
-                  <i />
-                  Running
-                </span>
+              <span className={`${styles.state} ${styles[statusTone]}`}>
+                <i className={statusTone === 'busy' ? styles.dotPulse : undefined} />
+                {statusText}
               </span>
             </div>
 
@@ -684,34 +672,32 @@ export default function ComposeDemo() {
               </button>
               <div className={styles.addressBar}>
                 <span
-                  className={`${styles.lockIcon} ${isInternal && activeTab === 'frontend' ? styles.lockAuth : ''}`}
+                  className={`${styles.lockIcon} ${showActive503 ? styles.lockError : ''}`}
                   aria-hidden="true"
                 >
                   <LockIcon />
                 </span>
-                <span className={styles.urlSlot}>
-                  <span className={styles.urlWait} aria-hidden="true">
-                    Waiting for service…
-                  </span>
-                  <span className={styles.urlLive}>
-                    <span className={styles.urlScheme}>https://</span>
-                    <span className={styles.urlHost}>{currentHost}</span>
-                    {currentUrlPath && <span className={styles.urlPath}>{currentUrlPath}</span>}
-                  </span>
+                <span className={styles.urlLive}>
+                  <span className={styles.urlScheme}>https://</span>
+                  <span className={styles.urlHost}>{currentHost}</span>
+                  {currentUrlPath && <span className={styles.urlPath}>{currentUrlPath}</span>}
                 </span>
-                {activeTab === 'frontend' && isInternal && (
-                  <span className={styles.authBadge}>Basic Auth</span>
-                )}
               </div>
               <span
                 key={`progress-${run}-${browserReload}`}
-                className={`${styles.progressBar} ${browserReload > 0 ? styles.progressReload : ''}`}
+                className={`${styles.progressBar} ${
+                  browserReload > 0
+                    ? styles.progressReload
+                    : deploying
+                      ? styles.progressDeploy
+                      : ''
+                }`}
                 aria-hidden="true"
               />
             </div>
 
             <div
-              key={`viewport-${run}-${browserReload}`}
+              key={`viewport-${browserReload}`}
               className={`${styles.browserViewport} ${browserReload > 0 ? styles.viewportReload : ''}`}
             >
               <div
@@ -721,23 +707,17 @@ export default function ComposeDemo() {
                 hidden={activeTab !== 'frontend'}
                 className={styles.viewportBody}
               >
-                {showAuthGate ? (
-                  <div className={styles.authGate}>
-                    <span className={styles.authGateIcon} aria-hidden="true">
-                      <LockIcon size={18} />
-                    </span>
-                    <h3 className={styles.authGateTitle}>Sign in required</h3>
-                    <p className={styles.authGateText}>
-                      <code>{frontendHost}</code> is protected by Basic Auth via{' '}
-                      <code>fibe.gg/visibility: &quot;internal&quot;</code>.
+                {showFrontend503 ? (
+                  <div className={styles.errorPage} role="status">
+                    <span className={styles.errorCode}>503</span>
+                    <h3 className={styles.errorTitle}>Service Unavailable</h3>
+                    <p className={styles.errorText}>
+                      <code>{frontendHost}</code> is offline while <code>frontend</code> restarts because{' '}
+                      <code>fibe.gg/zerodowntime</code> is <code>&quot;false&quot;</code>.
                     </p>
-                    <button
-                      type="button"
-                      className={styles.authGateBtn}
-                      onClick={() => setUnlocked(true)}
-                    >
-                      Preview signed-in view
-                    </button>
+                    <p className={styles.errorHint}>
+                      Set <code>fibe.gg/zerodowntime: &quot;true&quot;</code> to update without downtime.
+                    </p>
                   </div>
                 ) : (
                   <>
@@ -746,72 +726,50 @@ export default function ComposeDemo() {
                         <span className={styles.appDot} aria-hidden="true" />
                         <span>Acme Gear</span>
                       </span>
-                      <span className={styles.siteNavActions}>
-                        <button
-                          type="button"
-                          className={styles.siteNavLink}
-                          onClick={() => setActiveTab('backend')}
-                        >
-                          API
-                        </button>
-                        {isInternal && (
-                          <button
-                            type="button"
-                            className={styles.lockToggle}
-                            onClick={() => setUnlocked(false)}
-                          >
-                            Lock
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          className={styles.bagBtn}
-                          onClick={() => setOrderNotice((open) => !open)}
-                        >
-                          Bag ({bag.length})
-                        </button>
-                      </span>
+                      <button
+                        type="button"
+                        className={styles.cartBtn}
+                        aria-expanded={cartOpen}
+                        onClick={() => {
+                          setOrderPlaced(false);
+                          setCartOpen((open) => !open);
+                        }}
+                      >
+                        Cart ({cart.length})
+                      </button>
                     </div>
 
                     <div className={styles.siteHero}>
-                      <div className={styles.siteMetaRow}>
-                        {launched.appEnv && <span className={styles.envPill}>{launched.appEnv}</span>}
-                        <code className={styles.branchCode}>{launched.frontendBranch}</code>
-                      </div>
                       <h3 className={styles.appTitle}>{launched.appTitle}</h3>
                       <p className={styles.siteLead}>
-                        Desk essentials shipped from your preview branch and backed by{' '}
-                        <button
-                          type="button"
-                          className={styles.inlineApiLink}
-                          onClick={() => setActiveTab('backend')}
-                        >
-                          {backendHost}
-                        </button>
-                        .
+                        Minimal desk essentials designed for clean, quiet workspaces.
                       </p>
                     </div>
 
-                    {orderNotice && (
-                      <div className={styles.checkoutToast} role="status">
+                    {cartOpen && (
+                      <div className={styles.cartBanner} role="status">
                         <span>
-                          {bag.length
-                            ? `POST ${backendHost}/checkout · ${bag.length} ${bag.length === 1 ? 'item' : 'items'} · 200 OK`
-                            : 'Add an item below to test checkout.'}
+                          {orderPlaced
+                            ? 'Order confirmed.'
+                            : cart.length
+                              ? `${cart.length} ${cart.length === 1 ? 'item' : 'items'} in your cart`
+                              : 'Your cart is empty.'}
                         </span>
-                        <button
-                          type="button"
-                          className={styles.toastAction}
-                          onClick={() => setActiveTab('backend')}
-                        >
-                          Inspect API
-                        </button>
+                        {cart.length > 0 && !orderPlaced && (
+                          <button
+                            type="button"
+                            className={styles.checkoutBtn}
+                            onClick={() => setOrderPlaced(true)}
+                          >
+                            Checkout
+                          </button>
+                        )}
                       </div>
                     )}
 
                     <ul className={styles.productGrid} role="list" aria-label="Sample storefront catalog">
                       {CATALOG_ITEMS.map((item) => {
-                        const inBag = bag.includes(item.id);
+                        const inCart = cart.includes(item.id);
                         return (
                           <li key={item.id} className={styles.productTile}>
                             <span className={styles.productThumb} aria-hidden="true">
@@ -821,36 +779,16 @@ export default function ComposeDemo() {
                             <span className={styles.productMeta}>{item.meta}</span>
                             <button
                               type="button"
-                              aria-pressed={inBag}
-                              className={`${styles.productBtn} ${inBag ? styles.productBtnAdded : ''}`}
-                              onClick={() => toggleBagItem(item.id)}
+                              aria-pressed={inCart}
+                              className={`${styles.productBtn} ${inCart ? styles.productBtnAdded : ''}`}
+                              onClick={() => toggleCartItem(item.id)}
                             >
-                              {inBag ? 'In bag' : 'Add to bag'}
+                              {inCart ? 'In cart' : 'Add to cart'}
                             </button>
                           </li>
                         );
                       })}
                     </ul>
-
-                    <div className={styles.appFooter}>
-                      <button
-                        type="button"
-                        className={styles.rolloutBtn}
-                        onClick={() => setActiveTab('backend')}
-                      >
-                        <CheckPulseIcon />
-                        <span>{anyZeroDowntime ? 'Zero-downtime' : 'Standard restart'}</span>
-                        {anyZeroDowntime && (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <code>{launched.backendHealthcheck}</code>
-                          </>
-                        )}
-                      </button>
-                      <span className={styles.hostFact}>
-                        Host <Link to="/concepts/hosts/">dev-host</Link>
-                      </span>
-                    </div>
                   </>
                 )}
               </div>
@@ -862,27 +800,24 @@ export default function ComposeDemo() {
                 hidden={activeTab !== 'backend'}
                 className={styles.viewportBody}
               >
-                <div className={styles.apiMetaBar}>
-                  <span className={styles.httpOk}>HTTP/2 200 OK</span>
-                  <span className={styles.apiContentType}>application/json</span>
-                  <span className={styles.apiPort}>:{launched.backendPort}</span>
-                </div>
-                <pre className={styles.apiJson}>
-                  <code>{backendHealthJson}</code>
-                </pre>
-                <div className={styles.appFooter}>
-                  <button
-                    type="button"
-                    className={styles.backToAppBtn}
-                    onClick={() => setActiveTab('frontend')}
-                  >
-                    <ChevronIcon direction="left" />
-                    Back to {launched.appTitle}
-                  </button>
-                  <Link to="/authoring/service-labels/#rolling-updates" className={styles.footerLink}>
-                    Rolling updates
-                  </Link>
-                </div>
+                {showBackend503 ? (
+                  <div className={styles.errorPage} role="status">
+                    <span className={styles.errorCode}>503</span>
+                    <h3 className={styles.errorTitle}>Service Unavailable</h3>
+                    <p className={styles.errorText}>
+                      <code>{backendHost}{launched.backendHealthcheck}</code> is offline while{' '}
+                      <code>backend</code> restarts because <code>fibe.gg/zerodowntime</code> is{' '}
+                      <code>&quot;false&quot;</code>.
+                    </p>
+                    <p className={styles.errorHint}>
+                      Set <code>fibe.gg/zerodowntime: &quot;true&quot;</code> to update without downtime.
+                    </p>
+                  </div>
+                ) : (
+                  <pre className={styles.apiJson}>
+                    <code>{backendHealthJson}</code>
+                  </pre>
+                )}
               </div>
             </div>
           </div>
@@ -901,7 +836,12 @@ export default function ComposeDemo() {
         </span>
         <span className={styles.captionActions}>
           <MoreLink to="/authoring/service-labels/">How labels work</MoreLink>
-          <button type="button" hidden={changed} className={styles.replay} onClick={() => applyLaunch(draft)}>
+          <button
+            type="button"
+            hidden={changed || Boolean(deploying)}
+            className={styles.replay}
+            onClick={() => applyLaunch(draft)}
+          >
             <ReplayIcon />
             Replay
           </button>
