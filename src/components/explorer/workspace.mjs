@@ -13,6 +13,7 @@ export const repositories = Object.fromEntries(Object.values(specs).flat()
 export function createWorkspace(preview, now = Date.now()) {
   const state = {
     items: createPlaygrounds(preview, now),
+    concurrency: Object.fromEntries(Object.keys(hosts).map(host => [host, 2])),
     disabled: [], version: 3, limit: 15, role: 'Member', autoUpdate: false, mail: {relay: '', sender: ''},
     allowRollout: false, agents: initialAgents(), activeAgent: 0, trigger: true, schedule: 'Off', delivery: false,
     inbox: true, notices: [],
@@ -41,6 +42,10 @@ export function launchError(state, {name, host}) {
   return '';
 }
 
+export function rolloutLimitReached(state, host) {
+  return state.items.filter(pg => pg.host === host && pg.pending).length >= state.concurrency[host];
+}
+
 export function change(state, event) {
   const {type, name, value, now} = event;
   function record(patch, action, resource, channel = 'UI') {
@@ -62,14 +67,21 @@ export function change(state, event) {
     case 'playground': {
       const current = state.items.find(pg => pg.name === name);
       if (!current || (state.disabled.includes(current.host) && event.operation.type !== 'finish')) return state;
+      if (event.operation.type === 'rollout' && rolloutLimitReached(state, current.host)) return state;
       const next = updatePlayground(current, event.operation, now);
       if (current === next) return state;
       const items = state.items.map(pg => pg === current ? next : pg);
       if (event.operation.type === 'finish') return {...state, items};
+      if (event.operation.type === 'deadline') return record({items}, 'playground.update', name);
+      if (event.operation.type === 'due') return record({items}, 'playground.stop', name, 'System');
       const verb = next.pending ? 'rollout' : next.stopped ? 'stop' : 'start';
       const target = next.pending ? name + ' · ' + next.pending.name + ' @ ' + next.pending.branch : name;
       return record({items}, 'playground.' + verb, target);
     }
+    case 'concurrency':
+      if (!Number.isInteger(value) || value < 1 || value > 16 || !Object.hasOwn(hosts, name)
+        || state.concurrency[name] === value) return state;
+      return record({concurrency: {...state.concurrency, [name]: value}}, 'host.update', name);
     case 'host': {
       const enabled = state.disabled.includes(name);
       const disabled = enabled ? state.disabled.filter(h => h !== name) : [...state.disabled, name];

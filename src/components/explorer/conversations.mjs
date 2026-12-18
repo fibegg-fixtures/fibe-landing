@@ -7,7 +7,7 @@ export const samplePrompts = {
   preview: 'What’s running on preview-host?',
 };
 
-export const providers = ['Codex', 'Claude Code', 'Gemini'];
+export const providers = ['Codex', 'Claude Code', 'Gemini', 'Antigravity', 'OpenCode', 'Pi'];
 
 export function newAgent(name, provider, host) {
   return {name, provider, host, running: false, threads: [[]], current: 0};

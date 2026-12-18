@@ -34,6 +34,13 @@ On Enterprise, a guided setup wizard walks through Hosts, Specs, Playgrounds, an
 
 ## Credentials and status
 
+For Pi, select **Pi** when you create the Agent. After creation, open its credentials, choose the upstream provider and configure the provider key or local model endpoint. The Fibe API key controls access to the installation. It does not authenticate a model provider.
+
+<figure className="screenshot">
+  <img src="/img/screens/community/pi.jpg" alt="Pi selected in Create Agent with a read-only Fibe API key for Checkout" loading="lazy" />
+  <figcaption>Pi works with API keys and local models. Provider credentials are configured separately.</figcaption>
+</figure>
+
 An Agent authenticates with its AI provider through one of the flows enabled for that provider on the installation:
 
 - **OAuth or device flow:** sign in through the provider's browser flow.

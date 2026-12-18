@@ -33,7 +33,7 @@ Fibe is a self-hosted platform for running 24/7 configurable cloud Agents (backe
   Android, Windows and Linux apps and Community and Enterprise images on cloud marketplaces (AWS, DigitalOcean) are
   announced as coming soon.
 - Fibe is strictly self-hosted (no managed/SaaS `fibe.gg` hosting); Early Access covers TestFlight betas for Fibe Hosts and Fibe Agents plus release updates via newsletter or beta@fibe.gg.
-- Docusaurus 3 site, English only, deployed to GitHub Pages on every push to `main`.
+- Docusaurus 3 site, English only, deployed to Cloudflare Pages on every push to `main`.
 
 ## Brand Commitments
 

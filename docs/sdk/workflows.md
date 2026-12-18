@@ -10,6 +10,16 @@ keywords: [launch, greenfield, switch-template, pipeline, monitor, CI, GitHub Ac
 
 Common workflows using the [CLI](/sdk/cli-reference/), [Go library](/sdk/go-library/), and [MCP tools](/sdk/tools-catalog/).
 
+## Stop a Playground on a schedule
+
+Keep the data volumes for your next session by choosing a single stop time. Replace the sample name and timestamp with a Playground you control and a future time in RFC 3339 format.
+
+```sh
+fibe pg update checkout-qa --stops-at 2027-01-15T18:00:00Z
+```
+
+The flag also works with `pg create` and `launch --spec` on installations that support scheduled Stop. Use `StopsAt` in Go or `stops_at` with `fibe_launch` and `spec_id_or_name` in MCP. For a Playground create or update payload, choose one of `stops_at`, `expires_at` for destruction, or `never_expire: true` to clear the schedule.
+
 ## Launch: existing source to running Playground
 
 Use `fibe launch` to deploy from a single existing source: a Spec, a Compose file, a GitHub repository config, or an Enterprise Template. Use `fibe greenfield` (`fibe_greenfield_create`) only when Fibe should create new app-owned destination repositories from a starter snapshot.

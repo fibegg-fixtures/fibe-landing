@@ -39,5 +39,5 @@ Prefer a complete offline walkthrough? Download the [Fibe Community handbook](pa
 
 1. **Install Fibe** — deploy via [Fibe Hosts + Fibe Agents](/getting-started/hosts-and-agents/), [Docker Compose (Community)](/getting-started/docker-compose-community/), or [Docker Compose (Enterprise)](/getting-started/docker-compose-enterprise/).
 2. **Connect a Host and launch a Playground** — attach the same server or a remote Linux Docker Host and turn a small Compose file into a live HTTPS app ([First Playground and Agent](/getting-started/first-playground-and-agent/)).
-3. **Add an AI coding Agent** — configure Claude Code, OpenAI Codex, Gemini, Antigravity, or OpenCode on a Host and steer it from web, iPhone, or Mac.
+3. **Add an AI coding Agent** — configure Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or Pi on a Host and steer it from web, iPhone, or Mac.
 4. **Automate** — install the `fibe` CLI and MCP server for scripts, CI pipelines, and local assistants ([CLI & AI assistants](/getting-started/cli-and-ai-assistants/)).

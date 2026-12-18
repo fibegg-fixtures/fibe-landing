@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
+import {rolloutLimitReached} from './workspace.mjs';
 import FibeIcon from '../FibeIcons';
 import {Head, Status, status, useDemo} from './UI';
 import styles from './Explorer.module.css';
@@ -34,7 +35,7 @@ export function PlaygroundList() {
       <div className={styles.directory} data-split={Boolean(inspection && current)}>
       <div className={styles.list}>
         <div className={styles.columns} aria-hidden="true">
-          <span>Playground</span><span>Status</span><span>Host</span><span>Spec</span><span>Expires</span>
+          <span>Playground</span><span>Status</span><span>Host</span><span>Spec</span><span>Expiration</span>
         </div>
         {matches.map(pg => (
           <div className={styles.resource} key={pg.name} data-selected={inspection && pg === current}>
@@ -42,7 +43,7 @@ export function PlaygroundList() {
             <strong><FibeIcon name="playgrounds" />{pg.name}</strong>
             <Status pg={pg} />
             <span>{pg.host}</span><span>{pg.spec}</span>
-            <span>{pg.days ? pg.days + (pg.days === 1 ? ' day' : ' days') : 'Never'}</span>
+            <span>{deadlineLabel(pg)}</span>
             <span className={styles.arrow}>Console ›</span>
           </button>
           {inspection && <button className={styles.inspect} aria-pressed={current === pg} aria-label={'Inspect ' + pg.name} onClick={() => pick(pg.name)}>◎</button>}
@@ -106,7 +107,8 @@ function Services({pg, selected, select}) {
 }
 
 function Inspector({pg, service, dispatch, viewLogs, blocked}) {
-  const {go} = useDemo();
+  const {go, state} = useDemo();
+  const atLimit = !pg.pending && rolloutLimitReached(state, pg.host);
   const building = pg.pending?.name === service.name;
   const [branch, setBranch] = useState(building ? pg.pending.branch : service.branch);
   const deployed = !pg.pending && pg.lastRollout === service.name && branch === service.branch;
@@ -135,12 +137,13 @@ function Inspector({pg, service, dispatch, viewLogs, blocked}) {
         {blocked ? 'Enable this Host to make changes.' : pg.stopped ? 'Start this Playground to run its services.'
           : building ? 'Building ' + pg.pending.branch + '…'
           : !service.repo ? 'This service runs from a container image.'
+          : atLimit ? 'All rollout slots on this Host are in use. Try again when a rollout finishes.'
           : branch !== service.branch ? 'Only ' + service.name + ' in ' + pg.name + ' will change.'
           : deployed ? 'Rollout complete. ' + service.name + ' is running ' + service.branch + '.'
           : 'Choose a different branch to try a rollout.'}
       </p>
       {service.repo && (
-        <button className={styles.primary} disabled={blocked || pg.stopped || !!pg.pending || branch === service.branch}
+        <button className={styles.primary} disabled={blocked || atLimit || pg.stopped || !!pg.pending || branch === service.branch}
           onClick={() => dispatch({type: 'rollout', name: service.name, branch})}>
           {building ? 'Rolling out…' : 'Roll out branch'}
         </button>
@@ -177,6 +180,47 @@ function Logs({pg, initialService}) {
   );
 }
 
+function deadlineLabel({deadline, days}) {
+  if (!days) return 'Never';
+  return (deadline === 'Stop' ? 'Stop in ' : '') + days + (days === 1 ? ' day' : ' days');
+}
+
+function Deadline({pg, dispatch, disabled}) {
+  const [editing, edit] = useState(false);
+  const [mode, choose] = useState(pg.deadline);
+  const [days, duration] = useState(pg.days || 2);
+  if (!editing) return (
+    <div className={styles.deadline}>
+      <button className={styles.link} disabled={disabled} onClick={() => {
+        choose(pg.deadline);
+        duration(pg.days || 2);
+        edit(true);
+      }}>Expiration · {pg.deadline === 'Destroy' ? 'Destroy in ' : ''}{deadlineLabel(pg)}</button>
+      {pg.deadline === 'Stop' &&
+        <button className={styles.secondary} disabled={disabled} onClick={() => dispatch({type: 'due'})}>Simulate scheduled Stop</button>}
+    </div>
+  );
+  return (
+    <form className={styles.deadline} onSubmit={e => {
+      e.preventDefault();
+      dispatch({type: 'deadline', deadline: mode, days});
+      edit(false);
+    }}>
+      <label>Expiration
+        <select value={mode} onChange={e => choose(e.target.value)}>
+          {['Never', 'Destroy', 'Stop'].map(action => <option key={action}>{action}</option>)}
+        </select>
+      </label>
+      {mode !== 'Never' && <label>Days
+        <input type="number" min="1" required value={days} onChange={e => duration(e.target.value === '' ? '' : Number(e.target.value))} />
+      </label>}
+      <button type="submit" className={styles.primary} disabled={disabled}>Save expiration</button>
+      <button type="button" className={styles.secondary} onClick={() => edit(false)}>Cancel</button>
+      {mode !== 'Never' && <small>{mode === 'Stop' ? 'Stops once and keeps your data volumes.' : 'Removes the Playground when it expires.'}</small>}
+    </form>
+  );
+}
+
 export function Console() {
   const {state, route, send, go} = useDemo();
   const pg = state.items[route.row ?? 0];
@@ -202,6 +246,7 @@ export function Console() {
         <button className={styles.inline} onClick={() => go('Hosts', {host: pg.host})}>{pg.host}</button>
         {blocked && ' (disabled)'} · {pg.services.length} services
       </p>
+      <Deadline key={pg.name} pg={pg} dispatch={dispatch} disabled={blocked || !!pg.pending} />
       <div className={styles.views}>
         <button aria-pressed={logFilter === null} onClick={() => logs(null)}>Configuration</button>
         <button aria-pressed={logFilter !== null} onClick={() => logs('')}>Logs</button>

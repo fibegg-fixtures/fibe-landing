@@ -67,7 +67,7 @@ export function servicesFor(spec, version) {
   return spec === 'Checkout' && version === 2 ? specs.Checkout.filter(s => s.name !== 'worker') : specs[spec];
 }
 
-export function createPlayground({name, spec, host, days, branches, stopped = false, version = spec === 'Checkout' ? 3 : null}, now) {
+export function createPlayground({name, spec, host, days, deadline = days ? 'Destroy' : 'Never', branches, stopped = false, version = spec === 'Checkout' ? 3 : null}, now) {
   const services = servicesFor(spec, version).map(service => {
     if (!service.repo) return service;
     const branch = branches?.[service.name];
@@ -75,7 +75,7 @@ export function createPlayground({name, spec, host, days, branches, stopped = fa
   });
   const entries = services.slice().reverse().flatMap(startup);
   if (stopped) entries.push(...shutdown(services));
-  return {name, spec, host, version, days, services, stopped, logs: stamp(entries, now)};
+  return {name, spec, host, version, days: deadline === 'Never' ? null : days, deadline, services, stopped, logs: stamp(entries, now)};
 }
 
 // Each Playground owns its own pending rollout and bounded log history.
@@ -92,6 +92,20 @@ export function updatePlayground(pg, action, now = Date.now()) {
       services: pg.services.map(s => s.name === name ? service : s),
       logs: log([...startup(service), [name, 'Rollout complete · ' + branch + ' is healthy']]),
     };
+  }
+  if (action.type === 'deadline') {
+    const {deadline} = action;
+    if (!['Never', 'Destroy', 'Stop'].includes(deadline)) return pg;
+    const days = deadline === 'Never' ? null : action.days;
+    if (deadline !== 'Never' && (!Number.isInteger(days) || days < 1)) return pg;
+    if (deadline === pg.deadline && days === pg.days) return pg;
+    return {...pg, deadline, days};
+  }
+  // Visitors can advance this sample to its Stop without waiting for the deadline.
+  if (action.type === 'due') {
+    if (pg.deadline !== 'Stop') return pg;
+    const logs = pg.stopped ? pg.logs : log(shutdown(pg.services));
+    return {...pg, deadline: 'Never', days: null, stopped: true, logs, lastRollout: null};
   }
   if (action.type === 'toggle') {
     const entries = pg.stopped ? pg.services.slice().reverse().flatMap(startup) : shutdown(pg.services);

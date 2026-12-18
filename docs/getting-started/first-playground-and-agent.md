@@ -61,7 +61,7 @@ See [Compose → Fibe](/authoring/compose-to-fibe/) and [Playbooks](/authoring/p
 ## 3. Configure and start an AI coding Agent
 
 1. Open **Bridge** and click **Create Agent**.
-2. Choose a provider (**Claude Code**, **OpenAI Codex**, **Gemini**, **Antigravity**, or **OpenCode**) and give the Agent a name.
+2. Choose a provider (**Claude Code**, **OpenAI Codex**, **Gemini**, **Antigravity**, **OpenCode**, or **Pi**) and give the Agent a name.
 3. Attach a dedicated, least-privilege [Fibe API key](/advanced/api-keys/) so the Agent can inspect or operate only the workspace resources it needs.
 4. Click **Authenticate** and complete provider sign-in (OAuth/device flow, API key, credential bundle, or an OpenCode local-model endpoint such as Ollama or vLLM).
 5. Optionally add a system prompt, mounted files (`AGENTS.md`, `CLAUDE.md`, docs), a `post_init` setup script, or extra MCP servers.

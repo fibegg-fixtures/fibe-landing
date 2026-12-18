@@ -199,3 +199,47 @@ test('demo email changes stay local to the session and Audit Logs omit field val
   assert.equal(JSON.stringify(next.audit).includes('example.com'), false);
   assert.deepEqual(createWorkspace().mail, initial.mail);
 });
+
+test('a scheduled Stop is consumed once and leaves the Playground ready for Start', () => {
+  const state = createWorkspace();
+  const act = (current, operation) => change(current, {type: 'playground', name: 'checkout-qa', operation, now: 500});
+  const scheduled = act(state, {type: 'deadline', deadline: 'Stop', days: 1});
+  assert.equal(scheduled.items[0].deadline, 'Stop');
+  assert.equal(scheduled.audit[0].action, 'playground.update');
+  assert.equal(scheduled.items[1], state.items[1]);
+  const stopped = act(scheduled, {type: 'due'});
+  assert.equal(stopped.items[0].stopped, true);
+  assert.equal(stopped.items[0].deadline, 'Never');
+  assert.equal(stopped.items[0].days, null);
+  assert.equal(stopped.audit[0].channel, 'System');
+  const restarted = act(stopped, {type: 'toggle'});
+  assert.equal(restarted.items[0].stopped, false);
+  assert.deepEqual(restarted.items[0].services, state.items[0].services);
+  assert.equal(act(restarted, {type: 'due'}), restarted);
+  const cleared = act(scheduled, {type: 'deadline', deadline: 'Never'});
+  assert.equal(act(cleared, {type: 'due'}), cleared);
+  assert.equal(act(scheduled, {type: 'deadline', deadline: 'Stop', days: 0}), scheduled);
+});
+
+test('Host operation slots limit concurrent rollouts without limiting running Playgrounds', () => {
+  const state = createWorkspace();
+  const slots = value => change(state, {type: 'concurrency', name: 'dev-host', value});
+  for (const invalid of [0, 1.5, 17]) assert.equal(slots(invalid), state);
+  assert.equal(slots(16).concurrency['dev-host'], 16);
+  const run = (s, name, branch) => change(s, {type: 'playground', name, operation: {type: 'rollout', name: 'web', branch}});
+  const busy = run(slots(1), 'checkout-qa', 'main');
+  assert.ok(busy.items[0].pending);
+  assert.equal(run(busy, 'checkout-main', 'new-cart'), busy);
+  assert.ok(run(busy, 'refunds-mobile', 'main').items[3].pending);
+  const done = change(busy, {type: 'playground', name: 'checkout-qa', operation: {type: 'finish'}});
+  assert.ok(run(done, 'checkout-main', 'new-cart').items[1].pending);
+  assert.equal(createWorkspace().concurrency['dev-host'], 2);
+});
+
+test('a new Spec launch can keep its data with Stop or clear the deadline entirely', () => {
+  const launch = deadline => change(createWorkspace(), {type: 'launch', name: 'try-stop', spec: 'Checkout',
+    host: 'dev-host', deadline, days: 2, now: 500}).items.at(-1);
+  assert.equal(launch('Stop').deadline, 'Stop');
+  assert.equal(launch('Never').days, null);
+  assert.equal(launch('Destroy').days, 2);
+});

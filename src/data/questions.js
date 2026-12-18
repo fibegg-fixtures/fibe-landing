@@ -43,6 +43,6 @@ export const QUESTIONS = [
   },
   {
     q: 'Can I mirror my local coding Agent setup in the cloud and steer it from mobile?',
-    a: '<p>Yes. Every Fibe Agent can be configured with your chosen provider (Claude Code, OpenAI Codex, Gemini, Antigravity, or OpenCode), system prompt, rules (<code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>AGENTS.md</code>), skills, mounted files, post-init scripts, and custom MCP servers—running 24/7 on your own Hosts.</p><p>Steer running Agents to make live changes inside Playgrounds from web, iPhone, or Mac (Apple Watch coming soon), or run automated Agents that check Sentry, review pull requests, and update dependencies via Git triggers, schedules, webhooks, the <code>fibe</code> CLI, Go SDK, and MCP. See <a href="/agents/">Cloud Agents</a>.</p>',
+    a: '<p>Yes. Every Fibe Agent can be configured with your chosen provider (Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or Pi), system prompt, rules (<code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>AGENTS.md</code>), skills, mounted files, post-init scripts, and custom MCP servers—running 24/7 on your own Hosts.</p><p>Steer running Agents to make live changes inside Playgrounds from web, iPhone, or Mac (Apple Watch coming soon), or run automated Agents that check Sentry, review pull requests, and update dependencies via Git triggers, schedules, webhooks, the <code>fibe</code> CLI, Go SDK, and MCP. See <a href="/agents/">Cloud Agents</a>.</p>',
   },
 ];

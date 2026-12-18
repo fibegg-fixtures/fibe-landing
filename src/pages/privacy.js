@@ -36,7 +36,8 @@ export default function PrivacyPage() {
               are processed by our edge provider (Cloudflare) for security and reliability.
             </p>
             <p>
-              If you voluntarily subscribe to updates or request Early Access via{' '}
+              The Early Access form sends your email address directly to Buttondown. If you
+              subscribe to updates or request Early Access via{' '}
               <Link to="/early-access/">/early-access/</Link> or email{' '}
               <a href="mailto:support@fibe.gg">support@fibe.gg</a>, your email address is used only
               to send the updates or reply to your request. You can unsubscribe or ask for deletion

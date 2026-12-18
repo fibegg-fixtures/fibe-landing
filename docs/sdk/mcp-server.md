@@ -97,6 +97,10 @@ Edition discovery tracks profile or domain switches. If Community discovery comp
 
 ## What the tools cover
 
+For a newly started Agent, call `fibe_agents_wait` with `id_or_name` and `target: "reachable"`. After sending a message, use `target: "idle"` to wait for the turn and queue to finish. Pass `conversation_id` for a particular conversation. Read the resulting messages to check the answer.
+
+On tools that support them, use `only` to select fields within each result item or `output_path` to select part of the JSON result. For example, `$.data[0].id` returns the first ID. These filters leave the caller’s permissions unchanged.
+
 Every public tool has a detailed page in the [Tools catalog](/sdk/tools-catalog/). At a high level:
 
 | Family | Examples |
@@ -104,7 +108,7 @@ Every public tool has a detailed page in the [Tools catalog](/sdk/tools-catalog/
 | **Auth & Meta** | `fibe_auth_set`, `fibe_doctor`, `fibe_status`, `fibe_schema`, `fibe_help`, `fibe_tools_catalog`, `fibe_call`, `fibe_run` |
 | **Resource CRUD** | `fibe_resource_list`, `fibe_resource_get`, `fibe_resource_mutate`, `fibe_resource_delete`, `fibe_resource_watch` |
 | **Playgrounds** | `fibe_playgrounds_wait`, `fibe_playgrounds_logs`, `fibe_logs_follow`, `fibe_playgrounds_action`, `fibe_playgrounds_debug` (read-only diagnostics), `fibe_playgrounds_switch_template` (Enterprise) |
-| **Agents** | `fibe_agents_duplicate`, `fibe_agents_runtime_status`, `fibe_agents_send_message`, `fibe_agents_start_chat` |
+| **Agents** | `fibe_agents_duplicate`, `fibe_agents_runtime_status`, `fibe_agents_send_message`, `fibe_agents_start_chat`, `fibe_agents_wait` |
 | **Launch & Greenfield** | `fibe_launch`, `fibe_greenfield_create`, `fibe_github_repos_create`, `fibe_templates_search` (Enterprise), `fibe_templates_change` (Enterprise), `fibe_gitea_repos_create` (Enterprise) |
 | **Monitoring & Library** | `fibe_monitor_list`, `fibe_monitor_follow`, `fibe_artefact_upload` (Enterprise Library Artefacts), `fibe_mutter` (Enterprise), `fibe_mutters_get` (Enterprise), `fibe_feedbacks_*` (Enterprise) |
 | **Local dev** | `fibe_local_playgrounds_info`, `fibe_local_playgrounds_link` |

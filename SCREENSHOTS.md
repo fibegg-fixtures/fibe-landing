@@ -16,9 +16,11 @@ The screenshots below use Fibe UI revision `7a427ab0649c6e59ee00b1c02b84cd2126ff
 | `community/service-settings.jpg` | Configure web. Show the running branch, environment, port 3000 and internal visibility at qa.preview.example.com. |
 | `community/host-autoconnect.jpg` | Hosts → Autoconnect. Use preview.example.com and the documentation address 192.0.2.24. |
 | `community/api-key.jpg` | Create API Key dialog. Select specs:read, playgrounds:read and Available to Agents. Stop before key creation. |
-| `community/configure-agent.jpg`, `community/opencode.jpg` | Bridge → Create Agent. Select Codex or OpenCode with the read-only checkout key. |
+| `community/configure-agent.jpg`, `community/opencode.jpg`, `community/pi.jpg` | Bridge → Create Agent. Select Codex, OpenCode or Pi with the read-only checkout key. |
 | `community/checkout-agent.jpg` | Edit Agent → System Prompt. Ask checkout-agent to check the empty cart on checkout-qa and run tests before recommending a merge. |
 | `enterprise/schedule.jpg` | Checkout tests → Schedule & Triggers. Pull requests from fix/retry on checkout-web run on dev-host. Send failure logs to checkout-agent. |
+
+The site matrix also covers Community CLI authorization and Enterprise Library, Inbox preferences, webhook setup and Data Backup history. The Pi example shows the provider selection before creating the Agent. The three Create Agent views use the same six provider choices. The two list WebPs and graph and list targets come from the same capture run as the JPEGs.
 
 The iPhone captures use a disposable Debug build of Fibe Agents at `515df45dd0f687cafd5625401669426360f0b758` with checkout-specific fixture data on an iPhone 17 simulator running iOS 26.5. The production app and test fixtures in the app repository are unchanged. `static/img/ecosystem/agents-rich.jpg` shows checkout status, CPU usage, recent activity and an action to open the QA preview. `agents-list.jpg` lists seven Agents, including the inbox assistant and release checks. `agents-manage.jpg` shows the running checkout-agent menu.
 
@@ -48,14 +50,17 @@ Keep the 600 and 1200 pixel WebP illustrations transparent. The export places th
 
 The [interactive demo](https://fibe.gg/?demo=playgrounds) uses local sample data. Only previews with a **Try the demo** badge launch the demo. `ProductScreens` assigns the same explicit target to the badge and its image. Other marketing captures are static. Guide screenshots open the full-size image in a new tab, even when they reuse a badged preview’s file. Direct links use the lower-case section name, for example [Bridge](https://fibe.gg/?demo=bridge) or [Audit Logs](https://fibe.gg/?demo=audit-logs). Closing the dialog discards the session.
 
+On Cloud Agents, the Agent picture and its badge open the dedicated Cloud Agents Bridge dialog. Verify provider selection, Pi creation without a subscription switch, and a sample conversation. The Agents page and the root Bridge link open the workspace Explorer.
+
 Check that the 56 px Agent launcher can be dragged to either edge without opening it. Activate it with Enter or a tap, select an Agent, then reopen it to check Inbox. The demo remembers the position until reset or close.
 
-Keep the rows in `model.mjs` in the same order as the captured list. If the table or graph moves, regenerate `targets.mjs` with the Checkout workflow and the matching tests in `scripts/explorer.test.mjs`. After recapturing, check all nine row clicks on the homepage and all five services on the badged Use cases preview. Verify that a branch combination launched in Use cases opens in checkout-qa, then inspect its rollout logs. Check touch, keyboard, small-screen navigation and direct demo links.
+Keep the rows in `model.mjs` in the same order as the captured list. If the table or graph moves, regenerate `targets.mjs` with the Checkout workflow and the matching tests in `scripts/explorer.test.mjs`. After recapturing, check all nine row clicks on the homepage and all five services on the badged Use cases preview. In checkout-qa, change a service branch, then inspect its rollout logs. Check that a scheduled Stop leaves the same branch available after Start. Check touch, keyboard, small-screen navigation and direct demo links.
 
-Run the launcher check against the same local build as the hero check.
+Run both demo checks against the same local build as the hero check. The entry check clicks the rendered rows and graph nodes, opens every direct section and creates a sample Pi Agent on Cloud Agents.
 
 ```sh
 NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/check-demo-launcher.mjs http://127.0.0.1:3000
+NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/check-demo-entry.mjs http://127.0.0.1:3000
 ```
 
 ## Refresh

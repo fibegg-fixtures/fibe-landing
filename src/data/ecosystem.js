@@ -3,7 +3,7 @@
 
 export const STRENGTHS = [
   {title: 'Your servers, your rules', desc: 'Choose where your apps run and which services your Agents can reach.'},
-  {title: 'Every leading Agent', desc: 'Run Claude Code, OpenAI Codex, Gemini, Antigravity, and OpenCode side by side.'},
+  {title: 'Every leading Agent', desc: 'Run Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, and Pi side by side.'},
   {title: 'Everywhere you work', desc: 'iPhone, iPad, Mac, web, CLI, or MCP—control the exact same workspace from any screen.'},
   {title: 'Open-source tools', desc: 'The CLI, Go SDK, Agent runtime, and sign-in service are open source on GitHub.'},
 ];
@@ -71,7 +71,7 @@ export const TOOLS = [
     icon: 'agents',
     name: 'fibe-agent',
     kind: 'Agent runtime · Open source (MIT)',
-    desc: 'The open-source runtime behind every Fibe Agent: streaming chat, code editor, terminal, and file explorer wrapping Claude Code, OpenAI Codex, Gemini, Antigravity, or OpenCode.',
+    desc: 'The open-source runtime behind every Fibe Agent: streaming chat, code editor, terminal, and file explorer wrapping Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or Pi.',
     links: [
       {label: 'GitHub', href: 'https://github.com/fibegg/fibe-agent', primary: true},
       {label: 'Agents guide', to: '/concepts/agents/'},

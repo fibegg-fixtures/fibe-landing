@@ -53,13 +53,13 @@ verifies canonical routes, contract digests and generated mirrors.
 
 ## Reproduce the contract snapshot
 
-The published snapshot derives from the historical API revision in
-`content-sources.json`. For reproduction, set `FIBE_API_PATH` to the
-archived checkout containing that object. The importers read its committed
-objects. Ordinary site builds use the committed snapshots and need no API
-checkout. Current edition contracts live in the Community and Enterprise
-repositories. Publishing newer contract bytes requires reviewing the public
-projection against those contracts.
+The revisions in `content-sources.json` identify the inputs to the public
+snapshots. Use the sibling `fibe-community` and `fibe-enterprise` repositories
+or set `FIBE_COMMUNITY_PATH` and `FIBE_ENTERPRISE_PATH` to checkouts containing
+the corresponding commits. The importers read committed objects. SDK updates
+use `fibe-sdk` or `FIBE_SDK_PATH` and the published release. Review the public
+projection for each edition before publishing. Ordinary builds use the
+committed snapshots without any API or SDK checkout.
 
 ```sh
 npm run import-native-contracts
@@ -77,8 +77,7 @@ contract and reviewed guidance in `source-contracts/sdk/tool-guidance.json`;
 exact upstream seed text stays source-only because its parameter names can lag
 the release. After `npm run prepare-docs`, run
 `node scripts/import-seed-skills.mjs --check` to check the generated guides,
-tool catalog and public schema offline. `--check-source` also compares the
-source-only seed snapshot with the pinned API. Runtime prompts are excluded.
+tool catalog and public schema offline. `--check-source` also checks the pinned SDK tag and its MCP tool contract. Runtime prompts are excluded.
 Review the product prose and examples when advancing a source pin.
 
 ## Refresh the public SDK tool capture
@@ -114,6 +113,8 @@ notes in `source-contracts/sdk/tool-guidance.json` before building.
 - `plugins/`: search-adjacent LLM text and social-card generation.
 
 ## Publication
+
+The Early Access form in `src/components/site/EarlyAccessForm.jsx` posts the subscriber’s email directly to Buttondown. The footer links to the same newsletter. During local review, check validation and the form destination without submitting a subscription.
 
 The origin is `fibegg-fixtures/fibe-landing`. Its canonical branch is `main`.
 Pushes to `main` publish the build to Cloudflare Pages (`fibe-landing`) on `fibe.gg` (`whats.fibe.gg` and legacy subdomains 301-redirect to `fibe.gg` via Cloudflare Redirect Rules). Publishing this site

@@ -83,8 +83,8 @@ You can also create and customize a cloud Agent directly in Fibe's interface—n
 ### 1. Create the Agent and pick Subscription or API Key
 
 1. Open **Bridge** in your Fibe web app (or open **Fibe Agents** on iPhone or Mac) and choose **Create Agent**.
-2. Name the Agent after its role (for example, **Inbox Assistant**, **Marketing Analyst**, or **PR Reviewer**) and pick a provider: **Claude Code**, **OpenAI Codex**, **Gemini**, **Antigravity**, or **OpenCode**.
-3. Toggle **Subscription** on to use your existing provider subscription, or turn it off to use an API key (OpenCode also connects to OpenRouter, DeepSeek, or custom/local models).
+2. Name the Agent after its role (for example, **Inbox Assistant**, **Marketing Analyst**, or **PR Reviewer**) and pick a provider: **Claude Code**, **OpenAI Codex**, **Gemini**, **Antigravity**, **OpenCode**, or **Pi**.
+3. If the provider offers **Subscription**, enable it for an existing subscription or turn it off to use an API key. Pi uses provider credentials or a local model endpoint. Configure these after creating the Agent.
 4. Optionally attach a least-privilege [Fibe API key](/advanced/api-keys/) so the Agent can inspect or manage selected Fibe resources.
 
 <figure className="screenshot">
@@ -97,7 +97,7 @@ You can also create and customize a cloud Agent directly in Fibe's interface—n
 Open the Agent and choose **Authenticate**:
 
 - **Subscriptions:** follow the interactive sign-in prompt (Google OAuth for Gemini/Antigravity, device code for OpenAI Codex, or OAuth token for Claude Code).
-- **API keys:** paste your provider API key (or choose an upstream provider and base URL for OpenCode).
+- **API keys:** paste your provider API key (or choose an upstream provider and base URL for OpenCode or Pi).
 
 Once connected, Bridge and **Fibe Agents** show your remaining subscription window (such as `5h · 82%`) or prepaid API balance right beside the Agent's name.
 

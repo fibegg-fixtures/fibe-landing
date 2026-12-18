@@ -21,6 +21,9 @@ export function Hosts() {
             ['Machine', cpu + ' · ' + memory + ' RAM'], ['Disk used', disk + ' of 100 GB'],
           ]} />
           <progress value={disk} max="100" aria-label="Disk used" />
+          <Pick label="Playground concurrency" options={Array.from({length: 16}, (_, i) => i + 1)}
+            value={state.concurrency[host]} onChange={value => send({type: 'concurrency', name: host, value: Number(value)})} />
+          <small>Simultaneous operations on this Host. Running Playgrounds do not use a slot.</small>
           <p role="status">{disabled ? 'New launches are paused. Existing containers stay on this Host.' + (host === 'dev-host' ? ' Re-enable the CI trigger after maintenance.' : '') : 'Disable new launches before planned maintenance.'}</p>
           <button className={styles.secondary} onClick={() => send({type: 'host', name: host})}>{disabled ? 'Enable Host' : 'Disable Host'}</button>
         </Pane>
@@ -144,10 +147,11 @@ export function Launch() {
   const [host, setHost] = useState(route.host || Object.keys(hosts).find(h => !state.disabled.includes(h)) || '');
   const [branches, setBranches] = useState(route.branches || {});
   const [name, setName] = useState('');
+  const [deadline, setDeadline] = useState('Never');
   const [days, setDays] = useState('2');
   const services = servicesFor(spec, state.version);
   const suggested = spec.toLowerCase() + '-preview-' + (state.items.length + 1);
-  const event = {type: 'launch', spec, name: name || suggested, host, branches, days: Number(days)};
+  const event = {type: 'launch', spec, name: name || suggested, host, branches, deadline, days: Number(days)};
   const error = launchError(state, event);
   return (
     <>
@@ -157,7 +161,9 @@ export function Launch() {
           <Pick label="Spec" options={Object.keys(specs)} value={spec} onChange={s => {select(s); setBranches({});}} />
           <Pick label="Host" options={Object.keys(hosts).filter(h => !state.disabled.includes(h))} value={host} onChange={setHost} />
           <label>Playground name<input value={name} placeholder={suggested} maxLength={30} onChange={e => setName(e.target.value)} /></label>
-          <Pick label="Expire after (days)" options={['1', '2', '7', '14']} value={days} onChange={setDays} />
+          <Pick label="Expiration" options={['Never', 'Destroy', 'Stop']} value={deadline} onChange={setDeadline} />
+          {deadline !== 'Never' && <Pick label={deadline + ' after (days)'} options={['1', '2', '7', '14']} value={days} onChange={setDays} />}
+          {deadline === 'Stop' && <small>Stop once and keep your data volumes. Use Start to resume.</small>}
         </Pane>
         <Pane title="Service branches">
           {services.filter(s => s.repo).map(s => (

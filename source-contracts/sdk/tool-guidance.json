@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "sdk_release": "v0.3.27",
-  "reviewed_at": "2026-12-09",
+  "sdk_release": "v0.4.9",
+  "reviewed_at": "2026-12-18",
   "description_overrides": {
     "fibe_agent_defaults_get": "Read personal Agent Defaults overrides for the authenticated account (Enterprise).",
     "fibe_agent_defaults_reset": "Clear personal Agent Defaults overrides so installation defaults apply (Enterprise).",
@@ -69,6 +69,10 @@
     "fibe_agents_start_chat": [
       "Pass `host_id_or_name` to choose the Host, or omit it to use `FIBE_HOST_ID`. Start the chat first, then send messages with `fibe_agents_send_message`."
     ],
+    "fibe_agents_wait": [
+      "Use `target: \"idle\"` to wait for the current turn and queue to finish, or `target: \"reachable\"` to wait for the chat runtime. Supply `conversation_id` for one conversation.",
+      "Use duration strings such as `\"30s\"` for `timeout`. Read the conversation after an idle result to check the outcome."
+    ],
     "fibe_artefact_upload": [
       "Enterprise-only. Uploads a Library Artefact — not a Spec or Agent Mounted File.",
       "`name` is required. Provide inline text via `body`/`content_text`, or file bytes via `content_base64`/`content_path` (local file reads require local MCP access). Never upload secrets or credential files."
@@ -124,7 +128,8 @@
     ],
     "fibe_launch": [
       "Supply exactly one source: `template_id_or_name`, `template_version_id`, `spec_id_or_name`, `compose_yaml`/`compose_yaml_path`, or `repository_url`.",
-      "This tool performs a real deployment (no dry run). Validate Compose YAML first with `fibe_schema(resource: \"compose\", operation: \"validate\", ...)`."
+      "This tool performs a real deployment (no dry run). Validate Compose YAML first with `fibe_schema(resource: \"compose\", operation: \"validate\", ...)`.",
+      "With `spec_id_or_name`, pass `stops_at` as an RFC 3339 timestamp to stop once and keep data volumes on a server that supports scheduled Stop."
     ],
     "fibe_local_conversations_get": [
       "Start with a UUID from `fibe_local_conversations_list`. The `messages` view supplies message IDs for `fibe_local_conversations_get_message`. Choose `full` when raw events are needed."
@@ -169,7 +174,8 @@
     ],
     "fibe_playgrounds_action": [
       "Pass one of the enumerated `action_type` lifecycle actions; Playground deletion uses `fibe_resource_delete`.",
-      "Requires MCP confirmation unless the confirmation gate is disabled. Wait on status and service readiness after acceptance."
+      "Requires MCP confirmation unless the confirmation gate is disabled. Wait on status and service readiness after acceptance.",
+      "Use `cancel` for an active deployment. Read the resulting state before deciding whether to retry."
     ],
     "fibe_playgrounds_debug": [
       "Read-only diagnostics only — does not execute shell commands inside containers.",
@@ -201,7 +207,8 @@
     ],
     "fibe_resource_mutate": [
       "Look up the exact payload contract with `fibe_schema`, then pass identifiers and fields inside `payload` (there is no top-level `id_or_name`).",
-      "Pass `dry_run: true` to validate the payload locally without sending an API request."
+      "Pass `dry_run: true` to validate the payload locally without sending an API request.",
+      "For a Playground, choose one schedule field in the payload. Use `stops_at` for a one-time Stop, `expires_at` for Destroy, or `never_expire: true` to clear the schedule."
     ],
     "fibe_resource_watch": [
       "Use `agent` or `agents` as the resource selector. The watch ends at the event count or duration limit, whichever is reached first."

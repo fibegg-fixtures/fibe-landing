@@ -61,6 +61,8 @@ Avoid publishing container ports directly with Compose `ports:` unless the insta
 
 ## Capacity and maintenance
 
+Edit a Host and set **Playground concurrency** to a whole number from 1 to 16. The default allows two simultaneous operations across Playgrounds. Lower it if several builds competing for resources slow down that machine. Running Playgrounds do not each occupy an operation slot.
+
 Host capacity comes directly from the underlying machine and Docker Engine. Fibe inspects runtime state, but it does not reserve CPU, memory, disk, or network bandwidth — monitor system resources directly on the Host as well as in Fibe.
 
 Disable a Host before planned maintenance to stop new placements, schedules, and automatic repair. Existing containers stay on the machine until stopped or removed; inspect attached Playgrounds (and Enterprise Tasks) before changing or deleting a Host. Deleting a Host record in Fibe does not erase or decommission the physical machine or external volumes.

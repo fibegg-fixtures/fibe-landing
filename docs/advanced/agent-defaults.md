@@ -20,7 +20,7 @@ Personal Agent Defaults are inherited by new Agents and by existing Agents for a
 Agent Defaults has two personal levels:
 
 - **Global**: applies across all providers unless overridden for a specific provider.
-- **Per-provider** (**Gemini**, **Antigravity**, **Claude Code**, **OpenAI Codex**, **OpenCode**): overrides Global defaults for Agents using that provider. Leaving a field empty on a provider tab inherits from Global.
+- **Per-provider** (**Gemini**, **Antigravity**, **Claude Code**, **OpenAI Codex**, **OpenCode**, **Pi**): overrides Global defaults for Agents using that provider. Leaving a field empty on a provider tab inherits from Global.
 
 The resolution cascade is:
 

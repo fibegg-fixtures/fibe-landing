@@ -3,7 +3,7 @@
 export const ENVIRONMENT_POINTS = [
   [
     'Every leading provider, one interface',
-    'Run Claude Code, OpenAI Codex, Gemini, Antigravity, or OpenCode—switching models cleanly or assigning different providers to specialized Agents.',
+    'Run Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or Pi—switching models cleanly or assigning different providers to specialized Agents.',
   ],
   [
     'Rules, skills, files, and post-init scripts',
@@ -48,7 +48,7 @@ export const AUTOMATION_POINTS = [
 export const CAPABILITIES = [
   {
     title: 'Providers & models',
-    blurb: 'Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or local models—configured per Agent.',
+    blurb: 'Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, Pi, or local models—configured per Agent.',
     href: '/concepts/agents/',
   },
   {

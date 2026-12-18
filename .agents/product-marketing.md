@@ -66,7 +66,7 @@
 **Key differentiators:**
 - **Playgrounds + 24/7 Cloud Agents working together:** Launch a live Playground and steer an always-on Agent making changes inside it from web, iPhone, iPad, or Mac—plus run automated Agents for Sentry checks, PR reviews, and dependency updates.
 - **Docker Compose simplicity for real-world complexity:** Standard `docker-compose.yml` (with `fibe.gg/*` labels) that works natively across multiple GitHub repositories and services of arbitrary complexity.
-- **Your hardware, your subscriptions, your tools:** Run Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or local models (Ollama/vLLM) using existing AI subscriptions (`fibe-oauth`) or API keys, with live usage tracking.
+- **Your hardware, your subscriptions, your tools:** Run Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode or Pi. Where supported, use existing AI subscriptions (`fibe-oauth`) or provider API keys. Pi uses keys or local endpoints.
 - **Full control over the simplicity-vs.-security trade-off:** Dial anywhere from fast cloud convenience (automatic HTTPS, guided setup in Fibe Agents) to strict private VPCs, operator security groups, resource-scoped Fibe API keys, and completely offline / air-gapped operation.
 - **Per-Host and per-Team Enterprise pricing (no seat or CPU-core tax):** Add your whole team—engineering, QA, PM, ops—and size your servers freely without paying per team member or per CPU core.
 - **Assistant-driven onboarding & full scriptability:** Connect via `fibe.gg/llms.txt`, `fibe` CLI, Go SDK, or built-in MCP server.
@@ -147,7 +147,7 @@ We state our public support for Ukraine quietly and consistently, without perfor
 
 **Where each one is enforced:**
 1. Strictly self-hosted architecture (`docs/concepts/self-hosted.md`), VPC/offline topology & resource-scoped API keys (`src/pages/security.js`, `docs/advanced/api-keys.md`).
-2. Standard `docker-compose.yml` + `fibe.gg/*` labels, multi-provider `fibe-oauth` / OpenCode local models, and Enterprise Host/Team licensing (`docs/enterprise.md`).
+2. Standard `docker-compose.yml` + `fibe.gg/*` labels, multi-provider `fibe-oauth` / OpenCode and Pi local models, and Enterprise Host/Team licensing (`docs/enterprise.md`).
 3. Real screenshots only and explicit ban on invented logos, testimonials, benchmarks, or prices (`PRODUCT.md`, `DESIGN.md`).
 4. Contract-checked docs and OpenAPI/SDK schema synchronization (`README.md`, `PRODUCT.md`).
 5. Quiet footer support note (`src/theme/Footer/index.js`, `PRODUCT.md`).

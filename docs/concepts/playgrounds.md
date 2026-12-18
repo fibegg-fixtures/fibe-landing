@@ -34,6 +34,11 @@ Playground operations require a reachable [Host](/concepts/hosts/) whose state a
 
 ## Actions
 
+To schedule a one-time stop on a non-job Playground, open **Expiration**, choose **Stop**, enter the time and save. Use **Start** when you need the Playground again. Its data volumes survive the stop. Select **Never** to clear the schedule. Choose **Destroy** only when you intend to remove the Playground.
+
+When creating a Playground from a Spec, clear **Never Expire** to show the deadline and **At the scheduled time** controls. A job runs to completion and has no scheduled Stop option.
+
+- **Cancel** requests cancellation of an active deployment when the action is available. Inspect the resulting state and logs before retrying.
 - **Rollout:** redeploy with minimal disruption. Zero-downtime services are replaced without dropping requests while unchanged services keep running; otherwise services restart and named volumes stay intact.
 - **Hard restart:** stop and start every service to apply structural changes or clear runtime drift.
 - **Stop:** shut down services while keeping the Playground and its volumes.
@@ -88,7 +93,7 @@ A hard restart can pull a newer image if the tag is mutable. Pin explicit tags s
 <details>
 <summary>How long does a Playground stay alive?</summary>
 
-Until it is stopped, destroyed, or reaches a configured expiration time. New Playgrounds default to no expiration unless one is set; when an operation enables expiration without an explicit deadline, the installation uses its configured fallback.
+Until you stop or destroy it, a scheduled Stop runs, or the Playground expires. New Playgrounds default to no expiration unless one is set; when an operation enables expiration without an explicit deadline, the installation uses its configured fallback.
 </details>
 
 <details>

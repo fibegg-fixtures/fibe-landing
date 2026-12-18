@@ -103,6 +103,17 @@
   min-width: 0;
 }
 
+.deadline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+}
+.deadline label { display: flex; align-items: center; gap: 8px; }
+.deadline input { width: 78px; }
+.deadline small { flex-basis: 100%; color: var(--fx-ink-2); }
+
 .shell input { flex: 1; cursor: text; }
 .shell input::placeholder { color: var(--fx-ink-2); }
 .shell .secondary:hover { border-color: var(--fx-accent); }

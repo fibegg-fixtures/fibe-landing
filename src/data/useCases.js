@@ -20,7 +20,7 @@ export const MARQUEE = [
 // The Fibe way, in three steps.
 export const WAY = [
   {step: 'Install Fibe', note: 'Self-host Community or Enterprise on your own Linux servers or with Fibe Hosts + Fibe Agents.'},
-  {step: 'Start an Agent', note: 'Claude Code, OpenAI Codex, Gemini, Antigravity or OpenCode.'},
+  {step: 'Start an Agent', note: 'Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode or Pi.'},
   {step: 'Build and launch', note: 'Chat with the Agent and ship live Playgrounds with automatic HTTPS URLs.'},
 ];
 
@@ -271,7 +271,7 @@ export const PRINCIPLES = [
     kicker: 'Your trade-off.',
     list: [
       ['Simplicity to offline security:', ' dial anywhere from automatic HTTPS on a cloud server to strict private VPC security groups and completely offline operation.'],
-      ['Your own tools and subscriptions:', ' connect Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or local models on your own GPUs with no vendor lock-in.'],
+      ['Your own tools and subscriptions:', ' connect Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, Pi, or local models on your own GPUs with no vendor lock-in.'],
       ['Fair, predictable licensing:', ' start free with Community, and on Enterprise pay only per Host and per Team—never per team member or CPU core.'],
     ],
   },
