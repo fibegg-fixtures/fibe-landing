@@ -100,12 +100,44 @@ export default function Roadmap() {
           </ProductHero>
         </header>
         <Milestones />
-        <div className={`fx-band ${styles.band}`}>
-          <div className={`fx-wrap ${styles.more}`}>
-            <h2 className="fx-title">More to come.</h2>
-            <MoreLink href="mailto:support@fibe.gg?subject=Fibe%20roadmap">Suggest a feature</MoreLink>
+        <section className={`fx-band ${styles.moreBand}`} aria-labelledby="more-to-come-heading">
+          <div className={`fx-wrap ${styles.moreScreen}`}>
+            <div className={styles.moreCopy}>
+              <h2 id="more-to-come-heading" className={`fx-display ${styles.moreTitle}`}>
+                More to come.
+                <span className={`fx-quiet ${styles.moreSubtitle}`}>Shape what ships next.</span>
+              </h2>
+              <p className={`fx-lede ${styles.moreLede}`}>
+                Our roadmap follows the workflows teams run on their own Hosts every day. Tell us which
+                integration, provider, or Host capability would save your team the most time.
+              </p>
+              <div className={`fx-actions ${styles.moreActions}`}>
+                <a
+                  className="button button--primary button--lg"
+                  href="mailto:support@fibe.gg?subject=Fibe%20roadmap"
+                >
+                  Suggest a feature
+                </a>
+                <MoreLink to="/early-access/">Get release updates</MoreLink>
+              </div>
+              <p className={styles.moreNote}>
+                Every note goes directly to the team building Fibe — share a workflow, a missing MCP tool, or a rough edge.
+              </p>
+            </div>
+            <div className={styles.moreArt}>
+              <img
+                src="/img/heroes/roadmap-more-600.webp"
+                srcSet="/img/heroes/roadmap-more-600.webp 600w, /img/heroes/roadmap-more-1200.webp 1200w"
+                sizes="(max-width: 900px) 94vw, 52vw"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                alt="A brushed-aluminum modular mini-server on layered white paper connected by an indigo Ethernet cable curving toward two open modular expansion blocks."
+              />
+            </div>
           </div>
-        </div>
+        </section>
       </main>
     </Layout>
   );
