@@ -102,7 +102,7 @@ COMPOSE_URL="${BASE_URL}/${EDITION}/compose.yaml"
 
 print_token() {
   if [ "$EDITION" = "community" ]; then
-    docker compose exec -T -e RUST_LOG=off fibe fibe-community setup token
+    docker compose exec -T fibe fibe-community setup token
   else
     docker compose --progress=quiet run --rm --no-deps -T -e RUST_LOG=off --entrypoint /usr/local/bin/fibe-enterprise setup setup token
   fi

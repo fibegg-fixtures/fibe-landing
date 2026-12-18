@@ -73,7 +73,7 @@ volumes:
 Need a fresh one-time setup token later? Run inside `~/fibe-community`:
 
 ```sh
-docker compose exec -e RUST_LOG=off fibe fibe-community setup token
+docker compose exec fibe fibe-community setup token
 ```
 
 :::note[Why `FIBE_PUBLIC_ORIGIN` matters]
@@ -105,8 +105,7 @@ SQLite, encryption keys, installation identity, and local blobs all live in the 
 ```sh
 cd ~/fibe-community
 docker compose stop fibe
-docker compose run --rm --no-deps --entrypoint /bin/sh fibe \
-  -c 'tar -czf - -C /data .' > fibe-community-backup-$(date -u +%Y%m%dT%H%M%SZ).tar.gz
+docker compose run --rm --entrypoint sh fibe -c 'tar -czf - -C /data .' > fibe-community-backup-$(date -u +%Y%m%d).tar.gz
 curl -fsSL https://fibe.gg/install.sh | sh -s -- --upgrade
 ```
 
