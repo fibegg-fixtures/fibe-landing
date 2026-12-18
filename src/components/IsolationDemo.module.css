@@ -1,0 +1,1248 @@
+/* Interactive fibe-ui Security Workbench for /security/.
+   Combines a 4-stop Security Spectrum, independent mix-and-match boundary controls,
+   a replica of fibe-ui Create API Key + Granular permissions (per-record IDs),
+   and a live enforcement & network egress tester. */
+
+.section {
+  max-width: var(--fx-wide);
+  margin: clamp(2.2rem, 4.5vw, 3.5rem) auto 0;
+  text-align: left;
+}
+
+.intro {
+  max-width: 46rem;
+  margin: 0 auto 1.35rem;
+  text-align: center;
+}
+
+.introTitle {
+  margin: 0 0 0.45rem;
+  color: var(--fx-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.introHint {
+  margin: 0;
+  color: var(--fx-ink-2);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* =========================================================================
+   Outer Fibe App Shell (mirrors fibe-ui dark navy rail + rounded workspace)
+   ========================================================================= */
+
+.shell {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  padding: 8px 8px 8px 0;
+  border-radius: 18px;
+  background: #1b1b42;
+  color: #eef0ff;
+  box-shadow:
+    0 24px 56px -18px rgb(20 22 48 / 0.28),
+    0 4px 16px -4px rgb(20 22 48 / 0.12),
+    0 0 0 1px rgb(27 27 66 / 0.9);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.appRail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 10px 10px 12px;
+  color: #c8cbe4;
+  user-select: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px 12px;
+}
+
+.brandMark {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 6px;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brandWord {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.brandEdition {
+  margin-top: 2px;
+  color: #a9add4;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.railList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.railItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  color: #c2c6e2;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.railItem svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  opacity: 0.85;
+}
+
+.railItemActive {
+  background: #e7e6ff;
+  color: #3730a3;
+  font-weight: 650;
+}
+
+.railItemActive svg {
+  color: #4f46e5;
+  opacity: 1;
+}
+
+.railGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 0 9px;
+  color: #8f94bf;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.railGroup::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.railFooter {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.railOwner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 7px;
+  border-radius: 8px;
+}
+
+.railOwnerBadge {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 7px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.railOwnerText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.railOwnerName {
+  color: #f4f5ff;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.railOwnerScope {
+  color: #9da2cb;
+  font-size: 0.67rem;
+}
+
+/* =========================================================================
+   Workspace Card (Top Spectrum & Mix Controls + 2-Column Workbench)
+   ========================================================================= */
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #18181b;
+  overflow: hidden;
+}
+
+.spectrumBar {
+  padding: 14px 18px 13px;
+  border-bottom: 1px solid #dce0e8;
+  background: #f6f7fa;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.spectrumTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.spectrumLegend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #5e6676;
+}
+
+.spectrumHeading {
+  color: #18181b;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.spectrumRange {
+  color: #5e6676;
+  font-size: 0.74rem;
+}
+
+.spectrumRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.customBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid rgb(79 70 229 / 0.28);
+  border-radius: 999px;
+  background: #eeedff;
+  color: #4338ca;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.resetBtn {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid #cfd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #27272a;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.resetBtn:hover {
+  border-color: #4f46e5;
+  color: #4338ca;
+  background: #f5f4ff;
+}
+
+.presetRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.presetBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 11px;
+  border: 1.5px solid #dce0e8;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #18181b;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.presetBtn:hover {
+  border-color: #b4bdd0;
+  background: #fafbfe;
+}
+
+.presetBtn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 1px;
+}
+
+.presetBtnActive {
+  border-color: #4f46e5;
+  background: #eeedff;
+}
+
+.presetBtnActive:hover {
+  border-color: #4f46e5;
+  background: #e7e5ff;
+}
+
+.presetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.presetLabel {
+  color: #18181b;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.presetBtnActive .presetLabel {
+  color: #3730a3;
+}
+
+.presetStep {
+  color: #71717a;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+}
+
+.presetBtnActive .presetStep {
+  color: #4338ca;
+}
+
+.presetKicker {
+  color: #5e6676;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.presetBtnActive .presetKicker {
+  color: #4b47a8;
+}
+
+/* Mix-and-match independent controls row */
+.mixRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.mixGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid #e2e5ee;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.mixLabel {
+  color: #5e6676;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mixPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mixPill {
+  padding: 3px 8px;
+  border: 1px solid #dce0e8;
+  border-radius: 6px;
+  background: #f8f9fc;
+  color: #3f3f46;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.mixPill:hover {
+  border-color: #a5b4fc;
+  color: #3730a3;
+}
+
+.mixPillActive {
+  border-color: #4f46e5;
+  background: #eeedff;
+  color: #3730a3;
+  font-weight: 650;
+}
+
+/* =========================================================================
+   2-Column Main Workbench (Left: real fibe-ui Create API Key; Right: Live Tester)
+   ========================================================================= */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  min-width: 0;
+}
+
+/* Left Column: Create API Key replica (mirrors api-key.jpg & granular-permissions.tsx) */
+.keyPane {
+  padding: 16px 18px 18px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.paneHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.paneTitle {
+  margin: 0;
+  color: #18181b;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.paneSub {
+  margin: 2px 0 0;
+  color: #5e6676;
+  font-size: 0.78rem;
+}
+
+.workspacePill {
+  padding: 2px 8px;
+  border: 1px solid #dce0e8;
+  border-radius: 999px;
+  background: #f6f7fa;
+  color: #3f3f46;
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+
+.keyMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 10px;
+  border: 1px solid #dce0e8;
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+
+.keyLabelWrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.keyFieldCaption {
+  color: #5e6676;
+  font-size: 0.66rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.keyLabelVal {
+  color: #18181b;
+  font-size: 0.81rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agentSwitchWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+}
+
+.switchBtn {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #cbd2df;
+  cursor: pointer;
+}
+
+.switchBtnOn {
+  background: #4f46e5;
+}
+
+.switchBtn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.switchThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(15 16 32 / 0.25);
+  transition: transform 0.14s ease;
+}
+
+.switchBtnOn .switchThumb {
+  transform: translateX(14px);
+}
+
+.switchText {
+  color: #18181b;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scopesHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.scopesTitle {
+  margin: 0;
+  color: #20242e;
+  font-size: 0.79rem;
+  font-weight: 650;
+}
+
+.scopeQuickBtns {
+  display: flex;
+  gap: 5px;
+}
+
+.microBtn {
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid #dce0e8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #3f3f46;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.microBtn:hover {
+  border-color: #4f46e5;
+  color: #4338ca;
+  background: #f5f4ff;
+}
+
+.scopeGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scopeCard {
+  padding: 9px 10px 10px;
+  border: 1px solid #dce0e8;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.scopeGroupName {
+  margin: 0 0 7px;
+  color: #5e6676;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.scopeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.scopeOption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid #dce0e8;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #20242e;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.scopeOption:hover {
+  border-color: #b4bdd0;
+  background: #f8f9fc;
+}
+
+.scopeOptionChecked {
+  border-color: rgb(79 70 229 / 0.4);
+  background: #eeedff;
+  color: #3730a3;
+}
+
+.scopeCheckbox {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #4f46e5;
+  cursor: pointer;
+  flex: none;
+}
+
+/* Granular permissions panel (mirrors fibe-ui/src/features/credentials/granular-permissions.tsx) */
+.granularBox {
+  border: 1px solid #dce0e8;
+  border-radius: 10px;
+  background: #f6f7fa;
+  padding: 10px 12px 12px;
+}
+
+.granularSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  color: #18181b;
+  font-size: 0.8rem;
+  font-weight: 650;
+  user-select: none;
+}
+
+.granularSummary::-webkit-details-marker {
+  display: none;
+}
+
+.granularSummaryLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.granularChevron {
+  width: 14px;
+  height: 14px;
+  color: #5e6676;
+  transition: transform 0.16s ease;
+}
+
+.granularBox[open] .granularChevron {
+  transform: rotate(180deg);
+}
+
+.granularTag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eeedff;
+  color: #4338ca;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 650;
+}
+
+.granularBody {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.granularTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.granularTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid #dce0e8;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #3f3f46;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.granularTabActive {
+  border-color: #4f46e5;
+  background: #eeedff;
+  color: #3730a3;
+  font-weight: 650;
+}
+
+.granularTabCount {
+  color: #5e6676;
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+}
+
+.granularTabActive .granularTabCount {
+  color: #4338ca;
+}
+
+.recordFieldset {
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid #dce0e8;
+  border-radius: 8px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recordHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.recordScopeName {
+  color: #18181b;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.recordStatusNote {
+  color: #5e6676;
+  font-size: 0.71rem;
+}
+
+.recordList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.recordRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid #e6e8ef;
+  border-radius: 7px;
+  background: #f8f9fc;
+  color: #18181b;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.recordRow:hover {
+  border-color: #c4cbdb;
+}
+
+.recordRowPinned {
+  border-color: rgb(79 70 229 / 0.36);
+  background: #f5f4ff;
+}
+
+.recordName {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.recordId {
+  color: #6b7385;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+}
+
+.recordEnv {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #eef0f5;
+  color: #52525b;
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.recordEnvProd {
+  background: #fff0f1;
+  color: #b42338;
+}
+
+.jsonBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.jsonLabel {
+  color: #5e6676;
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+.jsonCode {
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid #dce0e8;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #20242e;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  line-height: 1.45;
+  overflow-x: auto;
+}
+
+.emptyGranular {
+  margin: 0;
+  color: #5e6676;
+  font-size: 0.76rem;
+}
+
+/* =========================================================================
+   Right Column: Live Boundary & Enforcement Tester
+   ========================================================================= */
+
+.resultPane {
+  padding: 16px 18px 18px;
+  border-left: 1px solid #dce0e8;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.boundaryCard {
+  padding: 12px 13px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+}
+
+.cardTitle {
+  margin: 0;
+  color: #18181b;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.egressBadge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.egressZero {
+  background: #eaf6ef;
+  color: #17643b;
+}
+
+.egressAllow {
+  background: #eeedff;
+  color: #4338ca;
+}
+
+.egressWarn {
+  background: #fff0f1;
+  color: #b42338;
+}
+
+.pathGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.pathNode {
+  padding: 8px 9px;
+  border: 1px solid #e6e8ef;
+  border-radius: 8px;
+  background: #f8f9fc;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pathNodeBlocked {
+  border-color: rgb(180 35 56 / 0.35);
+  background: #fff7f8;
+}
+
+.pathNodeLocal {
+  border-color: rgb(23 100 59 / 0.28);
+  background: #f2fbf6;
+}
+
+.pathStep {
+  color: #5e6676;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.pathVal {
+  color: #18181b;
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.pathSub {
+  color: #5e6676;
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
+.summaryText {
+  margin: 0;
+  color: #3f3f46;
+  font-size: 0.78rem;
+  line-height: 1.48;
+}
+
+.conflictBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgb(180 35 56 / 0.3);
+  border-radius: 8px;
+  background: #fff0f1;
+  color: #8c1b2c;
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.conflictFixBtn {
+  flex: none;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid #b42338;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #b42338;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.conflictFixBtn:hover {
+  background: #b42338;
+  color: #ffffff;
+}
+
+/* Live enforcement checks card */
+.checksCard {
+  padding: 12px 13px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.checkCount {
+  color: #5e6676;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.checkRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid #eef0f5;
+}
+
+.checkRow:first-child {
+  border-top: none;
+  padding-top: 2px;
+}
+
+.checkRow:last-child {
+  padding-bottom: 2px;
+}
+
+.checkMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.checkAction {
+  color: #18181b;
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.checkEndpoint {
+  align-self: flex-start;
+  padding: 1px 6px;
+  border: none;
+  border-radius: 5px;
+  background: #f3f4f8;
+  color: #525969;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  overflow-wrap: anywhere;
+}
+
+.checkReason {
+  color: #52525b;
+  font-size: 0.71rem;
+  line-height: 1.35;
+}
+
+.checkPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.checkAllowed {
+  background: #eaf6ef;
+  color: #17643b;
+}
+
+.checkBlocked {
+  background: #f1f2f6;
+  color: #52525b;
+}
+
+.checkDeniedRecord {
+  background: #fff0f1;
+  color: #b42338;
+}
+
+.checkDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.hostWarning {
+  margin: 2px 0 0;
+  padding: 8px 10px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #f8f9fc;
+  color: #52525b;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+/* Footer caption below workbench */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+  color: var(--fx-ink-2);
+  font-size: 0.86rem;
+}
+
+.footNote {
+  margin: 0;
+  max-width: 46rem;
+}
+
+/* =========================================================================
+   Responsive breakpoints
+   ========================================================================= */
+
+@media (max-width: 1100px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px;
+  }
+
+  .appRail {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .presetRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mixRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resultPane {
+    border-left: none;
+    border-top: 1px solid #dce0e8;
+  }
+}
+
+@media (max-width: 600px) {
+  .shell {
+    padding: 6px;
+    border-radius: 15px;
+  }
+
+  .spectrumBar,
+  .keyPane,
+  .resultPane {
+    padding: 12px;
+  }
+
+  .spectrumLegend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .keyMetaRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .keyLabelVal {
+    white-space: normal;
+  }
+
+  .conflictBar {
+    flex-wrap: wrap;
+  }
+
+  .scopeGrid,
+  .pathGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .checkRow {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

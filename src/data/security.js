@@ -1,34 +1,124 @@
 // Copy and structured data for /security/. Product facts match the live guide.
 
-export const MODES = [
+export const SECURITY_RECORDS = {
+  playgrounds: [
+    {id: 12, name: 'checkout-qa', env: 'staging'},
+    {id: 13, name: 'checkout-main', env: 'demo'},
+    {id: 14, name: 'checkout-prod', env: 'production'},
+  ],
+  hosts: [
+    {id: 4, name: 'dev-host-03', env: 'staging'},
+    {id: 9, name: 'prod-host-01', env: 'production'},
+  ],
+};
+
+export const NETWORK_CHOICES = [
   {
-    id: 'offline',
-    label: 'Offline',
-    host: 'gpu-host-01',
-    model: 'OpenCode via local Ollama',
-    sources: 'Internal Git and registry',
-    network: 'No internet access',
-    provider: 'Local model only',
+    id: 'public',
+    label: 'Public HTTPS',
+    short: 'Automatic TLS',
+    ingress: 'Public HTTPS (automatic TLS)',
+    host: 'dev-host-03',
+    allowsOutbound: true,
+    tone: 'open',
+  },
+  {
+    id: 'auth',
+    label: 'Basic Auth',
+    short: 'HTTPS + password',
+    ingress: 'Public HTTPS · visibility: internal (Basic Auth)',
+    host: 'staging-host-01',
+    allowsOutbound: true,
+    tone: 'balanced',
   },
   {
     id: 'vpc',
     label: 'Private VPC',
-    host: 'build-host-02',
-    model: 'Claude Code',
-    sources: 'Private Git and registry',
-    network: 'Allowlisted provider endpoints',
-    provider: 'Provider allowed',
+    short: 'VPN / SG only',
+    ingress: 'Private VPC only (no public IP)',
+    host: 'vpc-host-02',
+    allowsOutbound: true,
+    tone: 'restricted',
   },
   {
-    id: 'cloud',
-    label: 'Public cloud',
-    host: 'dev-host-03',
-    model: 'OpenAI Codex',
-    sources: 'GitHub and Docker Hub',
-    network: 'Outbound internet access',
-    provider: 'Provider allowed',
+    id: 'offline',
+    label: 'No egress',
+    short: 'Air-gapped',
+    ingress: 'Local LAN only · 0 outbound internet',
+    host: 'gpu-host-01',
+    allowsOutbound: false,
+    tone: 'strict',
   },
 ];
+
+export const SOURCE_CHOICES = [
+  {id: 'github', label: 'GitHub & Docker Hub', detail: 'Public cloud Git + container registry', needsInternet: true},
+  {id: 'private-git', label: 'Private Git / Gitea', detail: 'GitHub App or self-hosted Gitea + private registry', needsInternet: false},
+  {id: 'mirror', label: 'Local mirror', detail: 'Internal Gitea + mirrored local registry', needsInternet: false},
+];
+
+export const MODEL_CHOICES = [
+  {id: 'cloud', label: 'Cloud subscription', detail: 'Claude, Codex, or Gemini over HTTPS', needsInternet: true},
+  {id: 'allowlist', label: 'API allowlist', detail: 'Provider API via egress allowlist only', needsInternet: true},
+  {id: 'local', label: 'Local GPU (Ollama)', detail: 'Pi or OpenCode → Ollama on your LAN (0 external bytes)', needsInternet: false},
+];
+
+export const SECURITY_PRESETS = [
+  {
+    id: 'public',
+    step: 1,
+    label: 'Public & fast',
+    kicker: 'Maximum convenience',
+    keyLabel: 'Dev Agent · Fast previews',
+    network: 'public',
+    sources: 'github',
+    model: 'cloud',
+    scopes: ['playgrounds:read', 'playgrounds:write', 'specs:read', 'hosts:read'],
+    granular: {},
+    summary: 'Fastest setup: automatic public HTTPS, GitHub cloud, and cloud AI subscriptions—with destructive deletes and Secret Vault still off.',
+  },
+  {
+    id: 'staging',
+    step: 2,
+    label: 'Protected staging',
+    kicker: 'Scoped team review',
+    keyLabel: 'Checkout Agent · QA record only',
+    network: 'auth',
+    sources: 'private-git',
+    model: 'cloud',
+    scopes: ['playgrounds:read', 'playgrounds:write', 'specs:read', 'hosts:read'],
+    granular: {'playgrounds:write': [12], 'hosts:read': [4]},
+    summary: 'Everyday team balance: Basic Auth protects preview URLs, while granular_scopes pins restarts strictly to checkout-qa (#12) so checkout-prod (#14) stays untouchable.',
+  },
+  {
+    id: 'vpc',
+    step: 3,
+    label: 'Private VPC',
+    kicker: 'No public IP',
+    keyLabel: 'VPC Reviewer · Single Playground',
+    network: 'vpc',
+    sources: 'private-git',
+    model: 'allowlist',
+    scopes: ['playgrounds:read', 'playgrounds:write', 'specs:read', 'hosts:read'],
+    granular: {'playgrounds:read': [12], 'playgrounds:write': [12], 'hosts:read': [4]},
+    summary: 'Private network boundary: Hosts sit behind your VPN and security groups with egress allowlisted to the model API, and the Agent sees only checkout-qa (#12).',
+  },
+  {
+    id: 'offline',
+    step: 4,
+    label: 'Air-gapped offline',
+    kicker: 'Zero internet egress',
+    keyLabel: 'Offline GPU Agent · Read-only #12',
+    network: 'offline',
+    sources: 'mirror',
+    model: 'local',
+    scopes: ['playgrounds:read', 'specs:read'],
+    granular: {'playgrounds:read': [12]},
+    summary: 'Maximum isolation: zero outbound internet access, local Git and image mirrors, local Ollama inference via Pi or OpenCode, and read-only visibility into one Playground.',
+  },
+];
+
+export const MODES = SECURITY_PRESETS;
 
 export const VPC_POINTS = [
   [
@@ -47,8 +137,8 @@ export const VPC_POINTS = [
 
 export const KEY_POINTS = [
   [
-    'Resource-level permissions',
-    'Grant only what an Agent’s job requires—such as playgrounds:read and specs:write—while blocking hosts:delete, secrets:manage, and admin wildcards.',
+    'Per-record granular permissions',
+    'Grant only the scopes an Agent’s job needs—such as playgrounds:write or hosts:read—and pin them to individual Playground or Host records in Granular permissions so production stays untouchable.',
   ],
   [
     'Locked to one workspace',
@@ -63,7 +153,7 @@ export const KEY_POINTS = [
 export const LOCAL_POINTS = [
   [
     'Run local models on your own GPUs',
-    'Use OpenCode with local model servers such as Ollama or vLLM alongside—or instead of—Claude Code, OpenAI Codex, Gemini, and Antigravity.',
+    'Use Pi (pi.dev) or OpenCode with local model servers such as Ollama or vLLM alongside—or instead of—Claude Code, OpenAI Codex, Gemini, and Antigravity.',
   ],
   [
     'Choose a dedicated Host',
