@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-12-17",
+  "reviewed_at": "2026-12-18",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
     "revision": "ff74fe16fbe60431e529f770bc561d989d641cdc"
@@ -10,7 +10,7 @@
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "995b6d92b35343be19fcf08f9c35c8c547e58ac8"
+    "revision": "7a427ab0649c6e59ee00b1c02b84cd2126ff0c74"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",

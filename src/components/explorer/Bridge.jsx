@@ -23,7 +23,7 @@ function Avatar({index}) {
   return <span className={styles.avatar} data-tone={index}><Icon name="agents" /></span>;
 }
 
-function Agents({show}) {
+export function Agents({show}) {
   const {state, send} = useDemo();
   return (
     <div className={styles.agents} role="group" aria-label="Agents">
@@ -159,7 +159,7 @@ function Turn({turn}) {
   );
 }
 
-function Chat({agent, show, drafts}) {
+function Chat({agent, drafts}) {
   const {send, state} = useDemo();
   const draftKey = [state.activeAgent, agent.threads.length - agent.current].join('-');
   const [draft, setDraft] = useState(drafts.current.get(draftKey) || '');
@@ -187,9 +187,6 @@ function Chat({agent, show, drafts}) {
         </div>}
       </div>
       <div className={styles.composer}>
-        <button className={styles.launcher} aria-label="Switch Agents or open Inbox" onClick={() => show('agents')}>
-          <Icon name="agents" />
-        </button>
         <div className={styles.suggestions}>
           <button onClick={() => ask(samplePrompts.compare)}>Compare branches</button>
           <button onClick={() => ask(samplePrompts.logs)}>Check QA logs</button>
@@ -217,11 +214,10 @@ function Chat({agent, show, drafts}) {
 }
 
 export default function Bridge() {
-  const {state, send, route, go} = useDemo();
+  const {state, send, route, go, drafts} = useDemo();
   const agent = state.agents[state.activeAgent];
-  const [view, show] = useState(route.tab === 'Agent settings' ? 'settings' : 'chat');
+  const [view, show] = useState(route.tab === 'Agent settings' ? 'settings' : ['create', 'inbox'].includes(route.tab) ? route.tab : 'chat');
   const root = useRef(null);
-  const drafts = useRef(new Map());
   useEffect(() => {
     root.current.querySelector('h2').focus({preventScroll: true});
   }, [view, state.activeAgent]);
@@ -253,7 +249,7 @@ export default function Bridge() {
             : <button aria-label="Back to chat" onClick={() => show('chat')}><Icon name="Close" /></button>}
         </div>
         {chatting && agent.running
-          ? <Chat drafts={drafts} key={state.activeAgent + '-' + agent.current} agent={agent} show={show} />
+          ? <Chat drafts={drafts} key={state.activeAgent + '-' + agent.current} agent={agent} />
           : <div className={styles.body} key={view}>
               {chatting && <div className={styles.empty}>
                 <Avatar index={state.activeAgent} /><h3>{agent.name}</h3>

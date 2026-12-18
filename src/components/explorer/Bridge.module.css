@@ -195,7 +195,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 4px 12px;
-  margin: 0 56px 8px 0;
+  margin: 0 0 8px;
   min-height: 36px;
 }
 .bridge .suggestions button {
@@ -207,20 +207,6 @@
   text-underline-offset: 4px;
 }
 .bridge .suggestions button:hover { color: var(--fx-accent); }
-.bridge .launcher {
-  position: absolute;
-  right: 24px;
-  top: 4px;
-  display: grid;
-  place-items: center;
-  height: 44px;
-  width: 44px;
-  color: white;
-  background: var(--fx-accent);
-  border-radius: 50%;
-  box-shadow: var(--fx-shadow-media);
-}
-.launcher svg { width: 24px; height: 24px; }
 .composer form {
   display: flex;
   align-items: center;
@@ -263,7 +249,6 @@
   .bridge .answer dl { gap: 4px 14px; }
   .bridge .agents button { padding: 6px 9px; }
   .composer { padding: 4px 12px 12px; }
-  .bridge .launcher { top: 4px; right: 12px; }
   .bridge .suggestions button { font-size: 12px; min-height: 42px; }
   .suggestions { gap: 0 10px; margin-bottom: 4px; }
   .composer form { padding: 4px 6px; }
@@ -271,8 +256,7 @@
 @media (max-height: 510px) {
   .suggestions { display: none; }
   .suggestions:has(+ form [aria-expanded='true']) { display: flex; }
-  .composer { padding: 6px 64px 6px 8px; }
-  .bridge .launcher { top: 10px; right: 10px; }
+  .composer { padding: 6px 8px; }
   .composer form { padding-block: 2px; }
   .bridge .header { min-height: 44px; padding-block: 0; }
 }

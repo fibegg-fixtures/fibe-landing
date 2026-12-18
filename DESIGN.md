@@ -300,4 +300,6 @@ Edit the existing 3:2 landscape roadmap still life for seamless display on a pur
 
 ### Enterprise demo
 
+Keep the circular 56 px Agent launcher draggable in the demo workspace. Leave the phone shortcuts and demo controls accessible. Moving the launcher should never open it.
+
 The demo uses the product’s Inter typography, deep navy sidebar, compact tables and connected service diagram. Keep the sample data label and the close and reset controls visible. On phones, reserve the bottom bar for Playgrounds, Bridge, Tasks and the full menu. Sections expand with a real example under **How it works**. Bridge keeps its Agent list and chat visible, with help in Agent actions. State belongs to the current demo session. See [SCREENSHOTS.md](SCREENSHOTS.md) for image mappings.

@@ -1,10 +1,10 @@
 # Screenshot provenance
 
-## Checkout examples, 17 December 2026
+## Checkout examples, 18 December 2026
 
 The public site and guides show one fictional project across the web app, Fibe Agents and the interactive examples. Use consistent names and data when refreshing these images. Keep production data and credentials out of captures.
 
-The screenshots below use Fibe UI revision `995b6d92b35343be19fcf08f9c35c8c547e58ac8` in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
+The screenshots below use Fibe UI revision `7a427ab0649c6e59ee00b1c02b84cd2126ff0c74` in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
 
 | Image under `static/img/screens/` | Screen and sample data |
 | --- | --- |
@@ -48,7 +48,15 @@ Keep the 600 and 1200 pixel WebP illustrations transparent. The export places th
 
 The [interactive demo](https://fibe.gg/?demo=playgrounds) uses local sample data. Only previews with a **Try the demo** badge launch the demo. `ProductScreens` assigns the same explicit target to the badge and its image. Other marketing captures are static. Guide screenshots open the full-size image in a new tab, even when they reuse a badged preview’s file. Direct links use the lower-case section name, for example [Bridge](https://fibe.gg/?demo=bridge) or [Audit Logs](https://fibe.gg/?demo=audit-logs). Closing the dialog discards the session.
 
+Check that the 56 px Agent launcher can be dragged to either edge without opening it. Activate it with Enter or a tap, select an Agent, then reopen it to check Inbox. The demo remembers the position until reset or close.
+
 Keep the rows in `model.mjs` in the same order as the captured list. If the table or graph moves, regenerate `targets.mjs` with the Checkout workflow and the matching tests in `scripts/explorer.test.mjs`. After recapturing, check all nine row clicks on the homepage and all five services on the badged Use cases preview. Verify that a branch combination launched in Use cases opens in checkout-qa, then inspect its rollout logs. Check touch, keyboard, small-screen navigation and direct demo links.
+
+Run the launcher check against the same local build as the hero check.
+
+```sh
+NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/check-demo-launcher.mjs http://127.0.0.1:3000
+```
 
 ## Refresh
 

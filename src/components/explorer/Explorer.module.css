@@ -385,11 +385,12 @@
   }
   .bar { grid-row: 1; padding-inline: 14px; }
   .bar img { display: block; }
-  .nav, .brand, .panel[data-menu='true'] { display: none; }
+  .nav, .brand, .frame[data-menu='true'] { display: none; }
   .nav[data-open='true'] { display: flex; grid-row: 2; padding: 12px 20px; border-top: 1px solid var(--fx-hairline-dark); }
   .nav button { font-size: 16px; min-height: 44px; }
   .nav input { font-size: 16px; min-height: 44px; }
-  .panel { grid-row: 2; border-radius: 16px 16px 0 0; }
+  .frame { grid-row: 2; }
+  .panel { border-radius: 16px 16px 0 0; }
   .dock { grid-row: 3; display: grid; grid-template-columns: 1fr 1fr 1fr 1.65fr 1fr; padding: 4px; }
   .dock button {
     display: flex;
@@ -514,3 +515,49 @@
   .settings dl { grid-template-columns: minmax(0,1fr); gap: 4px; }
   .nodes button { padding: 4px 8px; min-width: 44px; }
 }
+
+.frame { position: relative; min-width: 0; min-height: 0; }
+.frame > .panel { height: 100%; }
+.frame > .panel:not([data-page='Bridge']) { padding-bottom: 88px; }
+.shell .launcher {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: white;
+  background: #4f46e5;
+  box-shadow: 0 4px 12px #1b1d3d33;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.launcher:active { cursor: grabbing; }
+.shell .launcher:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+.launcher svg { width: 26px; height: 26px; }
+.launcher span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 22px;
+  padding-inline: 5px;
+  border-radius: 12px;
+  background: #b91c35;
+  font: 600 12px/22px var(--font-sans);
+}
+.shell .switcher {
+  width: min(360px, 100% - 32px);
+  max-height: 85dvh;
+  margin: auto;
+  border: none;
+  border-radius: 16px;
+  padding: 0;
+  background: white;
+}
+.switcher::backdrop { background: #10112d66; }
+.switcher > div { display: block; padding: 12px; height: auto; }
+.switcher header { display: flex; align-items: center; gap: 8px; padding-left: 10px; }
+.switcher header strong { margin-right: auto; }
+.switcher header button { min-width: 44px; min-height: 44px; }
+.switcher header button:hover { color: #4338ca; }

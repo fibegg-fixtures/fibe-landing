@@ -7,6 +7,7 @@ import {Console, PlaygroundList} from './Playgrounds';
 import {Hosts, Repositories, Templates, Specs, Launch} from './Infrastructure';
 import {Tasks} from './Automation';
 import Bridge from './Bridge';
+import AgentLauncher from './AgentLauncher';
 import {AuditLogs, Teams, Admin, Settings} from './Management';
 import styles from './Explorer.module.css';
 
@@ -75,6 +76,7 @@ function Session({entry, reset, close}) {
   const [route, setRoute] = useState({...entry, visit: 0});
   const [menu, setMenu] = useState(false);
   const panel = useRef(null);
+  const drafts = useRef(new Map());
   const go = (section, options) => {
     setMenu(false);
     if (section === 'Bridge' && options?.agent !== undefined) send({type: 'chooseAgent', value: options.agent});
@@ -101,7 +103,7 @@ function Session({entry, reset, close}) {
     };
   }, [menu]);
   return (
-    <Workspace.Provider value={{state, route, send, go, open}}>
+    <Workspace.Provider value={{state, route, send, go, open, drafts}}>
       <div className={styles.shell}>
         <Navigation active={active} menu={menu} />
         <div className={styles.bar}>
@@ -111,8 +113,11 @@ function Session({entry, reset, close}) {
           <button onClick={reset} aria-label="Reset demo" title="Reset demo"><Icon name="Reset" /> Reset</button>
           <button onClick={close} aria-label="Close demo" title="Close demo"><Icon name="Close" /></button>
         </div>
-        <div ref={panel} className={styles.panel} data-menu={menu} data-page={route.section}>
-          <Page key={route.visit} />
+        <div className={styles.frame} data-menu={menu}>
+          <div ref={panel} className={styles.panel} data-page={route.section}>
+            <Page key={route.visit} />
+          </div>
+          <AgentLauncher />
         </div>
         <nav className={styles.dock} aria-label="Demo shortcuts">
           {['Bridge', 'Hosts', 'Specs', 'Playgrounds', 'More'].map(name => (
