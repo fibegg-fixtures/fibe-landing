@@ -1,5 +1,4 @@
 import React, {useEffect} from 'react';
-import BranchDemo from '@site/src/components/BranchDemo';
 import ProductScreens from '@site/src/components/site/ProductScreens';
 import ProductHero from '@site/src/components/site/ProductHero';
 import Layout from '@theme/Layout';
@@ -137,12 +136,12 @@ export default function UseCases() {
   return (
     <Layout
       title="Use cases"
-      description="From solo builders and small businesses to engineering teams and research labs, see how Fibe runs Docker Compose Playgrounds and coding Agents across seven workflows."
+      description="See how solo builders, small businesses, domain experts, engineering teams, and security labs run apps and 24/7 AI Agents on their own hardware with Fibe."
     >
       <PageSeo
         path="/use-cases/"
         title="Use cases"
-        description="From solo builders and small businesses to engineering teams and research labs, see how Fibe runs Docker Compose Playgrounds and coding Agents across seven workflows."
+        description="See how solo builders, small businesses, domain experts, engineering teams, and security labs run apps and 24/7 AI Agents on their own hardware with Fibe."
         breadcrumbs={[
           {name: 'Home', path: '/'},
           {name: 'Use cases', path: '/use-cases/'},
@@ -150,15 +149,15 @@ export default function UseCases() {
       />
       <header className="fx-band fx-hero">
         <ProductHero
-          title="Weekend project"
-          subtitle="or team rollout?"
+          title="For solo builders,"
+          subtitle="businesses, and teams."
           image="use-cases"
           alt="A checkout Spec and the connected services in its running Playground."
           artwork={<ProductScreens back="spec" front="service" />}
         >
           <p className="fx-lede">
-            Put a prototype online, give QA a fresh Playground for each branch, or have an Agent review pull
-            requests. Use Docker Compose across repositories and run everything on your own hardware.
+            Launch a booking site or internal tool for your business, run 24/7 AI Agents for everyday operations,
+            ship shared team environments, or keep sensitive workloads completely offline—all on servers you own.
           </p>
           <div className="fx-actions">
             <Link className="button button--primary button--lg" to="/early-access/">
@@ -168,9 +167,6 @@ export default function UseCases() {
             <MoreLink to="/getting-started/">Get started</MoreLink>
           </div>
         </ProductHero>
-        <div className="fx-wrap">
-          <BranchDemo />
-        </div>
       </header>
 
       <main>
