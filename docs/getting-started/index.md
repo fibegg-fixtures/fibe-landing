@@ -22,7 +22,7 @@ curl -fsSL https://fibe.gg/install.sh | sh
 curl -fsSL https://fibe.gg/install.sh | sh -s -- enterprise
 ```
 
-Prefer to inspect files before starting containers? Add `--init-only` (`sh -s -- --init-only`), or review [install.sh](pathname:///install.sh) directly. See the full [Community](/getting-started/docker-compose-community/) and [Enterprise](/getting-started/docker-compose-enterprise/) guides for HTTPS proxies, external databases, and backups.
+Prefer to run Docker directly without a script? See the one-command `docker run` and self-contained `compose.yaml` options in the [Community](/getting-started/docker-compose-community/) guide, add `--init-only` (`sh -s -- --init-only`), or review [install.sh](pathname:///install.sh) directly. See [Enterprise](/getting-started/docker-compose-enterprise/) for HTTPS proxies, external databases, and backups.
 
 ## Choose a path
 

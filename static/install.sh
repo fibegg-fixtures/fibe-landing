@@ -104,7 +104,7 @@ print_token() {
   if [ "$EDITION" = "community" ]; then
     docker compose exec -T fibe fibe-community setup token
   else
-    docker compose --progress=quiet run --rm --no-deps -T -e RUST_LOG=off --entrypoint /usr/local/bin/fibe-enterprise setup setup token
+    docker compose --progress=quiet run --rm --no-deps -T --entrypoint /usr/local/bin/fibe-enterprise setup setup token
   fi
 }
 

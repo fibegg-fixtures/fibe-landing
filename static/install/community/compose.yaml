@@ -1,12 +1,8 @@
 services:
   fibe:
-    image: ${FIBE_IMAGE:?set FIBE_IMAGE in .env}
-    command:
-      - serve
-      - --listen
-      - 0.0.0.0:8080
-      - --public-origin
-      - ${FIBE_PUBLIC_ORIGIN:-http://127.0.0.1:8080}
+    image: ${FIBE_IMAGE:-docker.io/viktorvsk/fibe-community:latest}
+    environment:
+      FIBE_PUBLIC_ORIGIN: ${FIBE_PUBLIC_ORIGIN:-http://127.0.0.1:8080}
     volumes:
       - data:/data
     ports:

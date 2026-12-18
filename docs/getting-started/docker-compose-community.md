@@ -1,14 +1,14 @@
 ---
 title: Deploy Fibe Community with Docker Compose
-description: Minimal, copy-paste Docker Compose setup for self-hosted Fibe Community—single container with built-in SQLite storage, one-command start, HTTPS proxy, and safe upgrades.
+description: Minimal, copy-paste Docker and Docker Compose setup for self-hosted Fibe Community—single container with built-in SQLite storage, one-command start, HTTPS proxy, and safe upgrades.
 slug: /getting-started/docker-compose-community
 sidebar_position: 2
 sidebar_label: Docker Compose (Community)
 image: /img/og/getting-started-docker-compose-community.png
-keywords: [Fibe Community, Docker Compose, self-hosted, SQLite, install, setup token, reverse proxy, HTTPS]
+keywords: [Fibe Community, Docker, Docker Compose, self-hosted, SQLite, install, setup token, reverse proxy, HTTPS]
 ---
 
-Fibe Community runs in **one container** (`docker.io/viktorvsk/fibe-community`) with built-in SQLite and local storage under `/data`—no external database, Redis, or license key required. Images are public multi-architecture (`linux/amd64`, `linux/arm64`) builds on Docker Hub.
+Fibe Community runs in **one container** (`viktorvsk/fibe-community`) with built-in SQLite and local storage under `/data`—no external database, Redis, or license key required. Images are public multi-architecture (`linux/amd64`, `linux/arm64`) builds on Docker Hub.
 
 ## Prerequisites
 
@@ -37,28 +37,30 @@ curl -fsSL https://fibe.gg/install.sh | sh -s -- --origin https://fibe.example.c
 curl -fsSL https://fibe.gg/install.sh | sh -s -- --origin http://192.168.1.20:8080
 ```
 
-## 2. Inspect first / manual Docker Compose
+## 2. Run directly with Docker (no script)
 
-If you prefer not to start containers from a script, generate `compose.yaml` and `.env` first, inspect them, and run Docker Compose yourself:
+Prefer not to pipe a script to `sh`? Start Fibe Community in a single `docker run` command and print your setup token:
 
 ```sh
-curl -fsSL https://fibe.gg/install.sh | sh -s -- --init-only
-cd ~/fibe-community
-docker compose up -d
+docker run -d --name fibe --restart unless-stopped \
+  -p 127.0.0.1:8080:8080 \
+  -v fibe_data:/data \
+  -e FIBE_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
+  viktorvsk/fibe-community
+
+docker exec fibe fibe-community setup token
 ```
 
-That downloads the minimal 14-line [compose.yaml](pathname:///install/community/compose.yaml) (SQLite migrations and the web UI run automatically on startup):
+### Or use a self-contained `compose.yaml`
+
+Save [compose.yaml](pathname:///install/community/compose.yaml) (no `.env` file required for local `http://127.0.0.1:8080`), then run `docker compose up -d`:
 
 ```yaml title="compose.yaml"
 services:
   fibe:
-    image: ${FIBE_IMAGE:?set FIBE_IMAGE in .env}
-    command:
-      - serve
-      - --listen
-      - 0.0.0.0:8080
-      - --public-origin
-      - ${FIBE_PUBLIC_ORIGIN:-http://127.0.0.1:8080}
+    image: ${FIBE_IMAGE:-docker.io/viktorvsk/fibe-community:latest}
+    environment:
+      FIBE_PUBLIC_ORIGIN: ${FIBE_PUBLIC_ORIGIN:-http://127.0.0.1:8080}
     volumes:
       - data:/data
     ports:
@@ -70,15 +72,14 @@ volumes:
   data: {}
 ```
 
-Need a fresh one-time setup token later? Run inside `~/fibe-community`:
-
 ```sh
+docker compose up -d
 docker compose exec fibe fibe-community setup token
 ```
 
 :::note[Why `FIBE_PUBLIC_ORIGIN` matters]
 
-Fibe uses `--public-origin` for CSRF checks, session cookies, and passkeys. Match it to the exact scheme, host, and port in your browser address bar, then restart with `docker compose up -d`.
+Fibe uses `FIBE_PUBLIC_ORIGIN` for CSRF checks, session cookies, and passkeys. Match it to the exact scheme, host, and port in your browser address bar, then restart with `docker compose up -d`.
 
 :::
 
@@ -109,7 +110,7 @@ docker compose run --rm --entrypoint sh fibe -c 'tar -czf - -C /data .' > fibe-c
 curl -fsSL https://fibe.gg/install.sh | sh -s -- --upgrade
 ```
 
-See [Data Backup](/advanced/backup/#back-up-a-community-installation) for full restore steps.
+If you deployed with `compose.yaml` without `install.sh`, replace the last line with `docker compose pull && docker compose up -d`. See [Data Backup](/advanced/backup/#back-up-a-community-installation) for full restore steps.
 
 ## Next steps
 

@@ -8,7 +8,7 @@ image: /img/og/getting-started-docker-compose-enterprise.png
 keywords: [Fibe Enterprise, Docker Compose, PostgreSQL, Redis, SeaweedFS, S3, RDS, ElastiCache, self-hosted, license]
 ---
 
-Fibe Enterprise separates HTTP serving (`api`) from background job processing (`worker`) and runs on **PostgreSQL**, **Redis**, and **S3-compatible storage**. Images (`docker.io/viktorvsk/fibe-enterprise`) are public multi-architecture (`linux/amd64`, `linux/arm64`) builds on Docker Hub—no registry login or license key is needed to pull and complete setup.
+Fibe Enterprise separates HTTP serving (`api`) from background job processing (`worker`) and runs on **PostgreSQL**, **Redis**, and **S3-compatible storage**. Images (`viktorvsk/fibe-enterprise`, tagged by version and `latest`) are public multi-architecture (`linux/amd64`, `linux/arm64`) builds on Docker Hub—no registry login or license key is needed to pull and complete setup.
 
 ## Prerequisites
 
