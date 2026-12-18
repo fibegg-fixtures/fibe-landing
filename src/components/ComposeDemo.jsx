@@ -40,6 +40,12 @@ const FIELD_ORDER = [
   'backendHealthcheck',
 ];
 
+const CATALOG_ITEMS = [
+  {id: 'dock', name: 'Studio Dock', meta: 'USB-C hub'},
+  {id: 'keys', name: 'Keycap Set', meta: 'PBT matte'},
+  {id: 'lamp', name: 'Desk Light', meta: 'Warm LED'},
+];
+
 const SUBDOMAIN_RE = /^(?:@|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)$/;
 const HTTPS_URL_RE = /^https:\/\/[^\s/$.?#].[^\s]*$/i;
 
@@ -161,6 +167,36 @@ function CheckPulseIcon() {
   );
 }
 
+function ProductGlyph({id}) {
+  if (id === 'dock') {
+    return (
+      <svg viewBox="0 0 32 24" width="28" height="21" aria-hidden="true" focusable="false">
+        <rect x="2.5" y="7" width="27" height="10" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <line x1="7" y1="12" x2="11" y2="12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <line x1="15" y1="12" x2="19" y2="12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="24" cy="12" r="1.4" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (id === 'keys') {
+    return (
+      <svg viewBox="0 0 32 24" width="28" height="21" aria-hidden="true" focusable="false">
+        <rect x="3" y="4" width="11" height="7" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <rect x="18" y="4" width="11" height="7" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <rect x="3" y="13.5" width="7" height="6.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <rect x="12.5" y="13.5" width="16.5" height="6.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 32 24" width="28" height="21" aria-hidden="true" focusable="false">
+      <path d="M10 19.5h12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M16 19.5v-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M8.5 11.5h15a7.5 7.5 0 0 0-15 0Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function InlineField({
   id,
   name,
@@ -227,12 +263,15 @@ export default function ComposeDemo() {
   const inputRefs = useRef({});
   const tabRefs = useRef({});
   const [run, setRun] = useState(0);
+  const [browserReload, setBrowserReload] = useState(0);
   const [draft, setDraft] = useState(DEFAULT_DRAFT);
   const [launched, setLaunched] = useState(DEFAULT_DRAFT);
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [activeTab, setActiveTab] = useState('frontend');
   const [unlocked, setUnlocked] = useState(false);
+  const [bag, setBag] = useState(['keys']);
+  const [orderNotice, setOrderNotice] = useState(false);
   const [announcement, setAnnouncement] = useState('');
 
   const errors = validateDraft(draft);
@@ -246,9 +285,7 @@ export default function ComposeDemo() {
 
   const frontendHost = formatHost(launched.frontendSubdomain);
   const backendHost = formatHost(launched.backendSubdomain);
-  const frontendSlug = formatRepoSlug(launched.frontendRepo);
   const backendSlug = formatRepoSlug(launched.backendRepo);
-  const frontendShort = formatRepoName(launched.frontendRepo, 'frontend');
   const backendShort = formatRepoName(launched.backendRepo, 'backend');
   const frontendZero = launched.frontendZerodowntime === 'true';
   const backendZero = launched.backendZerodowntime === 'true';
@@ -262,6 +299,11 @@ export default function ComposeDemo() {
 
   function markTouched(name) {
     setTouched((prev) => (prev[name] ? prev : {...prev, [name]: true}));
+  }
+
+  function toggleBagItem(id) {
+    setOrderNotice(false);
+    setBag((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   }
 
   function triggerAnimation() {
@@ -283,6 +325,8 @@ export default function ComposeDemo() {
     setLaunched(clean);
     setSubmitted(false);
     setUnlocked(false);
+    setOrderNotice(false);
+    setBrowserReload(0);
     triggerAnimation();
     setAnnouncement(
       `Playground running at https://${formatHost(clean.frontendSubdomain)} with title ${clean.appTitle}.`,
@@ -294,12 +338,23 @@ export default function ComposeDemo() {
     applyLaunch(draft);
   }
 
+  function handleBrowserReload() {
+    setOrderNotice(false);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setBrowserReload((n) => n + 1);
+    }
+    setAnnouncement(`Reloaded ${activeTab === 'frontend' ? frontendHost : backendHost}.`);
+  }
+
   function handleReset() {
     setDraft(DEFAULT_DRAFT);
     setTouched({});
     setSubmitted(false);
     setActiveTab('frontend');
     setUnlocked(false);
+    setBag(['keys']);
+    setOrderNotice(false);
+    setBrowserReload(0);
     setLaunched(DEFAULT_DRAFT);
     triggerAnimation();
     setAnnouncement('Compose file reset to defaults and relaunched.');
@@ -389,7 +444,7 @@ export default function ComposeDemo() {
                 <span className={styles.line}>services:</span>
                 <span className={styles.line}>{'  '}frontend:</span>
                 <span className={styles.line}>
-                  {'    '}image: <span className={styles.staticVal}>node:22-alpine</span>
+                  {'    '}build: <span className={styles.staticVal}>.</span>
                 </span>
                 <span className={styles.line}>{'    '}environment:</span>
                 <InlineField
@@ -471,7 +526,7 @@ export default function ComposeDemo() {
                 </span>
                 <span className={styles.line}>{'  '}backend:</span>
                 <span className={styles.line}>
-                  {'    '}image: <span className={styles.staticVal}>python:3.12-slim</span>
+                  {'    '}build: <span className={styles.staticVal}>.</span>
                 </span>
                 <span className={styles.line}>{'    '}labels:</span>
                 <InlineField
@@ -622,8 +677,8 @@ export default function ComposeDemo() {
               <button
                 type="button"
                 className={styles.reloadBtn}
-                onClick={() => applyLaunch(draft)}
-                aria-label="Reload Playground preview"
+                onClick={handleBrowserReload}
+                aria-label="Reload page"
               >
                 <ReplayIcon />
               </button>
@@ -648,10 +703,17 @@ export default function ComposeDemo() {
                   <span className={styles.authBadge}>Basic Auth</span>
                 )}
               </div>
-              <span className={styles.progressBar} aria-hidden="true" />
+              <span
+                key={`progress-${run}-${browserReload}`}
+                className={`${styles.progressBar} ${browserReload > 0 ? styles.progressReload : ''}`}
+                aria-hidden="true"
+              />
             </div>
 
-            <div className={styles.browserViewport}>
+            <div
+              key={`viewport-${run}-${browserReload}`}
+              className={`${styles.browserViewport} ${browserReload > 0 ? styles.viewportReload : ''}`}
+            >
               <div
                 id={`${baseId}-panel-frontend`}
                 role="tabpanel"
@@ -679,13 +741,19 @@ export default function ComposeDemo() {
                   </div>
                 ) : (
                   <>
-                    <div className={styles.appBar}>
-                      <span className={styles.appBrand}>
+                    <div className={styles.siteNav}>
+                      <span className={styles.siteBrand}>
                         <span className={styles.appDot} aria-hidden="true" />
-                        {frontendShort}
+                        <span>Acme Gear</span>
                       </span>
-                      <span className={styles.appBarBadges}>
-                        {launched.appEnv && <span className={styles.envPill}>{launched.appEnv}</span>}
+                      <span className={styles.siteNavActions}>
+                        <button
+                          type="button"
+                          className={styles.siteNavLink}
+                          onClick={() => setActiveTab('backend')}
+                        >
+                          API
+                        </button>
                         {isInternal && (
                           <button
                             type="button"
@@ -695,58 +763,81 @@ export default function ComposeDemo() {
                             Lock
                           </button>
                         )}
+                        <button
+                          type="button"
+                          className={styles.bagBtn}
+                          onClick={() => setOrderNotice((open) => !open)}
+                        >
+                          Bag ({bag.length})
+                        </button>
                       </span>
                     </div>
 
-                    <div className={styles.appHero}>
-                      <h3 className={styles.appTitle}>{launched.appTitle}</h3>
-                      <p className={styles.appSubtitle}>
-                        Built from <strong>{frontendSlug}</strong> on branch{' '}
+                    <div className={styles.siteHero}>
+                      <div className={styles.siteMetaRow}>
+                        {launched.appEnv && <span className={styles.envPill}>{launched.appEnv}</span>}
                         <code className={styles.branchCode}>{launched.frontendBranch}</code>
+                      </div>
+                      <h3 className={styles.appTitle}>{launched.appTitle}</h3>
+                      <p className={styles.siteLead}>
+                        Desk essentials shipped from your preview branch and backed by{' '}
+                        <button
+                          type="button"
+                          className={styles.inlineApiLink}
+                          onClick={() => setActiveTab('backend')}
+                        >
+                          {backendHost}
+                        </button>
+                        .
                       </p>
                     </div>
 
-                    <div className={styles.stackSection}>
-                      <div className={styles.stackHeading}>Connected repositories</div>
-                      <ul className={styles.serviceList} role="list">
-                        <li className={styles.serviceRow}>
-                          <span className={styles.serviceMain}>
-                            <span className={styles.liveDot} aria-hidden="true" />
-                            <span className={styles.serviceInfo}>
-                              <span className={styles.serviceName}>frontend</span>
-                              <span className={styles.serviceRepo}>{frontendSlug}</span>
+                    {orderNotice && (
+                      <div className={styles.checkoutToast} role="status">
+                        <span>
+                          {bag.length
+                            ? `POST ${backendHost}/checkout · ${bag.length} ${bag.length === 1 ? 'item' : 'items'} · 200 OK`
+                            : 'Add an item below to test checkout.'}
+                        </span>
+                        <button
+                          type="button"
+                          className={styles.toastAction}
+                          onClick={() => setActiveTab('backend')}
+                        >
+                          Inspect API
+                        </button>
+                      </div>
+                    )}
+
+                    <ul className={styles.productGrid} role="list" aria-label="Sample storefront catalog">
+                      {CATALOG_ITEMS.map((item) => {
+                        const inBag = bag.includes(item.id);
+                        return (
+                          <li key={item.id} className={styles.productTile}>
+                            <span className={styles.productThumb} aria-hidden="true">
+                              <ProductGlyph id={item.id} />
                             </span>
-                          </span>
-                          <span className={styles.serviceMeta}>
-                            <code className={styles.metaChip}>{launched.frontendBranch}</code>
-                            <code className={styles.metaPort}>:{launched.frontendPort}</code>
-                          </span>
-                        </li>
-                        <li className={styles.serviceRow}>
-                          <button
-                            type="button"
-                            className={styles.serviceRowBtn}
-                            onClick={() => setActiveTab('backend')}
-                          >
-                            <span className={styles.serviceMain}>
-                              <span className={styles.liveDot} aria-hidden="true" />
-                              <span className={styles.serviceInfo}>
-                                <span className={styles.serviceName}>backend</span>
-                                <span className={styles.serviceRepo}>{backendSlug}</span>
-                              </span>
-                            </span>
-                            <span className={styles.serviceMeta}>
-                              <code className={styles.metaChip}>{launched.backendBranch}</code>
-                              <code className={styles.metaPort}>:{launched.backendPort}</code>
-                              <ChevronIcon direction="right" />
-                            </span>
-                          </button>
-                        </li>
-                      </ul>
-                    </div>
+                            <span className={styles.productName}>{item.name}</span>
+                            <span className={styles.productMeta}>{item.meta}</span>
+                            <button
+                              type="button"
+                              aria-pressed={inBag}
+                              className={`${styles.productBtn} ${inBag ? styles.productBtnAdded : ''}`}
+                              onClick={() => toggleBagItem(item.id)}
+                            >
+                              {inBag ? 'In bag' : 'Add to bag'}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
 
                     <div className={styles.appFooter}>
-                      <span className={styles.rolloutFact}>
+                      <button
+                        type="button"
+                        className={styles.rolloutBtn}
+                        onClick={() => setActiveTab('backend')}
+                      >
                         <CheckPulseIcon />
                         <span>{anyZeroDowntime ? 'Zero-downtime' : 'Standard restart'}</span>
                         {anyZeroDowntime && (
@@ -755,7 +846,7 @@ export default function ComposeDemo() {
                             <code>{launched.backendHealthcheck}</code>
                           </>
                         )}
-                      </span>
+                      </button>
                       <span className={styles.hostFact}>
                         Host <Link to="/concepts/hosts/">dev-host</Link>
                       </span>

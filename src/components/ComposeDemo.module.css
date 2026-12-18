@@ -523,7 +523,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 1.05rem 1.25rem 0.95rem;
+  padding: 0.95rem 1.2rem 0.9rem;
   background: var(--fx-ground);
 }
 
@@ -537,26 +537,26 @@
   display: none;
 }
 
-.appBar {
+/* Storefront mock website header */
+.siteNav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding-bottom: 0.75rem;
+  gap: 0.65rem;
+  padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--fx-hairline-soft);
 }
 
-.appBrand {
+.siteBrand {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   min-width: 0;
   color: var(--fx-ink);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
@@ -568,25 +568,51 @@
   background: var(--fx-accent);
 }
 
-.appBarBadges {
+.siteNavActions {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   flex: none;
 }
 
-.envPill {
-  padding: 0.14rem 0.5rem;
+.siteNavLink {
+  padding: 0.15rem 0.4rem;
+  border: 0;
   border-radius: 980px;
-  background: var(--fx-ground-alt);
+  background: transparent;
   color: var(--fx-ink-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s var(--fx-ease), background-color 0.15s var(--fx-ease);
+}
+
+.siteNavLink:hover {
+  background: var(--fx-ground-alt);
+  color: var(--fx-ink);
+}
+
+.bagBtn {
+  padding: 0.22rem 0.62rem;
+  border: 0;
+  border-radius: 980px;
+  background: var(--fx-ink);
+  color: #ffffff;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.15s var(--fx-ease);
+}
+
+.bagBtn:hover {
+  background: var(--fx-accent);
 }
 
 .lockToggle {
-  padding: 0.14rem 0.52rem;
+  padding: 0.16rem 0.5rem;
   border: 0;
   border-radius: 980px;
   background: var(--fx-accent-tint);
@@ -602,9 +628,36 @@
   color: #ffffff;
 }
 
-.appHero {
-  padding: 1.15rem 0 1.05rem;
-  border-bottom: 1px solid var(--fx-hairline-soft);
+/* Storefront mock website hero */
+.siteHero {
+  padding: 0.9rem 0 0.85rem;
+}
+
+.siteMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.envPill {
+  padding: 0.1rem 0.48rem;
+  border-radius: 980px;
+  background: var(--fx-accent-tint);
+  color: var(--fx-accent-hover);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.branchCode {
+  padding: 0.08rem 0.4rem;
+  border-radius: 6px;
+  background: var(--fx-ground-alt);
+  color: var(--fx-ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
 }
 
 .appTitle {
@@ -614,150 +667,133 @@
   font-size: clamp(1.3rem, 2vw, 1.55rem);
   font-weight: 600;
   letter-spacing: -0.025em;
-  line-height: 1.15;
+  line-height: 1.12;
   overflow-wrap: anywhere;
 }
 
-.appSubtitle {
-  margin: 0.45rem 0 0;
+.siteLead {
+  margin: 0.35rem 0 0;
   color: var(--fx-ink-2);
   font-size: 0.8125rem;
   line-height: 1.45;
 }
 
-.appSubtitle strong {
-  color: var(--fx-ink);
-  font-weight: 500;
-}
-
-.branchCode {
-  padding: 0.08rem 0.35rem;
-  border-radius: 6px;
-  background: var(--fx-ground-alt);
-  color: var(--fx-ink);
+.inlineApiLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fx-accent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  cursor: pointer;
 }
 
-.stackSection {
-  padding: 0.95rem 0 0.6rem;
+.inlineApiLink:hover {
+  text-decoration: underline;
 }
 
-.stackHeading {
-  margin-bottom: 0.4rem;
-  color: var(--fx-ink-2);
-  font-size: 0.75rem;
-  font-weight: 500;
+/* Checkout confirmation bar */
+.checkoutToast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: var(--fx-radius-field);
+  background: var(--fx-live-tint);
+  color: var(--fx-live);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.35;
 }
 
-.serviceList {
-  margin: 0;
+.toastAction {
+  flex: none;
+  padding: 0.14rem 0.45rem;
+  border: 0;
+  border-radius: 980px;
+  background: var(--fx-ground);
+  color: var(--fx-live);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toastAction:hover {
+  text-decoration: underline;
+}
+
+/* Storefront mock catalog grid */
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0 0 0.85rem;
   padding: 0;
   list-style: none;
 }
 
-.serviceRow {
-  border-bottom: 1px solid var(--fx-hairline-soft);
-}
-
-.serviceRow:last-child {
-  border-bottom: 0;
-}
-
-.serviceRow:not(:has(.serviceRowBtn)),
-.serviceRowBtn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  width: 100%;
-  padding: 0.7rem 0;
-}
-
-.serviceRowBtn {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  border-radius: 12px;
-  transition: background-color 0.15s var(--fx-ease);
-}
-
-.serviceRowBtn:hover {
-  background: var(--fx-ground-alt);
-  padding-inline: 0.45rem;
-  margin-inline: -0.45rem;
-  width: calc(100% + 0.9rem);
-}
-
-.serviceMain {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
-.liveDot {
-  flex: none;
-  width: 0.44rem;
-  height: 0.44rem;
-  border-radius: 980px;
-  background: var(--fx-live);
-}
-
-.serviceInfo {
+.productTile {
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  padding: 0.6rem;
+  border-radius: var(--fx-radius-field);
+  background: var(--fx-ground-alt);
 }
 
-.serviceName {
+.productThumb {
+  display: grid;
+  place-items: center;
+  height: 3.1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+  background: var(--fx-ground);
   color: var(--fx-ink);
-  font-size: 0.875rem;
+}
+
+.productName {
+  color: var(--fx-ink);
+  font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.25;
 }
 
-.serviceRepo {
+.productMeta {
+  margin-top: 0.12rem;
   color: var(--fx-ink-2);
-  font-family: var(--font-mono);
   font-size: 0.72rem;
-  line-height: 1.35;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.3;
 }
 
-.serviceMeta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  flex: none;
-  color: var(--fx-ink-2);
-}
-
-.metaChip {
-  max-width: 7.5rem;
-  padding: 0.12rem 0.45rem;
+.productBtn {
+  margin-top: 0.55rem;
+  padding: 0.28rem 0.45rem;
+  border: 0;
   border-radius: 980px;
-  background: var(--fx-ground-alt);
+  background: var(--fx-ground);
   color: var(--fx-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s var(--fx-ease), color 0.15s var(--fx-ease);
 }
 
-.metaPort {
-  padding: 0;
-  background: transparent;
-  color: var(--fx-ink-2);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
+.productBtn:hover {
+  background: var(--fx-ground-deep);
+}
+
+.productBtnAdded {
+  background: var(--fx-accent-tint);
+  color: var(--fx-accent-hover);
+  font-weight: 600;
+}
+
+.productBtnAdded:hover {
+  background: var(--fx-accent);
+  color: #ffffff;
 }
 
 /* Basic Auth gate inside browser viewport */
@@ -906,21 +942,31 @@
   justify-content: space-between;
   gap: 0.45rem 0.85rem;
   margin-top: auto;
-  padding-top: 0.75rem;
+  padding-top: 0.7rem;
   border-top: 1px solid var(--fx-hairline-soft);
   color: var(--fx-ink-2);
   font-size: 0.75rem;
 }
 
-.rolloutFact {
+.rolloutBtn {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  padding: 0.1rem 0;
+  border: 0;
+  background: transparent;
   color: var(--fx-live);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 500;
+  cursor: pointer;
 }
 
-.rolloutFact code {
+.rolloutBtn:hover {
+  text-decoration: underline;
+}
+
+.rolloutBtn code {
   padding: 0.05rem 0.3rem;
   background: var(--fx-live-tint);
   color: var(--fx-live);
@@ -1053,6 +1099,15 @@
   .play.zeroMode .browserViewport {
     animation: zeroSettle 0.35s var(--fx-ease) 1.85s both;
   }
+
+  /* Browser-only reload (never re-runs Launch wire or status) */
+  .progressBar.progressReload {
+    animation: loadSweep 0.45s var(--fx-ease) 0s both;
+  }
+
+  .browserViewport.viewportReload {
+    animation: pageRefresh 0.32s var(--fx-ease) 0.08s both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1166,6 +1221,15 @@
   }
 }
 
+@keyframes pageRefresh {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 /* Responsive layouts */
 @media (max-width: 1180px) {
   .navControls {
@@ -1225,17 +1289,33 @@
   }
 
   .browserViewport {
-    padding: 0.9rem 0.95rem 0.85rem;
+    padding: 0.85rem 0.9rem 0.85rem;
   }
 
-  .serviceRow:not(:has(.serviceRowBtn)),
-  .serviceRowBtn {
-    flex-wrap: wrap;
-    row-gap: 0.35rem;
+  .productGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .serviceMeta {
-    padding-left: 1rem;
+  .productTile {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 0.65rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .productThumb {
+    grid-row: 1 / span 2;
+    height: 2.5rem;
+    margin-bottom: 0;
+  }
+
+  .productBtn {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    padding: 0.35rem 0.7rem;
   }
 }
 
@@ -1244,7 +1324,11 @@
   .reloadBtn,
   .resetBtn,
   .lockToggle,
-  .backToAppBtn {
+  .backToAppBtn,
+  .bagBtn,
+  .productBtn,
+  .siteNavLink,
+  .rolloutBtn {
     min-height: 44px;
   }
 
