@@ -26,6 +26,18 @@ The iPhone captures use a disposable Debug build of Fibe Agents at `515df45dd0f6
 
 `ProductScreens` layers captures on the homepage, Agents, Cloud Agents, Use cases and Ecosystem. Keep each interactive image tied to the relevant demo screen. The older flat compositions in `scripts/hero-art.html` are historical. See `DESIGN.md` for the Security, Questions and Roadmap still lifes.
 
+## Ecosystem platform previews
+
+The platform tabs use `src/data/ecosystem.js` and `src/pages/ecosystem.js`. The eight Kotlin previews in `static/img/ecosystem/` match the screened 15 December 2026 gallery, build 1 at `f7bb1d51c7`. Match by application, platform and state within that build. The JPEGs retain the full frame. Android uses 540 × 1200 and the desktops use 1440 × 900.
+
+| Gallery platform | Agents | Hosts |
+| --- | --- | --- |
+| Android Phone | `agents-android-list.jpg` and `agents-android-checkpoints.jpg` | `hosts-android-machines.jpg` and `hosts-android-domains.jpg` |
+| Ubuntu | `agents-linux-diff.jpg` | `hosts-linux-domains.jpg` |
+| Windows | `agents-windows-checkpoints.jpg` | `hosts-windows-machines.jpg` |
+
+Check Android, Windows, Linux and iPhone on each app card. Each tab must select the matching image, caption and alt text. The static hero pairs the Windows Machines view with the iPhone report. Re-export `ecosystem-social.png` when either image or the composition changes. Verify release availability separately from fixture previews.
+
 ## Hero alignment
 
 The right edge of every hero meets the viewport, including when the artwork stacks below the text. The desktop captures behind the interactive demos extend through that edge. Check the slide from the right, reduced motion and final alignment on a running build with Playwright and Chrome.

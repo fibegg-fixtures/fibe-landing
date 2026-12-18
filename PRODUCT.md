@@ -29,9 +29,10 @@ Fibe is a self-hosted platform for running 24/7 configurable cloud Agents (backe
   SSH or this server), Repositories, Specs, Fibe Templates, Playgrounds, Agents, automatic updates, SDK, CLI and MCP.
 - Enterprise: everything in Community on PostgreSQL, Redis and S3, plus Teams, Library, Bazaar, Agent Presets, Agent
   Defaults, Tasks with schedules and triggers, ENV packs, Secret Vault, webhooks, quotas and Audit Logs.
-- Ecosystem: Fibe Hosts and Fibe Agents apps (TestFlight beta), fibe CLI and Go SDK, fibe-agent, fibe-oauth;
-  Android, Windows and Linux apps and Community and Enterprise images on cloud marketplaces (AWS, DigitalOcean) are
-  announced as coming soon.
+- Ecosystem covers Fibe Hosts and Fibe Agents, the fibe CLI and Go SDK, fibe-agent and fibe-oauth.
+  The Apple apps use TestFlight. Android, Windows and Linux screenshots show early-access builds.
+  Confirm public availability separately before adding store or download links.
+  Community and Enterprise marketplace images for AWS and DigitalOcean are coming soon.
 - Fibe is strictly self-hosted (no managed/SaaS `fibe.gg` hosting); Early Access covers TestFlight betas for Fibe Hosts and Fibe Agents plus release updates via newsletter or beta@fibe.gg.
 - Docusaurus 3 site, English only, deployed to Cloudflare Pages on every push to `main`.
 
@@ -44,7 +45,7 @@ Fibe is a self-hosted platform for running 24/7 configurable cloud Agents (backe
 
 ## Evidence on Hand
 
-Real product screenshots in `static/img/screens/` and iPhone app screenshots in `static/img/ecosystem/`. There are
+Web captures live in `static/img/screens/`. The iPhone, Android, Windows and Ubuntu examples live in `static/img/ecosystem/`. There are
 no customer logos, testimonials, benchmarks or prices; never invent them.
 
 ## Product Principles
