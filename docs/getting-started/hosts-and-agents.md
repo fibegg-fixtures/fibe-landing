@@ -86,7 +86,7 @@ If you installed Fibe before adding a DNS provider—or turned off **Wildcard HT
   <figcaption>Fibe Agents streams replies, renders Playground tables and charts, and manages Agents from iPhone or Mac.</figcaption>
 </figure>
 
-1. In **Fibe Agents**, create an **Agent** (`⇧⌘N` on Mac, or **Create Agent** on iPhone), select a provider (**Claude Code**, **OpenAI Codex**, **Gemini**, **Antigravity**, or **OpenCode**), and authenticate it with an API key, credential file, or provider browser login.
+1. In **Fibe Agents**, create an **Agent** (`⇧⌘N` on Mac, or **Create Agent** on iPhone), choose a provider offered by your installation, and follow its credential prompts. For **Pi**, use [Bridge on the web](/concepts/agents/) to set up a provider key or local model endpoint.
 2. Start the Agent on the newly attached Host and open a conversation—ask it to inspect the Host, validate a Compose file, or launch a [Playground](/getting-started/first-playground-and-agent/).
 3. To manage the same installation from the web dashboard or terminal, sign in at the installation's HTTPS URL or connect the [`fibe` CLI](/getting-started/cli-and-ai-assistants/).
 

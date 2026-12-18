@@ -62,7 +62,7 @@ Agent on my Host, and tell me how to open it in Fibe Agents on my iPhone and Mac
    - List connected Hosts with `fibe_resource_list` (`resource: "host"`) or `fibe hosts list`.
    - Read the live Agent creation schema with `fibe_schema` (`resource: "agent"`, `operation: "create"`).
 3. **Create and configure the cloud Agent:** call `fibe_resource_mutate` with `resource: "agent"`, `operation: "create"` (or `operation: "update"` for an existing Agent). You can configure the entire environment in one step:
-   - `name` and `provider` (`claude-code`, `openai-codex`, `gemini`, `antigravity`, or `opencode`).
+   - `name` and `provider` (`claude-code`, `openai-codex`, `gemini`, `antigravity`, or `opencode`). For **Pi**, use [Bridge](/concepts/agents/) to create the Agent. The current Go SDK creation validator omits `pi`.
    - `mode` / `provider_api_key_mode`: choose **subscription** (`oauth`) or **API key** (`provider-api-key`).
    - `system_prompt` and `main_md`: plain-language role instructions and workspace guidelines.
    - `mcp_json`: JSON configuration for external MCP servers (email, marketing analytics, GitHub, CRM, databases, or internal APIs).
