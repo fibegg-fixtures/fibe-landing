@@ -115,7 +115,7 @@ export default function Agents() {
               <PointList items={MOBILE_POINTS} />
               <div className="fx-actions">
                 <MoreLink to="/ecosystem/">Explore Fibe Agents app</MoreLink>
-                <MoreLink to="/early-access/">Join the beta</MoreLink>
+                <MoreLink to="/early-access/">Get early access</MoreLink>
               </div>
             </div>
             <div className={styles.phones}>

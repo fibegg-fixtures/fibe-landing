@@ -22,7 +22,7 @@ export const APPS = [
       {src: '/img/ecosystem/hosts-detail.jpg', alt: 'Fibe Hosts on iPhone: a machine with its Host, guest type, virtualization and resources'},
     ],
     links: [
-      {label: 'Join the beta', to: '/early-access/', primary: true},
+      {label: 'Get early access', to: '/early-access/', primary: true},
       {label: 'Start with Hosts + Agents', to: '/getting-started/hosts-and-agents/'},
       {label: 'About Hosts', to: '/concepts/hosts/'},
     ],
@@ -45,7 +45,7 @@ export const APPS = [
       {src: '/img/ecosystem/agents-manage.jpg', alt: 'Fibe Agents on iPhone: Agent actions to configure, authenticate, restart, stop or duplicate an Agent'},
     ],
     links: [
-      {label: 'Join the beta', to: '/early-access/', primary: true},
+      {label: 'Get early access', to: '/early-access/', primary: true},
       {label: 'Explore Cloud Agents', to: '/cloud-agents/'},
       {label: 'Set up a Cloud Agent', to: '/getting-started/cloud-agents/'},
     ],

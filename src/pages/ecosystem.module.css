@@ -40,15 +40,34 @@
 }
 .app {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: clamp(2.5rem, 5vw, 5rem);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.appReverse {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
 }
 .appReverse .appText {
   order: 2;
 }
 .appText {
-  max-width: 31rem;
+  min-width: 0;
+}
+.appDesc,
+.points {
+  max-width: 34rem;
+}
+.appActions {
+  flex-wrap: nowrap;
+  gap: 0.75rem clamp(0.85rem, 1.4vw, 1.35rem);
+}
+.appActions :global(.button),
+.appActions :global(.fx-more) {
+  flex: none;
+  white-space: nowrap;
+}
+.appActions :global(.fx-more) {
+  font-size: clamp(0.875rem, 1.05vw, 0.95rem);
 }
 .appName {
   margin: 0;
@@ -308,6 +327,12 @@
   font-size: 0.9375rem;
 }
 
+@media (max-width: 1120px) {
+  .appActions :global(.button) {
+    padding: 0.6rem 1.05rem;
+    font-size: 0.9rem;
+  }
+}
 @media (max-width: 996px) {
   .strengths {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -320,6 +345,7 @@
 }
 @media (max-width: 900px) {
   .app,
+  .appReverse,
   .soonRow {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -327,7 +353,7 @@
     order: 0;
   }
   .appText {
-    max-width: 40rem;
+    max-width: 42rem;
   }
   .close {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -344,6 +370,9 @@
   }
   .strengths {
     gap: 1.5rem;
+  }
+  .appActions {
+    flex-wrap: wrap;
   }
   .phones {
     gap: 0.75rem;

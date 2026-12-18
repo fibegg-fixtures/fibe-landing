@@ -169,8 +169,8 @@ function AppBand({app, dark, reverse}) {
               <li key={point}>{point}</li>
             ))}
           </ul>
-          <div className="fx-actions">
-            <Link className="button button--primary button--lg" to={primary.to}>
+          <div className={`fx-actions ${styles.appActions}`}>
+            <Link className="button button--primary" to={primary.to}>
               {primary.label}
             </Link>
             {rest.map((link) => (
@@ -227,7 +227,7 @@ export default function Ecosystem() {
             </p>
             <div className="fx-actions">
               <Link className="button button--primary button--lg" to="/early-access/">
-                Join the beta
+                Get early access
               </Link>
               <MoreLink href="#tools">See the developer tools</MoreLink>
             </div>
