@@ -141,9 +141,46 @@ function Command({text}) {
   );
 }
 
+function DesktopFrame({view}) {
+  const screen = view.screens[0];
+  const isWin = view.chrome === 'windows';
+  return (
+    <div className={`${styles.desktopWindow} ${isWin ? styles.desktopWindows : styles.desktopLinux}`}>
+      <div className={styles.windowBar} aria-hidden="true">
+        <span className={styles.windowTitle}>{view.windowTitle}</span>
+        {isWin ? (
+          <span className={styles.winControls}>
+            <span className={styles.winGlyph}>&#x2013;</span>
+            <span className={styles.winGlyph}>&#x25A1;</span>
+            <span className={styles.winGlyph}>&#x00D7;</span>
+          </span>
+        ) : (
+          <span className={styles.gnomeControls}>
+            <span className={styles.gnomeBtn}>&#x2013;</span>
+            <span className={styles.gnomeBtn}>&#x25A1;</span>
+            <span className={`${styles.gnomeBtn} ${styles.gnomeClose}`}>&#x00D7;</span>
+          </span>
+        )}
+      </div>
+      <img
+        key={screen.src}
+        className={styles.desktopShot}
+        src={screen.src}
+        alt={screen.alt}
+        width={screen.width}
+        height={screen.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  );
+}
+
 function AppBand({app, dark, reverse}) {
   const headingId = `${app.id}-heading`;
   const [primary, ...rest] = app.links;
+  const [platformId, setPlatformId] = useState(app.defaultPlatform || app.views[0].id);
+  const activeView = app.views.find((v) => v.id === platformId) || app.views[0];
   return (
     <article
       id={app.id}
@@ -178,19 +215,47 @@ function AppBand({app, dark, reverse}) {
             ))}
           </div>
         </div>
-        <div className={styles.phones}>
-          {app.screens.map((screen) => (
-            <img
-              key={screen.src}
-              className={styles.phone}
-              src={screen.src}
-              alt={screen.alt}
-              width="460"
-              height="1000"
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
+        <div className={styles.showcase}>
+          <div className={styles.platformTabs} role="tablist" aria-label={`${app.name} screenshots by platform`}>
+            {app.views.map((view) => {
+              const selected = view.id === activeView.id;
+              return (
+                <button
+                  key={view.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  data-app={app.id}
+                  data-platform={view.id}
+                  className={`${styles.platformTab} ${selected ? styles.platformTabActive : ''}`}
+                  onClick={() => setPlatformId(view.id)}
+                >
+                  {view.label}
+                </button>
+              );
+            })}
+          </div>
+          <div className={styles.stage} role="tabpanel">
+            {activeView.kind === 'desktop' ? (
+              <DesktopFrame view={activeView} />
+            ) : (
+              <div className={styles.phones}>
+                {activeView.screens.map((screen) => (
+                  <img
+                    key={screen.src}
+                    className={`${styles.phone} ${activeView.chrome === 'android' ? styles.phoneAndroid : ''}`}
+                    src={screen.src}
+                    alt={screen.alt}
+                    width={screen.width}
+                    height={screen.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+          <p className={styles.stageCaption}>{activeView.caption}</p>
         </div>
       </div>
     </article>
@@ -201,12 +266,12 @@ export default function Ecosystem() {
   return (
     <Layout
       title="Ecosystem"
-      description="Control Fibe from iPhone, iPad, Mac, your terminal, or any AI assistant. Explore Fibe Hosts, Fibe Agents, the fibe CLI, Go SDK, and open-source tools."
+      description="Control Fibe from iPhone, iPad, Mac, Android, Windows, Linux, your terminal, or any AI assistant. Explore Fibe Hosts, Fibe Agents, the fibe CLI, Go SDK, and open-source tools."
     >
       <PageSeo
         path="/ecosystem/"
         title="Ecosystem"
-        description="Control Fibe from iPhone, iPad, Mac, your terminal, or any AI assistant. Explore Fibe Hosts, Fibe Agents, the fibe CLI, Go SDK, and open-source tools."
+        description="Control Fibe from iPhone, iPad, Mac, Android, Windows, Linux, your terminal, or any AI assistant. Explore Fibe Hosts, Fibe Agents, the fibe CLI, Go SDK, and open-source tools."
         breadcrumbs={[
           {name: 'Home', path: '/'},
           {name: 'Ecosystem', path: '/ecosystem/'},
@@ -215,15 +280,15 @@ export default function Ecosystem() {
       <main>
         <header className="fx-band fx-hero">
           <ProductHero
-            title="Start on your Mac."
+            title="Start on your desktop."
             subtitle="Check in by phone."
             image="ecosystem"
-            alt="Fibe Hosts showing virtual machines and Fibe Agents reporting on Playgrounds on two iPhones."
-            artwork={<ProductScreens back="machines" front="report" />}
+            alt="Fibe Hosts desktop showing virtual machines alongside Fibe Agents reporting on Playgrounds on a phone."
+            artwork={<ProductScreens back="hostsDesktop" front="report" />}
           >
             <p className="fx-lede">
-              Launch a server with Fibe Hosts. Follow an Agent’s work on iPhone, iPad or Mac with Fibe Agents.
-              Connect the CLI, Go SDK or an AI assistant over MCP to the same self-hosted installation.
+              Launch a server with Fibe Hosts. Follow an Agent’s work on iPhone, iPad, Mac, Android, Windows or Linux
+              with Fibe Agents. Connect the CLI, Go SDK or an AI assistant over MCP to the same self-hosted installation.
             </p>
             <div className="fx-actions">
               <Link className="button button--primary button--lg" to="/early-access/">
@@ -246,12 +311,12 @@ export default function Ecosystem() {
           <div className={`fx-band fx-band--alt ${styles.appsIntro}`}>
             <div className="fx-wrap fx-center">
               <h2 id="apps-heading" className="fx-headline">
-                Fibe on iPhone, iPad and Mac.
+                Fibe on every device.
                 <span className="fx-quiet"> Servers and Agents, always in reach.</span>
               </h2>
               <p className="fx-lede">
                 Spin up servers and virtual machines with Fibe Hosts, then steer coding Agents and manage installations
-                from Fibe Agents—fast, responsive, and designed for everyday work.
+                from Fibe Agents—on iPhone, iPad, Mac, Android, Windows, and Linux.
               </p>
             </div>
           </div>
@@ -319,7 +384,7 @@ export default function Ecosystem() {
             <EarlyAccessBand
               id="close-heading"
               title="Start with Fibe."
-              lede="Every app and tool connects to your self-hosted Fibe server. Leave your email for Apple app beta invites (iPhone, iPad, Mac; Apple Watch coming soon) and releases."
+              lede="Every app and tool connects to your self-hosted Fibe server. Leave your email for early access to Fibe Hosts and Fibe Agents across Apple, Android, Windows, and Linux."
               links={[
                 {label: 'Get started', to: '/getting-started/'},
                 {label: 'Read the Community guide', to: '/community/'},

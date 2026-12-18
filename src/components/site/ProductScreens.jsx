@@ -25,18 +25,26 @@ const screens = {
     width: 2016, height: 1230,
     alt: 'System prompt for checkout-agent asking Codex to check the QA Playground and run the checkout tests',
   },
+  hostsDesktop: {
+    src: '/img/ecosystem/hosts-windows-machines.jpg',
+    width: 1440, height: 900,
+    alt: 'Fibe Hosts desktop showing virtual machines, Hosts, and one-click Fibe installer handoff',
+  },
   machines: {
     width: 460, height: 1000,
+    isPhone: true,
     src: '/img/ecosystem/hosts-machines.jpg',
     alt: 'Virtual machines in Fibe Hosts on iPhone',
   },
   report: {
     width: 460, height: 1000,
+    isPhone: true,
     src: '/img/ecosystem/agents-rich.jpg',
     alt: 'Fibe Agents on iPhone reporting two healthy checkout previews and one stopped cart',
   },
   directory: {
     width: 460, height: 1000,
+    isPhone: true,
     src: '/img/ecosystem/agents-list.jpg',
     alt: 'Fibe Agents on iPhone with checkout-agent, release-checks and five other Agents',
   },
@@ -44,25 +52,25 @@ const screens = {
 
 // Only the image carrying the visible demo badge is interactive.
 export default function ProductScreens({back, front}) {
-  const demo = front === 'service' ? front : back === 'machines' ? null : back;
+  const demo = front === 'service' ? front : (back === 'machines' || back === 'hostsDesktop') ? null : back;
   const [hovered, setHovered] = React.useState(null);
   return (
     <div className={styles.devices}>
       {[back, front].map((id, index) => {
-        const phone = screens[id].src.startsWith('/img/ecosystem/');
+        const {isPhone, ...imgProps} = screens[id];
         return (
           <img
             key={id}
             data-screen={id}
             {...(id === demo && {
               'data-fibe-demo': id, role: 'button', tabIndex: 0, 'aria-haspopup': 'dialog',
-              'aria-label': 'Try the demo. ' + screens[id].alt,
+              'aria-label': 'Try the demo. ' + imgProps.alt,
             })}
             onPointerMove={id === 'playgrounds' ? e => setHovered(listRow(e.currentTarget, e.nativeEvent)) : undefined}
             onPointerLeave={id === 'playgrounds' ? () => setHovered(null) : undefined}
-            className={`${phone ? styles.phone : styles.screen} ${styles[id] || ''}`}
+            className={`${isPhone ? styles.phone : styles.screen} ${styles[id] || ''}`}
             fetchPriority={index === 0 ? 'high' : 'auto'}
-            {...screens[id]}
+            {...imgProps}
           />
         );
       })}

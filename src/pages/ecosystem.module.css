@@ -40,12 +40,12 @@
 }
 .app {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(2rem, 4vw, 4rem);
+  gap: clamp(2rem, 4vw, 3.75rem);
 }
 .appReverse {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
 }
 .appReverse .appText {
   order: 2;
@@ -120,26 +120,180 @@
   border-bottom: 1px solid var(--fx-hairline-soft);
   font-size: 1rem;
 }
+.showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  min-width: 0;
+}
+.platformTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--fx-hairline);
+  border-radius: 980px;
+  background: rgb(255 255 255 / 0.85);
+}
+:global(.fx-band--dark) .platformTabs {
+  border-color: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.06);
+}
+.platformTab {
+  min-height: 34px;
+  padding: 0 0.95rem;
+  border: none;
+  border-radius: 980px;
+  background: transparent;
+  color: var(--fx-ink-2);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.platformTab:hover {
+  color: var(--fx-ink);
+}
+.platformTab:focus-visible {
+  outline: 2px solid var(--fx-accent);
+  outline-offset: 2px;
+}
+.platformTabActive {
+  background: var(--fx-ink);
+  color: #ffffff;
+}
+.platformTabActive:hover {
+  color: #ffffff;
+}
+:global(.fx-band--dark) .platformTab {
+  color: rgb(255 255 255 / 0.68);
+}
+:global(.fx-band--dark) .platformTab:hover {
+  color: #ffffff;
+}
+:global(.fx-band--dark) .platformTabActive {
+  background: #ffffff;
+  color: #161626;
+}
+:global(.fx-band--dark) .platformTabActive:hover {
+  color: #161626;
+}
+.stage {
+  width: 100%;
+  min-width: 0;
+}
+.stageCaption {
+  margin: 0;
+  color: var(--fx-ink-2);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+  max-width: 34rem;
+}
+:global(.fx-band--dark) .stageCaption {
+  color: rgb(255 255 255 / 0.66);
+}
+.desktopWindow {
+  width: 100%;
+  border: 1px solid rgb(24 24 34 / 0.24);
+  border-radius: 14px;
+  background: #171822;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.08), 0 32px 64px -26px rgb(0 0 0 / 0.45);
+}
+:global(.fx-band--dark) .desktopWindow {
+  border-color: rgb(255 255 255 / 0.14);
+  box-shadow: 0 32px 72px -24px rgb(0 0 0 / 0.88);
+}
+.windowBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.9rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  background: #1d1f2b;
+  color: rgb(255 255 255 / 0.74);
+  font-size: 0.75rem;
+  font-weight: 500;
+  user-select: none;
+}
+.windowTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.winControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: none;
+  color: rgb(255 255 255 / 0.65);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.winGlyph {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+}
+.gnomeControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+}
+.gnomeBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.08);
+  color: rgb(255 255 255 / 0.72);
+  font-size: 0.68rem;
+  line-height: 1;
+}
+.gnomeClose {
+  background: rgb(255 255 255 / 0.14);
+  color: #ffffff;
+}
+.desktopShot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .phones {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: clamp(0.85rem, 2.2vw, 1.75rem);
+  gap: clamp(0.85rem, 2.2vw, 1.5rem);
 }
 .phone {
-  width: min(48%, 17.5rem);
+  width: min(46%, 15.5rem);
   height: auto;
   border: clamp(5px, 0.55vw, 8px) solid #2c2c2e;
-  border-radius: clamp(1.75rem, 3.4vw, 2.6rem);
+  border-radius: clamp(1.65rem, 3.1vw, 2.4rem);
   background: #f2f2f7;
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.08), 0 30px 60px -24px rgb(0 0 0 / 0.45);
 }
+.phoneAndroid {
+  border-color: #1f2128;
+  border-radius: clamp(1.35rem, 2.5vw, 1.95rem);
+  background: #14151c;
+}
 .phone:nth-child(2) {
-  margin-top: clamp(2.5rem, 7vw, 5rem);
+  margin-top: clamp(2rem, 5.5vw, 4rem);
 }
 :global(.fx-band--dark) .phone {
   border-color: #3a3a3c;
   box-shadow: 0 30px 70px -24px rgb(0 0 0 / 0.9);
+}
+:global(.fx-band--dark) .phoneAndroid {
+  border-color: #323544;
 }
 
 /* Tools: an open list, no boxes. */
@@ -373,6 +527,17 @@
   }
   .appActions {
     flex-wrap: wrap;
+  }
+  .platformTabs {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    padding: 3px;
+    gap: 2px;
+  }
+  .platformTab {
+    padding: 0 0.65rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
   }
   .phones {
     gap: 0.75rem;
