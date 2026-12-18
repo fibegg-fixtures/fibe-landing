@@ -1,0 +1,252 @@
+x-service-environment: &service-environment
+  FIBE_IDENTITY_DIRECTORY: /installation/identity
+  RUST_LOG: fibe_api=info
+  FIBE_POSTGRES_URL: postgres://fibe:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@localhost/fibe?host=%2Fvar%2Frun%2Fpostgresql
+  FIBE_REDIS_URL: redis://fibe:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379/0
+  FIBE_S3_URL: s3://${S3_ACCESS_KEY_ID:?set S3_ACCESS_KEY_ID in .env}:${S3_SECRET_ACCESS_KEY:?set S3_SECRET_ACCESS_KEY in .env}@fibe?region=us-east-1&endpoint=http%3A%2F%2Fseaweedfs%3A8333&path_style=true
+
+services:
+  setup:
+    image: ${FIBE_IMAGE:?set FIBE_IMAGE in .env}
+    working_dir: /
+    entrypoint: [/sbin/tini, --, /usr/local/bin/setup-enterprise-postgres]
+    command: [prepare]
+    environment: *service-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      s3-bootstrap:
+        condition: service_completed_successfully
+    volumes:
+      - pg-setup:/data
+      - installation:/installation
+      - pg-socket:/var/run/postgresql:ro
+    restart: 'no'
+    read_only: true
+    tmpfs: ['/tmp:size=256m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      disable: true
+
+  api:
+    image: ${FIBE_IMAGE:?set FIBE_IMAGE in .env}
+    working_dir: /
+    command:
+      - serve
+      - --require-migrated
+      - --role
+      - http
+      - --listen
+      - 0.0.0.0:8080
+      - --public-origin
+      - ${FIBE_PUBLIC_ORIGIN:?set FIBE_PUBLIC_ORIGIN in .env}
+      - --frontend-dir
+      - /usr/local/share/fibe/frontend
+    environment: *service-environment
+    depends_on: &serving-dependencies
+      setup:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+    volumes: &serving-volumes
+      - installation:/installation
+      - pg-socket:/var/run/postgresql:ro
+    ports:
+      - ${FIBE_HTTP_BIND:-127.0.0.1}:${FIBE_HTTP_PORT:-8080}:8080
+    restart: unless-stopped
+    stop_grace_period: 45s
+    read_only: true
+    tmpfs: &serving-tmpfs
+      - /data:size=512m,mode=0700,uid=10001,gid=10001
+      - /tmp:size=256m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, curl, -fsS, -o, /dev/null, 'http://127.0.0.1:8080/health/ready']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  worker:
+    image: ${FIBE_IMAGE:?set FIBE_IMAGE in .env}
+    working_dir: /
+    command:
+      - serve
+      - --require-migrated
+      - --role
+      - worker
+      - --public-origin
+      - ${FIBE_PUBLIC_ORIGIN:?set FIBE_PUBLIC_ORIGIN in .env}
+    environment: *service-environment
+    depends_on: *serving-dependencies
+    volumes: *serving-volumes
+    restart: unless-stopped
+    stop_grace_period: 45s
+    read_only: true
+    tmpfs: *serving-tmpfs
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      disable: true
+
+  postgres:
+    image: postgres:17-bookworm
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+    entrypoint: [/bin/sh, -eu, -c]
+    command:
+      - |
+        unset PGHOST
+        POSTGRES_PASSWORD="$$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')"
+        export POSTGRES_PASSWORD
+        if [ ! -s "$${PGDATA:?}/PG_VERSION" ]; then
+          cat > /docker-entrypoint-initdb.d/10-fibe.sh <<'INIT'
+        (
+          docker_process_sql <<'SQL'
+        \set ON_ERROR_STOP on
+        \getenv app_password FIBE_APP_PASSWORD
+        SET log_min_error_statement = 'panic';
+        CREATE ROLE fibe LOGIN PASSWORD :'app_password';
+        CREATE DATABASE fibe OWNER fibe;
+        SQL
+        )
+        INIT
+        fi
+        exec docker-entrypoint.sh postgres -c listen_addresses='' -c unix_socket_directories=/var/run/postgresql
+    environment:
+      POSTGRES_INITDB_ARGS: --auth-local=scram-sha-256 --auth-host=scram-sha-256
+      FIBE_APP_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - pg-socket:/var/run/postgresql
+    tmpfs:
+      - /docker-entrypoint-initdb.d:mode=0755
+      - /tmp:mode=1777
+    restart: unless-stopped
+    stop_grace_period: 45s
+    healthcheck:
+      test: [CMD-SHELL, 'test "$$(cat /proc/1/comm)" = postgres && PGPASSWORD="$$FIBE_APP_PASSWORD" psql -h /var/run/postgresql -U fibe -d fibe -Atqc "SELECT 1"']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  redis:
+    image: redis:7-alpine
+    user: '10001:10001'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    entrypoint: [/bin/sh, -eu, -c]
+    command:
+      - |
+        set +x
+        umask 077
+        digest=$$(printf '%s' "$$FIBE_REDIS_PASSWORD" | sha256sum)
+        {
+          printf '%s\n' 'user default off resetpass'
+          printf 'user fibe on #%s ~fibe:* &fibe:* %s\n' "$${digest%% *}" \
+            '+auth +ping +select +get +set +del +exists +unlink +scan +eval +evalsha +time +publish +subscribe +hget +hmget +hset +hincrby +incr +expire +expireat +pexpire +pttl +sadd +sismember +zadd +zrangebyscore +zremrangebyscore'
+        } > /data/users.acl
+        unset FIBE_REDIS_PASSWORD
+        exec redis-server --bind 0.0.0.0 --aclfile /data/users.acl --save '' --appendonly no
+    environment:
+      FIBE_REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+    tmpfs:
+      - /data:mode=1777
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          reply=$$(printf 'AUTH fibe %s\nPING\n' "$$FIBE_REDIS_PASSWORD" |
+            redis-cli -h 127.0.0.1 --raw 2>/dev/null) &&
+          test "$$reply" = "$$(printf 'OK\nPONG')"
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.44
+    user: '0:0'
+    cap_drop: [ALL]
+    cap_add: [DAC_READ_SEARCH, DAC_OVERRIDE]
+    security_opt: [no-new-privileges:true]
+    entrypoint: [/bin/sh, -eu, -c]
+    command:
+      - |
+        umask 077
+        printf '{"identities":[{"name":"fibe","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}\n' \
+          "$$FIBE_S3_ACCESS_KEY_ID" "$$FIBE_S3_SECRET_ACCESS_KEY" > /run/seaweedfs/s3.json
+        unset FIBE_S3_ACCESS_KEY_ID FIBE_S3_SECRET_ACCESS_KEY
+        exec weed server -dir=/data -ip=127.0.0.1 -ip.bind=127.0.0.1 -master.telemetry=false \
+          -s3 -s3.ip.bind=0.0.0.0 -s3.port=8333 -s3.port.iceberg=0 -s3.port.lance=0 \
+          -s3.autoCreateBucket=false -s3.config=/run/seaweedfs/s3.json
+    environment:
+      FIBE_S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?set S3_ACCESS_KEY_ID in .env}
+      FIBE_S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?set S3_SECRET_ACCESS_KEY in .env}
+    volumes:
+      - s3-data:/data
+    tmpfs:
+      - /run/seaweedfs:mode=0700
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          response=$$(wget -T 3 -S -O /dev/null http://127.0.0.1:8333/ 2>&1) || :
+          printf '%s\n' "$$response" | grep -Eq 'HTTP/[0-9.]+ 403( |$$)'
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  s3-bootstrap:
+    image: curlimages/curl:8.12.1
+    user: '10001:10001'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    entrypoint: [/bin/sh, -eu, -c]
+    command:
+      - |
+        request() {
+          printf 'user = "%s:%s"\n' "$$FIBE_S3_ACCESS_KEY_ID" "$$FIBE_S3_SECRET_ACCESS_KEY" |
+            curl -q --config - --aws-sigv4 aws:amz:us-east-1:s3 \
+              --noproxy '*' --silent --max-time 15 --output /dev/null --write-out '%{http_code}' \
+              "$$@" http://seaweedfs:8333/fibe
+        }
+        for attempt in 1 2 3 4 5 6; do
+          status=$$(request --head) || status=
+          case $$status in
+            200) exit 0 ;;
+            404) request --request PUT --data-binary '' >/dev/null || : ;;
+          esac
+          sleep 2
+        done
+        if [ "$$(request --head)" != 200 ]; then
+          echo 'Bundled S3 bucket bootstrap failed.' >&2
+          exit 1
+        fi
+    environment:
+      FIBE_S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?set S3_ACCESS_KEY_ID in .env}
+      FIBE_S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?set S3_SECRET_ACCESS_KEY in .env}
+    depends_on:
+      seaweedfs:
+        condition: service_healthy
+    restart: 'no'
+
+volumes:
+  pg-data: {}
+  pg-socket: {}
+  pg-setup: {}
+  installation: {}
+  s3-data: {}

@@ -92,6 +92,6 @@ If you installed Fibe before adding a DNS provider—or turned off **Wildcard HT
 
 ## Next steps
 
-- [Launch a first Playground and Agent](/getting-started/first-playground-and-agent/): deploy a Compose service with three `fibe.gg/*` labels.
+- [Launch a first Playground and Agent](/getting-started/first-playground-and-agent/): deploy a Compose service with two `fibe.gg/*` labels.
 - [Explore the Fibe Ecosystem](/ecosystem/): full overview of Fibe Hosts, Fibe Agents, the CLI, and open-source tools.
 - [Self-hosted operation](/concepts/self-hosted/): automatic updates, backups, and Host maintenance.

@@ -1,0 +1,18 @@
+services:
+  fibe:
+    image: ${FIBE_IMAGE:?set FIBE_IMAGE in .env}
+    command:
+      - serve
+      - --listen
+      - 0.0.0.0:8080
+      - --public-origin
+      - ${FIBE_PUBLIC_ORIGIN:-http://127.0.0.1:8080}
+    volumes:
+      - data:/data
+    ports:
+      - ${FIBE_HTTP_BIND:-127.0.0.1}:${FIBE_HTTP_PORT:-8080}:8080
+    restart: unless-stopped
+    stop_grace_period: 45s
+
+volumes:
+  data: {}

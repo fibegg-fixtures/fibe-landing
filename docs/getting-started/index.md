@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Brief, complete paths to start working with self-hosted Fibe—using Fibe Hosts and Fibe Agents, Docker Compose for Community and Enterprise, or the CLI.
+description: Brief, complete paths to start working with self-hosted Fibe—using Docker Compose for Community and Enterprise, Fibe Hosts and Fibe Agents, or the CLI.
 slug: /getting-started
 sidebar_position: 0
 sidebar_label: Overview
@@ -8,17 +8,31 @@ image: /img/og/getting-started-index.png
 keywords: [Fibe, getting started, Docker Compose, Fibe Hosts, Fibe Agents, Community, Enterprise, CLI, MCP]
 ---
 
-Start running Docker Compose Playgrounds and AI coding Agents in minutes. Pick the self-hosted path that matches the infrastructure and workflow on hand—from one-tap Apple apps to Docker Compose stacks and the CLI.
+Start running Docker Compose Playgrounds and 24/7 AI coding Agents on your own server in minutes.
+
+## Quick start (Docker)
+
+On any Linux or macOS machine with Docker Compose, run one command. It creates a local Compose directory, starts Fibe, and prints your setup URL and one-time setup token:
+
+```sh
+# Fibe Community (free, single container with SQLite)
+curl -fsSL https://fibe.gg/install.sh | sh
+
+# Fibe Enterprise (PostgreSQL, Redis, and bundled S3 storage)
+curl -fsSL https://fibe.gg/install.sh | sh -s -- enterprise
+```
+
+Prefer to inspect files before starting containers? Add `--init-only` (`sh -s -- --init-only`), or review [install.sh](pathname:///install.sh) directly. See the full [Community](/getting-started/docker-compose-community/) and [Enterprise](/getting-started/docker-compose-enterprise/) guides for HTTPS proxies, external databases, and backups.
 
 ## Choose a path
 
 | Path | Best for | Edition |
 | --- | --- | --- |
-| [**24/7 Cloud Agents**](/getting-started/cloud-agents/) | Launching always-on AI Agents on your own hardware with subscriptions or API keys, skills, and MCP tools—manually or through Claude & Codex | Community & Enterprise |
-| [**Fibe Hosts + Fibe Agents**](/getting-started/hosts-and-agents/) | Provisioning a Linux VM or connecting a server and installing Fibe over SSH from iPhone, iPad, or Mac | Community or Enterprise |
 | [**Docker Compose: Community**](/getting-started/docker-compose-community/) | Free, single-container self-hosted install on any Linux server using SQLite and built-in storage | Community |
 | [**Docker Compose: Enterprise**](/getting-started/docker-compose-enterprise/) | Team-ready self-hosted install on PostgreSQL, Redis, and S3-compatible storage (bundled SeaweedFS or AWS) | Enterprise |
-| [**First Playground & Agent**](/getting-started/first-playground-and-agent/) | Connecting a Host, launching a Compose app with three labels, and starting an AI coding Agent | Community & Enterprise |
+| [**Fibe Hosts + Fibe Agents**](/getting-started/hosts-and-agents/) | Provisioning a Linux VM or connecting a server and installing Fibe over SSH from your phone or desktop | Community or Enterprise |
+| [**First Playground & Agent**](/getting-started/first-playground-and-agent/) | Connecting a Host, launching a Compose app with two labels, and starting an AI coding Agent | Community & Enterprise |
+| [**24/7 Cloud Agents**](/getting-started/cloud-agents/) | Launching always-on AI Agents on your own hardware with subscriptions or API keys, skills, and MCP tools | Community & Enterprise |
 | [**CLI & AI assistants**](/getting-started/cli-and-ai-assistants/) | Driving an existing Fibe installation from a terminal, Go SDK, Claude, or Codex via CLI or MCP | Community & Enterprise |
 | [**Cloud Marketplaces**](/getting-started/cloud-marketplaces/) | Upcoming one-click self-hosted VM images on AWS, DigitalOcean, and more (coming soon) | Community & Enterprise |
 
@@ -37,7 +51,7 @@ Prefer a complete offline walkthrough? Download the [Fibe Community handbook](pa
 
 ## Typical progression
 
-1. **Install Fibe** — deploy via [Fibe Hosts + Fibe Agents](/getting-started/hosts-and-agents/), [Docker Compose (Community)](/getting-started/docker-compose-community/), or [Docker Compose (Enterprise)](/getting-started/docker-compose-enterprise/).
+1. **Install Fibe** — deploy with [Docker Compose (Community)](/getting-started/docker-compose-community/), [Docker Compose (Enterprise)](/getting-started/docker-compose-enterprise/), or [Fibe Hosts + Fibe Agents](/getting-started/hosts-and-agents/).
 2. **Connect a Host and launch a Playground** — attach the same server or a remote Linux Docker Host and turn a small Compose file into a live HTTPS app ([First Playground and Agent](/getting-started/first-playground-and-agent/)).
-3. **Add an AI coding Agent** — configure Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or Pi on a Host and steer it from web, iPhone, or Mac.
+3. **Add an AI coding Agent** — configure Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or Pi on a Host and steer it from the web or Fibe Agents.
 4. **Automate** — install the `fibe` CLI and MCP server for scripts, CI pipelines, and local assistants ([CLI & AI assistants](/getting-started/cli-and-ai-assistants/)).

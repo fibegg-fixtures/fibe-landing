@@ -1,6 +1,6 @@
 ---
 title: Launch a first Playground and Agent
-description: Five-minute walkthrough once Fibe is running—connect a Docker Host, launch a Docker Compose app with three fibe.gg labels, and start a first AI coding Agent.
+description: Five-minute walkthrough once Fibe is running—connect a Docker Host, launch a Docker Compose app with two fibe.gg labels, and start a first AI coding Agent.
 slug: /getting-started/first-playground-and-agent
 sidebar_position: 5
 sidebar_label: First Playground & Agent
@@ -22,15 +22,14 @@ See [Hosts](/concepts/hosts/) for full Host and DNS requirements.
 
 ## 2. Launch a first Playground from Compose
 
-Open **Launch → Docker Compose**, choose the connected Host, and paste a minimal Compose file with three `fibe.gg/*` labels:
+Open **Launch → Docker Compose**, choose the connected Host, and paste a minimal Compose file with two `fibe.gg/*` labels (`fibe.gg/visibility` defaults to `external`; set it to `internal` to require Basic Auth):
 
 ```yaml title="compose.yaml"
 services:
   web:
     image: nginx:alpine
     labels:
-      fibe.gg/port: 80
-      fibe.gg/visibility: external
+      fibe.gg/port: "80"
       fibe.gg/subdomain: hello
 ```
 
@@ -43,16 +42,15 @@ Click **Launch**. Fibe saves a [Spec](/concepts/specs/), deploys the [Playground
 
 ### Build from a Git Repository instead of a prebuilt image
 
-To deploy application source from GitHub (or Enterprise's managed Gitea), finish [GitHub App setup](/advanced/github-app-setup/) once, then add `fibe.gg/repo_url` to any dynamic service:
+To deploy application source from GitHub (or Enterprise's managed Gitea), finish [GitHub App setup](/advanced/github-app-setup/) once, then use `build: .` and `fibe.gg/repo_url` (no `image:` needed):
 
 ```yaml
 services:
   web:
-    image: ghcr.io/owner/app:latest
+    build: .
     labels:
       fibe.gg/repo_url: https://github.com/owner/app
-      fibe.gg/port: 3000
-      fibe.gg/visibility: external
+      fibe.gg/port: "3000"
       fibe.gg/subdomain: app
 ```
 
