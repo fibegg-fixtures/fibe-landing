@@ -91,6 +91,7 @@ export default function Security() {
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Connect a Host on your public cloud, on-prem rack, or private VPC.</figcaption>
             </figure>
           </div>
         </section>
@@ -121,6 +122,7 @@ export default function Security() {
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Scope each Agent’s API key to only the workspace resources it needs.</figcaption>
             </figure>
           </div>
         </section>
@@ -155,6 +157,7 @@ export default function Security() {
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Point OpenCode or Pi at a local model server running on your own GPU.</figcaption>
             </figure>
           </div>
         </section>

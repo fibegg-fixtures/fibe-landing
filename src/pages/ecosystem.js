@@ -167,6 +167,7 @@ function DesktopFrame({view}) {
         className={styles.desktopShot}
         src={screen.src}
         alt={screen.alt}
+        data-caption={screen.caption || view.caption}
         width={screen.width}
         height={screen.height}
         loading="lazy"
@@ -246,6 +247,7 @@ function AppBand({app, dark, reverse}) {
                     className={`${styles.phone} ${activeView.chrome === 'android' ? styles.phoneAndroid : ''}`}
                     src={screen.src}
                     alt={screen.alt}
+                    data-caption={screen.caption || activeView.caption}
                     width={screen.width}
                     height={screen.height}
                     loading="lazy"

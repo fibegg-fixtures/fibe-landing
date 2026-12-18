@@ -627,7 +627,26 @@ textarea {
   margin-top: 0.9rem;
   color: var(--fx-ink-2);
   font-size: 0.875rem;
+  line-height: 1.45;
   letter-spacing: -0.005em;
+}
+.fx-band--dark .fx-media figcaption {
+  color: var(--fx-on-dark-2);
+}
+img[data-fibe-zoom='true'] {
+  cursor: zoom-in;
+}
+img[data-fibe-zoom='true']:focus-visible {
+  outline: 2px solid var(--fx-accent);
+  outline-offset: 3px;
+}
+.screenshot img[data-fibe-zoom='true'],
+.fx-media img[data-fibe-zoom='true'] {
+  transition: box-shadow 180ms var(--fx-ease);
+}
+.screenshot img[data-fibe-zoom='true']:hover,
+.fx-media img[data-fibe-zoom='true']:hover {
+  box-shadow: var(--fx-shadow-lift);
 }
 .fx-sr-only {
   position: absolute;

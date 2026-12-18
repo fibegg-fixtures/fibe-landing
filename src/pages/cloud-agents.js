@@ -141,6 +141,7 @@ export default function CloudAgents() {
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Create Agent: pair a provider with skills, MCP tools, and a scoped key.</figcaption>
             </figure>
           </div>
         </section>
@@ -206,6 +207,7 @@ export default function CloudAgents() {
                 className={styles.phone}
                 src="/img/ecosystem/agents-rich.jpg"
                 alt="Fibe Agents on iPhone showing a rich structured Agent reply with a status table, chart, health check, and activity timeline"
+                data-caption="Fibe Agents on iPhone: live status table, chart, health check, and activity timeline."
                 width="460"
                 height="1000"
                 loading="lazy"
@@ -215,6 +217,7 @@ export default function CloudAgents() {
                 className={styles.phone}
                 src="/img/ecosystem/agents-manage.jpg"
                 alt="Fibe Agents on iPhone showing one-tap controls to configure settings, authenticate, restart, stop, or duplicate a cloud Agent"
+                data-caption="Fibe Agents on iPhone: one-tap controls to configure, authenticate, restart, or stop an Agent."
                 width="460"
                 height="1000"
                 loading="lazy"

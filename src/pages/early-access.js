@@ -39,6 +39,7 @@ export default function EarlyAccess() {
                   <img
                     src="/img/ecosystem/hosts-machines.jpg"
                     alt="Fibe Hosts on iPhone showing the machine inventory with vCPU, memory totals, and running virtual machines"
+                    data-caption="Fibe Hosts on iPhone: virtual machines, vCPU, and memory totals at a glance."
                     width="460"
                     height="1000"
                     loading="eager"
@@ -47,6 +48,7 @@ export default function EarlyAccess() {
                   <img
                     src="/img/ecosystem/agents-rich.jpg"
                     alt="Fibe Agents on iPhone showing a rich structured Agent reply with a Playground status table, disk chart, health check, and activity timeline"
+                    data-caption="Fibe Agents on iPhone: live Playground status, charts, and activity timeline."
                     width="460"
                     height="1000"
                     loading="eager"

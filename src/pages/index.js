@@ -200,6 +200,7 @@ export default function Home() {
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Hosts → Autoconnect: connect any Linux server with a one-time SSH command.</figcaption>
             </figure>
           </div>
         </section>
@@ -235,6 +236,7 @@ export default function Home() {
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Bridge → Create Agent: pick a provider, credentials, and a scoped Fibe API key.</figcaption>
             </figure>
           </div>
         </section>
@@ -264,6 +266,7 @@ export default function Home() {
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Create API Key: grant only the scopes and records an Agent needs.</figcaption>
             </figure>
           </div>
         </section>
@@ -345,6 +348,7 @@ export default function Home() {
                 <img
                   src="/img/ecosystem/hosts-machines.jpg"
                   alt="Fibe Hosts on iPhone showing the machine inventory with vCPU, memory totals, and running virtual machines"
+                  data-caption="Fibe Hosts on iPhone: virtual machines, vCPU, and memory totals at a glance."
                   width="460"
                   height="1000"
                   loading="lazy"
@@ -353,6 +357,7 @@ export default function Home() {
                 <img
                   src="/img/ecosystem/agents-rich.jpg"
                   alt="Fibe Agents on iPhone showing a rich structured Agent reply with a Playground status table, disk chart, health check, and activity timeline"
+                  data-caption="Fibe Agents on iPhone: live Playground status, charts, and activity timeline."
                   width="460"
                   height="1000"
                   loading="lazy"

@@ -93,6 +93,7 @@ export default function Agents() {
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Create Agent: choose a provider, auth mode, and scoped Fibe API key.</figcaption>
             </figure>
           </div>
         </section>
@@ -123,6 +124,7 @@ export default function Agents() {
                 className={styles.phone}
                 src="/img/ecosystem/agents-rich.jpg"
                 alt="Fibe Agents on iPhone showing a rich Agent reply with a Playground status table, disk chart, health check, and activity timeline"
+                data-caption="Fibe Agents on iPhone: live Playground status table, disk chart, and activity timeline."
                 width="460"
                 height="1000"
                 loading="lazy"
@@ -132,6 +134,7 @@ export default function Agents() {
                 className={styles.phone}
                 src="/img/ecosystem/agents-manage.jpg"
                 alt="Fibe Agents on iPhone showing one-tap controls to configure settings, authenticate, restart, stop, or duplicate an Agent"
+                data-caption="Fibe Agents on iPhone: one-tap controls to configure, restart, stop, or duplicate an Agent."
                 width="460"
                 height="1000"
                 loading="lazy"
@@ -167,6 +170,7 @@ export default function Agents() {
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Run tests on pull requests and send failure logs straight to an Agent.</figcaption>
             </figure>
           </div>
         </section>
