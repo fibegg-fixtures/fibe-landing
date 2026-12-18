@@ -8,7 +8,17 @@ image: /img/og/community.png
 keywords: [Fibe Community, self-hosted, Docker Compose, Host, Spec, Playground, Agent, SQLite]
 ---
 
+import EditionVideo from '@site/src/components/EditionVideo';
+
 Fibe Community is the free self-hosted edition for solo builders. It ships as one container with built-in SQLite and local storage—zero external databases to manage. Everything in this guide also applies to Fibe Enterprise, which adds Teams, automation, and governance on top.
+
+<EditionVideo
+  src="/video/community-overview.mp4"
+  poster="/video/community-overview.jpg"
+  title="Fibe Community 24-second overview"
+  duration="0:24"
+  caption="24-second walkthrough of Fibe Community using the Checkout sample project: Playgrounds, live logs, settings, and Agent drafts."
+/>
 
 :::tip[Handbook]
 

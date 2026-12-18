@@ -1,0 +1,130 @@
+.figure {
+  margin: 1.5rem 0 2rem;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #141432;
+  overflow: hidden;
+  box-shadow: var(--fx-shadow-lift);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #141432;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  border: none;
+  background: rgb(13 13 29 / 0.14);
+  cursor: pointer;
+  transition: background 180ms var(--fx-ease);
+}
+
+.overlay:hover {
+  background: rgb(13 13 29 / 0.24);
+}
+
+.overlay:focus-visible {
+  outline: 3px solid var(--fx-accent);
+  outline-offset: -3px;
+}
+
+.playPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1.1rem 0.55rem 0.6rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 980px;
+  background: rgb(20 20 50 / 0.84);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  box-shadow: 0 12px 32px -10px rgb(0 0 0 / 0.55);
+  transition: transform 180ms var(--fx-ease), background 180ms var(--fx-ease);
+}
+
+.overlay:hover .playPill {
+  background: rgb(27 27 66 / 0.94);
+  transform: scale(1.03);
+}
+
+.playCircle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: var(--fx-accent);
+  color: #ffffff;
+  padding-left: 2px;
+}
+
+.playLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.playDuration {
+  padding: 0.12rem 0.45rem;
+  border-radius: 980px;
+  background: rgb(255 255 255 / 0.14);
+  color: #e6e8ff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  margin-top: 0.7rem;
+  color: var(--fx-ink-2);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .playPill {
+    transition: none;
+  }
+
+  .overlay:hover .playPill {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .frame {
+    border-radius: 12px;
+  }
+
+  .playPill {
+    gap: 0.55rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.45rem;
+  }
+
+  .playCircle {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .playLabel {
+    font-size: 0.875rem;
+  }
+}
