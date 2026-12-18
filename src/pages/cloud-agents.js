@@ -3,7 +3,6 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import ProductScreens from '@site/src/components/site/ProductScreens';
 import ProductHero from '@site/src/components/site/ProductHero';
-import CloudWorkforceDemo from '@site/src/components/CloudWorkforceDemo';
 import MoreLink from '@site/src/components/site/MoreLink';
 import ProductBadge from '@site/src/components/site/ProductBadge';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
@@ -109,9 +108,6 @@ export default function CloudAgents() {
             <MoreLink to="/ecosystem/">Apple apps</MoreLink>
           </div>
         </ProductHero>
-        <div className="fx-wrap">
-          <CloudWorkforceDemo />
-        </div>
       </header>
 
       <main>

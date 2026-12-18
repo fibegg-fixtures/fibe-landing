@@ -8,6 +8,86 @@
   text-align: left;
 }
 
+.dialogRoot {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #1b1b42;
+  color: #eef0ff;
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+.dialogBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px 7px 14px;
+  color: #eef0ff;
+  font-size: 0.82rem;
+  flex: none;
+}
+
+.dialogBarBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  color: #ffffff;
+}
+
+.dialogBarHint {
+  color: #a9add4;
+  font-size: 0.77rem;
+}
+
+.dialogBarActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dialogBarBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.06);
+  color: #eef0ff;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dialogBarBtn:hover {
+  background: rgb(255 255 255 / 0.14);
+  border-color: rgb(255 255 255 / 0.28);
+}
+
+.dialogBarBtn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+}
+
+.dialogBarBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.dialogCloseBtn {
+  width: 30px;
+  padding: 0;
+  justify-content: center;
+}
+
 .intro {
   max-width: 44rem;
   margin: 0 auto 1.35rem;
@@ -36,6 +116,7 @@
    ========================================================================= */
 
 .shell {
+  position: relative;
   display: grid;
   grid-template-columns: 174px minmax(0, 1fr);
   height: 650px;
@@ -49,6 +130,15 @@
     0 0 0 1px rgb(27 27 66 / 0.9);
   font-family: var(--font-sans);
   overflow: hidden;
+}
+
+.shellDialog {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  padding: 0 8px 8px 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .appRail {
@@ -362,7 +452,6 @@
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .agentTab:hover {
@@ -422,6 +511,16 @@
 .hueBlue {
   background: #e2ecff;
   color: #1d4ed8;
+}
+
+.hueOrange {
+  background: #fce7dc;
+  color: #b54708;
+}
+
+.hueViolet {
+  background: #ede9fe;
+  color: #6d28d9;
 }
 
 .agentInfo {
@@ -536,9 +635,11 @@
   border-radius: 8px;
   background: transparent;
   color: #20242e;
+  font-family: inherit;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 550;
   text-decoration: none;
+  cursor: pointer;
   transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 }
 
@@ -547,6 +648,492 @@
   background: #f5f4ff;
   color: #4338ca;
   text-decoration: none;
+}
+
+.createBtn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 1px;
+}
+
+/* =========================================================================
+   Create Agent Modal (mirrors fibe-ui Configure Your AI Agent dialog)
+   ========================================================================= */
+
+.modalBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(15 16 32 / 0.5);
+  overflow-y: auto;
+}
+
+.modalCard {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 24px 24px;
+  border: 1px solid #dce0e8;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #18181b;
+  box-shadow:
+    0 24px 60px -12px rgb(15 16 32 / 0.34),
+    0 4px 16px rgb(15 16 32 / 0.12);
+}
+
+.modalHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.modalTitle {
+  margin: 0;
+  color: #18181b;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.modalDesc {
+  margin: 4px 0 0;
+  color: #5e6676;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.modalClose {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #5e6676;
+  cursor: pointer;
+}
+
+.modalClose:hover {
+  background: #f0f2f6;
+  color: #18181b;
+}
+
+.modalClose:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 1px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  margin-bottom: 16px;
+  border-radius: 9px;
+  background: #f0f2f6;
+}
+
+.segBtn {
+  height: 34px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #52525b;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.segBtn:hover {
+  color: #18181b;
+}
+
+.segBtnActive {
+  background: #ffffff;
+  color: #18181b;
+  box-shadow: 0 1px 2px rgb(15 16 32 / 0.08);
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fieldLabel {
+  margin: 0;
+  color: #20242e;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+/* 6 horizontal provider radio cards matching fibe-ui RadioCardGroup */
+.providerGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.providerCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 16px 8px 14px;
+  border: 1.5px solid #dce0e8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #18181b;
+  text-align: center;
+  cursor: pointer;
+}
+
+.providerCard:hover {
+  background: #f6f7fa;
+  border-color: #bcc3d2;
+}
+
+.providerCard:has(input:focus-visible) {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.providerCardSelected {
+  border-color: #4f46e5;
+  background: #f3f2ff;
+}
+
+.providerCardSelected:hover {
+  background: #eeedff;
+  border-color: #4f46e5;
+}
+
+.srRadio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.providerRadioDot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #9ca3af;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.providerCardSelected .providerRadioDot {
+  border-color: #4f46e5;
+}
+
+.providerRadioInner {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4f46e5;
+}
+
+.providerBadge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.providerTile {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.providerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.providerName {
+  color: #18181b;
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.providerDesc {
+  color: #5e6676;
+  font-size: 0.71rem;
+  line-height: 1.3;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.switchBtn {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #cbd2df;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.switchBtnOn {
+  background: #4f46e5;
+}
+
+.switchBtn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.switchThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(15 16 32 / 0.25);
+  transition: transform 0.16s ease;
+}
+
+.switchBtnOn .switchThumb {
+  transform: translateX(16px);
+}
+
+.switchLabel {
+  color: #18181b;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switchSub {
+  color: #5e6676;
+  font-size: 0.76rem;
+}
+
+.authNote {
+  margin: 0;
+  padding: 8px 11px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #f8f9fc;
+  color: #3f3f46;
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.keyRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.keySelect {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #cfd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #18181b;
+  font-family: inherit;
+  font-size: 0.83rem;
+}
+
+.keySelect:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgb(79 70 229 / 0.12);
+}
+
+.keyRefreshBtn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  padding: 0;
+  border: 1px solid #cfd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #52525b;
+  cursor: pointer;
+}
+
+.keyRefreshBtn:hover {
+  border-color: #4f46e5;
+  color: #4338ca;
+  background: #f5f4ff;
+}
+
+.keyScopeHint {
+  margin: 0;
+  color: #5e6676;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.modalHint {
+  margin: 0;
+  color: #5e6676;
+  font-size: 0.8rem;
+}
+
+.modalSubmit {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.modalSubmit:hover {
+  background: #4338ca;
+}
+
+.modalSubmit:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.presetList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.presetCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #dce0e8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #18181b;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.presetCard:hover {
+  border-color: #4f46e5;
+  background: #f5f4ff;
+}
+
+.presetBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.presetTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.presetName {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: #18181b;
+}
+
+.presetTag {
+  padding: 1px 6px;
+  border: 1px solid #dce0e8;
+  border-radius: 5px;
+  background: #f6f7fa;
+  color: #3f3f46;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 550;
+}
+
+.presetDesc {
+  color: #5e6676;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.presetArrow {
+  flex: none;
+  color: #6b7385;
+}
+
+.presetCard:hover .presetArrow {
+  color: #4f46e5;
 }
 
 /* =========================================================================
@@ -1599,12 +2186,20 @@
     padding: 8px;
   }
 
+  .shellDialog {
+    padding: 0 8px 8px;
+  }
+
   .appRail {
     display: none;
   }
 
   .workspace {
     grid-template-columns: 266px minmax(0, 1fr);
+  }
+
+  .providerGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1615,8 +2210,21 @@
     border-radius: 15px;
   }
 
+  .shellDialog {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    padding: 0 6px 6px;
+    border-radius: 0;
+  }
+
+  .dialogBarHint {
+    display: none;
+  }
+
   .workspace {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     border-radius: 11px;
   }
 
@@ -1653,6 +2261,13 @@
     cursor: pointer;
   }
 
+  .mobileChipCreate {
+    border-style: dashed;
+    border-color: #828b9d;
+    padding: 6px 11px;
+    color: #20242e;
+  }
+
   .mobileChipActive {
     background: #eeedff;
     border-color: rgb(79 70 229 / 0.34);
@@ -1674,6 +2289,48 @@
 
   .chatPane {
     height: 560px;
+  }
+
+  .shellDialog .chatPane {
+    height: auto;
+    min-height: 0;
+  }
+
+  .modalBackdrop {
+    padding: 10px;
+    align-items: flex-start;
+  }
+
+  .modalCard {
+    padding: 16px 14px 16px;
+  }
+
+  .modalHead {
+    margin-bottom: 10px;
+  }
+
+  .segmented {
+    margin-bottom: 12px;
+  }
+
+  .modalForm {
+    gap: 11px;
+  }
+
+  .providerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .providerCard {
+    padding: 10px 6px 9px;
+    gap: 4px;
+  }
+
+  .providerTile {
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
   }
 
   .chatHeader {

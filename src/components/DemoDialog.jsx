@@ -5,15 +5,25 @@ import styles from './DemoDialog.module.css';
 
 export default function DemoDialog() {
   const {pathname, search} = useLocation();
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
   const dialog = useRef(null);
   const [session, setSession] = useState({id: 0});
   const [Explorer, setExplorer] = useState(null);
+  const [CloudBridgeDemo, setCloudBridgeDemo] = useState(null);
   const [failed, setFailed] = useState(false);
 
   const open = useCallback(entry => {
     setSession(previous => ({id: previous.id + 1, entry}));
     setFailed(false);
     if (!dialog.current.open) dialog.current.showModal();
+    if (entry.variant === 'cloud-agents') {
+      import('./CloudWorkforceDemo').then(
+        module => setCloudBridgeDemo(() => module.default),
+        () => setFailed(true),
+      );
+      return;
+    }
     import('./explorer/Explorer').then(
       module => setExplorer(() => module.default),
       () => setFailed(true),
@@ -62,6 +72,9 @@ export default function DemoDialog() {
       }
       const entry = entryFor(target, image && e.type === 'click' ? e : null);
       if (!entry) return;
+      if (target.dataset.fibeDemo === 'agent' && pathnameRef.current.startsWith('/cloud-agents')) {
+        entry.variant = 'cloud-agents';
+      }
       if (target.dataset.web) entry.preview = {web: target.dataset.web, api: target.dataset.api};
       open(entry);
     };
@@ -74,13 +87,19 @@ export default function DemoDialog() {
     };
   }, [open]);
 
+  const isCloudAgents = session.entry?.variant === 'cloud-agents';
+  const ActiveDemo = isCloudAgents ? CloudBridgeDemo : Explorer;
+
   return (
-    <dialog ref={dialog} className={styles.dialog} aria-label="Fibe Enterprise interactive demo"
+    <dialog ref={dialog} className={styles.dialog}
+      aria-label={isCloudAgents ? 'Fibe Cloud Agents Bridge interactive demo' : 'Fibe Enterprise interactive demo'}
       {...{closedby: 'any'}} onClose={() => {
         if (!dialog.current.open) setSession(previous => ({id: previous.id}));
       }}>
-      {session.entry && Explorer
-        ? <Explorer key={session.id} entry={session.entry} close={close} />
+      {session.entry && ActiveDemo
+        ? isCloudAgents
+          ? <ActiveDemo key={session.id} mode="dialog" onClose={close} />
+          : <ActiveDemo key={session.id} entry={session.entry} close={close} />
         : <div className={styles.wait}>
             <span role="status">{failed ? 'Unable to load the demo. Check your connection and try again.' : 'Opening demo…'}</span>
             <button onClick={close}>Close</button>

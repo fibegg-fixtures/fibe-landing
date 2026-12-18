@@ -1,8 +1,12 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import Link from '@docusaurus/Link';
 import FibeIcon from './FibeIcons';
 import MoreLink from './site/MoreLink';
-import {BRIDGE_AGENTS} from '../data/cloudAgents';
+import {
+  BRIDGE_AGENTS,
+  CREATE_AGENT_KEYS,
+  CREATE_AGENT_PRESETS,
+  CREATE_AGENT_PROVIDERS,
+} from '../data/cloudAgents';
 import styles from './CloudWorkforceDemo.module.css';
 
 const HUE_CLASS = {
@@ -11,6 +15,8 @@ const HUE_CLASS = {
   indigo: styles.hueIndigo,
   teal: styles.hueTeal,
   blue: styles.hueBlue,
+  orange: styles.hueOrange,
+  violet: styles.hueViolet,
 };
 
 const GLYPH_PATHS = {
@@ -32,6 +38,7 @@ const GLYPH_PATHS = {
   stop: 'M6 6h12v12H6z',
   chat: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
   arrowDown: 'M12 5v14M6 13l6 6 6-6',
+  arrowRight: 'M5 12h14M13 5l7 7-7 7',
 };
 
 function Glyph({name, className, filled = false}) {
@@ -62,9 +69,9 @@ function nowTimeLabel() {
   }
 }
 
-function createInitialState(settled = false) {
+function createInitialState(agentList, settled = false) {
   const map = {};
-  for (const agent of BRIDGE_AGENTS) {
+  for (const agent of agentList) {
     const messages = [{kind: 'intro', ...agent.intro}];
     let lastTools = [];
     if (settled) {
@@ -76,12 +83,133 @@ function createInitialState(settled = false) {
     }
     map[agent.id] = {
       messages,
-      completedAuto: settled,
+      completedAuto: settled || agent.script.length === 0,
       thinking: null,
       lastTools,
     };
   }
   return map;
+}
+
+function buildCreatedAgent({provider, subscription, keyChoice, preset, existingAgents}) {
+  const baseName = preset
+    ? preset.name
+    : provider.id === 'pi'
+      ? 'Pi agent (pi.dev)'
+      : `${provider.label} agent`;
+  const existingCount = existingAgents.filter((a) => a.name.startsWith(baseName)).length;
+  const name = existingCount > 0 ? `${baseName} ${existingCount + 1}` : baseName;
+  const id = `created-${provider.id}-${Date.now()}`;
+  const authSummary =
+    provider.id === 'pi'
+      ? 'Provider API key or local endpoint (pi.dev)'
+      : provider.id === 'antigravity'
+        ? 'Google OAuth'
+        : subscription
+          ? `${provider.label} subscription (OAuth)`
+          : `${provider.label} provider API key`;
+
+  const chips = preset
+    ? preset.mcps
+    : [
+        keyChoice.id === 'none' ? 'custom-mcp (ready to attach)' : 'fibe-mcp',
+        `runtime: ${provider.id === 'pi' ? 'pi.dev' : provider.id}`,
+        `auth: ${provider.id === 'pi' || !subscription ? 'api-key' : 'subscription'}`,
+      ];
+
+  const tasks = preset
+    ? preset.tasks
+    : [
+        provider.id === 'pi'
+          ? 'Run coding or operations workflows on OpenRouter, Anthropic, OpenAI, or local models via pi.dev'
+          : `Run always-on workflows powered by ${provider.label} (${authSummary})`,
+        keyChoice.id === 'none'
+          ? 'Stay isolated from Fibe infrastructure while calling only the MCP tools you attach'
+          : `Inspect Playgrounds and Specs using ${keyChoice.label}`,
+      ];
+
+  const time = nowTimeLabel();
+  return {
+    id,
+    label: name,
+    name,
+    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    host: 'dev-host',
+    provider: provider.id === 'pi' ? 'Pi (pi.dev)' : provider.label,
+    model: provider.defaultModel,
+    usage: provider.usage,
+    hue: provider.hue,
+    note: `Created with ${provider.id === 'pi' ? 'Pi (pi.dev)' : provider.label} and ${keyChoice.label}. Sample workspace — no accounts are connected.`,
+    intro: {
+      id: `${id}-intro`,
+      time,
+      tokens: '620 in / 195 out',
+      lead: `Ready on dev-host — I’m your newly created ${name}, powered by ${provider.id === 'pi' ? 'Pi (pi.dev)' : provider.label} (${authSummary}).`,
+      sections: [
+        {
+          heading: 'Connected MCPs & runtime',
+          chips,
+        },
+        {
+          heading: 'Permissions & guardrails',
+          facts: [
+            ['Granted', keyChoice.granted],
+            ['Blocked', keyChoice.blocked],
+          ],
+        },
+        {
+          heading: 'Tasks I can help with',
+          bullets: tasks,
+        },
+        {
+          heading: `Last completed task · ${time} (2 s)`,
+          summary: `Provisioned isolated workspace on dev-host with ${provider.id === 'pi' ? 'pi.dev' : provider.label} runtime and verified ${keyChoice.label}. Ready for instructions, skills, or additional MCP servers.`,
+        },
+      ],
+    },
+    script: [],
+    followUps: [
+      {
+        label: 'Check runtime setup',
+        prompt: 'Confirm your provider, model runtime, and active Fibe key scope.',
+        thinkingLabel: `Reading ${provider.label} runtime configuration…`,
+        tools: [
+          {
+            name: 'fibe.agent_info',
+            args: `provider="${provider.id}" key="${keyChoice.id}"`,
+            durationMs: 62,
+            result: `${provider.defaultModel} · ${authSummary}`,
+          },
+        ],
+        reply: {
+          tokens: '540 in / 135 out',
+          lead: `Running on dev-host with provider ${provider.id === 'pi' ? 'Pi (pi.dev)' : provider.label} (${authSummary}) and key “${keyChoice.label}”.`,
+          closing: 'You can attach extra MCP servers, mounted files, or scheduled tasks at any time in Agent settings.',
+        },
+      },
+      {
+        label: 'List Playgrounds',
+        prompt: 'Which Playgrounds can you see on dev-host?',
+        thinkingLabel: 'Checking Fibe API key scope on dev-host…',
+        tools: [
+          {
+            name: 'fibe.playgrounds_list',
+            args: 'host="dev-host"',
+            durationMs: 78,
+            result: keyChoice.id === 'none' ? 'Denied — no Fibe API key attached' : 'checkout-qa, checkout-main running',
+            failed: keyChoice.id === 'none',
+          },
+        ],
+        reply: {
+          tokens: '490 in / 120 out',
+          lead:
+            keyChoice.id === 'none'
+              ? 'No Fibe API key is attached to this Agent, so Fibe infrastructure stays completely hidden.'
+              : 'I can see checkout-qa (feat/checkout) and checkout-main (main) running on dev-host under your selected Fibe API key.',
+        },
+      },
+    ],
+  };
 }
 
 function plainTextForMessage(msg) {
@@ -147,6 +275,257 @@ function UsageMicroPill({usage}) {
         <span className={styles.usageFill} style={{width: `${usage.percent}%`}} />
       </span>
     </span>
+  );
+}
+
+function CreateAgentModal({onClose, onCreate}) {
+  const [tab, setTab] = useState('create');
+  const [providerId, setProviderId] = useState('pi');
+  const [subscription, setSubscription] = useState(true);
+  const [keyId, setKeyId] = useState(CREATE_AGENT_KEYS[1].id);
+  const [refreshed, setRefreshed] = useState(false);
+
+  const selectedProvider =
+    CREATE_AGENT_PROVIDERS.find((p) => p.id === providerId) || CREATE_AGENT_PROVIDERS[0];
+  const selectedKey = CREATE_AGENT_KEYS.find((k) => k.id === keyId) || CREATE_AGENT_KEYS[0];
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!refreshed) return undefined;
+    const t = setTimeout(() => setRefreshed(false), 1200);
+    return () => clearTimeout(t);
+  }, [refreshed]);
+
+  const handleChooseProvider = (nextId) => {
+    setProviderId(nextId);
+    const next = CREATE_AGENT_PROVIDERS.find((p) => p.id === nextId);
+    if (next && !next.supportsSubscription) {
+      setSubscription(false);
+    } else if (next?.supportsSubscription) {
+      setSubscription(true);
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onCreate({
+      provider: selectedProvider,
+      subscription: selectedProvider.supportsSubscription ? subscription : false,
+      keyChoice: selectedKey,
+      preset: null,
+    });
+  };
+
+  const handleChoosePreset = (preset) => {
+    const provider =
+      CREATE_AGENT_PROVIDERS.find((p) => p.id === preset.providerId) || CREATE_AGENT_PROVIDERS[0];
+    const keyChoice =
+      CREATE_AGENT_KEYS.find((k) => k.id === preset.keyId) || CREATE_AGENT_KEYS[0];
+    onCreate({
+      provider,
+      subscription: provider.supportsSubscription,
+      keyChoice,
+      preset,
+    });
+  };
+
+  return (
+    <div
+      className={styles.modalBackdrop}
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        className={styles.modalCard}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-agent-modal-title"
+      >
+        <div className={styles.modalHead}>
+          <div>
+            <h3 id="create-agent-modal-title" className={styles.modalTitle}>
+              Configure Your AI Agent
+            </h3>
+            <p className={styles.modalDesc}>
+              Choose a provider and runtime key, or start from an Agent preset.
+            </p>
+          </div>
+          <button
+            type="button"
+            className={styles.modalClose}
+            onClick={onClose}
+            aria-label="Close Create Agent dialog"
+          >
+            <Glyph name="close" />
+          </button>
+        </div>
+
+        <div className={styles.segmented} role="tablist" aria-label="Agent creation mode">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'create'}
+            className={`${styles.segBtn} ${tab === 'create' ? styles.segBtnActive : ''}`}
+            onClick={() => setTab('create')}
+          >
+            Create Agent
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'presets'}
+            className={`${styles.segBtn} ${tab === 'presets' ? styles.segBtnActive : ''}`}
+            onClick={() => setTab('presets')}
+          >
+            Choose an Agent Preset
+          </button>
+        </div>
+
+        {tab === 'create' ? (
+          <form className={styles.modalForm} onSubmit={handleSubmit}>
+            <div className={styles.fieldGroup}>
+              <p className={styles.fieldLabel}>Provider</p>
+              <div className={styles.providerGrid} role="radiogroup" aria-label="Provider">
+                {CREATE_AGENT_PROVIDERS.map((p) => {
+                  const selected = p.id === providerId;
+                  return (
+                    <label
+                      key={p.id}
+                      data-provider={p.id}
+                      className={`${styles.providerCard} ${selected ? styles.providerCardSelected : ''}`}
+                    >
+                      <input
+                        type="radio"
+                        name="demo-agent-provider"
+                        value={p.id}
+                        checked={selected}
+                        onChange={() => handleChooseProvider(p.id)}
+                        className={styles.srRadio}
+                      />
+                      {p.badge && <span className={styles.providerBadge}>{p.badge}</span>}
+                      <span className={styles.providerRadioDot} aria-hidden="true">
+                        {selected && <span className={styles.providerRadioInner} />}
+                      </span>
+                      <span className={`${styles.providerTile} ${HUE_CLASS[p.hue]}`} aria-hidden="true">
+                        {p.initial}
+                      </span>
+                      <span className={styles.providerMeta}>
+                        <span className={styles.providerName}>{p.label}</span>
+                        <span className={styles.providerDesc}>{p.description}</span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+
+            {selectedProvider.supportsSubscription ? (
+              <div className={styles.switchRow}>
+                <button
+                  type="button"
+                  id="demo-agent-subscription"
+                  role="switch"
+                  aria-checked={subscription}
+                  className={`${styles.switchBtn} ${subscription ? styles.switchBtnOn : ''}`}
+                  onClick={() => setSubscription((prev) => !prev)}
+                >
+                  <span className={styles.switchThumb} aria-hidden="true" />
+                </button>
+                <label htmlFor="demo-agent-subscription" className={styles.switchLabel}>
+                  Subscription
+                </label>
+                <span className={styles.switchSub}>
+                  {subscription
+                    ? 'Uses your existing OAuth subscription'
+                    : 'Uses a provider API key instead'}
+                </span>
+              </div>
+            ) : (
+              <p className={styles.authNote}>{selectedProvider.authNote}</p>
+            )}
+
+            <div className={styles.fieldGroup}>
+              <label htmlFor="demo-fibe-api-key" className={styles.fieldLabel}>
+                Fibe API key
+              </label>
+              <div className={styles.keyRow}>
+                <select
+                  id="demo-fibe-api-key"
+                  className={styles.keySelect}
+                  value={keyId}
+                  onChange={(e) => setKeyId(e.target.value)}
+                >
+                  {CREATE_AGENT_KEYS.map((key) => (
+                    <option key={key.id} value={key.id}>
+                      {key.label}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className={styles.keyRefreshBtn}
+                  onClick={() => setRefreshed(true)}
+                  aria-label="Refresh Fibe API keys"
+                  title={refreshed ? 'Keys refreshed' : 'Refresh API keys'}
+                >
+                  <Glyph name={refreshed ? 'check' : 'replay'} />
+                </button>
+              </div>
+              <p className={styles.keyScopeHint}>Scope: {selectedKey.granted}</p>
+            </div>
+
+            <p className={styles.modalHint}>
+              You can finish configuring the Agent after creation.
+            </p>
+
+            <button type="submit" className={styles.modalSubmit}>
+              Create Agent
+            </button>
+          </form>
+        ) : (
+          <div className={styles.presetList}>
+            {CREATE_AGENT_PRESETS.map((preset) => {
+              const prov = CREATE_AGENT_PROVIDERS.find((p) => p.id === preset.providerId);
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  className={styles.presetCard}
+                  onClick={() => handleChoosePreset(preset)}
+                >
+                  <span className={`${styles.agentAvatar} ${HUE_CLASS[prov?.hue || 'indigo']}`} aria-hidden="true">
+                    <FibeIcon name="agents" />
+                  </span>
+                  <span className={styles.presetBody}>
+                    <span className={styles.presetTitleRow}>
+                      <span className={styles.presetName}>{preset.name}</span>
+                      <span className={styles.presetTag}>
+                        {prov?.id === 'pi' ? 'Pi · pi.dev' : prov?.label}
+                      </span>
+                    </span>
+                    <span className={styles.presetDesc}>{preset.description}</span>
+                  </span>
+                  <Glyph name="arrowRight" className={styles.presetArrow} />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -377,12 +756,14 @@ function buildCustomReply(agent, question) {
     };
   }
   const mcps = agent.intro.sections[0].chips.slice(0, 3);
-  const blocked = agent.intro.sections[1].facts.find(([k]) => k === 'Blocked')?.[1] || 'write operations remain gated';
+  const blocked =
+    agent.intro.sections[1].facts.find(([k]) => k === 'Blocked')?.[1] ||
+    'write operations remain gated';
   return {
     thinkingLabel: `Checking ${mcps[0]} and workspace context…`,
     tools: [
       {
-        name: mcps[0].replace(/-mcp.*/, '.query'),
+        name: mcps[0].replace(/-mcp.*/, '.query').replace(/^[^:]+:\s*/, ''),
         args: `prompt="${question.slice(0, 42)}${question.length > 42 ? '…' : ''}"`,
         durationMs: 118,
         result: 'Sample workspace context loaded',
@@ -392,17 +773,21 @@ function buildCustomReply(agent, question) {
       time: nowTimeLabel(),
       tokens: '840 in / 140 out',
       lead: `On your self-hosted ${agent.host}, I’d answer “${question}” using ${mcps.join(', ')} while respecting your scope guardrail (${blocked}).`,
-      closing: 'This preview runs on sample data with no external accounts connected — try one of the quick actions below or click another Agent on the left.',
+      closing:
+        'This preview runs on sample data with no external accounts connected — try one of the quick actions below or click another Agent on the left.',
     },
   };
 }
 
-export default function CloudWorkforceDemo() {
+export default function CloudWorkforceDemo({mode = 'inline', onClose}) {
+  const isDialog = mode === 'dialog';
+  const [agents, setAgents] = useState(BRIDGE_AGENTS);
   const [activeId, setActiveId] = useState(BRIDGE_AGENTS[0].id);
   const [searchQuery, setSearchQuery] = useState('');
   const [draft, setDraft] = useState('');
-  const [conversations, setConversations] = useState(() => createInitialState(false));
-  const [inView, setInView] = useState(false);
+  const [conversations, setConversations] = useState(() => createInitialState(BRIDGE_AGENTS, false));
+  const [createOpen, setCreateOpen] = useState(false);
+  const [inView, setInView] = useState(isDialog);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [workingSec, setWorkingSec] = useState(0);
   const [showJumpBtn, setShowJumpBtn] = useState(false);
@@ -416,16 +801,21 @@ export default function CloudWorkforceDemo() {
   activeIdRef.current = activeId;
 
   const activeAgent = useMemo(
-    () => BRIDGE_AGENTS.find((a) => a.id === activeId) || BRIDGE_AGENTS[0],
-    [activeId],
+    () => agents.find((a) => a.id === activeId) || agents[0],
+    [agents, activeId],
   );
-  const activeConv = conversations[activeAgent.id];
+  const activeConv = conversations[activeAgent.id] || {
+    messages: [{kind: 'intro', ...activeAgent.intro}],
+    completedAuto: true,
+    thinking: null,
+    lastTools: [],
+  };
   const isWorking = Boolean(activeConv.thinking);
 
   const filteredAgents = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return BRIDGE_AGENTS;
-    return BRIDGE_AGENTS.filter((a) => {
+    if (!q) return agents;
+    return agents.filter((a) => {
       const hay = [
         a.name,
         a.label,
@@ -437,7 +827,7 @@ export default function CloudWorkforceDemo() {
         .toLowerCase();
       return hay.includes(q);
     });
-  }, [searchQuery]);
+  }, [agents, searchQuery]);
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) clearTimeout(id);
@@ -450,13 +840,31 @@ export default function CloudWorkforceDemo() {
     return id;
   }, []);
 
-  // Detect reduced motion preference and observe viewport entry before auto-playing live history.
+  // Keep Escape closing only the inner Create Agent modal when rendered inside DemoDialog.
+  useEffect(() => {
+    if (!createOpen) return undefined;
+    const dialog = rootRef.current?.closest('dialog');
+    if (!dialog) return undefined;
+    const cancel = (e) => {
+      e.preventDefault();
+      setCreateOpen(false);
+    };
+    dialog.addEventListener('cancel', cancel);
+    return () => dialog.removeEventListener('cancel', cancel);
+  }, [createOpen]);
+
+  // Detect reduced motion preference and observe viewport entry when inline.
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mq.matches) {
       setReducedMotion(true);
-      setConversations(createInitialState(true));
+      setConversations(createInitialState(BRIDGE_AGENTS, true));
+      setInView(true);
+      return undefined;
+    }
+
+    if (isDialog) {
       setInView(true);
       return undefined;
     }
@@ -478,9 +886,9 @@ export default function CloudWorkforceDemo() {
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, []);
+  }, [isDialog]);
 
-  // Live elapsed timer for the real fibe-agent "Agent is working · 0:0X" composer strip.
+  // Live elapsed timer for the fibe-agent "Agent is working · 0:0X" composer strip.
   useEffect(() => {
     if (!isWorking) {
       setWorkingSec(0);
@@ -504,7 +912,7 @@ export default function CloudWorkforceDemo() {
           ...prev,
           [agent.id]: {
             messages: [{kind: 'intro', ...agent.intro}],
-            completedAuto: false,
+            completedAuto: agent.script.length === 0,
             thinking: null,
             lastTools: [],
           },
@@ -514,12 +922,11 @@ export default function CloudWorkforceDemo() {
       const [turn1, turn2] = agent.script;
       if (!turn1) return;
 
-      // Turn 1: user message -> Thinking... + MCP tools -> detailed Agent reply
       schedule(() => {
         if (runGenRef.current !== gen) return;
         setConversations((prev) => {
           const curr = prev[agent.id];
-          if (curr.completedAuto) return prev;
+          if (!curr || curr.completedAuto) return prev;
           return {
             ...prev,
             [agent.id]: {
@@ -534,7 +941,7 @@ export default function CloudWorkforceDemo() {
         if (runGenRef.current !== gen) return;
         setConversations((prev) => {
           const curr = prev[agent.id];
-          if (curr.completedAuto) return prev;
+          if (!curr || curr.completedAuto) return prev;
           return {
             ...prev,
             [agent.id]: {
@@ -549,7 +956,7 @@ export default function CloudWorkforceDemo() {
         if (runGenRef.current !== gen) return;
         setConversations((prev) => {
           const curr = prev[agent.id];
-          if (curr.completedAuto) return prev;
+          if (!curr || curr.completedAuto) return prev;
           return {
             ...prev,
             [agent.id]: {
@@ -565,12 +972,11 @@ export default function CloudWorkforceDemo() {
 
       if (!turn2) return;
 
-      // Turn 2: follow-up user message -> Thinking... -> reply
       schedule(() => {
         if (runGenRef.current !== gen) return;
         setConversations((prev) => {
           const curr = prev[agent.id];
-          if (curr.completedAuto) return prev;
+          if (!curr || curr.completedAuto) return prev;
           return {
             ...prev,
             [agent.id]: {
@@ -585,7 +991,7 @@ export default function CloudWorkforceDemo() {
         if (runGenRef.current !== gen) return;
         setConversations((prev) => {
           const curr = prev[agent.id];
-          if (curr.completedAuto) return prev;
+          if (!curr || curr.completedAuto) return prev;
           return {
             ...prev,
             [agent.id]: {
@@ -600,7 +1006,7 @@ export default function CloudWorkforceDemo() {
         if (runGenRef.current !== gen) return;
         setConversations((prev) => {
           const curr = prev[agent.id];
-          if (curr.completedAuto) return prev;
+          if (!curr || curr.completedAuto) return prev;
           return {
             ...prev,
             [agent.id]: {
@@ -617,15 +1023,14 @@ export default function CloudWorkforceDemo() {
     [clearTimers, schedule],
   );
 
-  // Trigger initial live playback once visible in viewport.
+  // Trigger live playback once visible or when switching to an unplayed Agent.
   useEffect(() => {
     if (!inView || reducedMotion) return undefined;
     const conv = conversations[activeAgent.id];
-    if (!conv.completedAuto && !conv.thinking && conv.messages.length === 1) {
+    if (conv && !conv.completedAuto && !conv.thinking && conv.messages.length === 1 && activeAgent.script.length > 0) {
       startLiveHistory(activeAgent, false);
     }
     return undefined;
-    // Intentionally triggers when visibility or selected agent changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView, activeAgent.id, reducedMotion]);
 
@@ -668,7 +1073,6 @@ export default function CloudWorkforceDemo() {
     if (nextId === activeId) return;
     clearTimers();
     runGenRef.current += 1;
-    // Clear any in-flight thinking state on the agent we are leaving so it returns to clean Running state.
     setConversations((prev) => {
       const leaving = prev[activeId];
       if (!leaving?.thinking) return prev;
@@ -682,6 +1086,22 @@ export default function CloudWorkforceDemo() {
     setDraft('');
     setActiveId(nextId);
     setInView(true);
+  };
+
+  const handleResetDemo = () => {
+    clearTimers();
+    runGenRef.current += 1;
+    setCreateOpen(false);
+    setSearchQuery('');
+    setDraft('');
+    setAgents(BRIDGE_AGENTS);
+    setActiveId(BRIDGE_AGENTS[0].id);
+    setConversations(createInitialState(BRIDGE_AGENTS, reducedMotion));
+    userScrolledUpRef.current = false;
+    setShowJumpBtn(false);
+    if (!reducedMotion) {
+      startLiveHistory(BRIDGE_AGENTS[0], true);
+    }
   };
 
   const handleReplay = () => {
@@ -700,6 +1120,29 @@ export default function CloudWorkforceDemo() {
         completedAuto: true,
       },
     }));
+  };
+
+  const handleCreateAgent = (config) => {
+    clearTimers();
+    runGenRef.current += 1;
+    const nextAgent = buildCreatedAgent({...config, existingAgents: agents});
+    setAgents((prev) => [...prev, nextAgent]);
+    setConversations((prev) => ({
+      ...prev,
+      [activeId]: prev[activeId]?.thinking ? {...prev[activeId], thinking: null} : prev[activeId],
+      [nextAgent.id]: {
+        messages: [{kind: 'intro', ...nextAgent.intro}],
+        completedAuto: true,
+        thinking: null,
+        lastTools: [],
+      },
+    }));
+    setSearchQuery('');
+    setDraft('');
+    setCreateOpen(false);
+    setActiveId(nextAgent.id);
+    userScrolledUpRef.current = false;
+    setShowJumpBtn(false);
   };
 
   const sendInteractiveTurn = (promptText, preset) => {
@@ -724,18 +1167,15 @@ export default function CloudWorkforceDemo() {
         [agent.id]: {
           ...curr,
           completedAuto: true,
-          messages: [...curr.messages, {kind: 'user', id: userMsgId, time: nowTimeLabel(), body: trimmed}],
+          messages: reducedMotion
+            ? [
+                ...curr.messages,
+                {kind: 'user', id: userMsgId, time: nowTimeLabel(), body: trimmed},
+                {kind: 'assistant', id: replyMsgId, ...custom.reply},
+              ]
+            : [...curr.messages, {kind: 'user', id: userMsgId, time: nowTimeLabel(), body: trimmed}],
           thinking: reducedMotion ? null : {label: custom.thinkingLabel, tools: custom.tools},
-          ...(reducedMotion
-            ? {
-                messages: [
-                  ...curr.messages,
-                  {kind: 'user', id: userMsgId, time: nowTimeLabel(), body: trimmed},
-                  {kind: 'assistant', id: replyMsgId, ...custom.reply},
-                ],
-                lastTools: custom.tools,
-              }
-            : {}),
+          ...(reducedMotion ? {lastTools: custom.tools} : {}),
         },
       };
     });
@@ -794,155 +1234,159 @@ export default function CloudWorkforceDemo() {
   const failedTools = progressTools.filter((t) => t.failed).length;
   const elapsedFormatted = `0:${String(workingSec).padStart(2, '0')}`;
 
-  return (
-    <section ref={rootRef} className={styles.section} aria-label="Interactive Fibe Bridge preview">
-      <div className={styles.intro}>
-        <h2 className={styles.introTitle}>Inside Bridge: five always-on Cloud Agents</h2>
-        <p className={styles.introHint}>
-          Click any Agent to inspect its MCP tools, permission boundaries, last completed task, and live conversation history.
-        </p>
-      </div>
+  const bridgeShell = (
+    <div className={`${styles.shell} ${isDialog ? styles.shellDialog : ''}`}>
+      <AppNavRail />
 
-      <div className={styles.shell}>
-        <AppNavRail />
-
-        <div className={styles.workspace}>
-          {/* Desktop Bridge Agents Sidebar */}
-          <aside className={styles.sidebar} aria-label="Bridge Agents">
-            <div className={styles.sidebarHead}>
-              <h3 className={styles.sidebarTitle}>Agents</h3>
-              <span className={styles.sidebarCount} aria-label={`${filteredAgents.length} Agents`}>
-                {filteredAgents.length}
-              </span>
-            </div>
-
-            <div className={styles.searchWrap}>
-              <Glyph name="search" className={styles.searchIcon} />
-              <input
-                type="search"
-                className={styles.searchInput}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search Agents"
-                aria-label="Search Agents"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  className={styles.searchClear}
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                >
-                  <Glyph name="close" />
-                </button>
-              )}
-            </div>
-
-            <div className={styles.agentList} role="tablist" aria-label="Cloud Agents" aria-orientation="vertical">
-              {filteredAgents.length === 0 ? (
-                <p className={styles.noMatch}>No Agents match “{searchQuery}”.</p>
-              ) : (
-                filteredAgents.map((agent, idx) => {
-                  const selected = agent.id === activeAgent.id;
-                  const agentWorking = Boolean(conversations[agent.id]?.thinking);
-                  return (
-                    <button
-                      key={agent.id}
-                      type="button"
-                      role="tab"
-                      id={`bridge-tab-${agent.id}`}
-                      aria-selected={selected}
-                      aria-controls={`bridge-panel-${agent.id}`}
-                      data-agent-tab={agent.id}
-                      className={`${styles.agentTab} ${selected ? styles.agentTabActive : ''}`}
-                      onClick={() => selectAgent(agent.id)}
-                      onKeyDown={(e) => handleSidebarKeyDown(e, idx)}
-                    >
-                      <span
-                        className={`${styles.agentAvatar} ${HUE_CLASS[agent.hue]} ${agentWorking ? styles.avatarWorking : ''}`}
-                        aria-hidden="true"
-                      >
-                        <FibeIcon name="agents" />
-                      </span>
-                      <span className={styles.agentInfo}>
-                        <span className={styles.agentName}>{agent.name}</span>
-                        <span className={styles.agentStatusRow}>
-                          <span
-                            className={`${styles.statusDot} ${agentWorking ? styles.statusDotWorking : ''}`}
-                            aria-hidden="true"
-                          />
-                          <span className={agentWorking ? styles.statusTextWorking : undefined}>
-                            {agentWorking ? 'Working…' : 'Running'}
-                          </span>
-                        </span>
-                      </span>
-                      <UsageMicroPill usage={agent.usage} />
-                    </button>
-                  );
-                })
-              )}
-            </div>
-
-            <div className={styles.sidebarFoot}>
-              <Link to="/getting-started/cloud-agents/" className={styles.createBtn}>
-                <Glyph name="plus" />
-                <span>Create Agent</span>
-              </Link>
-            </div>
-          </aside>
-
-          {/* Mobile Agent Switcher Strip */}
-          <div className={styles.mobileStrip} role="tablist" aria-label="Switch Cloud Agent">
-            {BRIDGE_AGENTS.map((agent) => {
-              const selected = agent.id === activeAgent.id;
-              return (
-                <button
-                  key={agent.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  className={`${styles.mobileChip} ${selected ? styles.mobileChipActive : ''}`}
-                  onClick={() => selectAgent(agent.id)}
-                >
-                  <span className={`${styles.mobileAvatar} ${HUE_CLASS[agent.hue]}`} aria-hidden="true">
-                    <FibeIcon name="agents" />
-                  </span>
-                  <span>{agent.name}</span>
-                </button>
-              );
-            })}
+      <div className={styles.workspace}>
+        {/* Desktop Bridge Agents Sidebar */}
+        <aside className={styles.sidebar} aria-label="Bridge Agents">
+          <div className={styles.sidebarHead}>
+            <h3 className={styles.sidebarTitle}>Agents</h3>
+            <span className={styles.sidebarCount} aria-label={`${filteredAgents.length} Agents`}>
+              {filteredAgents.length}
+            </span>
           </div>
 
-          {/* Right Bridge Chat Pane */}
-          <div
-            className={styles.chatPane}
-            role="tabpanel"
-            id={`bridge-panel-${activeAgent.id}`}
-            aria-labelledby={`bridge-tab-${activeAgent.id}`}
-          >
-            {/* ChatHeader */}
-            <header className={styles.chatHeader}>
-              <div className={styles.chatHeaderLeft}>
-                <span className={`${styles.chatHeaderIcon} ${HUE_CLASS[activeAgent.hue]}`} aria-hidden="true">
-                  <Glyph name="chat" />
+          <div className={styles.searchWrap}>
+            <Glyph name="search" className={styles.searchIcon} />
+            <input
+              type="search"
+              className={styles.searchInput}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search Agents"
+              aria-label="Search Agents"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className={styles.searchClear}
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+              >
+                <Glyph name="close" />
+              </button>
+            )}
+          </div>
+
+          <div className={styles.agentList} role="tablist" aria-label="Cloud Agents" aria-orientation="vertical">
+            {filteredAgents.length === 0 ? (
+              <p className={styles.noMatch}>No Agents match “{searchQuery}”.</p>
+            ) : (
+              filteredAgents.map((agent, idx) => {
+                const selected = agent.id === activeAgent.id;
+                const agentWorking = Boolean(conversations[agent.id]?.thinking);
+                return (
+                  <button
+                    key={agent.id}
+                    type="button"
+                    role="tab"
+                    id={`bridge-tab-${agent.id}`}
+                    aria-selected={selected}
+                    aria-controls={`bridge-panel-${agent.id}`}
+                    data-agent-tab={agent.id}
+                    className={`${styles.agentTab} ${selected ? styles.agentTabActive : ''}`}
+                    onClick={() => selectAgent(agent.id)}
+                    onKeyDown={(e) => handleSidebarKeyDown(e, idx)}
+                  >
+                    <span
+                      className={`${styles.agentAvatar} ${HUE_CLASS[agent.hue] || styles.hueIndigo} ${agentWorking ? styles.avatarWorking : ''}`}
+                      aria-hidden="true"
+                    >
+                      <FibeIcon name="agents" />
+                    </span>
+                    <span className={styles.agentInfo}>
+                      <span className={styles.agentName}>{agent.name}</span>
+                      <span className={styles.agentStatusRow}>
+                        <span
+                          className={`${styles.statusDot} ${agentWorking ? styles.statusDotWorking : ''}`}
+                          aria-hidden="true"
+                        />
+                        <span className={agentWorking ? styles.statusTextWorking : undefined}>
+                          {agentWorking ? 'Working…' : 'Running'}
+                        </span>
+                      </span>
+                    </span>
+                    <UsageMicroPill usage={agent.usage} />
+                  </button>
+                );
+              })
+            )}
+          </div>
+
+          <div className={styles.sidebarFoot}>
+            <button
+              type="button"
+              className={styles.createBtn}
+              onClick={() => setCreateOpen(true)}
+            >
+              <Glyph name="plus" />
+              <span>Create Agent</span>
+            </button>
+          </div>
+        </aside>
+
+        {/* Mobile Agent Switcher Strip */}
+        <div className={styles.mobileStrip} role="tablist" aria-label="Switch Cloud Agent">
+          {agents.map((agent) => {
+            const selected = agent.id === activeAgent.id;
+            return (
+              <button
+                key={agent.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                className={`${styles.mobileChip} ${selected ? styles.mobileChipActive : ''}`}
+                onClick={() => selectAgent(agent.id)}
+              >
+                <span className={`${styles.mobileAvatar} ${HUE_CLASS[agent.hue] || styles.hueIndigo}`} aria-hidden="true">
+                  <FibeIcon name="agents" />
                 </span>
-                <div className={styles.chatHeaderMeta}>
-                  <div className={styles.chatTitleRow}>
-                    <span className={styles.chatAgentName}>{activeAgent.name}</span>
-                    <span className={styles.chatModelSep} aria-hidden="true">·</span>
-                    <span className={styles.chatModel}>{activeAgent.model}</span>
-                  </div>
-                  <div className={`${styles.chatSubline} ${isWorking ? styles.chatSublineWorking : ''}`}>
-                    <span>{isWorking ? 'Thinking…' : `Connected · ${activeAgent.host}`}</span>
-                  </div>
+                <span>{agent.name}</span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            className={`${styles.mobileChip} ${styles.mobileChipCreate}`}
+            onClick={() => setCreateOpen(true)}
+          >
+            <Glyph name="plus" />
+            <span>Create Agent</span>
+          </button>
+        </div>
+
+        {/* Right Bridge Chat Pane */}
+        <div
+          className={styles.chatPane}
+          role="tabpanel"
+          id={`bridge-panel-${activeAgent.id}`}
+          aria-labelledby={`bridge-tab-${activeAgent.id}`}
+        >
+          <header className={styles.chatHeader}>
+            <div className={styles.chatHeaderLeft}>
+              <span className={`${styles.chatHeaderIcon} ${HUE_CLASS[activeAgent.hue] || styles.hueIndigo}`} aria-hidden="true">
+                <Glyph name="chat" />
+              </span>
+              <div className={styles.chatHeaderMeta}>
+                <div className={styles.chatTitleRow}>
+                  <span className={styles.chatAgentName}>{activeAgent.name}</span>
+                  <span className={styles.chatModelSep} aria-hidden="true">·</span>
+                  <span className={styles.chatModel}>{activeAgent.model}</span>
+                </div>
+                <div className={`${styles.chatSubline} ${isWorking ? styles.chatSublineWorking : ''}`}>
+                  <span>{isWorking ? 'Thinking…' : `Connected · ${activeAgent.host}`}</span>
                 </div>
               </div>
+            </div>
 
-              <div className={styles.chatHeaderRight}>
-                <span className={styles.headerProviderPill} title={activeAgent.usage.detail}>
-                  <span>{activeAgent.provider}</span>
-                  <span className={styles.headerProviderPct}>{activeAgent.usage.label}</span>
-                </span>
+            <div className={styles.chatHeaderRight}>
+              <span className={styles.headerProviderPill} title={activeAgent.usage.detail}>
+                <span>{activeAgent.provider}</span>
+                <span className={styles.headerProviderPct}>{activeAgent.usage.label}</span>
+              </span>
+              {activeAgent.script.length > 0 && (
                 <button
                   type="button"
                   className={styles.replayBtn}
@@ -953,169 +1397,219 @@ export default function CloudWorkforceDemo() {
                   <Glyph name="replay" />
                   <span>Replay</span>
                 </button>
-              </div>
-            </header>
+              )}
+            </div>
+          </header>
 
-            {/* Collapsible TurnProgressRow (MCP tool calls trace) */}
-            {progressTools.length > 0 && (
-              <details className={styles.progressBar}>
-                <summary className={styles.progressSummary}>
-                  <Glyph name="chevron" className={styles.progressChevron} />
-                  <span className={styles.progressTitle}>
-                    {isWorking ? 'Running tools' : 'Tools'}
-                  </span>
-                  <span className={styles.progressLiveText}>
-                    {progressTools.map((t) => t.name).join(' · ')}
-                  </span>
-                  {failedTools > 0 && (
-                    <span className={styles.progressFailBadge}>1 blocked</span>
-                  )}
-                  <span className={styles.progressCount}>
-                    {progressTools.length} {progressTools.length === 1 ? 'call' : 'calls'}
-                  </span>
-                </summary>
-                <div className={styles.progressBody}>
-                  <ul className={styles.toolTraceList}>
-                    {progressTools.map((tool) => (
-                      <li key={`${tool.name}-${tool.args}`} className={styles.toolTraceItem}>
-                        <span className={styles.toolName}>
-                          {tool.subAgent ? `sub-agent · ${tool.name}` : tool.name}
-                        </span>
-                        <span className={styles.toolArgs}>{tool.args}</span>
-                        <span className={tool.failed ? styles.toolResultFailed : styles.toolResult}>
-                          → {tool.result}
-                        </span>
-                        <span className={styles.toolDuration}>{tool.durationMs} ms</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </details>
-            )}
-
-            {/* Scrollable Message History */}
-            <div className={styles.messagesWrap}>
-              <div
-                ref={scrollRef}
-                className={styles.messages}
-                role="log"
-                aria-label={`${activeAgent.name} conversation history`}
-                aria-live="polite"
-                aria-relevant="additions"
-                tabIndex={0}
-                onScroll={handleMessagesScroll}
-              >
-                {activeConv.messages.map((msg) => {
-                  if (msg.kind === 'intro') {
-                    return <IntroMessage key={msg.id} msg={msg} model={activeAgent.model} />;
-                  }
-                  if (msg.kind === 'user') {
-                    return <UserMessage key={msg.id} msg={msg} />;
-                  }
-                  return <AssistantReply key={msg.id} msg={msg} model={activeAgent.model} />;
-                })}
-
-                {activeConv.thinking && (
-                  <div className={`${styles.thinkingRow} ${styles.msgEnter}`} role="status">
-                    <div className={styles.thinkingTop}>
-                      <span className={styles.thinkingDots} aria-hidden="true">
-                        <span className={styles.thinkingDot} />
-                        <span className={`${styles.thinkingDot} ${styles.thinkingDot2}`} />
-                        <span className={`${styles.thinkingDot} ${styles.thinkingDot3}`} />
-                      </span>
-                      <span className={styles.thinkingText}>
-                        Thinking… {activeConv.thinking.label}
-                      </span>
-                    </div>
-                    <div className={styles.thinkingTools}>
-                      {activeConv.thinking.tools.map((tool) => (
-                        <code key={tool.name} className={styles.thinkingToolChip}>
-                          {tool.subAgent ? `sub-agent: ${tool.name}` : tool.name}
-                        </code>
-                      ))}
-                    </div>
-                  </div>
+          {progressTools.length > 0 && (
+            <details className={styles.progressBar}>
+              <summary className={styles.progressSummary}>
+                <Glyph name="chevron" className={styles.progressChevron} />
+                <span className={styles.progressTitle}>
+                  {isWorking ? 'Running tools' : 'Tools'}
+                </span>
+                <span className={styles.progressLiveText}>
+                  {progressTools.map((t) => t.name).join(' · ')}
+                </span>
+                {failedTools > 0 && (
+                  <span className={styles.progressFailBadge}>1 blocked</span>
                 )}
+                <span className={styles.progressCount}>
+                  {progressTools.length} {progressTools.length === 1 ? 'call' : 'calls'}
+                </span>
+              </summary>
+              <div className={styles.progressBody}>
+                <ul className={styles.toolTraceList}>
+                  {progressTools.map((tool) => (
+                    <li key={`${tool.name}-${tool.args}`} className={styles.toolTraceItem}>
+                      <span className={styles.toolName}>
+                        {tool.subAgent ? `sub-agent · ${tool.name}` : tool.name}
+                      </span>
+                      <span className={styles.toolArgs}>{tool.args}</span>
+                      <span className={tool.failed ? styles.toolResultFailed : styles.toolResult}>
+                        → {tool.result}
+                      </span>
+                      <span className={styles.toolDuration}>{tool.durationMs} ms</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
+            </details>
+          )}
 
-              {showJumpBtn && (
-                <button type="button" className={styles.jumpLatest} onClick={jumpToLatest}>
-                  <Glyph name="arrowDown" />
-                  <span>Latest message</span>
-                </button>
+          <div className={styles.messagesWrap}>
+            <div
+              ref={scrollRef}
+              className={styles.messages}
+              role="log"
+              aria-label={`${activeAgent.name} conversation history`}
+              aria-live="polite"
+              aria-relevant="additions"
+              tabIndex={0}
+              onScroll={handleMessagesScroll}
+            >
+              {activeConv.messages.map((msg) => {
+                if (msg.kind === 'intro') {
+                  return <IntroMessage key={msg.id} msg={msg} model={activeAgent.model} />;
+                }
+                if (msg.kind === 'user') {
+                  return <UserMessage key={msg.id} msg={msg} />;
+                }
+                return <AssistantReply key={msg.id} msg={msg} model={activeAgent.model} />;
+              })}
+
+              {activeConv.thinking && (
+                <div className={`${styles.thinkingRow} ${styles.msgEnter}`} role="status">
+                  <div className={styles.thinkingTop}>
+                    <span className={styles.thinkingDots} aria-hidden="true">
+                      <span className={styles.thinkingDot} />
+                      <span className={`${styles.thinkingDot} ${styles.thinkingDot2}`} />
+                      <span className={`${styles.thinkingDot} ${styles.thinkingDot3}`} />
+                    </span>
+                    <span className={styles.thinkingText}>
+                      Thinking… {activeConv.thinking.label}
+                    </span>
+                  </div>
+                  <div className={styles.thinkingTools}>
+                    {activeConv.thinking.tools.map((tool) => (
+                      <code key={tool.name} className={styles.thinkingToolChip}>
+                        {tool.subAgent ? `sub-agent: ${tool.name}` : tool.name}
+                      </code>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
 
-            {/* Composer Area (mirrors fibe-agent ChatInputArea) */}
-            <div className={styles.composerArea}>
-              <div className={styles.followUps} role="group" aria-label={`Ask ${activeAgent.name}`}>
-                <span className={styles.followUpLabel}>Try asking:</span>
-                {activeAgent.followUps.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    className={styles.followUpBtn}
-                    onClick={() => sendInteractiveTurn(item.prompt, item)}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
+            {showJumpBtn && (
+              <button type="button" className={styles.jumpLatest} onClick={jumpToLatest}>
+                <Glyph name="arrowDown" />
+                <span>Latest message</span>
+              </button>
+            )}
+          </div>
 
-              <div className={`${styles.composerCard} ${isWorking ? styles.composerCardWorking : ''}`}>
-                {isWorking && (
-                  <div className={styles.workingBar}>
-                    <span className={styles.workingDotWrap} aria-hidden="true">
-                      <span className={styles.workingDotPing} />
-                      <span className={styles.workingDotCore} />
-                    </span>
-                    <span>Agent is working</span>
-                    <span className={styles.workingElapsed}>{elapsedFormatted}</span>
-                    <span className={styles.workingHint}>Using {activeAgent.provider} on {activeAgent.host}</span>
-                  </div>
-                )}
-                <form className={styles.composerForm} onSubmit={handleSubmit}>
-                  <span className={styles.attachIcon} aria-hidden="true">
-                    <Glyph name="paperclip" />
+          <div className={styles.composerArea}>
+            <div className={styles.followUps} role="group" aria-label={`Ask ${activeAgent.name}`}>
+              <span className={styles.followUpLabel}>Try asking:</span>
+              {activeAgent.followUps.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  className={styles.followUpBtn}
+                  onClick={() => sendInteractiveTurn(item.prompt, item)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            <div className={`${styles.composerCard} ${isWorking ? styles.composerCardWorking : ''}`}>
+              {isWorking && (
+                <div className={styles.workingBar}>
+                  <span className={styles.workingDotWrap} aria-hidden="true">
+                    <span className={styles.workingDotPing} />
+                    <span className={styles.workingDotCore} />
                   </span>
-                  <input
-                    type="text"
-                    className={styles.composerInput}
-                    value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
-                    onKeyDown={handleComposerKeyDown}
-                    placeholder={`Talk to ${activeAgent.name}…`}
-                    aria-label={`Message ${activeAgent.name}`}
-                    autoComplete="off"
-                    maxLength={240}
-                  />
-                  {isWorking ? (
-                    <button
-                      type="button"
-                      className={styles.stopBtn}
-                      onClick={handleStopWorking}
-                      aria-label="Stop response"
-                      title="Stop"
-                    >
-                      <Glyph name="stop" filled />
-                    </button>
-                  ) : (
-                    <button
-                      type="submit"
-                      className={styles.sendBtn}
-                      disabled={!draft.trim()}
-                      aria-label="Send message"
-                      title="Send"
-                    >
-                      <Glyph name="send" />
-                    </button>
-                  )}
-                </form>
-              </div>
+                  <span>Agent is working</span>
+                  <span className={styles.workingElapsed}>{elapsedFormatted}</span>
+                  <span className={styles.workingHint}>Using {activeAgent.provider} on {activeAgent.host}</span>
+                </div>
+              )}
+              <form className={styles.composerForm} onSubmit={handleSubmit}>
+                <span className={styles.attachIcon} aria-hidden="true">
+                  <Glyph name="paperclip" />
+                </span>
+                <input
+                  type="text"
+                  className={styles.composerInput}
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={handleComposerKeyDown}
+                  placeholder={`Talk to ${activeAgent.name}…`}
+                  aria-label={`Message ${activeAgent.name}`}
+                  autoComplete="off"
+                  maxLength={240}
+                />
+                {isWorking ? (
+                  <button
+                    type="button"
+                    className={styles.stopBtn}
+                    onClick={handleStopWorking}
+                    aria-label="Stop response"
+                    title="Stop"
+                  >
+                    <Glyph name="stop" filled />
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    className={styles.sendBtn}
+                    disabled={!draft.trim()}
+                    aria-label="Send message"
+                    title="Send"
+                  >
+                    <Glyph name="send" />
+                  </button>
+                )}
+              </form>
             </div>
           </div>
         </div>
       </div>
+
+      {createOpen && (
+        <CreateAgentModal
+          onClose={() => setCreateOpen(false)}
+          onCreate={handleCreateAgent}
+        />
+      )}
+    </div>
+  );
+
+  if (isDialog) {
+    return (
+      <div ref={rootRef} className={styles.dialogRoot} aria-label="Interactive Fibe Bridge preview">
+        <div className={styles.dialogBar}>
+          <span className={styles.dialogBarBrand}>Cloud Agents · Bridge demo</span>
+          <span className={styles.dialogBarHint}>Sample workspace · No external accounts connected</span>
+          <div className={styles.dialogBarActions}>
+            <button
+              type="button"
+              className={styles.dialogBarBtn}
+              onClick={handleResetDemo}
+              aria-label="Reset demo"
+              title="Reset demo"
+            >
+              <Glyph name="replay" />
+              <span>Reset</span>
+            </button>
+            <button
+              type="button"
+              className={`${styles.dialogBarBtn} ${styles.dialogCloseBtn}`}
+              onClick={onClose}
+              aria-label="Close demo"
+              title="Close demo"
+            >
+              <Glyph name="close" />
+            </button>
+          </div>
+        </div>
+        {bridgeShell}
+      </div>
+    );
+  }
+
+  return (
+    <section ref={rootRef} className={styles.section} aria-label="Interactive Fibe Bridge preview">
+      <div className={styles.intro}>
+        <h2 className={styles.introTitle}>Inside Bridge: five always-on Cloud Agents</h2>
+        <p className={styles.introHint}>
+          Click any Agent to inspect its MCP tools, permission boundaries, last completed task, and live conversation history.
+        </p>
+      </div>
+
+      {bridgeShell}
 
       <div className={styles.foot}>
         <p className={styles.footNote}>

@@ -640,6 +640,144 @@ export const BRIDGE_AGENTS = [
 
 export const ROLES = BRIDGE_AGENTS;
 
+export const CREATE_AGENT_PROVIDERS = [
+  {
+    id: 'gemini',
+    label: 'Gemini',
+    description: 'Google',
+    initial: 'G',
+    hue: 'blue',
+    supportsSubscription: true,
+    defaultMode: 'oauth',
+    defaultModel: 'gemini-2.5-pro',
+    usage: {percent: 100, label: '100%', detail: 'Daily window · 100% remaining'},
+  },
+  {
+    id: 'antigravity',
+    label: 'Antigravity',
+    description: 'Google',
+    initial: 'A',
+    hue: 'teal',
+    supportsSubscription: false,
+    defaultMode: 'oauth',
+    authNote: 'Signs in with Google OAuth after creation.',
+    defaultModel: 'antigravity-pro',
+    usage: {percent: 100, label: '100%', detail: 'OAuth session · 100% remaining'},
+  },
+  {
+    id: 'claude-code',
+    label: 'Claude',
+    description: 'Anthropic',
+    initial: 'C',
+    hue: 'orange',
+    supportsSubscription: true,
+    defaultMode: 'oauth',
+    defaultModel: 'claude-sonnet-4-6',
+    usage: {percent: 100, label: '100%', detail: '5h window · 100% remaining'},
+  },
+  {
+    id: 'openai-codex',
+    label: 'Codex',
+    description: 'OpenAI',
+    initial: 'C',
+    hue: 'violet',
+    supportsSubscription: true,
+    defaultMode: 'oauth',
+    defaultModel: 'gpt-5.3-codex',
+    usage: {percent: 100, label: '100%', detail: '5h window · 100% remaining'},
+  },
+  {
+    id: 'opencode',
+    label: 'OpenCode',
+    description: 'Multiple model providers',
+    initial: 'O',
+    hue: 'rose',
+    supportsSubscription: true,
+    defaultMode: 'oauth',
+    defaultModel: 'opencode/claude-sonnet-4-6',
+    usage: {percent: 100, label: '100%', detail: 'Multi-provider · ready'},
+  },
+  {
+    id: 'pi',
+    label: 'Pi',
+    description: 'pi.dev · API keys & local models',
+    initial: 'P',
+    hue: 'amber',
+    badge: 'New',
+    supportsSubscription: false,
+    defaultMode: 'provider-api-key',
+    authNote: 'pi.dev runtime — connects with provider API keys (OpenRouter, Anthropic, OpenAI) or local models.',
+    defaultModel: 'pi/openrouter-auto',
+    usage: {percent: 100, label: 'API', detail: 'pi.dev · API key or local endpoint'},
+  },
+];
+
+export const CREATE_AGENT_KEYS = [
+  {
+    id: 'automatic',
+    label: 'Automatic Team runtime key',
+    granted: 'playgrounds:read, specs:read, tasks:read (Team runtime)',
+    blocked: 'playgrounds:delete, hosts:ssh — scoped automatically to Storefront Team',
+  },
+  {
+    id: 'checkout-read',
+    label: 'Checkout · Read Playgrounds and Specs',
+    granted: 'playgrounds:read, specs:read, hosts:read',
+    blocked: 'playgrounds:write, playgrounds:restart, hosts:ssh — read-only Fibe access',
+  },
+  {
+    id: 'checkout-rw',
+    label: 'Checkout · Read and write Playgrounds',
+    granted: 'playgrounds:read, playgrounds:write, specs:read, tasks:create',
+    blocked: 'hosts:admin, teams:write — scoped to Storefront Playgrounds',
+  },
+  {
+    id: 'none',
+    label: 'No key (no Fibe access)',
+    granted: 'External MCP tools only (no Fibe API scopes)',
+    blocked: 'All Fibe API endpoints — isolated from Hosts and Playgrounds',
+  },
+];
+
+export const CREATE_AGENT_PRESETS = [
+  {
+    id: 'preset-pi-local',
+    name: 'Pi local-model helper',
+    description: 'pi.dev runtime wired for local Ollama or OpenRouter models with read-only Fibe MCP.',
+    providerId: 'pi',
+    keyId: 'checkout-read',
+    mcps: ['fibe-mcp', 'local-docs-mcp', 'skill: repo-search', 'runtime: pi.dev'],
+    tasks: [
+      'Answer code and documentation questions using your local model or OpenRouter API key',
+      'Inspect live Playground status and Specs without sending private context to a subscription host',
+    ],
+  },
+  {
+    id: 'preset-security-audit',
+    name: 'Security auditor',
+    description: 'Claude Agent scanning overnight pull requests and lockfiles with GitHub MCP; never pushes.',
+    providerId: 'claude-code',
+    keyId: 'checkout-read',
+    mcps: ['github-mcp', 'osv-advisory-mcp', 'skill: dependency-audit', 'sub-agent: diff-auditor'],
+    tasks: [
+      'Flag high-severity CVEs and risky permission changes in overnight PR diffs',
+      'Draft patch summaries and post review comments without push or merge rights',
+    ],
+  },
+  {
+    id: 'preset-incident-desk',
+    name: 'Incident responder',
+    description: 'OpenCode Agent correlating Sentry alerts with Playground logs on dev-host.',
+    providerId: 'opencode',
+    keyId: 'checkout-rw',
+    mcps: ['sentry-mcp', 'fibe-mcp', 'skill: log-triage', 'sub-agent: root-cause-finder'],
+    tasks: [
+      'Pull recent Playground logs the moment a Sentry alert spikes',
+      'Summarize probable root causes and prepare a verified rollback plan for approval',
+    ],
+  },
+];
+
 export const CONFIG_POINTS = [
   [
     'Use your subscriptions or API keys',
