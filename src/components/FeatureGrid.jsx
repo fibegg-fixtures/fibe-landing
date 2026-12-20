@@ -26,7 +26,7 @@ const FEATURES = [
   },
   {
     title: 'Agents',
-    blurb: 'Claude Code, Codex, Gemini, Antigravity, and OpenCode running in containers on your Host.',
+    blurb: 'Claude Code, Codex, Gemini, Antigravity, OpenCode, and Pi running in containers on your Host.',
     href: '/concepts/agents/',
   },
   {

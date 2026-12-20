@@ -191,7 +191,7 @@ export default function CloudAgents() {
               </h2>
               <p className="fx-lede">
                 Your cloud Agents stay alive on your hardware even when your laptop is closed. Open{' '}
-                <strong>Fibe Agents</strong> on iPhone or Mac (Apple Watch coming soon), or log in from any browser, to
+                <strong>Fibe Agents</strong> on iPhone, iPad, Mac, Android, Windows, or Linux (Apple Watch and Wear OS coming soon), or log in from any browser, to
                 check progress, review visual reports, and steer live changes.
               </p>
               <PointList items={MOBILE_POINTS} />
@@ -278,7 +278,7 @@ export default function CloudAgents() {
             <EarlyAccessBand
               id="close-heading"
               title="Try Fibe Agents on your phone."
-              lede="Get Apple app beta invites for iPhone, iPad and Mac, hands-on previews and release news. Apple Watch support is coming soon."
+              lede="Get beta invites for Fibe Agents across iPhone, iPad, Mac, Android, Windows, and Linux, plus hands-on previews and release news. Apple Watch and Wear OS support are coming soon."
               links={[
                 {label: 'Set up a Cloud Agent', to: '/getting-started/cloud-agents/'},
                 {label: 'Developer & CI/CD view', to: '/agents/'},

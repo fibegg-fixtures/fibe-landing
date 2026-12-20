@@ -9,13 +9,16 @@ core. Operators supply their own installation URL, Hosts and integrations.
 | Route | Content |
 | --- | --- |
 | `/` | Home: both editions and key concepts |
+| `/agents/`, `/cloud-agents/` | Agent workflows, supported providers (including Pi), and interactive Bridge demo |
 | `/getting-started/` | Getting started paths: Fibe Hosts + Fibe Agents, Docker Compose (Community & Enterprise), Cloud Marketplaces (coming soon), first Playground & Agent, CLI/MCP; sidebar `gettingStarted` in `sidebars.js` |
-| `/community/`, `/enterprise/` | Section overviews; sidebars `community` and `enterprise` in `sidebars.js` |
+| `/community/`, `/enterprise/` | Section overviews and embedded 24-second edition walkthrough videos; sidebars `community` and `enterprise` in `sidebars.js` |
 | `/use-cases/` | Why builders use Fibe (formerly why.fibe.gg), copy in `src/data/useCases.js` |
-| `/ecosystem/` | Fibe apps, CLI and open source tools, copy in `src/data/ecosystem.js` |
+| `/security/` | Self-hosted security dial, interactive API-key scope workbench, and OIDC/2FA layers |
+| `/ecosystem/` | Fibe apps (Apple & Kotlin Multiplatform previews), CLI and open source tools, copy in `src/data/ecosystem.js` |
 | `/questions/` | Frequently asked questions (formerly faq.fibe.gg), copy in `src/data/questions.js` |
 | `/roadmap/` | Roadmap 2027 compares current capabilities with planned changes, with copy in `src/data/roadmap.js` |
-| `/early-access/` | Newsletter sign-up and Apple app beta early-access request (formerly when.fibe.gg) |
+| `/early-access/` | Newsletter sign-up and native app beta early-access request (formerly when.fibe.gg) |
+| `/privacy/`, `/terms/` | Public website, companion app (including opt-in `push.fibe.gg` relay), and self-hosted legal terms |
 
 The site's look is recorded in [DESIGN.md](DESIGN.md) and built in `src/css/custom.css`:
 white and grey bands, one indigo accent, the system SF Pro face with Inter Variable and
@@ -106,6 +109,8 @@ notes in `source-contracts/sdk/tool-guidance.json` before building.
 - `source-contracts/sdk/`: offline released tool-schema capture and reviewed guidance.
 - `static/native/`: supported public contracts, released tool inputs and source/projection provenance; `static/schema.json` and
   `static/schemas/fibe-compose.v1.schema.json` are identical Compose schema mirrors.
+- `static/install.sh` and `static/install/{community,enterprise}/compose.yaml`: one-line Docker installer and hosted self-contained Compose manifests.
+- `static/video/{community,enterprise}-overview.{mp4,jpg}`: edition walkthrough videos rendered from the Checkout gallery (`fibe-assets/videos/`).
 - The build writes public tool guides to `static/seed-skills/` and the catalog
   to `docs/sdk/tools-catalog.md`. Update reviewed descriptions in `source-contracts/sdk/`.
 - The build writes the public skills index to `static/llm-skills.txt` and the

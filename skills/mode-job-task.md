@@ -110,7 +110,7 @@ Precedence rules:
 - Secret entries are withheld from pull-request-triggered Tasks.
 - Keys beginning with `FIBE_` are rejected because they are reserved for run context.
 
-Use Job ENV for Task credentials such as registry tokens. Use an ENV pack for reusable settings attached to Specs or Playgrounds. See [fibe-security-access-and-integrations](fibe-security-access-and-integrations.md).
+Use Job ENV for Task credentials such as registry tokens. Use an ENV pack for reusable plain non-secret settings attached to Playgrounds or job-mode Specs. See [fibe-security-access-and-integrations](fibe-security-access-and-integrations.md).
 
 ## When not to use job mode
 

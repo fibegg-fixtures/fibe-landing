@@ -1,6 +1,8 @@
 x-service-environment: &service-environment
+  FIBE_IMAGE_REFERENCE: ${FIBE_IMAGE:-docker.io/viktorvsk/fibe-enterprise:latest}
   FIBE_IDENTITY_DIRECTORY: /installation/identity
   FIBE_PUBLIC_ORIGIN: ${FIBE_PUBLIC_ORIGIN:-http://127.0.0.1:8080}
+  RUST_LOG: fibe_api=info
   FIBE_POSTGRES_URL: postgres://fibe:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@localhost/fibe?host=%2Fvar%2Frun%2Fpostgresql
   FIBE_REDIS_URL: redis://fibe:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379/0
   FIBE_S3_URL: s3://${S3_ACCESS_KEY_ID:?set S3_ACCESS_KEY_ID in .env}:${S3_SECRET_ACCESS_KEY:?set S3_SECRET_ACCESS_KEY in .env}@fibe?region=us-east-1&endpoint=http%3A%2F%2Fseaweedfs%3A8333&path_style=true
@@ -94,7 +96,7 @@ services:
       disable: true
 
   postgres:
-    image: postgres:17-bookworm
+    image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
     read_only: true
     cap_drop: [ALL]
     cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
@@ -137,7 +139,7 @@ services:
       retries: 24
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
     user: '10001:10001'
     read_only: true
     cap_drop: [ALL]
@@ -172,7 +174,7 @@ services:
       retries: 24
 
   seaweedfs:
-    image: chrislusf/seaweedfs:4.44
+    image: chrislusf/seaweedfs:4.44@sha256:e67e8c385484120b78bff47ba5f4debbca47fbd27ed1a39f016f47e8baea615b
     user: '0:0'
     cap_drop: [ALL]
     cap_add: [DAC_READ_SEARCH, DAC_OVERRIDE]
@@ -206,7 +208,7 @@ services:
       retries: 24
 
   s3-bootstrap:
-    image: curlimages/curl:8.12.1
+    image: curlimages/curl:8.12.1@sha256:94e9e444bcba979c2ea12e27ae39bee4cd10bc7041a472c4727a558e213744e6
     user: '10001:10001'
     read_only: true
     cap_drop: [ALL]

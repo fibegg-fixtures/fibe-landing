@@ -89,8 +89,8 @@ export const APPS = [
             src: '/img/ecosystem/hosts-machines.jpg',
             width: 460,
             height: 1000,
-            caption: 'Fibe Hosts on iPhone · Machines overview with vCPU and memory totals.',
-            alt: 'Fibe Hosts on iPhone: machines overview with vCPU and memory totals and machine status',
+            caption: 'Fibe Hosts on iPhone · Machine inventory across Linux and Mac Hosts with live status and pinning.',
+            alt: 'Fibe Hosts on iPhone: machine inventory across Linux and Mac Hosts with Running, Starting, Locked, Provisioning, and Stopped statuses',
           },
           {
             src: '/img/ecosystem/hosts-detail.jpg',
@@ -116,9 +116,9 @@ export const APPS = [
     tagline: 'Your 24/7 Cloud Agents, everywhere.',
     desc: 'Follow a fix in a live Playground, review diffs, restore file checkpoints, or steer coding Agents from your phone or desktop. Your Agents keep checking Sentry and updating dependencies with your AI subscription or API key, skills, and MCP tools.',
     points: [
-      'One-tap server setup and updates over SSH across mobile and desktop',
-      'Multi-pane desktop workspace on Mac, Windows, and Linux with Review Changes and File Checkpoints',
-      'Connect GitHub, switch Teams, and manage secrets from any device',
+      'One-tap server setup, updates over SSH, and opt-in mobile push alerts across workspaces (with per-Agent mutes, optional per-device reply previews, and Home Screen widgets)',
+      'Multi-pane desktop workspace on Mac, Windows, and Linux with Review Changes, File Checkpoints, scoped Search, Files & Links, and inline 3D .glb previews & turntable exports',
+      'Biometric App Lock plus native editing for account security, GitHub, Teams, Secret Vault, OpenID Connect, and Installation Settings',
     ],
     defaultPlatform: 'linux',
     views: [
@@ -228,7 +228,7 @@ export const TOOLS = [
     icon: 'agents',
     name: 'fibe-agent',
     kind: 'Agent runtime · Open source (MIT)',
-    desc: 'The open-source runtime behind every Fibe Agent: streaming chat, code editor, terminal, and file explorer wrapping Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or Pi.',
+    desc: 'The open-source runtime behind every Fibe Agent: streaming chat, deliverable reply attachments and inline 3D .glb viewer, code editor, terminal, and file explorer wrapping Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or Pi.',
     links: [
       {label: 'GitHub', href: 'https://github.com/fibegg/fibe-agent', primary: true},
       {label: 'Agents guide', to: '/concepts/agents/'},

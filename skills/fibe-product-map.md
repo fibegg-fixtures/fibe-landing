@@ -7,8 +7,8 @@ description: Use to understand Fibe's self-hosted product model, Community and E
 
 Fibe is a self-hosted platform for running Docker Compose environments and AI coding Agents on Hosts the operator controls.
 
-- **Community** runs as a single application image backed by SQLite and built-in local storage for a Personal workspace.
-- **Enterprise** runs on PostgreSQL, Redis, and S3-compatible object storage (bundled SeaweedFS or external S3) with separate API and worker roles, adding Teams, Tasks, Library, Bazaar, Agent Defaults, Secret Vault, Job ENV, Webhooks, Quotas, and Audit Logs.
+- **Community** runs as a single application image backed by SQLite and built-in local storage for a Personal workspace (with optional OpenID Connect sign-in for one provider and opt-in mobile push notifications via `push.fibe.gg`).
+- **Enterprise** runs on PostgreSQL, Redis, and S3-compatible object storage (bundled SeaweedFS or external S3) with separate API and worker roles, adding multiple OpenID Connect providers with Team claim mappings, Google sign-in, Teams (with shared workspace Host and Agent access), Tasks, Library, Bazaar, Agent Defaults, Secret Vault, Job ENV, Webhooks, Inbox & browser push notifications, Quotas, and Audit Logs.
 
 A Host is the Docker-capable machine where Fibe runs workloads — either a remote Linux machine reached over SSH (manual setup or guided Autoconnect) or "This server" (the installation server itself).
 
@@ -39,7 +39,7 @@ The selected workspace scopes resources and permissions. In Enterprise, a Team i
 | Repository | Community & Enterprise | A connected Git repository (GitHub in both editions; managed Gitea and mirroring in Enterprise) supplying Compose files, code, or build inputs. |
 | Spec | Community & Enterprise | A saved Compose environment definition and launch configuration used to start a Playground or Task. |
 | Playground | Community & Enterprise | A long-running environment deployed from a Spec on a Host, with service status, logs, and configured HTTPS routes. |
-| Agent | Community & Enterprise | An AI coding assistant running on its own Host runtime and driven from Bridge conversations, the iPhone/Mac app, CLI, or MCP. |
+| Agent | Community & Enterprise | An AI coding assistant running on its own Host runtime and driven from Bridge conversations, **Fibe Agents** (iPhone, iPad, Mac, Android, Windows, Linux), CLI, Go SDK, or MCP. |
 | Task | Enterprise | A finite job-mode run for tests, migrations, backups, or scheduled and VCS-triggered automation. |
 | Team | Enterprise | A shared workspace owned and accessed by invited members; installation administrators create Teams. |
 | Library | Enterprise | Reusable workspace assets: Templates, Agent Presets, ENV packs, Artefacts, Mutters, Feedbacks, Conversations, and Memories. |

@@ -9,14 +9,16 @@ Use this guide when a workflow uses an AI coding Agent or runs finite automated 
 
 ## Agents (Community & Enterprise)
 
-An Agent is an AI coding assistant running on its own Host runtime and driven through Bridge conversations (in the web app, iPhone/Mac app, CLI, or MCP). Agents run independently on a Host rather than inside a Playground side panel, and can inspect or operate resources the workspace authorizes through their scoped API key.
+An Agent is an AI coding assistant running on its own Host runtime and driven through Bridge conversations (in the web app, **Fibe Agents** on mobile and desktop, the CLI, or MCP). Agents run independently on a Host rather than inside a Playground side panel, can attach deliverable files and inline 3D `.glb` models directly to replies (`attach_file`), support opt-in mobile push alerts via `https://push.fibe.gg` across signed-in workspaces (opaque metadata by default, with per-Agent mutes and optional per-device signed reply previews never persisted by the relay) in both editions, and inspect or operate resources the workspace authorizes through their scoped API key.
 
 Store LLM provider API keys and CLI OAuth credentials in Fibe's Agent credential settings — never inside Compose files, Repository source, or logs.
 
 Enterprise adds:
-- **Agent Defaults**: personal configuration overrides layered over installation defaults.
+- **Shared Team Agents**: all accepted members of a Team workspace share access to the Team's Hosts and Agents.
+- **Agent Schedules** (`agent_pokes`): recurring 5-field cron or plain-language prompts delivered to an Agent Conversation or Inbox.
+- **Agent Defaults**: personal and Team configuration overrides layered over installation defaults.
 - **Agent Presets**: reusable Agent configurations stored in the Library.
-- **Library records**: Artefacts, Mutters (short Agent status/proof/blocker notes), Feedbacks, Conversations, and Memories.
+- **Library records & Inbox notifications**: Artefacts, Mutters (short Agent status/proof/blocker notes), Feedbacks, synced Conversations, Memories, in-app Inbox notifications, and VAPID browser push.
 
 ## Tasks (Enterprise)
 

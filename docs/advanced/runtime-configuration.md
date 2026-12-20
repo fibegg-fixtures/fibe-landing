@@ -13,7 +13,7 @@ Press **/** in Settings to search across sections. Try `smtp` or a configuration
 
 In **Email**, choose **Guided setup** to work through delivery settings. **All fields** returns to the full section. Test the draft where supported and open **Review & save** to compare values before saving. On phones the draft controls sit above quick navigation. **Discard** clears the draft across sections.
 
-Edits made across sections accumulate in a single draft until reviewed and committed with **Review & save**, which writes each changed configuration group atomically with optimistic revision checks.
+Edits made across sections accumulate in a single draft until reviewed and committed with **Review & save**, which writes each changed configuration group atomically with optimistic revision checks. **OpenID Connect** identity providers under **Admin → Settings → Sign-in & security** save immediately through their own connection dialog (one provider in Community; multiple providers and Team claim mappings in Enterprise; see [OpenID Connect & Google sign-in](/advanced/google-sign-in/)). Under **Platform services**, **Mobile notifications** (`mobile_push.enabled`, shared across both editions for Fibe Agents on iOS and Android) is configured separately from Enterprise **Browser push notifications** (`push.*`).
 
 ## Value precedence and overrides
 
@@ -55,7 +55,7 @@ If another administrator saves a newer revision while a draft is open, the confl
 
 Changing the installation's public URL requires a short-lived HTTPS verification bound to the current settings revision. Prepare DNS records, reverse-proxy routing, and TLS certificates before running the verification.
 
-Editing the draft or advancing the settings revision invalidates an older verification. Sign-in and security challenges already issued before the change keep their original origin and expiry.
+Editing the draft or advancing the settings revision invalidates an older verification. Sign-in and security challenges already issued before the change keep their original origin and expiry. OpenID Connect callback URLs (`<public-origin>/identity/oidc/<id>/callback`) also derive from the installation's public URL (`FIBE_PUBLIC_ORIGIN` or saved public origin), so update your identity provider's allowed redirect URIs whenever the public URL changes.
 
 ## Storage and email by edition
 

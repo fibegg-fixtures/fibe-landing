@@ -99,7 +99,7 @@ Combining `required: false`, `default: ""`, and `secret: true` makes an optional
 | Per-Spec generated password or token | `random: true` template variable (stored encrypted with the Spec) | Community & Enterprise |
 | Long-lived owner-scoped credential | Secret Vault (encrypted at rest; ordinary reads return metadata only) | Enterprise |
 | Credential injected into Task runs | Job ENV entry, optionally backed by a Vault Secret (secret entries override plain entries; Repository-scoped entries override owner-wide entries) | Enterprise |
-| Reusable non-secret environment map for Specs or Playgrounds | Library ENV pack | Enterprise |
+| Reusable plain non-secret environment map for Playgrounds or job-mode Specs | Library ENV pack | Enterprise |
 
 In Enterprise, secret Job ENV entries are automatically withheld from pull-request-triggered Task runs, and Fibe rejects Job ENV keys beginning with `FIBE_`.
 

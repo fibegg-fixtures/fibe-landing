@@ -26,14 +26,14 @@ Compose services communicate over the Compose network using service names. User-
 
 ## Agents, Teams, and Library
 
-- **Agents** (Community & Enterprise): AI coding assistants that run on their own Host runtime and interact through Bridge conversations. Agents run independently of Playgrounds rather than inside a Playground side panel.
-- **Teams** (Enterprise): shared workspaces with role-based membership. Installation administrators create Teams and assign member access.
-- **Library** (Enterprise): reusable workspace resources including Import Templates (and Bazaar publishing), Agent Presets, ENV packs (attachable to Specs or Playgrounds), Artefacts, Mutters, Feedbacks, Conversations, and Memories.
-- **Agent Defaults** (Enterprise): personal Agent configuration overrides layered over installation defaults.
+- **Agents** (Community & Enterprise): AI coding assistants that run on their own Host runtime and interact through Bridge conversations and Fibe Agents across mobile and desktop (with opt-in mobile push notifications via `push.fibe.gg`, per-Agent mutes, deliverable file attachments, and inline 3D `.glb` previews). Agents run independently of Playgrounds rather than inside a Playground side panel.
+- **Teams** (Enterprise): shared workspaces with role-based membership, domain invitations, and optional OpenID Connect claim-to-Team enrollment. Accepted members share access to the Team's Hosts and Agents.
+- **Library** (Enterprise): reusable workspace resources including Import Templates (and Bazaar publishing), Agent Presets, ENV packs (plain non-secret maps attachable to Playgrounds or job-mode Specs), Artefacts, Mutters, Feedbacks, Conversations, and Memories.
+- **Agent Defaults** (Enterprise): personal and Team Agent configuration overrides layered over installation defaults.
 
 ## Security, automation, and audit
 
-- **API keys and sessions** (Community & Enterprise): scoped API keys, session management, and optional TOTP two-factor authentication.
+- **API keys, passkeys, and SSO** (Community & Enterprise): scoped API keys, session management, passkeys, optional TOTP two-factor authentication, and OpenID Connect sign-in (`1` provider in Community; multiple OIDC providers, claim-to-Team mappings, and Google sign-in in Enterprise).
 - **Secret Vault and Job ENV** (Enterprise): encrypted owner-bound credentials and Task environment variables.
 - **Webhooks, Notifications, Quotas, and Audit Logs** (Enterprise): outbound event delivery, event notifications, resource quotas, and read-only Audit Logs.
 

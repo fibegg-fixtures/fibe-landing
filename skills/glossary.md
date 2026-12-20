@@ -19,7 +19,7 @@ Use these product terms consistently when authoring Specs, scripts, and guides f
 | Library | Enterprise | Workspace catalog for reusable Import Templates, Agent Presets, ENV packs, Artefacts, Mutters, Feedbacks, Conversations, and Memories. |
 | Bazaar | Enterprise | Public catalog where published Templates and Agent Presets can be discovered and launched. |
 | Secret Vault | Enterprise | Encrypted owner-bound storage for long-lived credentials referenced by ID. |
-| ENV pack | Enterprise | Reusable encrypted environment-variable map stored in the Library and attached to Specs or Playgrounds. |
+| ENV pack | Enterprise | Reusable plain non-secret environment-variable map stored in the Library and attached to Playgrounds or job-mode Specs. |
 | Job ENV | Enterprise | Owner-wide or Repository-scoped environment entries (plain, encrypted, or Vault-backed) injected into Task runs. |
 | Mutter | Enterprise | A short status, proof, blocker, or problem note posted by an Agent to the Library. |
 | Audit Logs | Enterprise | Read-only history of actions and configuration changes across a workspace or installation. |

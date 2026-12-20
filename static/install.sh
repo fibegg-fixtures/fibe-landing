@@ -52,11 +52,9 @@ gen_hex() {
 
 resolve_latest_tag() {
   repo="$1"
-  tags_json="$(curl -fsSL "https://hub.docker.com/v2/repositories/${repo}/tags?page_size=25")" \
-    || fail "could not query Docker Hub tags for ${repo}"
+  tags_json="$(curl -fsSL "https://hub.docker.com/v2/repositories/${repo}/tags?page_size=100" || true)"
   tag="$(printf '%s' "$tags_json" | grep -oE '"name":[[:space:]]*"[0-9]+\.[0-9]+\.[0-9]+"' | cut -d'"' -f4 | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1 || true)"
-  [ -n "$tag" ] || fail "could not resolve a release tag for ${repo}"
-  printf '%s' "$tag"
+  printf '%s' "${tag:-latest}"
 }
 
 validate_tag() {
@@ -265,5 +263,5 @@ else
 fi
 printf '  Directory:  %s\n' "$DIR"
 if [ "$EDITION" = "enterprise" ]; then
-  printf '\nNext: open %s/setup to create the admin account, then activate your license in Admin -> Installation -> License.\n' "${ENV_ORIGIN%/}"
+  printf '\nNext: open %s/setup to create the admin account, then activate your license in Admin -> License.\n' "${ENV_ORIGIN%/}"
 fi

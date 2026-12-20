@@ -42,8 +42,8 @@ Long-running operations return durable operation or request identifiers with a s
 | Group | Contents |
 | --- | --- |
 | [Platform](./platform.mdx) | Hosts, Repositories, Specs, Playgrounds, Tasks (Enterprise), ENV packs (Enterprise), Teams (Enterprise), launches, Compose validation, and license administration (Enterprise). |
-| [Agents and knowledge](./agents-and-knowledge.mdx) | Agents, runtime controls, Conversations (Enterprise), Library Artefacts, Feedback, Mutters, Memories, and Agent Presets (Enterprise). |
-| [Integrations](./integrations.mdx) | API Keys, Git connections, Secret Vault (Enterprise), Job ENV (Enterprise), Webhooks (Enterprise), and Audit Logs (Enterprise). |
+| [Agents and knowledge](./agents-and-knowledge.mdx) | Agents, runtime controls, Mobile Push subscriptions and mutes, Conversations (Enterprise), Library Artefacts, Feedback, Mutters, Memories, and Agent Presets (Enterprise). |
+| [Integrations](./integrations.mdx) | API Keys, Git connections, OpenID Connect & Google sign-in, Secret Vault (Enterprise), Job ENV (Enterprise), Webhooks (Enterprise), and Audit Logs (Enterprise). |
 
 Choose **Community** or **Enterprise** in the edition selector on each interactive reference page. Community is selected by default. Both downloads reflect the matching edition’s server contract.
 

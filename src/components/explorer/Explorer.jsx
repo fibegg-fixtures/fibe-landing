@@ -55,7 +55,7 @@ function Navigation({active, menu}) {
         </React.Fragment>
       ))}
       {term && !results.length && <span>No results</span>}
-      <button className={styles.owner} onClick={() => visit('Teams')}>
+      <button className={styles.owner} onClick={() => visit('Settings')}>
         <b>MC</b><div>Maya Chen<small>Storefront Team</small></div>
       </button>
     </nav>

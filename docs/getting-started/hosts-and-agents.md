@@ -12,7 +12,7 @@ keywords: [Fibe Hosts, Fibe Agents, iPhone, iPad, Mac, SSH, Incus, Lima, Tart, o
 
 :::info[Early access]
 
-Fibe Hosts (iPhone, iPad, Mac) and Fibe Agents (iPhone, Mac) are available through Early Access. Request access on [Early access](/early-access/) before following these steps.
+Fibe Hosts and Fibe Agents on iPhone, iPad, and Mac (plus Android, Windows, and Linux previews on [Ecosystem](/ecosystem/)) are available through Early Access. Request access on [Early access](/early-access/) before following these steps.
 
 :::
 
@@ -38,7 +38,7 @@ Fibe Hosts (iPhone, iPad, Mac) and Fibe Agents (iPhone, Mac) are available throu
    - On a Linux Host without Incus, choose **Prepare This Host for VMs**. Fibe Hosts lists every planned change first, configures Incus with an isolated bridge network outside Docker subnets, and leaves existing Docker services untouched.
 
 <figure className="screenshot screenshot--phone">
-  <img src="/img/ecosystem/hosts-machines.jpg" alt="Fibe Hosts on iPhone showing the machine inventory with CPU, memory totals, and running virtual machines" width="460" height="1000" loading="lazy" />
+  <img src="/img/ecosystem/hosts-machines.jpg" alt="Fibe Hosts on iPhone showing the machine inventory across Linux and Mac Hosts with live virtual machine statuses" width="460" height="1000" loading="lazy" />
   <figcaption>Fibe Hosts tracks Hosts, Linux virtual machines, domains, DNS providers, relays, and SSH keys in one place.</figcaption>
 </figure>
 
@@ -69,7 +69,7 @@ Fibe Agents runs the verified official installer kit over SSH, pulls the newest 
 ## 4. Approve sign-in and activate Enterprise (if chosen)
 
 1. When installation finishes, confirm **Wildcard HTTPS: Ready** (if configured via DNS-01 handoff) and tap **Sign In**. Fibe Agents opens browser device approval for the new installation—sign in with the administrator credentials, confirm the code, and tap **Approve**.
-2. **Enterprise only:** open **Open Installation License Settings** (**Admin → Installation → License** at `/admin/installation/license`) and enter the Enterprise license key to activate Playguard background work, Teams, and automatic updates.
+2. **Enterprise only:** open **Open Installation License Settings** (**Admin → License** at `/admin/installation/license`, or **Installation Settings → License** inside Fibe Agents) and enter the Enterprise license key to activate Playguard background work, Teams, and automatic updates.
 
 Once complete, Fibe Hosts records the installation's web address, release, and **Wildcard HTTPS: Ready** status alongside the machine.
 
@@ -83,10 +83,10 @@ If you installed Fibe before adding a DNS provider—or turned off **Wildcard HT
 
 <figure className="screenshot screenshot--phone">
   <img src="/img/ecosystem/agents-rich.jpg" alt="Fibe Agents on iPhone displaying an Agent response with a Playground status table, disk chart, and activity timeline" width="460" height="1000" loading="lazy" />
-  <figcaption>Fibe Agents streams replies, renders Playground tables and charts, and manages Agents from iPhone or Mac.</figcaption>
+  <figcaption>Fibe Agents streams replies, renders Playground tables and charts, and manages Agents from iPhone, iPad, or Mac.</figcaption>
 </figure>
 
-1. In **Fibe Agents**, create an **Agent** (`⇧⌘N` on Mac, or **Create Agent** on iPhone), choose a provider offered by your installation, and follow its credential prompts. For **Pi**, use [Bridge on the web](/concepts/agents/) to set up a provider key or local model endpoint.
+1. In **Fibe Agents**, create an **Agent** (`⇧⌘N` on Mac, or **Create Agent** on iPhone/iPad), choose a provider offered by your installation, and follow its credential prompts (including **Pi** upstream provider keys or local model endpoints directly in Fibe Agents or [Bridge on the web](/concepts/agents/)).
 2. Start the Agent on the newly attached Host and open a conversation—ask it to inspect the Host, validate a Compose file, or launch a [Playground](/getting-started/first-playground-and-agent/).
 3. To manage the same installation from the web dashboard or terminal, sign in at the installation's HTTPS URL or connect the [`fibe` CLI](/getting-started/cli-and-ai-assistants/).
 

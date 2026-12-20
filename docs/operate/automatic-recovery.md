@@ -38,11 +38,11 @@ Automatic repair requires the Host and its Docker daemon to be reachable. If a H
 
 Playguard pauses Enterprise background work when the installation lacks a license in force or active Host or Team usage exceeds its allowance past the 24-hour grace period. Usage above three times the allowance also pauses Playguard. Every member sees a pause banner. Members can still sign in, view and edit their data, check live logs, and test Host connections. Running workloads continue.
 
-Deployments, builds, Agents, Tasks, automation, notifications, and Host or provider teardown wait during the pause. Fibe retains requests and runs them when Playguard resumes. A request that waited more than seven days ends with `license_wait_expired`. Opening a Terminal, starting an Agent provider login, or running Host, Agent, build, Gitea, or Pantry maintenance returns HTTP `422` with `LICENSE_PAUSED` and the pause reason.
+Deployments, builds, Agents, Tasks, automation, workspace and webhook notifications, and Host or provider teardown wait during the pause. Fibe retains requests and runs them when Playguard resumes. A request that waited more than seven days ends with `license_wait_expired`. Opening a Terminal, starting an Agent provider login, or running Host, Agent, build, Gitea, or Pantry maintenance returns HTTP `422` with `LICENSE_PAUSED` and the pause reason.
 
-Setup, sign-in mail, license checks, credential revocations, template switches, Host key generation, workspace exports, and rollbacks continue during the pause. New keys and workspace imports wait.
+Setup, sign-in mail, license checks, credential revocations, template switches, Host key generation, workspace exports, rollbacks, and opted-in mobile push alert delivery (`agent_mobile_push`) continue during the pause. New keys and workspace imports wait.
 
-Open **Admin → Installation → License** for the pause reason, offline deadline, and any Host or Team overage deadline. If Keygen is reachable again or the license terms have changed, select **Refresh now** to verify them. For an overage, reduce the active count or have the allowance raised and refresh the license. Playguard resumes when a verified license is in force and both resources are within their permitted capacity window. See [Enterprise activation](/enterprise/#activate-the-enterprise-license) and [Team capacity](/concepts/teams/#enterprise-license-capacity).
+Open **Admin → License** for the pause reason, offline deadline, and any Host or Team overage deadline. If Keygen is reachable again or the license terms have changed, select **Refresh now** to verify them. For an overage, reduce the active count or have the allowance raised and refresh the license. Playguard resumes when a verified license is in force and both resources are within their permitted capacity window. See [Enterprise activation](/enterprise/#activate-the-enterprise-license) and [Team capacity](/concepts/teams/#enterprise-license-capacity).
 
 ## See also
 

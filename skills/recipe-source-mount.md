@@ -1,6 +1,6 @@
 ---
 name: recipe-source-mount
-description: "Use to set up live source mounting via `working_dir` (or `fibe.gg/source_mount`) with `fibe.gg/repo_url` and `fibe.gg/production: false`, including framework watch commands and dependency volume layering."
+description: "Use to set up live source mounting via `working_dir` (or `fibe.gg/source_mount`) with `fibe.gg/repo_url` and `fibe.gg/production: \"false\"`, including framework watch commands and dependency volume layering."
 ---
 
 # Recipe: source mounting for live development

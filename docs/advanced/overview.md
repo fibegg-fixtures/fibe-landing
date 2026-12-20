@@ -8,13 +8,13 @@ image: /img/og/advanced-overview.png
 keywords: [Advanced Settings, profile, account settings, configuration]
 ---
 
-Open **Profile → Advanced Settings** for account-level configuration. The settings navigation sits in a vertical tab bar beside **Profile**, with each tab opening its section directly.
+Open **Profile** (including `/profile/advanced/<section>`) for account-level configuration. The settings navigation sits in a vertical tab bar beside **Profile**, with each tab opening its section directly.
 
 ## Available on Community and Enterprise
 
 | Section | What it covers |
 | --- | --- |
-| [Security & Sessions](/advanced/security/) | Password changes, authenticator app (TOTP), security keys, workspace security policy, and active sessions. |
+| [Security & Sessions](/advanced/security/) | Password changes, OpenID Connect (and Enterprise Google) account linking, authenticator app (TOTP), security keys, workspace security policy, and active sessions. |
 | [API Keys](/advanced/api-keys/) | Owner-scoped bearer credentials for scripts, the CLI, and the SDK. |
 | [Git connections](/advanced/github-apps/) | GitHub App installations, connected GitHub accounts, personal access tokens, and (on Enterprise) the built-in Fibe Git service. |
 | [Feature Preferences](/advanced/features/) | Per-browser interface effects toggle. |
@@ -40,4 +40,5 @@ These sections are available on Enterprise installations; Community installation
 - **Installation settings** (**Admin → Settings**): installation-wide integrations, storage, networking, and runtime policy for administrators. See [Runtime configuration](/advanced/runtime-configuration/).
 - **Audit Logs** (Enterprise): opened from the main navigation, not from Profile. See [Audit Logs](/advanced/audit-log/).
 - **Team settings** (Enterprise): switch to the Team in the workspace switcher and open its settings gear. See [Teams](/concepts/teams/).
-- **Browser push notifications**: configured directly on the main **Profile** page.
+- **Browser push notifications** (Enterprise): configured directly on the main **Profile** page.
+- **Mobile push notifications** (Community and Enterprise): enabled for the installation under **Admin → Settings → Platform services → Mobile notifications**, then turned on per device in **Fibe Agents → Settings** (with per-Agent mute switches and optional per-device signed reply previews).

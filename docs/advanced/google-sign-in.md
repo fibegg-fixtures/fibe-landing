@@ -1,41 +1,57 @@
 ---
-title: Google sign-in
-description: Configure Google sign-in on Enterprise installations and link it safely to an existing Fibe account.
+title: OpenID Connect & Google sign-in
+description: Configure OpenID Connect identity providers on Community and Enterprise installations, link accounts safely, and map Enterprise ID-token claims to Teams.
 slug: /advanced/google-sign-in
 sidebar_position: 4
 image: /img/og/advanced-google-sign-in.png
-keywords: [Google sign-in, Google, Team invitation, TOTP, Security & Sessions]
+keywords: [OpenID Connect, OIDC, SSO, Google sign-in, Team mappings, domain invitation, TOTP, Security & Sessions]
 ---
 
+Both Fibe Community and Fibe Enterprise support **OpenID Connect (OIDC)** sign-in, provider management, and explicit account linking under **Admin → Settings → Sign-in & security** (`/admin/settings/security`):
+
+- **Fibe Community** supports **one** OIDC connection for the single installation administrator account. Community never creates new accounts via OIDC; the administrator signs in first and links their identity in **Profile → Advanced Settings → Security & Sessions**.
+- **Fibe Enterprise** supports **multiple** OIDC connections alongside the built-in **Google** sign-in integration, verified-email account creation (governed by your installation's signup, invitation, or Team-mapping policy), hosted-domain invitations, and per-connection **Team mappings**.
+
+## Configure an OpenID Connect provider
+
+1. Open **Admin → Settings → Sign-in & security** and locate the **OpenID Connect** panel (or use **Installation Settings → OpenID Connect** in Fibe Agents).
+2. Click **Add connection** and copy the generated **Callback URL** (`<FIBE_PUBLIC_ORIGIN>/identity/oidc/<id>/callback`) into your identity provider's redirect URI list.
+3. Enter a **Provider name**, the HTTPS **Issuer URL** (without query parameters or private network addresses), **Client ID**, and **Client secret** (sealed at rest; leave blank when editing to keep the saved secret).
+4. Enable **Enable sign-in** and save. When enabled, Fibe fetches `/.well-known/openid-configuration` and verifies an exact `issuer` match, Authorization Code flow (`code`), PKCE `S256`, `RS256` ID tokens, and `client_secret_basic` or `client_secret_post`.
+
+**Issuer URL** and **Client ID** cannot change after creation—create a new connection if either changes. Disabling or deleting a connection refuses if a passwordless account relies on it as its sole enabled sign-in method or while linked identities remain.
+
+## Sign in, create an account, or link an existing account
+
+Enabled providers appear on `/login` (and `/signup` on Enterprise) as **Sign in with \<Provider\>** / **Sign up with \<Provider\>**. Fibe validates a one-time state, nonce, browser-binding cookie, PKCE `S256` verifier, and `RS256` ID token signature, and never stores provider tokens.
+
+Fibe **never merges or auto-links accounts by matching email address**. To add an OIDC or Google sign-in method to an existing account:
+
+1. Sign in to the Fibe account you want to keep.
+2. Open **Profile → Advanced Settings → Security & Sessions**.
+3. Click **Link \<Provider\>** (or **Link another Google identity** on Enterprise) and complete provider verification.
+
+Choosing **Disconnect** removes the linked identity, refuses if it is the last active sign-in method on a passwordless account, and revokes all active sessions for that account (including the current session).
+
+## Automatic Team enrollment on Enterprise
+
 :::info[Enterprise]
-Google sign-in is available on Enterprise installations; Community installations use a single local administrator account created through `/setup`.
+Multiple OIDC connections, built-in Google sign-in, domain invitations, and OIDC **Team mappings** are Enterprise features.
 :::
 
-Google sign-in appears when an installation administrator configures the Google identity integration under **Admin → Settings**. Account registration still follows the installation's signup and invitation policy: having a Google account does not grant access to an installation or a Team on its own.
+On Enterprise, administrators can grant Team membership through three paths:
 
-## Sign in or create an account
+- **OIDC Team mappings**: on any OIDC connection in **Admin → Settings → Sign-in & security**, add up to 128 **Team mappings** matching a non-reserved top-level ID token claim (such as `groups`) and an exact case-sensitive value (string or string-array element) to an active Team. On sign-in, signup, or account linking, matching users are added to each target Team as members—and a valid active Team match lets a verified-email user create an account even when public signup is off and invitations are otherwise required.
+  - **Only map claims your identity provider assigns and users cannot edit** (standard profile fields such as `email`, `name`, `sub`, and `upn` are rejected).
+  - Enrollment is additive: removing a mapping or losing a claim never removes or demotes existing Team members, and prior Team departure or removal blocks (`team_enrollment_blocks`) are always respected until restored by a Team administrator.
+- **Domain invitations** (**Admin → Domain invitations**): enroll verified Google Workspace hosted-domain accounts into an optional Team up to a configured redemption cap.
+- **Direct invitations**: invite users by email (**Admin → Invitations**) or username (**Team settings → Invite**).
 
-Use the **Continue with Google** button on the sign-in or signup page when enabled. If registration is restricted, open the invitation link issued by an installation administrator first. A Team invitation takes effect only after the invitee completes its acceptance flow.
+## Two-factor authentication and protected actions
 
-If the Google identity belongs to an existing Fibe account, sign in with the existing method first and link Google from **Profile → Advanced Settings → Security & Sessions**. Fibe never merges or links accounts solely because their email addresses match.
-
-## Team membership
-
-Signing in with Google does not grant Team membership or Team administrator rights. A Team administrator invites members from Team settings, the invitee accepts the invitation, and removing a member immediately ends their Team access.
-
-## Link or remove a Google identity
-
-1. Sign in to the Fibe account to keep.
-2. Open **Profile → Advanced Settings → Security & Sessions**.
-3. Choose the Google identity action and complete verification.
-
-Sensitive account changes may require recent authentication. Before removing a sign-in method, confirm that another usable sign-in method remains configured on the account.
-
-## Two-factor authentication
-
-Google sign-in is an external identity provider, not a Fibe security-factor check for protected actions. Enroll an authenticator app (TOTP) or register a passkey under **Security & Sessions**. Enabling TOTP generates 10 single-use recovery codes. A passkey can confirm protected actions and restore session trust, but it does not replace password sign-in.
+External OIDC or Google sign-in authenticates your identity provider session; it does not satisfy a Fibe security-factor check (`sudo`) or a workspace **Require two-factor authentication** policy on its own. Passwordless OIDC or Google accounts can enroll an authenticator app (TOTP, which issues 10 single-use recovery codes) or register a hardware passkey under **Security & Sessions** to satisfy workspace two-factor policies and confirm protected actions.
 
 ## Related
 
-- [Security & Sessions](/advanced/security/): sessions, two-factor authentication, and protected actions.
-- [Teams](/concepts/teams/) (Enterprise): membership and invitations.
+- [Security & Sessions](/advanced/security/): sessions, two-factor authentication, passkeys, and protected actions.
+- [Teams](/concepts/teams/) (Enterprise): workspace access, membership, and restoration.

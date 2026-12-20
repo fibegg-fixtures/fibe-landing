@@ -71,6 +71,7 @@ Secret Vault and Job ENV are Enterprise-only; Community installations store laun
 | Value | Where to keep it |
 | --- | --- |
 | Non-secret launch config (app name, subdomain, environment label) | Template variable |
+| Reusable non-secret variable map across Playgrounds or job-mode Specs | ENV pack in Library (Enterprise; plain readable text—never secrets) |
 | Generated database password stored encrypted with a Spec | Template variable with `random: true` and `secret: true` |
 | Long-lived external API token (Stripe, OpenAI, etc.) | Secret Vault (Enterprise) |
 | Shared variable reused across many Tasks | Job ENV entry (Enterprise) |

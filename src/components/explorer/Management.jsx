@@ -64,7 +64,7 @@ export function Teams() {
         </Pane>
         <Pane title="Team resources">
           <Facts rows={[['Playgrounds', state.items.length + ' of ' + state.limit], ['Hosts', '3'], ['Agents', state.agents.length]]} />
-          <p>Everyone in this demo works in the Storefront Team. New launches count against its quota.</p>
+          <p>Everyone in this demo works in the Storefront Team, so members share its Hosts, Agents and Playgrounds. New launches count against its quota.</p>
           <button className={styles.link} onClick={() => go('Audit Logs')}>Review Team changes ›</button>
         </Pane>
       </Grid>
@@ -76,6 +76,8 @@ const areas = [
   ['Resource quotas', 'Playground limit · Storefront'],
   ['Email', 'SMTP relay URL · Sender address'],
   ['Updates', 'Automatic updates · Official releases'],
+  ['Sign-in & security', 'OpenID Connect · Team mappings'],
+  ['Platform services', 'Mobile & browser notifications'],
 ];
 
 function MailSetup() {
@@ -164,6 +166,16 @@ export function Admin() {
           <label className={styles.check}><input type="checkbox" checked={state.autoUpdate} onChange={e => send({type: 'autoUpdate', value: e.target.checked})} />Install official releases automatically</label>
           <p role="status">{state.autoUpdate ? 'Automatic updates enabled in this example. Backups are managed separately.' : 'Automatic updates are off.'}</p>
           <button className={styles.link} onClick={() => go('Audit Logs')}>Review changes ›</button>
+        </Pane>}
+        {index === 3 && <Pane title="Sign-in & security · OpenID Connect">
+          <p>Connect an external OpenID Connect provider on either edition. Enterprise also maps verified ID-token group claims to Team roles on sign-in.</p>
+          <Facts rows={[['Connection', 'Acme Okta · Enabled'], ['Issuer', 'https://id.acme.example.test'], ['Team mapping', 'groups:storefront → Storefront (Member)']]} />
+          <button className={styles.link} onClick={() => go('Teams')}>View Storefront members ›</button>
+        </Pane>}
+        {index === 4 && <Pane title="Platform services · Notifications">
+          <p>Mobile push notifications stay disabled by default. When enabled, push.fibe.gg forwards opaque identifiers unless a device owner explicitly opts in to short signed reply previews.</p>
+          <Facts rows={[['Mobile notifications', 'Off by default · push.fibe.gg'], ['Reply previews', 'Opt-in per device · Not persisted on relay'], ['Browser push', 'Enabled · Web Push subscriptions on Profile']]} />
+          <button className={styles.link} onClick={() => go('Settings', {tab: 'Inbox'})}>Open Inbox preferences ›</button>
         </Pane>}
       </div>
     </>

@@ -82,7 +82,7 @@ export default function Questions() {
             <EarlyAccessBand
               id="contact-heading"
               title="Still have a question?"
-              lede="Contact us directly for help, or sign up for Apple app beta invites, hands-on previews and release news."
+              lede="Contact us directly for help, or sign up for mobile and desktop app beta invites, hands-on previews and release news."
               links={[
                 {label: 'Email support@fibe.gg', href: 'mailto:support@fibe.gg'},
                 {label: 'Open an issue on GitHub', href: 'https://github.com/fibegg'},

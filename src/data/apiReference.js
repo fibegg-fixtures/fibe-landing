@@ -8,21 +8,22 @@ export const editions = {
 };
 
 const belongsTo = path => {
-  if (/\/(?:agents|agent_|bridge|library|artefacts|feedbacks|mutters|memories|conversations|presets|agent_presets)(?:\/|_|$)/.test(path)) return 'agents';
-  if (/\/(?:webhooks?|webhook_endpoints|git_connections|github|gitea|team_git_installations|oauth|provider|api_keys|secrets|vault|job_env|automation_env|audit|audit_logs)(?:\/|_|$)/.test(path)) return 'integrations';
+  if (/\/(?:agents|agent_|mobile-push|bridge|library|artefacts|feedbacks|mutters|memories|conversations|presets|agent_presets)(?:\/|_|$)/.test(path)) return 'agents';
+  if (/\/(?:webhooks?|webhook_endpoints|git_connections|github|gitea|team_git_installations|oauth|oidc|google|identity\/(?:oidc|google)|provider|api_keys|secrets|vault|job_env|automation_env|audit|audit_logs)(?:\/|_|$)/.test(path)) return 'integrations';
   return 'platform';
 };
 
 function displayTag(path) {
-  const resource = path.replace(/^\/(?:api|ui-api|admin-api)(?:\/v\d+)?\//, '').split('/')[0];
+  const resource = path.replace(/^\/(?:api|ui-api|admin-api|identity)(?:\/v\d+)?\//, '').split('/')[0];
   const names = {
     hosts: 'Hosts', specs: 'Specs', repositories: 'Repositories', playgrounds: 'Playgrounds',
-    tasks: 'Tasks', agents: 'Agents', agent_presets: 'Agent Presets',
+    tasks: 'Tasks', agents: 'Agents', agent_presets: 'Agent Presets', 'mobile-push': 'Mobile Push',
     artefacts: 'Library Artefacts', feedbacks: 'Library Feedback', mutters: 'Library Mutters',
-    api_keys: 'API Keys', license: 'License', audit_logs: 'Audit Logs', teams: 'Teams', env_packs: 'ENV Packs',
+    api_keys: 'API Keys', oidc: 'OpenID Connect', google: 'Google Sign-In',
+    license: 'License', audit_logs: 'Audit Logs', teams: 'Teams', env_packs: 'ENV Packs',
     import_templates: 'Templates', webhook_endpoints: 'Webhooks', git_connections: 'Git Connections',
   };
-  return names[resource] || resource.replaceAll('_', ' ').replace(/\b\w/g, letter => letter.toUpperCase()) || 'Installation';
+  return names[resource] || resource.replaceAll(/[_-]/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase()) || 'Installation';
 }
 
 function section(name, title) {

@@ -79,7 +79,7 @@ docker compose exec fibe fibe-community setup token
 
 :::note[Why `FIBE_PUBLIC_ORIGIN` matters]
 
-Fibe uses `FIBE_PUBLIC_ORIGIN` for CSRF checks, session cookies, and passkeys. Match it to the exact scheme, host, and port in your browser address bar, then restart with `docker compose up -d`.
+Fibe uses `FIBE_PUBLIC_ORIGIN` for CSRF checks, session cookies, passkeys, and OpenID Connect callback URLs (`/identity/oidc/<id>/callback`). Match it to the exact scheme, host, and port in your browser address bar, then restart with `docker compose up -d`.
 
 :::
 
@@ -95,7 +95,7 @@ fibe.example.com {
 
 :::tip[Want automatic HTTPS, This server, and unattended updates?]
 
-Installing via [Fibe Hosts + Fibe Agents](/getting-started/hosts-and-agents/) configures Traefik TLS, prepares the machine for the **This server** Host switch, and enrolls automatic signed updates (**Admin → Installation → Updates**).
+Installing via [Fibe Hosts + Fibe Agents](/getting-started/hosts-and-agents/) configures Traefik TLS, prepares the machine for the **This server** Host switch, and enrolls automatic signed updates (**Admin → Updates**).
 
 :::
 

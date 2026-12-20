@@ -12,15 +12,6 @@ export const ROADMAP = [
     planned: 'Single sign-on will let reviewers open a preview with their work accounts, so you can share a link without sending a password.',
   },
   {
-    id: 'push-notifications',
-    label: 'Push notifications',
-    title: 'Push notifications in Fibe Agents',
-    today: (
-      <>Enterprise supports <Link to="/advanced/notifications/#browser-push-notifications">browser push notifications</Link> for Agent messages.</>
-    ),
-    planned: 'Your self-hosted instance will alert you through the Fibe Agents app when an Agent needs a reply.',
-  },
-  {
     id: 'agent-instructions',
     label: 'Agent skills and prompts',
     title: 'Versioned Agent skills and prompts',
@@ -43,18 +34,9 @@ export const ROADMAP = [
     label: 'Host permissions',
     title: 'Per-Host permissions',
     today: (
-      <>In Enterprise, a member’s <Link to="/concepts/teams/">Team role</Link> applies across the workspace.</>
+      <>In Enterprise, joining a <Link to="/concepts/teams/">Team workspace</Link> grants access to every Host and Agent in that Team.</>
     ),
     planned: 'You’ll be able to let a Team member launch Playgrounds on a test Host without giving them access to production Hosts.',
-  },
-  {
-    id: 'sso-providers',
-    label: 'SSO providers',
-    title: 'More SSO providers for Fibe',
-    today: (
-      <><Link to="/advanced/google-sign-in/">Google</Link> is the only single sign-on provider for Fibe Enterprise.</>
-    ),
-    planned: 'Support for more identity providers will let your team sign in to Fibe with the accounts they already use at work.',
   },
   {
     id: 'inbound-webhooks',

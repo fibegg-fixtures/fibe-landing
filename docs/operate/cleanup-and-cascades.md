@@ -20,7 +20,8 @@ Fibe guards destructive operations against accidental data loss. Actions that wo
 | **Delete an Agent** | Stops and removes its chat runtime, workspace, and message history. Playgrounds are independent and unaffected. | Chat workspace deleted; Playgrounds unaffected |
 | **Rotate / revoke an API key** | Running Agents linked to that key **redeploy** to pick up the change (or fall back to stored provider credentials). Nothing is deleted. | Kept |
 | **Delete a Repository** | **Blocked** while any Spec still references it. Enterprise Templates imported from the Repository are *not* blockers: they keep working but lose their source link, so repoint or detach them first if needed. | n/a |
-| **Expire a Playground** | Clean working tree → destroyed (containers, non-persisted volumes, and record). Uncommitted Git changes → **parked in `has changes` state, not destroyed**. | Volumes kept only if persistence is enabled |
+| **Scheduled Stop on a Playground** | Stops containers at `stops_at` and clears the one-time schedule while retaining the Playground record, branches, and volumes so **Start** resumes it cleanly. | Kept |
+| **Expire a Playground (Destroy)** | Clean working tree → destroyed at `expires_at` (containers, non-persisted volumes, and record). Uncommitted Git changes → **parked in `has changes` state, not destroyed**. | Volumes kept only if persistence is enabled |
 | **Destroy a Playground** | Always tears down containers, non-persisted volumes, and the Playground record — **including uncommitted Git changes**. Commit or push before destroying. | Volumes kept only if persistence is enabled |
 
 ## What happens to named volumes
@@ -29,9 +30,9 @@ Routine lifecycle actions never remove named volumes. During teardown, the Spec'
 
 | Action | Named volumes |
 | --- | --- |
-| Stop | Always kept |
+| Stop (manual or scheduled `stops_at`) | Always kept |
 | Rollout / Hard restart | Always kept |
-| Destroy or expiration | Kept only when **Stateful (Persist Volumes)** is enabled |
+| Destroy or Destroy expiration (`expires_at`) | Kept only when **Stateful (Persist Volumes)** is enabled |
 
 ## Three safety rules
 

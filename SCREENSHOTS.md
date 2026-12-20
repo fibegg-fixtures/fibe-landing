@@ -1,10 +1,10 @@
 # Screenshot provenance
 
-## Checkout examples, 18 December 2026
+## Checkout examples, 19 December 2026
 
 The public site and guides show one fictional project across the web app, Fibe Agents and the interactive examples. Use consistent names and data when refreshing these images. Keep production data and credentials out of captures.
 
-The screenshots below use Fibe UI revision `7a427ab0649c6e59ee00b1c02b84cd2126ff0c74` in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
+The screenshots below use Fibe UI revision `6ac2f368fd7436144262297c74e7e40d0f61b693` in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
 
 | Image under `static/img/screens/` | Screen and sample data |
 | --- | --- |
@@ -22,13 +22,13 @@ The screenshots below use Fibe UI revision `7a427ab0649c6e59ee00b1c02b84cd2126ff
 
 The site matrix also covers Community CLI authorization and Enterprise Library, Inbox preferences, webhook setup and Data Backup history. The Pi example shows the provider selection before creating the Agent. The three Create Agent views use the same six provider choices. The two list WebPs and graph and list targets come from the same capture run as the JPEGs.
 
-The iPhone captures use a disposable Debug build of Fibe Agents at `515df45dd0f687cafd5625401669426360f0b758` with checkout-specific fixture data on an iPhone 17 simulator running iOS 26.5. The production app and test fixtures in the app repository are unchanged. `static/img/ecosystem/agents-rich.jpg` shows checkout status, CPU usage, recent activity and an action to open the QA preview. `agents-list.jpg` lists seven Agents, including the inbox assistant and release checks. `agents-manage.jpg` shows the running checkout-agent menu.
+The iPhone captures use a disposable Debug build of Fibe Agents (Build 34) at `1ce68cc40c04a2c526169acebb919b2b11b56787` with checkout-specific fixture data on an iPhone 17 simulator running iOS 26.5. The production app and test fixtures in the app repository are unchanged. `static/img/ecosystem/agents-rich.jpg` shows checkout status, CPU usage, recent activity and an action to open the QA preview. `agents-list.jpg` lists seven Agents, including the inbox assistant and release checks. `agents-manage.jpg` shows the running checkout-agent menu.
 
 `ProductScreens` layers captures on the homepage, Agents, Cloud Agents, Use cases and Ecosystem. Keep each interactive image tied to the relevant demo screen. The older flat compositions in `scripts/hero-art.html` are historical. See `DESIGN.md` for the Security, Questions and Roadmap still lifes.
 
 ## Ecosystem platform previews
 
-The platform tabs use `src/data/ecosystem.js` and `src/pages/ecosystem.js`. The eight Kotlin previews in `static/img/ecosystem/` match the screened 15 December 2026 gallery, build 1 at `f7bb1d51c7`. Match by application, platform and state within that build. The JPEGs retain the full frame. Android uses 540 × 1200 and the desktops use 1440 × 900.
+The platform tabs use `src/data/ecosystem.js` and `src/pages/ecosystem.js`. The eight Kotlin previews in `static/img/ecosystem/` match the screened 18–19 December 2026 gallery (`agents-kotlin@1.2026-12-18.3` on Android at `38b3fc028f80e14bbe8f3d5f35534bc92295589c`, `agents-kotlin@1.2026-12-18.2` and `hosts-kotlin@1.2026-12-18.1` on Linux and Windows at `dca489f31445`, and `hosts-kotlin@1.2026-12-18` on Android). Match by application, platform and state within those screened builds. The JPEGs retain the full frame. Android uses 540 × 1200 and the desktops use 1440 × 900.
 
 | Gallery platform | Agents | Hosts |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ Keep the 600 and 1200 pixel WebP illustrations transparent. The export places th
 
 ## Interactive screenshots
 
-The [interactive demo](https://fibe.gg/?demo=playgrounds) uses local sample data. Only previews with a **Try the demo** badge launch the demo. `ProductScreens` assigns the same explicit target to the badge and its image. Other marketing captures are static. Guide screenshots open the full-size image in a new tab, even when they reuse a badged preview’s file. Direct links use the lower-case section name, for example [Bridge](https://fibe.gg/?demo=bridge) or [Audit Logs](https://fibe.gg/?demo=audit-logs). Closing the dialog discards the session.
+The [interactive demo](https://fibe.gg/?demo=playgrounds) uses local sample data. Only previews with a **Try the demo** badge launch the demo. `ProductScreens` assigns the same explicit target to the badge and its image. Other marketing captures are static. Guide and static marketing screenshots open in an in-page fullscreen lightbox with captions (`src/components/ScreenshotLightbox.jsx`), even when they reuse a badged preview’s file. Direct links use the lower-case section name, for example [Bridge](https://fibe.gg/?demo=bridge) or [Audit Logs](https://fibe.gg/?demo=audit-logs). Closing the dialog discards the session.
 
 On Cloud Agents, the Agent picture and its badge open the dedicated Cloud Agents Bridge dialog. Verify provider selection, Pi creation without a subscription switch, and a sample conversation. The Agents page and the root Bridge link open the workspace Explorer.
 
@@ -75,10 +75,14 @@ NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/chec
 NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/check-demo-entry.mjs http://127.0.0.1:3000
 ```
 
+## Overview videos
+
+`docs/community.md` and `docs/enterprise.md` embed `static/video/community-overview.mp4` (`community-overview.jpg`) and `static/video/enterprise-overview.mp4` (`enterprise-overview.jpg`) via `src/components/EditionVideo.jsx`. Both 24-second walkthroughs are rendered from the screened Checkout gallery (`inspect`, `logs`, `search`, `guide`, `review`, `inspect`) using `fibe-assets/videos/render-checkout.cjs` and copied from `fibe-assets/videos/2026-12-19-fibe-{community,enterprise}/brag.{mp4,jpg}`.
+
 ## Refresh
 
 Use `fibe-skills/fibe-browser-audit/scripts/checkout/README.md` with the release distribution. The site export also includes CLI authorization, Enterprise Library, Inbox preferences, Team webhook setup and an example completed export under Data Backup → History. The Admin and inspector examples are synthetic like the launch flow. Refresh the editable handbook bundles separately.
 
-The Hosts Machines and detail phone images were recaptured on 11 December 2026 from clean Hosts revision `958b182a7e5aa5871abc93519e553dc5a4aa6af9` using the in-memory Premium demo on an iPhone simulator; the ecosystem hero was regenerated from the refreshed Machines image. The Machines and detail screens were visually rechecked against clean Hosts revision `9f538737488a976479dcc4402ea771b766b39a73` on the same date; their product content and layout still match.
+The Hosts Machines and detail phone images were recaptured on 19 December 2026 from clean Hosts revision `0060943ddc409def7755ea070d0d701005a63ddd` (Build 24) in light mode on an iPhone 17 simulator running iOS 26.5; the ecosystem social preview was regenerated from the refreshed images.
 
 Editable handbook bundles in `handbook-sources/` retain separate screenshot inventories and build instructions. The checkout examples above apply to the site and online guide.

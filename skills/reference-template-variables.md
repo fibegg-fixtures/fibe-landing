@@ -202,7 +202,7 @@ Built-in token (**not** declared under `variables`). Replaced at compile time wi
 
 - In saved Spec imports, launches, and template-version switches, `random: true` generates 32 lowercase hex characters whenever a variable is absent, null, or blank — before falling back to `default` — and stores the value encrypted with the Spec for reuse on later compiles.
 - When both `random: true` and `required: true` are set, random generation runs before the required check, so omitted input succeeds.
-- `secret: true` and `sensitive: true` are UI form hints. For persistent owner-bound credentials use the Secret Vault (Enterprise), for Task credentials use Job ENV (Enterprise), and for reusable environment maps use ENV packs (Enterprise).
+- `secret: true` and `sensitive: true` are UI form hints. For persistent owner-bound credentials use the Secret Vault (Enterprise), for Task credentials use Job ENV (Enterprise), and for reusable plain non-secret environment maps on Playgrounds or job-mode Specs use ENV packs (Enterprise).
 
 ```yaml
 x-fibe.gg:

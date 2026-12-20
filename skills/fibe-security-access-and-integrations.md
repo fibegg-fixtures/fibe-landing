@@ -9,8 +9,8 @@ Use this guide when a workflow depends on resource ownership, API authorization,
 
 ## Personal and Team ownership
 
-- **Community** runs a single Personal workspace created during initial `/setup`, with API keys, session management, and Git connections.
-- **Enterprise** supports multiple user accounts and **Teams**. Installation administrators create Teams to provide shared workspaces; Team ownership shares resources only with Team members and never makes them public.
+- **Community** runs a single Personal workspace created during initial `/setup`, with passkeys, optional OpenID Connect (`1` provider with explicit account linking), API keys, session management, and Git connections.
+- **Enterprise** supports multiple user accounts and **Teams**. Installation administrators create Teams to provide shared workspaces and can configure multiple OpenID Connect providers, Google sign-in, domain invitations, and verified OIDC claim-to-Team mappings. Team ownership shares resources only with accepted Team members and never makes them public; within a Team workspace, accepted members share access to all Team Hosts and Agents (use a separate Team with its own Hosts when separate Host or Agent access is needed, and rotate SSH keys, Agent passwords, and external credentials when removing a member).
 
 Every Host, Repository, Spec, Playground, Agent, Task, Vault Secret, and ENV pack belongs to one owner (a Personal workspace or a Team). Cross-owner references are rejected; verify both the workspace owner and API key scopes before referencing an ID.
 
@@ -33,12 +33,12 @@ Precedence and safety rules:
 
 ## ENV packs (Enterprise)
 
-ENV packs are reusable environment-variable maps stored encrypted at rest in the Library and scoped to their owner. Attach an ENV pack to a Spec or Playground and optionally restrict which service names receive it.
+ENV packs are plain, readable non-secret environment-variable maps stored in the Library and scoped to their owner. Attach an ENV pack to a Playground or job-mode Spec and optionally restrict which service names receive it.
 
 Choose the right storage mechanism:
-- **Job ENV**: Task-specific or Repository-scoped values and credentials.
-- **ENV pack**: reusable configuration attached to Specs or Playgrounds.
-- **Secret Vault**: long-lived owner-bound credentials referenced by ID.
+- **Job ENV**: Task-specific or Repository-scoped values and credentials (supports encrypted or Vault-backed secret entries).
+- **ENV pack**: plain, reusable non-secret configuration attached to Playgrounds or job-mode Specs.
+- **Secret Vault**: long-lived owner-bound credentials encrypted at rest and referenced by ID.
 
 ## Compose variables and form hints
 

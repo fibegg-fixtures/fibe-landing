@@ -16,13 +16,13 @@ On a fresh installation, generate a single-use, 30-minute setup token locally fr
 Community:
 
 ```sh
-docker compose exec api fibe-community --data-dir /data setup token
+docker compose exec fibe fibe-community setup token
 ```
 
 Enterprise:
 
 ```sh
-docker compose exec api fibe-enterprise --data-dir /data setup token
+docker compose exec api fibe-enterprise setup token
 ```
 
 ## Authenticator app codes (TOTP)
@@ -62,12 +62,12 @@ If both the authenticator device and all recovery codes are lost, ask the instal
 
 Protected account operations can require recent authentication. When TOTP or a passkey is enrolled, the prompt asks for one of those factors; password-only accounts confirm with their password. A confirmed check stays valid for 15 minutes.
 
-On Enterprise, Google sign-in alone does not satisfy a Fibe security-factor check. Google-only accounts can enroll TOTP or a passkey to confirm protected actions and restore session trust.
+External OpenID Connect (OIDC) or Google sign-in alone does not satisfy a Fibe security-factor check. Passwordless OIDC or Google accounts can enroll TOTP or a passkey to confirm protected actions and restore session trust.
 
 ## Removing 2FA
 
 - Password accounts must confirm with both their account password and an authenticator code to disable TOTP.
-- Google-only accounts (Enterprise) must configure a replacement security factor before disabling TOTP.
+- Passwordless OpenID Connect or Google accounts must configure a replacement security factor (or set a password) before disabling TOTP.
 - Removing a passkey requires recent authentication.
 
 ## Active sessions
@@ -95,10 +95,10 @@ Ask the installation operator to issue a single-use local recovery token from th
 
 ```sh
 # Community
-docker compose exec api fibe-community --data-dir /data operator recover --email <email> --reset-factors
+docker compose exec fibe fibe-community operator recover --email <email> --reset-factors
 
 # Enterprise
-docker compose exec api fibe-enterprise --data-dir /data operator recover --email <email> --reset-factors
+docker compose exec api fibe-enterprise operator recover --email <email> --reset-factors
 ```
 
 The token expires after 30 minutes and is redeemed in the browser by setting a new password. Adding `--reset-factors` clears existing TOTP and passkeys and signs out all active sessions; omit `--reset-factors` to keep existing factors intact. Add `--restore-administrator` if administrator access also needs to be restored. This command runs locally against the installation database and does not contact any hosted service.
@@ -112,7 +112,7 @@ API routes authenticate with bearer API keys, separate from browser sessions and
 
 ## Related
 
-- [Google sign-in](/advanced/google-sign-in/) (Enterprise): linking and removing a Google identity.
+- [OpenID Connect & Google sign-in](/advanced/google-sign-in/): configuring OIDC providers, linking accounts, and mapping Enterprise ID-token claims to Teams.
 - [API Keys](/advanced/api-keys/): creating and managing API keys.
 - [Secret Vault](/advanced/secrets/) (Enterprise): storing and managing workload credentials.
 - [Audit Logs](/advanced/audit-log/) (Enterprise): sign-in and security events appear here.

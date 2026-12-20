@@ -13,7 +13,7 @@ A self-hosted Fibe installation (Community or Enterprise) has no GitHub App unti
 This walkthrough is for installation administrators and takes about ten minutes:
 
 1. [Check the prerequisites](#prerequisites) and [choose the permissions](#choose-the-permissions).
-2. Register the App on GitHub, either [with one tap from the Fibe app (iPhone and Mac)](#option-a-register-from-the-fibe-app-iphone-and-mac) or [manually on GitHub](#option-b-register-the-app-on-github).
+2. Register the App on GitHub, either [with one tap from Fibe Agents](#option-a-register-from-fibe-agents) or [manually on GitHub](#option-b-register-the-app-on-github).
 3. [Enter the App credentials in Fibe](#enter-the-app-in-fibe) (manual registration only).
 4. [Install the App](#install-the-app) on the GitHub accounts and organizations whose repositories Fibe should access.
 
@@ -80,9 +80,9 @@ Leave out any row an organization does not want Agents to have. Choose **Read-on
 
 To limit Agents to some repositories instead of fewer permissions, install the App with **Only select repositories**.
 
-## Option A: register from the Fibe app (iPhone and Mac)
+## Option A: register from Fibe Agents
 
-Administrators using the Fibe app on iPhone or Mac can let Fibe pre-fill GitHub's manifest form automatically:
+Administrators using **Fibe Agents** (on iPhone, iPad, Mac, Android, Windows, or Linux) can let Fibe pre-fill GitHub's manifest form automatically:
 
 1. Open the installation's settings in the app and choose **GitHub App**.
 2. To register the App under a GitHub organization, enter its login under **Organization**; leave it blank for a personal account.
@@ -218,6 +218,6 @@ When an administrator shares this page and asks how to configure GitHub, the bro
 
 1. Obtain the installation's public address (as in [step 1 of the quickstart](https://fibe.gg/llms.txt)) and confirm `https://<address>/up.json` returns `"status":"ok"`. Substitute that address into every URL above.
 2. Confirm administrator access: the user can open `https://<address>/admin/settings`.
-3. Ask whether they use the Fibe app on iPhone or Mac. If yes, Option A is fastest. Otherwise help choose the App's owner and provide every Option B field pre-filled with their real installation address. Ask whether Agents should work with pull requests, issues and CI; if so, include the [Agent permissions](#agent-permissions): turn on **Agent permissions** in Option A, or set them in Option B.
+3. Ask whether they use **Fibe Agents** on mobile or desktop. If yes, Option A is fastest. Otherwise help choose the App's owner and provide every Option B field pre-filled with their real installation address. Ask whether Agents should work with pull requests, issues and CI; if so, include the [Agent permissions](#agent-permissions): turn on **Agent permissions** in Option A, or set them in Option B.
 4. Never ask the administrator to paste the client secret, private key, or webhook secret into chat. To generate a webhook secret locally without echoing it, copy directly to the clipboard (for example `openssl rand -hex 32 | pbcopy` on macOS) or let the administrator run `openssl rand -hex 32` themselves.
 5. Walk through [Enter the App in Fibe](#enter-the-app-in-fibe), **Test connection**, [Install the App](#install-the-app), and [Verify the setup](#verify-the-setup), using [Troubleshooting](#troubleshooting) for any error reported.

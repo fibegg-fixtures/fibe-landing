@@ -22,7 +22,7 @@ Select the Personal or Team workspace first. Data Backup transfers workspace res
 1. Open **Profile → Advanced Settings → Data Backup** and select the **Export** tab.
 2. Choose the resource families to include: ENV packs, Repositories, Hosts, Specs, Agents, Playgrounds, Templates, Secrets, and webhook endpoints.
 3. Optionally check **Email me when finished** and click **Start export**.
-4. Track progress on the **History** tab and click **Download archive** once completed. Finished exports remain downloadable for 24 hours.
+4. Track progress on the **History** tab and click **Download archive** once completed (or download completed exports directly in **Fibe Agents → Settings → Backup and restore**). Finished exports remain downloadable for 24 hours.
 
 The archive uses a bounded JSONL transfer format. Secret Vault values are never exported—Secret entries carry names and descriptions only. Exports omit user profile and session records, API keys, Audit Logs, Host container data, and external Git or registry contents.
 
@@ -49,14 +49,19 @@ Always take a complete stopped backup before upgrading images:
 1. Stop the Fibe container so no process holds `/data/installation.lock` or writes to SQLite:
 
    ```sh
-   docker compose stop api
-   docker compose ps api   # confirm the api service has exited
+   docker compose stop fibe
+   docker compose ps fibe   # confirm the fibe service has exited
    ```
 
-2. Copy or archive the entire `/data` directory (or Docker volume) in one consistent snapshot, keeping the SQLite database, any WAL files, installation identity, encryption keys, and `/data/files/blobs` together.
-3. Start the service again (`docker compose start api`).
+2. Archive the entire `/data` directory (or Docker volume) in one consistent snapshot, keeping the SQLite database, any WAL files, installation identity, encryption keys, and `/data/files/blobs` together:
 
-To roll back an upgrade, stop `api`, restore the complete pre-upgrade `/data` backup preserving file permissions and ownership, and start the previous image. Changing to an older image alone does not reverse forward schema migrations.
+   ```sh
+   docker compose run --rm --entrypoint sh fibe -c 'tar -czf - -C /data .' > fibe-community-backup-$(date -u +%Y%m%d).tar.gz
+   ```
+
+3. Start the service again (`docker compose start fibe`).
+
+To roll back an upgrade, stop `fibe`, restore the complete pre-upgrade `/data` backup preserving file permissions and ownership, and start the previous image. Changing to an older image alone does not reverse forward schema migrations.
 
 ## Back up an Enterprise installation
 

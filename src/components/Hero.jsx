@@ -44,7 +44,7 @@ export default function Hero() {
         </p>
         <EarlyAccessForm
           className={styles.heroForm}
-          note="Get Apple app beta invites and release updates."
+          note="Get mobile and desktop app beta invites and release updates."
         />
         <div className={`fx-actions ${styles.heroLinks}`}>
           <MoreLink to="/getting-started/">Self-host for free</MoreLink>

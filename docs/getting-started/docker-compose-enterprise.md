@@ -58,8 +58,8 @@ Keep `~/fibe-enterprise/.env` (which holds the generated PostgreSQL, Redis, and 
 ## 3. Create the administrator and activate the license
 
 1. Open the printed **`Setup URL`** (`<origin>/setup`), paste the token, and create the first administrator account.
-2. Open **Admin → Installation → License** (`/admin/installation/license`), paste your Enterprise license key, and select **Activate** (requires recent authentication).
-3. Open **Settings → Storage** and click **Test connection** to verify S3 storage readiness.
+2. Open **Admin → License** (`/admin/installation/license`), paste your Enterprise license key, and select **Activate** (requires recent authentication).
+3. Open **Admin → Settings → Storage & data** and click **Test connection** to verify S3 storage readiness.
 
 Setup and the administrator's Personal workspace work before activation. A verified license enables new Teams within the [licensed capacity](/concepts/teams/#enterprise-license-capacity), Playguard background work, and eligible automatic updates. After activation, the License page shows the last [daily usage report](/enterprise/#daily-usage-reports).
 
@@ -90,7 +90,7 @@ Replace any bundled backing service before first enrollment by pointing `FIBE_PO
 
 | Service | Example URL | Optional separate inputs |
 | --- | --- | --- |
-| **PostgreSQL / AWS RDS** | `postgresql://fibe@writer.example:5432/fibe?sslmode=verify-full` | `FIBE_POSTGRES_PASSWORD` / `_FILE`, `FIBE_POSTGRES_CA_FILE` |
+| **PostgreSQL / AWS RDS** | `postgresql://fibe:<password>@writer.example:5432/fibe?sslmode=verify-full` | `FIBE_POSTGRES_URL_FILE`, `FIBE_POSTGRES_CA_FILE` |
 | **Redis / ElastiCache** | `rediss://cache.example:6379/0` | `FIBE_REDIS_USERNAME` / `_FILE`, `FIBE_REDIS_PASSWORD` / `_FILE`, `FIBE_REDIS_CA_FILE` |
 | **AWS S3 / S3-compatible** | `s3://customer-fibe/prefix?region=eu-west-1` | `FIBE_S3_ACCESS_KEY_ID` / `_FILE`, `FIBE_S3_SECRET_ACCESS_KEY` / `_FILE`, `FIBE_S3_CA_FILE` |
 

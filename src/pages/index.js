@@ -14,7 +14,7 @@ const HOME_APP_SCHEMA = {
   '@id': 'https://fibe.gg/#software',
   name: 'Fibe',
   applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'Linux, macOS, iOS',
+  operatingSystem: 'Linux, macOS, iOS, iPadOS, Android, Windows',
   url: 'https://fibe.gg/',
   description:
     'Self-hosted platform for launching multi-repository Docker Compose Playgrounds and steering always-on 24/7 Cloud Agents on your own Linux servers and AI subscriptions.',
@@ -40,8 +40,8 @@ const HOME_APP_SCHEMA = {
     'Docker Compose Playgrounds with automatic HTTPS',
     'Multi-repository and arbitrarily complex service stacks',
     '24/7 Cloud Agents backed by your own AI subscriptions, API keys, or local models',
-    'Private VPC, resource-scoped API keys, and air-gapped offline operation',
-    'Companion iPhone, iPad, and Mac apps plus fibe CLI, Go SDK, and MCP server',
+    'Private VPC, resource-scoped API keys, OpenID Connect sign-in, and air-gapped offline operation',
+    'Companion iPhone, iPad, Mac, Android, Windows, and Linux apps plus fibe CLI, Go SDK, and MCP server',
   ],
 };
 
@@ -55,11 +55,11 @@ const EDITIONS = [
     pricing: 'Free to self-host',
     stack: 'Single container · SQLite · Local storage',
     rows: [
-      'Personal workspace',
+      'Personal workspace & OpenID Connect',
       'Hosts and Playgrounds',
       'Repositories and Specs',
       'Fibe Templates',
-      'Agents',
+      'Agents & opt-in mobile push alerts',
       'SDK, CLI and MCP',
     ],
     href: '/community/',
@@ -74,7 +74,7 @@ const EDITIONS = [
     lead: 'Everything in Community',
     rows: [
       'Everything in Community',
-      'Teams and shared ownership',
+      'Teams, shared Agents & OIDC Team mappings',
       'Agent Presets and Defaults',
       'Library and Bazaar',
       'Tasks with schedules and triggers',
@@ -330,12 +330,12 @@ export default function Home() {
             <div className={styles.ecosystem}>
               <div className={styles.ecosystemText}>
                 <h2 id="ecosystem-heading" className="fx-headline">
-                  Fibe on iPhone, iPad and Mac.
+                  Fibe on mobile and desktop.
                 </h2>
                 <p className="fx-lede">
                   Start a virtual machine with Fibe Hosts. Check a reply or change direction with Fibe Agents.
-                  Join early access for Apple app beta invites, hands-on previews and release news.
-                  Apple Watch support is coming soon.
+                  Join early access for Apple, Android, Windows and Linux beta invites, hands-on previews and release news.
+                  Apple Watch and Wear OS support are coming soon.
                 </p>
                 <EarlyAccessForm variant="dark" className={styles.signup} />
                 <div className="fx-actions">
@@ -347,8 +347,8 @@ export default function Home() {
               <div className={styles.phones}>
                 <img
                   src="/img/ecosystem/hosts-machines.jpg"
-                  alt="Fibe Hosts on iPhone showing the machine inventory with vCPU, memory totals, and running virtual machines"
-                  data-caption="Fibe Hosts on iPhone: virtual machines, vCPU, and memory totals at a glance."
+                  alt="Fibe Hosts on iPhone showing the machine inventory across Linux and Mac Hosts with live virtual machine statuses"
+                  data-caption="Fibe Hosts on iPhone: virtual machines across Linux and Mac Hosts at a glance."
                   width="460"
                   height="1000"
                   loading="lazy"

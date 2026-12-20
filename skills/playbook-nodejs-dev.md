@@ -1,6 +1,6 @@
 ---
 name: playbook-nodejs-dev
-description: "Use to convert a Node.js dev-mode docker-compose (live source mount and hot reload via Vite, Next.js, or nodemon) into a Fibe template using `working_dir` and `fibe.gg/production: false`."
+description: "Use to convert a Node.js dev-mode docker-compose (live source mount and hot reload via Vite, Next.js, or nodemon) into a Fibe template using `working_dir` and `fibe.gg/production: \"false\"`."
 ---
 
 # Playbook: Node.js dev mode with hot reload

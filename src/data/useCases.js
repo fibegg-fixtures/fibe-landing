@@ -145,7 +145,7 @@ export const PERSONAS = [
         'Run end-to-end suites, integration checks and migration verifications in repeatable Compose environments.',
       ],
       ['Self-host on your own hardware', 'Your server, your GPU, your rules—set up the Host once and reuse Specs across single-service or multi-repository projects.'],
-      ['Work from iPhone or Mac', 'Check Playgrounds, steer live changes with always-on Agents, and launch updates from anywhere with Fibe Agents (Apple Watch coming soon).'],
+      ['Work from mobile or desktop', 'Check Playgrounds, steer live changes with always-on Agents, and launch updates from anywhere with Fibe Agents across iPhone, iPad, Mac, Android, Windows, and Linux (Apple Watch and Wear OS coming soon).'],
     ],
     example: {
       action: 'Run the same stack everywhere.',
@@ -165,7 +165,7 @@ export const PERSONAS = [
     ],
     example: {
       action: 'Coordinate parallel work from anywhere.',
-      text: 'Ask your Agent which checkout previews are healthy, then open the QA link from your iPhone or Mac.',
+      text: 'Ask your Agent which checkout previews are healthy, then open the QA link from your phone or desktop.',
     },
     media: {
       src: '/img/ecosystem/agents-rich.jpg',
@@ -218,7 +218,7 @@ export const PERSONAS = [
       ],
       [
         'Local models and full offline privacy',
-        'Pair OpenCode with local models on your own GPUs alongside cloud providers, or run completely air-gapped while capturing traces in Enterprise Library.',
+        'Pair OpenCode or Pi with local models on your own GPUs alongside cloud providers, or run completely air-gapped while capturing traces in Enterprise Library.',
       ],
     ],
     example: {

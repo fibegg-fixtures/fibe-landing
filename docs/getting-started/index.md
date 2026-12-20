@@ -41,7 +41,7 @@ Prefer to run Docker directly without a script? See the one-command `docker run`
 Both editions share the same core—Hosts, Repositories, Specs, Playgrounds, Agents, Fibe Templates, and the `fibe` CLI, Go SDK, and MCP server—and publish public multi-architecture (`linux/amd64`, `linux/arm64`) images on Docker Hub with no registry login required.
 
 - **[Fibe Community](/community/)** is free and runs in a single container with SQLite and local blob storage (`/data`), built for solo builders and personal workspaces.
-- **[Fibe Enterprise](/enterprise/)** scales on PostgreSQL, Redis, and S3-compatible object storage and adds Teams, the Library, Bazaar, ENV packs, Agent Presets, scheduled and Git-triggered Tasks, the Secret Vault, webhooks, quotas, and Audit Logs. Enterprise images pull publicly without a license key; an administrator activates the license in **Admin → Installation → License** after setup.
+- **[Fibe Enterprise](/enterprise/)** scales on PostgreSQL, Redis, and S3-compatible object storage and adds Teams, the Library, Bazaar, ENV packs, Agent Presets, scheduled and Git-triggered Tasks, the Secret Vault, webhooks, quotas, and Audit Logs. Enterprise images pull publicly without a license key; an administrator activates the license in **Admin → License** after setup.
 
 :::tip[Printable handbooks]
 

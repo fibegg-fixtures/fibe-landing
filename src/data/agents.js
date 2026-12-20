@@ -17,16 +17,16 @@ export const ENVIRONMENT_POINTS = [
 
 export const MOBILE_POINTS = [
   [
-    'Rich answers built for small screens',
-    'Inspect Playground tables, CPU and disk charts, health-check verdicts, and activity timelines right inside the chat stream.',
+    'Rich answers & 3D previews for small screens',
+    'Inspect Playground tables, CPU and disk charts, inline 3D .glb models, deliverable attachments, and activity timelines right inside the chat stream.',
   ],
   [
-    'One-tap Agent management',
-    'Configure settings, authenticate providers, restart, stop, or duplicate a cloud Agent straight from iPhone or Mac—no SSH session needed.',
+    'One-tap Agent & installation management',
+    'Configure settings, authenticate providers, search conversations and Files & Links, or restart, stop, and duplicate an Agent from iPhone, iPad, Mac, Android, or desktop.',
   ],
   [
     'Always-on workspaces & push alerts',
-    'Conversations persist on the Host while you commute or step away, with Enterprise Inbox and push notifications when work completes.',
+    'Conversations persist on the Host while you step away, with opt-in mobile push notifications in both editions (plus Enterprise Inbox and browser push alerts) when work completes or needs input.',
   ],
 ];
 
@@ -94,7 +94,7 @@ export const MORE = [
   },
   {
     title: 'Ecosystem',
-    blurb: 'Control Fibe from iPhone, iPad, Mac, your terminal, Go code, or any MCP client.',
+    blurb: 'Control Fibe from iPhone, iPad, Mac, Android, Windows, Linux, your terminal, Go code, or any MCP client.',
     href: '/ecosystem/',
     cta: 'Explore the ecosystem',
   },

@@ -17,12 +17,12 @@ Fibe Enterprise is built for teams and organizations. It runs on PostgreSQL, Red
   poster="/video/enterprise-overview.jpg"
   title="Fibe Enterprise 24-second overview"
   duration="0:24"
-  caption="24-second walkthrough of Fibe Enterprise using the Checkout sample project: Team Playgrounds, live logs, settings, and Agent drafts."
+  caption="24-second walkthrough of Fibe Enterprise using the Checkout sample project: Team Playgrounds, live logs, settings search, guided email setup, and settings draft review."
 />
 
 :::tip[Handbook]
 
-Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname:///handbooks/fibe-enterprise-handbook.pdf) (PDF, 36 pages): set up a Team workspace, launch and reuse templates, automate with Tasks, run 24/7 cloud Agents across web, iPhone, and Mac, and operate the installation.
+Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname:///handbooks/fibe-enterprise-handbook.pdf) (PDF, 36 pages): set up a Team workspace, launch and reuse templates, automate with Tasks, run 24/7 cloud Agents across web, iPhone, iPad, and Mac, and operate the installation.
 
 :::
 
@@ -30,7 +30,7 @@ Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname
 
 | Area | Result | Read |
 | --- | --- | --- |
-| Teams | Shared workspaces created by installation administrators, with roles, invitations and shared ownership of Hosts, Specs, Playgrounds and Agents. | [Teams](/concepts/teams/) |
+| Teams | Shared workspaces created by installation administrators, with roles, invitations, and shared Team access to all workspace Hosts, Specs, Playgrounds, Tasks, and Agents. | [Teams](/concepts/teams/) |
 | Tasks | Finite jobs that run once, on a cron or plain-language schedule, or on a repository event, and record a watched exit result. | [Tasks](/concepts/tasks/) |
 | Library | Versioned templates, files, conversations, raw provider traces, memories and work activity in one place. | [Library](/concepts/library/) |
 | Bazaar | Published template versions others can discover and copy. | [Bazaar](/concepts/bazaar/) |
@@ -39,7 +39,7 @@ Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname
 | Secret Vault and Job ENV | Credentials kept out of templates and injected at run time. | [Secrets](/advanced/secrets/) |
 | Webhooks and Inbox | Outgoing events and in-app notification groups. | [Webhooks](/advanced/webhooks/), [Notifications](/advanced/notifications/) |
 | Audit Logs | Recorded changes and their actors. | [Audit Logs](/advanced/audit-log/) |
-| Access & governance | Google sign-in with Team domains, resource quotas, Setup guide and Data Backup. | [Google sign-in](/advanced/google-sign-in/), [Limits](/advanced/limits/) |
+| Access & governance | Multiple OpenID Connect providers, OIDC claim-to-Team mappings, Google sign-in with Team domains, resource quotas, Setup guide, and Data Backup. | [OpenID Connect & Google sign-in](/advanced/google-sign-in/), [Limits](/advanced/limits/) |
 
 <figure className="screenshot">
   <img src="/img/screens/enterprise/library.jpg" alt="Library overview with Templates, ENV packs, Artefacts, Mutters, Feedbacks, Messages, Memories, Activity, Raw Providers and Agent Presets" loading="lazy" />
@@ -80,7 +80,7 @@ Standard browser sign-in covers the Personal workspace. To work in a Team worksp
 
 An Enterprise installation can complete setup and open the administrator's Personal workspace before activation. Playguard, new Teams, and automatic updates require a verified license.
 
-Sign in as an installation administrator and open **Admin → Installation → License** (`/admin/installation/license`). After recent authentication, paste the license key and select **Activate**. Fibe stores the key encrypted and uses the key's Keygen issuer to register and validate the installation. The License page tracks the request and shows the verified terms, Host and Team usage, overage deadlines, and any Playguard pause reason.
+Sign in as an installation administrator and open **Admin → License** (`/admin/installation/license`, or **Installation Settings → License** in Fibe Agents). After recent authentication, paste the license key and select **Activate**. Fibe stores the key encrypted and uses the key's Keygen issuer to register and validate the installation. The License page tracks the request and shows the verified terms, Host and Team usage, overage deadlines, and any Playguard pause reason.
 
 Fibe refreshes the license daily. **Refresh now** requests an immediate check. Automatic updates honor the verified license’s optional build ceiling. During a licensing outage, a cached verification remains in force until the earlier of the license expiry and seven days after the last signed validation. See [Team capacity](/concepts/teams/#enterprise-license-capacity) and [Playguard recovery](/operate/automatic-recovery/#enterprise-playguard-pauses).
 
@@ -96,5 +96,5 @@ The License page shows **Last report**, and **Admin → Jobs** shows queued, ret
 
 - **Deploy:** run Enterprise with [Docker Compose (Enterprise)](/getting-started/docker-compose-enterprise/) or over SSH via [Fibe Hosts + Fibe Agents](/getting-started/hosts-and-agents/).
 - **Hosts:** connect this server with the **This server** switch, enroll remote Linux servers through **Hosts → Automatic connection**, or register SSH Hosts manually. See [Hosts](/concepts/hosts/).
-- **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater and report update status in **Admin → Installation → Updates**.
+- **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater and report update status in **Admin → Updates**.
 - **Backups:** Enterprise data moves by manual PostgreSQL and object-storage export rather than a single stopped-directory copy. See [Backup](/advanced/backup/) and [Self-hosted operation](/concepts/self-hosted/).

@@ -293,7 +293,7 @@ export default function IsolationDemo() {
     {
       id: 'list-pg',
       action: 'List Playgrounds',
-      endpoint: 'GET /api/v1/playgrounds',
+      endpoint: 'GET /api/playgrounds',
       status: listPg.label,
       kind: listPg.kind,
       reason: listPg.reason,
@@ -301,7 +301,7 @@ export default function IsolationDemo() {
     {
       id: 'restart-qa',
       action: 'Restart checkout-qa (#12)',
-      endpoint: 'POST /api/v1/playgrounds/12/restart',
+      endpoint: 'POST /api/playgrounds/12/hard_restart',
       status: qaRestart.allowed ? '200 Allowed' : '403 Blocked',
       kind: qaRestart.kind,
       reason: qaRestart.reason,
@@ -309,7 +309,7 @@ export default function IsolationDemo() {
     {
       id: 'restart-prod',
       action: 'Restart checkout-prod (#14)',
-      endpoint: 'POST /api/v1/playgrounds/14/restart',
+      endpoint: 'POST /api/playgrounds/14/hard_restart',
       status: prodRestart.allowed ? '200 Allowed' : '403 Blocked',
       kind: prodRestart.kind,
       reason: prodRestart.reason,
@@ -317,7 +317,7 @@ export default function IsolationDemo() {
     {
       id: 'delete-qa',
       action: 'Delete checkout-qa (#12)',
-      endpoint: 'DELETE /api/v1/playgrounds/12',
+      endpoint: 'DELETE /api/playgrounds/12',
       status: qaDelete.allowed ? '200 Allowed' : '403 Blocked',
       kind: qaDelete.kind,
       reason: qaDelete.reason,
@@ -325,7 +325,7 @@ export default function IsolationDemo() {
     {
       id: 'host-prod',
       action: 'Inspect prod-host-01 (#9)',
-      endpoint: 'GET /api/v1/hosts/9',
+      endpoint: 'GET /api/hosts/9',
       status: prodHost.allowed ? '200 Allowed' : '403 Blocked',
       kind: prodHost.kind,
       reason: prodHost.reason,
@@ -333,7 +333,7 @@ export default function IsolationDemo() {
     {
       id: 'secrets',
       action: 'Read Secret Vault',
-      endpoint: 'GET /api/v1/secrets',
+      endpoint: 'GET /api/secrets',
       status: secretsRead.allowed ? '200 Allowed' : '403 Blocked',
       kind: secretsRead.kind,
       reason: secretsRead.reason,

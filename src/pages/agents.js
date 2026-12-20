@@ -110,8 +110,8 @@ export default function Agents() {
                 <span className="fx-quiet"> Right in your pocket.</span>
               </h2>
               <p className="fx-lede">
-                Your Agents stay alive on your Hosts even when your laptop is closed. Open Fibe Agents on iPhone or Mac
-                (Apple Watch coming soon) to stream answers, make changes in live Playgrounds, and steer the next step.
+                Your Agents stay alive on your Hosts even when your laptop is closed. Open Fibe Agents on iPhone, iPad, Mac,
+                Android, Windows, or Linux (Apple Watch and Wear OS coming soon) to stream answers, make changes in live Playgrounds, and steer the next step.
               </p>
               <PointList items={MOBILE_POINTS} />
               <div className="fx-actions">
@@ -207,7 +207,7 @@ export default function Agents() {
             <EarlyAccessBand
               id="close-heading"
               title="Check on a build from your phone."
-              lede="Get Fibe Agents beta invites for iPhone, iPad and Mac, hands-on previews and release news. Apple Watch support is coming soon."
+              lede="Get Fibe Agents beta invites for iPhone, iPad, Mac, Android, Windows, and Linux, plus hands-on previews and release news. Apple Watch and Wear OS support are coming soon."
               links={[
                 {label: 'Get started', to: '/getting-started/'},
                 {label: 'Read the Agents guide', to: '/concepts/agents/'},

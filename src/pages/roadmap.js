@@ -8,7 +8,7 @@ import styles from './roadmap.module.css';
 
 const title = 'Roadmap 2027';
 const description =
-  'See what’s planned for Fibe in 2027, including Playground SSO, push notifications in Fibe Agents, reusable skills, inbound webhooks, Git Agent triggers and wake-on-trigger.';
+  'See what’s planned for Fibe in 2027, including Playground SSO, versioned Agent skills and prompts, Template file attachments, per-Host permissions, inbound webhooks, Git Agent triggers and wake-on-trigger.';
 
 function Milestones() {
   const [active, setActive] = useState(ROADMAP[0].id);

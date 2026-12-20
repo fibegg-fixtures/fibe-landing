@@ -5,10 +5,10 @@ slug: /getting-started/cloud-agents
 sidebar_position: 5
 sidebar_label: 24/7 Cloud Agents
 image: /img/og/getting-started-cloud-agents.png
-keywords: [Cloud Agents, 24/7 Agent, MCP, Skills, Subscriptions, Fibe Agents, iPhone, Mac, Claude, Codex, Community, Enterprise]
+keywords: [Cloud Agents, 24/7 Agent, MCP, Skills, Subscriptions, Fibe Agents, iPhone, iPad, Mac, Android, Windows, Linux, Claude, Codex, Community, Enterprise]
 ---
 
-With Fibe, you can run your own always-on AI assistants 24/7 on hardware you control—backed by either your existing AI subscriptions or pay-as-you-go API keys, equipped with the exact skills, integrations (MCP servers), files, and tools you need, and accessible anytime from your browser, iPhone, or Mac.
+With Fibe, you can run your own always-on AI assistants 24/7 on hardware you control—backed by either your existing AI subscriptions or pay-as-you-go API keys, equipped with the exact skills, integrations (MCP servers), files, and tools you need, and accessible anytime from your browser, phone, or desktop.
 
 You do not need to be an engineer to benefit from a cloud Agent, and you do not have to configure everything by hand. You can set up an Agent directly in Fibe, or ask an AI assistant you already use—such as **Claude** or **Codex**—to build and configure it for you through Fibe MCP.
 
@@ -20,7 +20,7 @@ Because each cloud Agent runs inside its own dedicated, configurable workspace w
 - **Analyze marketing campaigns:** connect analytics, ad platforms, or spreadsheet data so your Agent tracks performance, flags drops, and prepares summaries.
 - **Review pull requests:** connect GitHub or Gitea so your Agent inspects diffs, checks conventions, and leaves clear review notes.
 - **Keep organization state up to date:** update docs, trackers, CRMs, or project boards so your team always works from the latest status.
-- **Handle requests from your team (Enterprise):** share specialized Agents in a Team workspace so teammates can message them directly from the web app or **Fibe Agents** on iPhone and Mac.
+- **Handle requests from your team (Enterprise):** share specialized Agents in a Team workspace so teammates can message them directly from the web app or **Fibe Agents** on mobile and desktop.
 - **Anything else you connect:** add any MCP server, custom tool, reference file, or skill—the capabilities grow with your workflow.
 
 ## Community vs. Enterprise
@@ -32,11 +32,13 @@ The core 24/7 configurable cloud Agent experience works in **both Fibe Community
 | 24/7 always-on cloud Agents on your own hardware | Included | Included |
 | Backed by AI subscriptions or API keys (with usage tracking) | Included | Included |
 | Custom instructions, Skills, MCP servers, mounted files, environment values, and startup tools | Included | Included |
-| Access from web (Bridge) and **Fibe Agents** (iPhone & Mac) | Included | Included |
+| Access from web (Bridge) and **Fibe Agents** (iPhone, iPad, Mac, Android, Windows & Linux) | Included | Included |
+| Opt-in mobile push notifications in **Fibe Agents** (via `push.fibe.gg`, opaque metadata by default; optional per-device signed reply previews) | Included | Included |
+| OpenID Connect (OIDC) sign-in and account linking | 1 provider | Multiple providers + Team claim mappings |
 | Configure through Claude, Codex, or other assistants via Fibe CLI & MCP | Included | Included |
 | Shared Team workspaces so Agents receive requests from your team | — | Included |
 | Built-in recurring Schedules (for example, `every weekday at 9am`) | — | Included |
-| Reusable Agent Presets, Team Agent Defaults, Inbox push notifications, Secret Vault, and Library | — | Included |
+| Reusable Agent Presets, Team Agent Defaults, Inbox & browser push notifications, Secret Vault, and Library | — | Included |
 
 ---
 
@@ -52,7 +54,7 @@ Replace `https://fibe.example.com` with your self-hosted Fibe address and descri
 Connect to my Fibe installation at https://fibe.example.com using https://fibe.gg/llms.txt.
 Install the Fibe MCP tools, then create and configure a 24/7 cloud Agent for me that reads my
 emails and summarizes priorities. Guide me through signing in to my AI subscription, start the
-Agent on my Host, and tell me how to open it in Fibe Agents on my iPhone and Mac.
+Agent on my Host, and tell me how to open it in Fibe Agents on mobile or desktop.
 ```
 
 ### Step-by-step recipe (for you or your AI assistant)
@@ -70,7 +72,7 @@ Agent on my Host, and tell me how to open it in Fibe Agents on my iPhone and Mac
    - `custom_env`: environment values the Agent's tools need.
    - `post_init_script`: optional setup commands that install extra command-line tools when the container boots.
    - `mounts`: reference files mounted into the Agent's workspace at creation.
-4. **Complete provider sign-in safely in your browser or app:** open the new Agent in **Bridge** (web) or **Fibe Agents** (iPhone/Mac) and click **Authenticate** to sign in with your AI subscription (OAuth / device code) or enter your provider API key. Never paste provider passwords or raw API keys into a chat.
+4. **Complete provider sign-in safely in your browser or app:** open the new Agent in **Bridge** (web) or **Fibe Agents** (mobile/desktop) and click **Authenticate** to sign in with your AI subscription (OAuth / device code) or enter your provider API key. Never paste provider passwords or raw API keys into a chat.
 5. **Start the 24/7 Agent runtime:** call `fibe_agents_start_chat` (with `id_or_name` and `host_id_or_name`), check readiness with `fibe_agents_runtime_status`, and send a test message with `fibe_agents_send_message`.
 6. **Optional (Enterprise) — add a recurring schedule:** call `fibe_resource_mutate` with `resource: "agent_poke"`, `operation: "create"` (or open **Agent settings → Schedules** in Bridge) so the Agent runs automatically on a schedule such as `every weekday at 9am`.
 
@@ -82,7 +84,7 @@ You can also create and customize a cloud Agent directly in Fibe's interface—n
 
 ### 1. Create the Agent and pick Subscription or API Key
 
-1. Open **Bridge** in your Fibe web app (or open **Fibe Agents** on iPhone or Mac) and choose **Create Agent**.
+1. Open **Bridge** in your Fibe web app (or open **Fibe Agents** on mobile or desktop) and choose **Create Agent**.
 2. Name the Agent after its role (for example, **Inbox Assistant**, **Marketing Analyst**, or **PR Reviewer**) and pick a provider: **Claude Code**, **OpenAI Codex**, **Gemini**, **Antigravity**, **OpenCode**, or **Pi**.
 3. If the provider offers **Subscription**, enable it for an existing subscription or turn it off to use an API key. Pi uses provider credentials or a local model endpoint. Configure these after creating the Agent.
 4. Optionally attach a least-privilege [Fibe API key](/advanced/api-keys/) so the Agent can inspect or manage selected Fibe resources.
@@ -114,25 +116,25 @@ Open the Agent's editor tabs to shape its environment:
 ### 4. Start it 24/7 and open it from anywhere
 
 1. Choose **Start chat** and select a connected Host. Your Agent boots in its own isolated container and stays online 24/7 until you stop or purge it—closing your browser or laptop never interrupts active work.
-2. Open the conversation anytime from **Bridge** in your browser, or install **Fibe Agents** on your **iPhone or Mac** (currently in [Early Access](/early-access/)) to chat on the go, view rich tables and charts, attach files or photos, and manage every Agent in one tap.
+2. Open the conversation anytime from **Bridge** in your browser, or install **Fibe Agents** on **iPhone, iPad, Mac, Android, Windows, or Linux** (currently in [Early Access](/early-access/)) to receive opt-in mobile push alerts, view rich tables, charts, and inline 3D `.glb` models, search conversations locally, attach files or photos, and manage every Agent in one tap.
 
 <figure className="screenshot">
   <img src="/img/ecosystem/agents-rich.jpg" alt="Fibe Agents on iPhone displaying a structured Agent reply with a status table, chart, health check, and activity timeline" loading="lazy" />
-  <figcaption>Fibe Agents on iPhone & Mac: steer your 24/7 cloud Agents from anywhere with native tables, charts, and one-tap controls.</figcaption>
+  <figcaption>Fibe Agents on mobile & desktop: steer your 24/7 cloud Agents from anywhere with native tables, charts, and one-tap controls.</figcaption>
 </figure>
 
 ### 5. Grow into Team workflows (Enterprise)
 
 On **Fibe Enterprise**, take your cloud Agents further across your organization:
 
-- **Receive requests from your team:** place Agents in a shared [Team workspace](/concepts/teams/) and choose which Agents each teammate can access under **Visible agents**.
+- **Receive requests from your team:** place Agents in a shared [Team workspace](/concepts/teams/) where accepted Team members share access to every Team Host and Agent (use a separate Team with its own Hosts when groups need different access).
 - **Run on autopilot:** open **Schedules** in the Agent editor and add recurring prompts in plain language (such as `every weekday at 9am`) so your Agent delivers morning digests, campaign checks, or status updates automatically.
 - **Share repeatable setups:** click **Save preset** to package a configured Agent—instructions, skills, MCP servers, and mounted files—as a reusable [Agent Preset](/concepts/agent-presets/) without exposing your credentials.
-- **Keep every result:** browse saved reports, notes, and history in [Library](/concepts/library/), and receive Inbox and push notifications when work finishes.
+- **Keep every result:** browse saved reports, notes, and history in [Library](/concepts/library/), and add in-app Inbox and browser push notifications alongside Fibe Agents mobile alerts when work finishes.
 
 ## Next steps
 
 - [Explore Cloud Agents](/cloud-agents/): see everyday workflows across email, marketing, PR reviews, company ops, and team requests.
-- [Join Fibe Agents Early Access](/early-access/): get iPhone and Mac access for your self-hosted Fibe installation.
+- [Join Fibe Agents Early Access](/early-access/): get mobile and desktop access for your self-hosted Fibe installation.
 - [Agents reference](/concepts/agents/): deep dive into credentials, usage tracking, conversations, and runtime controls.
 - [MCP server guide](/sdk/mcp-server/): connect Claude Code, Claude Desktop, Codex, Cursor, or VS Code to Fibe.

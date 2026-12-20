@@ -9,7 +9,7 @@ Use this guide to trace how Fibe resources depend on one another and how changes
 
 ## Host
 
-A Host is a Docker-capable machine registered with Fibe — either a remote SSH server (manual setup or guided Autoconnect) or "This server" (the installation server itself). Confirm the Host is connected and healthy before deploying a Playground, Agent, or Task.
+A Host is a Docker-capable machine registered with Fibe — either a remote SSH server (manual setup or guided Autoconnect) or "This server" (the installation server itself), with configurable simultaneous Playground deploy concurrency (`playground_concurrency`, `1..32`, default `2`). Confirm the Host is connected and healthy before deploying a Playground, Agent, or Task.
 
 Use the Host connection test after changing SSH or access settings, and inspect Host runtime status when a workload fails to start. Before removing a Host, check running Playgrounds, Agents, and persistent volumes stored on it.
 
@@ -19,7 +19,7 @@ A Repository links Git source (GitHub in both editions; managed Gitea and reposi
 
 ## Spec
 
-A Spec defines the Compose document, template variables, mounted files, and registry credentials used to launch workloads. Enterprise Specs also hold ENV pack attachments, `job_mode` settings, schedules, and VCS triggers.
+A Spec defines the Compose document, template variables, mounted files, and registry credentials used to launch workloads. Enterprise Specs also hold `job_mode` settings (and ENV pack attachments on job-mode Specs), schedules, and VCS triggers.
 
 Editing a Spec updates its saved definition for future deploys and explicit rollouts; an already-running Playground keeps its current deployment until rolled out or updated.
 
@@ -27,7 +27,7 @@ Editing a Spec updates its saved definition for future deploys and explicit roll
 
 A Playground is a long-running deployment of a Spec on a Host. Inspect its status, service readiness, container logs, and read-only debug diagnostics (`fibe playgrounds debug`) to verify runtime behavior.
 
-Lifecycle actions (rollout, hard restart, stop, start, retry compose, maintenance mode) run asynchronously. Poll or wait on service readiness (`--readiness services`) after triggering an action rather than assuming an accepted request is already serving traffic.
+Lifecycle actions (rollout, hard restart, stop, start, one-time scheduled Stop via `stops_at`, retry compose, maintenance mode) run asynchronously. A scheduled Stop halts containers at `stops_at` and retains volumes and configuration (unlike Destroy expiration via `expires_at`). Poll or wait on service readiness (`--readiness services`) after triggering an action rather than assuming an accepted request is already serving traffic.
 
 Before deleting a Playground or switching its Spec, check whether persistent volumes hold data that must survive. Files written only inside a container's ephemeral layer are lost on recreation.
 
@@ -44,7 +44,7 @@ Installation administrators create Teams to give members a shared workspace. Eve
 ## Agent and Library
 
 - **Agent** (Community & Enterprise): runs on its own Host runtime and communicates via Bridge conversations. An Agent manages its own provider credentials, configuration, mounted files, and conversation history. Inspect runtime status before rotating credentials or purging volumes.
-- **Library** (Enterprise): stores reusable Import Templates, Agent Presets, ENV packs, Artefacts, Mutters, Feedbacks, Conversations, and Memories. Attaching or detaching an ENV pack on a Spec or Playground takes effect on the next compile or rollout and keeps the pack scoped to its owner.
+- **Library** (Enterprise): stores reusable Import Templates, Agent Presets, ENV packs (plain non-secret maps attached to Playgrounds or job-mode Specs), Artefacts, Mutters, Feedbacks, Conversations, and Memories. Attaching or detaching an ENV pack on a Playground or job-mode Spec takes effect on the next compile or rollout and keeps the pack scoped to its owner.
 
 ## Safe change sequence
 

@@ -11,12 +11,12 @@ export default function EarlyAccess() {
   return (
     <Layout
       title="Early access"
-      description="Join Fibe early access for Fibe Hosts and Fibe Agents Apple app invites, hands-on access, and upcoming releases—or self-host Fibe Community for free."
+      description="Join Fibe early access for Fibe Hosts and Fibe Agents invites across iPhone, iPad, Mac, Android, Windows, and Linux, plus upcoming releases—or self-host Fibe Community for free."
     >
       <PageSeo
         path="/early-access/"
         title="Early access"
-        description="Join Fibe early access for Fibe Hosts and Fibe Agents Apple app invites, hands-on access, and upcoming releases—or self-host Fibe Community for free."
+        description="Join Fibe early access for Fibe Hosts and Fibe Agents invites across iPhone, iPad, Mac, Android, Windows, and Linux, plus upcoming releases—or self-host Fibe Community for free."
         breadcrumbs={[
           {name: 'Home', path: '/'},
           {name: 'Early access', path: '/early-access/'},
@@ -38,8 +38,8 @@ export default function EarlyAccess() {
                 <div className={styles.phones}>
                   <img
                     src="/img/ecosystem/hosts-machines.jpg"
-                    alt="Fibe Hosts on iPhone showing the machine inventory with vCPU, memory totals, and running virtual machines"
-                    data-caption="Fibe Hosts on iPhone: virtual machines, vCPU, and memory totals at a glance."
+                    alt="Fibe Hosts on iPhone showing the machine inventory across Linux and Mac Hosts with live virtual machine statuses"
+                    data-caption="Fibe Hosts on iPhone: virtual machines across Linux and Mac Hosts at a glance."
                     width="460"
                     height="1000"
                     loading="eager"
@@ -59,8 +59,8 @@ export default function EarlyAccess() {
             }
           >
             <p className="fx-lede">
-              Sign up for TestFlight invites to Fibe Hosts and Fibe Agents on iPhone, iPad and Mac.
-              Apple Watch support is coming soon.
+              Sign up for Early Access invites to Fibe Hosts and Fibe Agents on iPhone, iPad, Mac, Android, Windows, and Linux.
+              Apple Watch and Wear OS support are coming soon.
             </p>
 
             <div className={styles.formWrap}>
@@ -79,7 +79,7 @@ export default function EarlyAccess() {
               <h2 id="request-heading" className={styles.pathTitle}>
                 Request a beta invite by email
               </h2>
-              <p>Tell us briefly what you&rsquo;re building and which Apple devices you use. We read every request.</p>
+              <p>Tell us briefly what you&rsquo;re building and which mobile or desktop devices you use. We read every request.</p>
               <a className="fx-more" href="mailto:beta@fibe.gg?subject=Fibe%20app%20beta%20access%20request">
                 Email beta@fibe.gg
                 <Chevron />

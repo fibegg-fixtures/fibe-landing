@@ -56,6 +56,7 @@ A Job ENV entry can store an encrypted value directly or reference a same-owner 
 | Value | Home |
 | --- | --- |
 | App-level launch configuration (app name, environment label) | Template variable |
+| Reusable plain non-secret variable map across Playgrounds or job-mode Specs | **ENV pack** (Library; plain readable text—never store secrets) |
 | Generated database password retained with one Spec | Variable with `random: true` (reusing the Spec's saved value) |
 | External API token (LLM provider, third-party API) | **Secret Vault** |
 | Credential reused across Task runs | **Job ENV entry** (optionally referencing a Vault Secret) |

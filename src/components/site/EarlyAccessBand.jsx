@@ -8,7 +8,7 @@ import styles from './EarlyAccessBand.module.css';
 export default function EarlyAccessBand({
   id = 'early-access-close',
   title = 'Join early access.',
-  lede = 'Get beta invites for Fibe Hosts and Fibe Agents on iPhone, iPad and Mac, plus hands-on previews and release news. Apple Watch support is coming soon.',
+  lede = 'Get beta invites for Fibe Hosts and Fibe Agents across iPhone, iPad, Mac, Android, Windows, and Linux, plus hands-on previews and release news. Apple Watch and Wear OS support are coming soon.',
   links = [
     {label: 'Get started self-hosting', to: '/getting-started/'},
     {label: 'Explore Enterprise', to: '/enterprise/'},

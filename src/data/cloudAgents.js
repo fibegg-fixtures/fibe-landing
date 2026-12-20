@@ -287,8 +287,8 @@ export const BRIDGE_AGENTS = [
         {
           heading: 'Permissions & guardrails',
           facts: [
-            ['Granted', 'github:pr.read, github:comments.write, sentry:issues.read, fibe:playgrounds.read'],
-            ['Blocked', 'github:push, github:pr.merge, fibe:playgrounds.deploy — ask before pushing or merging'],
+            ['Granted', 'github:pr.read, github:comments.write, sentry:issues.read, playgrounds:read'],
+            ['Blocked', 'github:push, github:pr.merge, playgrounds:write — ask before pushing or merging'],
           ],
         },
         {
@@ -375,7 +375,7 @@ export const BRIDGE_AGENTS = [
         prompt: 'Is checkout-qa running this branch?',
         thinkingLabel: 'Checking checkout-qa Playground via fibe-mcp…',
         tools: [
-          {name: 'fibe.playgrounds_list', args: 'name="checkout-qa"', durationMs: 92, result: 'Running feat/checkout on dev-host'},
+          {name: 'fibe_resource_list', args: 'type="playgrounds" search="checkout-qa"', durationMs: 92, result: 'Running feat/checkout on dev-host'},
         ],
         reply: {
           tokens: '690 in / 135 out',
@@ -408,7 +408,7 @@ export const BRIDGE_AGENTS = [
         {
           heading: 'Permissions & guardrails',
           facts: [
-            ['Granted', 'issues:read, docs:read, fibe:tasks.read, fibe:playgrounds.read'],
+            ['Granted', 'issues:read, docs:read, tasks:read, playgrounds:read'],
             ['Blocked', 'issues:status.write, team:broadcast — flag blockers and draft updates; never close issues or broadcast automatically'],
           ],
         },
@@ -434,7 +434,7 @@ export const BRIDGE_AGENTS = [
         thinkingLabel: 'Checking v2.4 milestone and checkout-e2e Task…',
         tools: [
           {name: 'linear.list_issues', args: 'milestone="v2.4"', durationMs: 132, result: '11 completed · 1 open (CHK-118)'},
-          {name: 'fibe.tasks_list', args: 'spec="checkout-e2e" limit=1', durationMs: 88, result: 'Task #814 passed (exit 0 · 3m 18s)'},
+          {name: 'fibe_resource_list', args: 'type="tasks" search="checkout-e2e" limit=1', durationMs: 88, result: 'Task #814 passed (exit 0 · 3m 18s)'},
         ],
         reply: {
           time: '9:30 AM',
@@ -491,7 +491,7 @@ export const BRIDGE_AGENTS = [
         prompt: 'Did checkout-e2e have any retries?',
         thinkingLabel: 'Inspecting Task #814 output summary…',
         tools: [
-          {name: 'fibe.task_logs', args: 'taskId=814 tail=50', durationMs: 68, result: '48 passed · 0 retries · exit 0'},
+          {name: 'fibe_resource_get', args: 'type="tasks" id="814"', durationMs: 68, result: '48 passed · 0 retries · exit 0'},
         ],
         reply: {
           tokens: '610 in / 120 out',
@@ -542,7 +542,7 @@ export const BRIDGE_AGENTS = [
           heading: 'Permissions & guardrails',
           facts: [
             ['Granted', 'playgrounds:read, specs:read, hosts:read, docs:read'],
-            ['Blocked', 'playgrounds:write, playgrounds:restart, hosts:ssh — read live status; leave restarts to owners'],
+            ['Blocked', 'playgrounds:write, playgrounds:delete, hosts:write — read live status; leave restarts to Team members with write access'],
           ],
         },
         {
@@ -566,7 +566,7 @@ export const BRIDGE_AGENTS = [
         user: {time: '9:40 AM', body: 'Where can QA test the new checkout, and is the main demo still up?'},
         thinkingLabel: 'Reading live Playgrounds on dev-host via fibe-mcp…',
         tools: [
-          {name: 'fibe.playgrounds_list', args: 'team="storefront" host="dev-host"', durationMs: 114, result: '2 Playgrounds running'},
+          {name: 'fibe_resource_list', args: 'type="playgrounds" search="dev-host"', durationMs: 114, result: '2 Playgrounds running'},
           {name: 'status_check.probe', args: 'targets=["checkout-qa", "checkout-main"]', durationMs: 92, result: 'Both healthy · HTTP 200'},
         ],
         reply: {
@@ -587,13 +587,13 @@ export const BRIDGE_AGENTS = [
         user: {time: '9:41 AM', body: 'Can you restart checkout-qa to pick up fresh seed data?'},
         thinkingLabel: 'Checking Team API key scopes…',
         tools: [
-          {name: 'fibe.playground_restart', args: 'name="checkout-qa"', durationMs: 38, result: 'Denied — key has playgrounds:read only', failed: true},
+          {name: 'fibe_playgrounds_action', args: 'id="checkout-qa" action="restart"', durationMs: 38, result: 'Denied — key has playgrounds:read only', failed: true},
         ],
         reply: {
           time: '9:41 AM',
           tokens: '780 in / 145 out',
           lead: 'My scoped Fibe API key only allows playgrounds:read, specs:read, and hosts:read — restarts are intentionally blocked for this desk Agent.',
-          closing: 'Ask the Playground owner (Maya Chen) to restart checkout-qa from Playgrounds or trigger the seed Task from Tasks. Every restart is recorded in Audit Logs.',
+          closing: 'Ask a Storefront Team member with write access to restart checkout-qa from Playgrounds or trigger the seed Task from Tasks. Every restart is recorded in Audit Logs.',
         },
       },
     ],
@@ -603,7 +603,7 @@ export const BRIDGE_AGENTS = [
         prompt: 'What’s the API health endpoint for checkout-qa?',
         thinkingLabel: 'Reading checkout-qa service routes…',
         tools: [
-          {name: 'fibe.playground_get', args: 'name="checkout-qa"', durationMs: 74, result: '2 services: frontend, backend'},
+          {name: 'fibe_resource_get', args: 'type="playgrounds" id="checkout-qa"', durationMs: 74, result: '2 services: frontend, backend'},
         ],
         reply: {
           tokens: '680 in / 130 out',
@@ -615,7 +615,7 @@ export const BRIDGE_AGENTS = [
         prompt: 'Is dev-host healthy right now?',
         thinkingLabel: 'Checking dev-host status via fibe-mcp…',
         tools: [
-          {name: 'fibe.hosts_list', args: 'name="dev-host"', durationMs: 66, result: 'Online · Docker healthy · 2 Playgrounds'},
+          {name: 'fibe_resource_list', args: 'type="hosts" search="dev-host"', durationMs: 66, result: 'Online · Docker healthy · 2 Playgrounds'},
         ],
         reply: {
           tokens: '620 in / 120 out',
@@ -692,10 +692,11 @@ export const CREATE_AGENT_PROVIDERS = [
     description: 'Multiple model providers',
     initial: 'O',
     hue: 'rose',
-    supportsSubscription: true,
-    defaultMode: 'oauth',
+    supportsSubscription: false,
+    defaultMode: 'provider-api-key',
+    authNote: 'Connects with provider API keys (Anthropic, OpenAI, OpenRouter) across model providers.',
     defaultModel: 'opencode/claude-sonnet-4-6',
-    usage: {percent: 100, label: '100%', detail: 'Multi-provider · ready'},
+    usage: {percent: 100, label: 'API', detail: 'Multi-provider · API key'},
   },
   {
     id: 'pi',
@@ -717,19 +718,19 @@ export const CREATE_AGENT_KEYS = [
     id: 'automatic',
     label: 'Automatic Team runtime key',
     granted: 'playgrounds:read, specs:read, tasks:read (Team runtime)',
-    blocked: 'playgrounds:delete, hosts:ssh — scoped automatically to Storefront Team',
+    blocked: 'playgrounds:delete, hosts:write — scoped automatically to Storefront Team',
   },
   {
     id: 'checkout-read',
     label: 'Checkout · Read Playgrounds and Specs',
     granted: 'playgrounds:read, specs:read, hosts:read',
-    blocked: 'playgrounds:write, playgrounds:restart, hosts:ssh — read-only Fibe access',
+    blocked: 'playgrounds:write, playgrounds:delete, hosts:write — read-only Fibe access',
   },
   {
     id: 'checkout-rw',
     label: 'Checkout · Read and write Playgrounds',
-    granted: 'playgrounds:read, playgrounds:write, specs:read, tasks:create',
-    blocked: 'hosts:admin, teams:write — scoped to Storefront Playgrounds',
+    granted: 'playgrounds:read, playgrounds:write, specs:read, tasks:write',
+    blocked: 'playgrounds:delete, hosts:write — scoped to Storefront Playgrounds',
   },
   {
     id: 'none',
@@ -807,22 +808,22 @@ export const ASSISTANT_STEPS = [
   ],
   [
     '3. Your 24/7 cloud Agent goes live',
-    'Your assistant configures the Agent’s instructions, skills, MCP integrations, and tools, starts it on your hardware, and hands it over ready to use from web, iPhone, or Mac.',
+    'Your assistant configures the Agent’s instructions, skills, MCP integrations, and tools, starts it on your hardware, and hands it over ready to use from web, mobile, or desktop.',
   ],
 ];
 
 export const MOBILE_POINTS = [
   [
-    'Web, iPhone, and Mac—always in sync',
-    'Start a request from your browser, check the answer on your iPhone while commuting, manage multiple cloud Agents side by side on Mac, and soon check in from Apple Watch.',
+    'Web, mobile, and desktop—always in sync',
+    'Start a request from your browser, receive opt-in mobile push alerts on your iPhone or Android phone while commuting, manage multiple cloud Agents side by side on iPad, Mac, Windows, or Linux, and soon check in from Apple Watch or Wear OS.',
   ],
   [
     'Rich visual answers made for real work',
-    'Read clean tables, charts, status summaries, and timelines directly inside Fibe Agents—attach photos or files whenever you need to hand over new material.',
+    'Read clean tables, charts, status summaries, timelines, and inline 3D .glb models (with PNG, GIF, and turntable video exports) directly inside Fibe Agents—attach photos or files whenever you need to hand over new material.',
   ],
   [
     'Full control without touching a server',
-    'Create, configure, authenticate, restart, stop, or duplicate your 24/7 cloud Agents straight from Fibe Agents in one tap.',
+    'Create, configure, authenticate, search conversations, or manage account and installation settings straight from Fibe Agents in one tap.',
   ],
 ];
 
@@ -837,7 +838,7 @@ export const EDITIONS = [
       'Subscriptions or API keys with live usage tracking',
       'Custom instructions, Skills, MCP servers, files & tools',
       'Configure manually or through Claude & Codex via MCP',
-      'Web app (Bridge) + Fibe Agents on iPhone & Mac',
+      'Web app (Bridge), Fibe Agents, OpenID Connect sign-in & opt-in mobile push alerts',
     ],
     href: '/getting-started/cloud-agents/',
     cta: 'Set up on Community',
@@ -868,7 +869,7 @@ export const MORE = [
     cta: 'Read the Cloud Agents guide',
   },
   {
-    title: 'Fibe Agents for iPhone & Mac',
+    title: 'Fibe Agents for mobile & desktop',
     blurb: 'See how Fibe Agents brings every cloud Agent to your pocket and desktop, and request Early Access.',
     href: '/ecosystem/',
     cta: 'Explore Fibe Agents',

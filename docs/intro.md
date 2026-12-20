@@ -30,7 +30,7 @@ The operator runs the Fibe installation and the machines registered as Hosts.
 
 ## Add an Agent
 
-An [Agent](/concepts/agents/) is an AI coding assistant running in its own container runtime on a Host, reached through **Bridge** (and through the Apple apps, CLI or API). Configure Agent providers and their credentials for the installation.
+An [Agent](/concepts/agents/) is an AI coding assistant running in its own container runtime on a Host, reached through **Bridge** (and through **Fibe Agents** on mobile and desktop, the CLI, or the API). Configure Agent providers and their credentials for the installation.
 
 ## Find the way around
 
@@ -38,6 +38,6 @@ An [Agent](/concepts/agents/) is an AI coding assistant running in its own conta
 - **Hosts, Repositories, Specs, Playgrounds:** core workload navigation shared by both editions.
 - **Bazaar, Library, Tasks, Audit Logs, Teams (Enterprise):** shared template publishing, Agent artefacts and traces, scheduled or Git-triggered jobs, change history and Team workspaces.
 - **Profile → Advanced Settings:** **Security & Sessions**, **API Keys**, **Git connections** and **Feature Preferences**, plus Enterprise tabs for **Limits & Quotas**, **Secret Vault**, **Webhooks**, **Agent Defaults**, **Inbox Notifications**, **Data Backup** and **Setup guide**.
-- **Admin & Operations:** installation configuration, **Admin → Installation → Updates** (automatic updates and release checks), diagnostics and job queues for administrators.
+- **Admin & Operations:** installation configuration, **Admin → Updates** (automatic updates and release checks), diagnostics and job queues for administrators.
 
 For programmatic access, see the [API overview](/api/) and the [SDK, CLI & MCP guide](/sdk/intro/).

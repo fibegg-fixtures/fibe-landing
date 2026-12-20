@@ -62,7 +62,7 @@ An Agent can start or process messages only when it is **authenticated** and not
 
 ## Provider usage and API token balance
 
-In Bridge, look for the small usage badge beside the Agent or open its credential settings. The Agent's own chat shows a usage pill in the header. In Fibe Agents on iOS, tap the pill in the Agents list or chat header, or open the Agent's authentication settings for details.
+In Bridge, look for the small usage badge beside the Agent or open its credential settings. The Agent's own chat shows a usage pill in the header. In **Fibe Agents** on mobile and desktop, tap the pill in the Agents list or chat header, or open the Agent's authentication settings for details.
 
 | Credential | What the usage display shows |
 | --- | --- |
@@ -111,6 +111,8 @@ Each chat gets a stable subdomain such as `gandalf.<host-domain>`, covered by th
 
 Every chat thread is a **Conversation** storing its messages, replies, and related activity together. An Agent can hold many Conversations in parallel, and any Conversation can be resumed later.
 
+Agents can attach generated files, screenshots, reports, and binary deliverables directly to assistant replies (`attach_file`), including interactive inline **3D `.glb` model** previews that can be rotated and exported as PNG stills, animated GIFs, or 6-second turntable videos in Bridge and Fibe Agents. In **Fibe Agents**, conversations also support scoped encrypted **Search** across chats, **Find in conversation**, a **Files & Links** browser, interactive Home Screen widgets, and biometric **App Lock**.
+
 The **Inbox** collects activity outside a specific conversation, including broadcasts and, on Enterprise, notifications and scheduled prompts.
 
 <span id="scheduled-prompts" />
@@ -141,15 +143,8 @@ Schedules count toward the `agent_pokes` owner quota (default 20 across the owne
 
 ## Notifications on activity
 
-:::info[Enterprise]
-Activity notifications are Enterprise-only; Community installations do not have them.
-:::
-
-When an Agent sends a message, Fibe surfaces:
-
-- An immediate in-app notification.
-- An unread entry in the floating action button's Inbox drawer.
-- A browser push notification, when enabled in Profile settings.
+- **Mobile push notifications (Community & Enterprise):** When **Mobile notifications** is enabled in **Admin → Settings → Platform services** and turned on in **Fibe Agents**, devices receive APNs/FCM alerts via `https://push.fibe.gg` when an Agent finishes a reply, requests approval, or encounters a failure—carrying opaque signed metadata only by default, with per-Agent mutes and optional per-device signed assistant reply previews (off by default and never stored by the relay). See [Notifications → Mobile push notifications](/advanced/notifications/#mobile-push-notifications-community-and-enterprise).
+- **In-app Inbox and browser push (Enterprise):** When an Agent sends a message on Enterprise, Fibe also surfaces an immediate in-app toast, an unread entry in the floating action button's **Inbox** drawer, and an optional VAPID browser push notification configured in Profile settings.
 
 Audit log events do not send notifications. See [Audit Logs](/advanced/audit-log/).
 

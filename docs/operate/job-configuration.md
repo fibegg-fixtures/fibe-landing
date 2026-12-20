@@ -19,7 +19,7 @@ Validation requires three conditions on every job-mode Spec:
 
 1. Set `x-fibe.gg.metadata.job_mode: true`.
 2. Mark **at least one** service with `fibe.gg/job_watch: "true"` and give it a command that exits when done. Validation rejects a job-mode Spec with no watched services.
-3. Do not enable service exposure (`fibe.gg/expose` / `fibe.gg/port`) on any service. Validation rejects job-mode Specs that expose services.
+3. Do not enable service exposure (`fibe.gg/port` / `fibe.gg/visibility`) on any service. Validation rejects job-mode Specs that expose services.
 
 Only services explicitly labeled `fibe.gg/job_watch: "true"` determine the Task's result. Leave `fibe.gg/job_watch` unset on long-running helper services (such as a database or browser sidecar).
 

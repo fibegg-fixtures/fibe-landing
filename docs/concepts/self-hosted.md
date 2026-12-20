@@ -25,7 +25,7 @@ Official Docker Compose installations can receive signed releases automatically 
 
 - The Host updater runs in a separate `fibe-updater-<project>` Compose project so Fibe application containers never receive access to the Docker socket.
 - By default, the updater checks for a newer signed release roughly every six hours.
-- Manage update behavior in **Admin → Installation → Updates** (`/admin/installation/updates`):
+- Manage update behavior in **Admin → Updates** (`/admin/installation/updates`):
   - Toggle **Install official releases automatically** on or off.
   - Toggle **Beta releases** to follow the `-beta` release channel when testing pre-production builds.
   - Click **Check for updates** to request a check within about five minutes.

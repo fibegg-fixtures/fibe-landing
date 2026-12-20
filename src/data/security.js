@@ -177,8 +177,8 @@ export const LAYERS = [
     href: '/advanced/api-keys/',
   },
   {
-    title: '2FA, passkeys & session trust',
-    blurb: 'Authenticator codes (TOTP), hardware security keys, recovery codes, and recent-auth checks for sensitive actions.',
+    title: 'OIDC SSO, 2FA & passkeys',
+    blurb: 'OpenID Connect sign-in and account linking (plus Enterprise claim-to-Team mappings), TOTP, hardware passkeys, and recent-auth checks.',
     href: '/advanced/security/',
   },
   {

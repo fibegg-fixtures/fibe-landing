@@ -17,12 +17,12 @@ Fibe Community is the free self-hosted edition for solo builders. It ships as on
   poster="/video/community-overview.jpg"
   title="Fibe Community 24-second overview"
   duration="0:24"
-  caption="24-second walkthrough of Fibe Community using the Checkout sample project: Playgrounds, live logs, settings, and Agent drafts."
+  caption="24-second walkthrough of Fibe Community using the Checkout sample project: Playgrounds, live logs, settings search, guided email setup, and settings draft review."
 />
 
 :::tip[Handbook]
 
-Prefer a printable walkthrough? Download the [Fibe Community handbook](pathname:///handbooks/fibe-community-handbook.pdf) (PDF, 22 pages): connect a Host, launch a Compose app, write templates, deploy from GitHub, configure 24/7 cloud Agents, and use Fibe Agents on iPhone and Mac.
+Prefer a printable walkthrough? Download the [Fibe Community handbook](pathname:///handbooks/fibe-community-handbook.pdf) (PDF, 22 pages): connect a Host, launch a Compose app, write templates, deploy from GitHub, configure 24/7 cloud Agents, and use Fibe Agents on iPhone, iPad, and Mac.
 
 :::
 
@@ -68,8 +68,8 @@ The assistant installs the newest `fibe` CLI, opens the browser sign-in flow for
 
 ## Operate the installation
 
-- [Settings](/advanced/overview/): **Security & Sessions**, **API Keys**, **Git connections** and **Feature Preferences**.
-- **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater and report update status in **Admin → Installation → Updates**.
+- [Settings](/advanced/overview/): **Security & Sessions** (including passkeys and optional [OpenID Connect](/advanced/google-sign-in/) sign-in for one provider), **API Keys**, **Git connections**, **Feature Preferences**, and opt-in [mobile push notifications](/advanced/notifications/#mobile-push-notifications-community-and-enterprise) for Fibe Agents.
+- **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater and report update status in **Admin → Updates**.
 - [Backup](/advanced/backup/): back up the complete stopped `/data` directory or Docker volume before manual upgrades.
 - [Automatic recovery](/operate/automatic-recovery/) and [Common problems](/operate/common-problems/).
 

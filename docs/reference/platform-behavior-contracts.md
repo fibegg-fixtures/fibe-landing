@@ -39,7 +39,7 @@ Tasks, schedules, and Repository triggers are Enterprise-only; Community install
 
 Fibe Enterprise models finite runs as **Tasks** with operations to list, inspect, trigger, rerun, and cancel runs, plus schedule and Repository-trigger configuration on job-mode Specs:
 
-- Enabling `job_mode: true` requires at least one service with `fibe.gg/job_watch: true` and zero exposed services. Watched service exit codes determine the Task outcome.
+- Enabling `job_mode: true` requires at least one service with `fibe.gg/job_watch: "true"` and zero exposed services. Watched service exit codes determine the Task outcome.
 - Schedules accept both 5-field POSIX cron expressions and plain-language schedules (such as `every day at 9am` or `every 5 minutes`).
 - Overlapping runs of a stateful (`persist_volumes`) Task queue sequentially rather than executing concurrently.
 - Pull-request triggers check out and run against the pull request head branch.
@@ -52,7 +52,7 @@ Secret Vault, Job ENV, and ENV packs are Enterprise-only; Community installation
 
 - **Secret Vault** stores owner-bound values encrypted at rest; ordinary metadata reads stay masked and values are released only through audited, recently authenticated reveals or explicit supported references.
 - **Job ENV** injects owner-wide or Repository-scoped environment variables into Task runs, either stored directly (encrypted) or referencing a same-owner Vault Secret. Secret entries are withheld from pull-request-triggered runs, and keys starting with `FIBE_` are reserved.
-- **ENV packs** store reusable encrypted environment variable sets in the Library that can be attached to Specs or Playgrounds (globally or per service).
+- **ENV packs** store plain, readable non-secret environment variable sets in the Library that can be attached to Playgrounds or job-mode Specs (globally or per service). Store sensitive values in the Secret Vault or encrypted Job ENV instead.
 
 ## Runtime environment variables
 
@@ -77,7 +77,7 @@ Docker named volumes on Hosts and external object storage have lifecycles indepe
 Audit Logs and Team workspaces are Enterprise-only; Community installations operate with a single Personal workspace.
 :::
 
-Enterprise records workspace mutations and security events in [Audit Logs](/advanced/audit-log/) and exposes paginated read access through `/api/audit_logs`. Access to every resource follows its Personal or Team owner boundary and credential scopes.
+Enterprise records workspace mutations and security events in [Audit Logs](/advanced/audit-log/) and exposes paginated read access through `/api/audit_logs`. Access to every resource follows its Personal or Team owner boundary and credential scopes; within an Enterprise Team workspace, accepted members share access to the Team's Hosts and Agents. Both editions support passkeys and optional [OpenID Connect](/advanced/google-sign-in/) sign-in (`1` provider in Community; multiple providers and claim-to-Team mappings in Enterprise).
 
 ## Related contracts and tools
 

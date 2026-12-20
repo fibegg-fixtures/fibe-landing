@@ -5,12 +5,12 @@ import path from 'node:path';
 
 const SITE_TITLE = 'Fibe';
 const SITE_DESCRIPTION =
-  'Fibe is a self-hosted platform for running always-on 24/7 cloud Agents with totally configurable environments (backed by AI subscriptions or API keys, with custom skills, MCP servers, mounted files, and tools) alongside Docker Compose Playgrounds on your own hardware—accessible from web, iPhone, and Mac (Fibe Agents). Fibe Enterprise adds Teams, built-in Agent Schedules, Tasks, Presets, and Library. This file indexes the Fibe guide at https://fibe.gg.';
+  'Fibe is a self-hosted platform for running always-on 24/7 cloud Agents with totally configurable environments (backed by AI subscriptions or API keys, with custom skills, MCP servers, mounted files, and tools) alongside Docker Compose Playgrounds on your own hardware—accessible from web, iPhone, iPad, Mac, Android, Windows, and Linux (Fibe Agents) or any terminal and MCP client. Fibe Enterprise adds Teams, built-in Agent Schedules, Tasks, Presets, and Library. This file indexes the Fibe guide at https://fibe.gg.';
 const SITE_URL = 'https://fibe.gg';
 
 const CATEGORIES = [
   {label: 'Getting started', dir: 'getting-started'},
-  {label: 'Welcome', dir: '.', filter: (n) => n === 'intro'},
+  {label: 'Welcome', dir: '.', filter: (n) => ['intro', 'community', 'enterprise'].includes(n)},
   {label: 'Concepts', dir: 'concepts'},
   {label: 'Advanced Settings', dir: 'advanced'},
   {label: 'Authoring templates', dir: 'authoring'},
@@ -92,10 +92,10 @@ export default function pluginLlmsTxt() {
         ['Developer & CI/CD Agents', '/agents/', 'Mirror local coding Agent setups in the cloud, steer from mobile, and wire into CI/CD triggers.'],
         ['Use cases', '/use-cases/', 'Seven workflows for solo builders, small businesses, engineering teams, and research labs.'],
         ['Security & Isolation', '/security/', 'Private VPCs, operator security groups, resource-scoped Fibe API keys, local models, and offline operation.'],
-        ['Ecosystem', '/ecosystem/', 'Fibe Hosts and Fibe Agents on iPhone, iPad, and Mac, plus the fibe CLI, Go SDK, and MCP server.'],
+        ['Ecosystem', '/ecosystem/', 'Fibe Hosts and Fibe Agents on iPhone, iPad, Mac, Android, Windows, and Linux, plus the fibe CLI, Go SDK, and MCP server.'],
         ['Questions', '/questions/', 'Answers on pricing, self-hosting, privacy, offline models, and getting started.'],
-        ['Roadmap 2027', '/roadmap/', 'Current capabilities and planned changes to Playground access, Fibe Agents, event-driven Agent triggers, Templates, Team permissions and single sign-on.'],
-        ['Early access', '/early-access/', 'Sign up for Fibe Hosts and Fibe Agents Apple app invites, hands-on previews, and release updates.'],
+        ['Roadmap 2027', '/roadmap/', 'Current capabilities and planned 2027 changes to Playground access, Fibe Agents, event-driven Agent triggers, Templates, and Team permissions.'],
+        ['Early access', '/early-access/', 'Sign up for Fibe Hosts and Fibe Agents mobile and desktop early-access invites, hands-on previews, and release updates.'],
       ];
       for (const [title, route, desc] of overviewPages) {
         llms += `- [${title}](${SITE_URL}${route}): ${desc}\n`;

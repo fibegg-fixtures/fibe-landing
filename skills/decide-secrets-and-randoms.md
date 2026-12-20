@@ -15,7 +15,7 @@ Use this guide when a Compose definition needs a launch-time setting, a generate
 | One-time generated password or signing key | Declared variable with `random: true` | Community & Enterprise | Spec workflows generate missing values once (32 lowercase hex characters), store them encrypted with the Spec, and reuse them on later compiles and template-version switches. |
 | Long-lived owner-bound credential | Secret Vault entry | Enterprise | Encrypted at rest; ordinary API reads return metadata rather than plaintext. |
 | Credential or setting for a Task (owner-wide or per Repository) | Job ENV entry (direct or referencing a Vault Secret) | Enterprise | Captured when a Task starts; secret entries override plain entries; within the same secrecy level, Repository-scoped entries override owner-wide entries. |
-| Reusable environment-variable map for a Spec or Playground | ENV pack attached to the Spec or Playground | Enterprise | Stored encrypted in the Library and attachable to all or selected services. |
+| Reusable plain non-secret environment-variable map for a Playground or job-mode Spec | ENV pack attached to the Playground or job-mode Spec | Enterprise | Stored as a plain, readable map in the Library (not for secrets) and attachable to all or selected services. |
 
 Flags such as `secret: true` and `sensitive: true` on template variables are form masking hints. They do not encrypt literal values written in Compose YAML or replace the Secret Vault.
 
@@ -49,7 +49,7 @@ The API rejects Job ENV keys starting with `FIBE_`. Consult the [OpenAPI contrac
 
 ## ENV pack for reusable settings (Enterprise)
 
-Create an ENV pack in the Library for reusable environment maps, then attach it to a Spec or Playground and optionally choose which service names receive it. Keep high-privilege credentials in the Secret Vault or scoped Job ENV rather than in broadly attached packs.
+Create an ENV pack in the Library for reusable, plain non-secret environment maps, then attach it to a Playground or job-mode Spec (service Specs do not carry ENV packs) and optionally choose which service names receive it. Never store secrets in ENV packs; use the Secret Vault or encrypted Job ENV instead.
 
 ## Docker Compose `secrets:`
 

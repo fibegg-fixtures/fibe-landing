@@ -1,6 +1,6 @@
 ---
 title: Inbox Notifications
-description: Choose which categories and events trigger in-app notifications and toasts on Enterprise, plus browser push setup on Profile.
+description: Configure mobile push alerts in Fibe Agents across Community and Enterprise, plus Enterprise Inbox categories, event toggles, and browser push notifications.
 slug: /advanced/notifications
 sidebar_position: 13
 image: /img/og/advanced-notifications.png
@@ -8,7 +8,7 @@ keywords: [notifications, toasts, inbox, events, push, browser push, Enterprise]
 ---
 
 :::info[Enterprise]
-Inbox Notifications (**Profile → Advanced Settings → Inbox Notifications**) are Enterprise-only; Community installations do not include an in-app notification inbox.
+**Inbox Notifications** (**Profile → Advanced Settings → Inbox Notifications**) and **Browser push notifications** are Enterprise-only. Opt-in **Mobile push notifications** for **Fibe Agents** on iOS and Android are available on **both Community and Enterprise** (see [Mobile push notifications](#mobile-push-notifications-community-and-enterprise) below).
 :::
 
 Configure which categories and workspace events trigger in-app notifications and toasts. Newly introduced event notification types remain off until explicitly enabled.
@@ -46,14 +46,24 @@ Commit notifications have a second gate on each [Repository](/concepts/repositor
   <figcaption>Profile → Advanced Settings → Inbox Notifications: category switches and per-event toggles.</figcaption>
 </figure>
 
-## Browser push notifications
+## Browser push notifications (Enterprise)
 
-In addition to in-app toasts, Fibe can deliver **browser push notifications** when the Fibe tab is closed (provided the installation administrator has configured push keys).
+In addition to in-app toasts, Enterprise installations can deliver **browser push notifications** when the Fibe tab is closed (provided the installation administrator has configured VAPID keys under **Admin → Settings → Platform services → Browser push notifications**).
 
 - Turn browser push on or off from the main **Profile** page (`/profile`), not from Inbox Notifications.
 - Each browser or device subscribes independently and can be unsubscribed on its own.
 - Installing Fibe as a web app on a phone or desktop delivers push notifications there as well.
-- Push notifications follow the same per-event preferences configured here.
+- Browser push notifications follow the same per-event preferences configured here.
+
+## Mobile push notifications (Community and Enterprise)
+
+Both Fibe Community and Fibe Enterprise support opt-in **mobile push notifications** for **Fibe Agents** on iOS (APNs) and Android (Firebase Cloud Messaging), configured independently of Enterprise browser push:
+
+1. **Administrator opt-in**: open **Admin → Settings → Platform services → Mobile notifications** and turn on **Enable mobile push notifications** (`mobile_push.enabled` / `FIBE_CONFIG__MOBILE_PUSH__ENABLED`, disabled by default).
+2. **Device opt-in**: in **Fibe Agents → Settings**, enable **Push notifications**. One toggle enrolls all current and future authorized workspaces across your connected HTTPS installations that have mobile push enabled.
+3. **Per-Agent mute controls and optional reply previews**: silence noisy background Agents per workspace under **Mute Agents** or **Configure Agent → Mute notifications**, and optionally opt an individual device into short signed assistant **Reply previews** (`reply_previews`, off by default).
+
+**Privacy boundary:** by default (`reply_previews: false`), your self-hosted installation signs opaque turn metadata (`reply_ready`, `input_needed`, `approval_needed`, `failed`, `working`, `queued`, `stopped`, `idle`) with its Ed25519 key and sends only the notification type and opaque identifiers through `https://push.fibe.gg`. If you explicitly opt a device into **Reply previews** on both the workspace subscription and the relay device binding, `reply_ready` sends also sign and forward a short plain-text excerpt (up to ~512 bytes) of the saved assistant reply—never user prompts, attachments, Agent names, or workspace URLs, and never persisted in queued job payloads or on `push.fibe.gg`. When you tap an alert, Fibe Agents authenticates directly against your installation to open the conversation.
 
 ## Opt-in default
 
