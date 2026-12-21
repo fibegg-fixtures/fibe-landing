@@ -888,7 +888,7 @@ export default function CloudWorkforceDemo({mode = 'inline', onClose}) {
     return () => obs.disconnect();
   }, [isDialog]);
 
-  // Live elapsed timer for the fibe-agent "Agent is working · 0:0X" composer strip.
+  // Live elapsed timer for the fibe-agent-go "Agent is working · 0:0X" composer strip.
   useEffect(() => {
     if (!isWorking) {
       setWorkingSec(0);

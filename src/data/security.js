@@ -201,7 +201,7 @@ export const LAYERS = [
   },
   {
     title: 'Open-source Agent runtime',
-    blurb: 'Inspect every line of fibe-agent, the fibe CLI, the Go SDK, and fibe-oauth directly on GitHub.',
+    blurb: 'Inspect every line of fibe-agent-go, the fibe CLI, the Go SDK, and fibe-oauth directly on GitHub.',
     href: '/ecosystem/',
   },
 ];

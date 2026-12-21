@@ -145,7 +145,7 @@ export default function Security() {
               <PointList items={LOCAL_POINTS} />
               <div className="fx-actions">
                 <MoreLink to="/concepts/agents/">Configure Agents</MoreLink>
-                <MoreLink to="/ecosystem/">Inspect fibe-agent</MoreLink>
+                <MoreLink to="/ecosystem/">Inspect fibe-agent-go</MoreLink>
               </div>
             </div>
             <figure className={`fx-media ${styles.splitMedia}`}>

@@ -226,11 +226,11 @@ export const TOOLS = [
   {
     id: 'agent',
     icon: 'agents',
-    name: 'fibe-agent',
-    kind: 'Agent runtime · Open source (MIT)',
-    desc: 'The open-source runtime behind every Fibe Agent: streaming chat, deliverable reply attachments and inline 3D .glb viewer, code editor, terminal, and file explorer wrapping Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or Pi.',
+    name: 'fibe-agent-go',
+    kind: 'Go + React Agent runtime · Open source (MIT)',
+    desc: 'The open-source Go + React runtime behind every Fibe Agent (ghcr.io/fibegg/fibe-agent-go): streaming chat, deliverable reply attachments and inline 3D .glb viewer, code editor, terminal, and file explorer wrapping Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, or Pi.',
     links: [
-      {label: 'GitHub', href: 'https://github.com/fibegg/fibe-agent', primary: true},
+      {label: 'GitHub', href: 'https://github.com/fibegg/fibe-agent-go', primary: true},
       {label: 'Agents guide', to: '/concepts/agents/'},
     ],
   },

@@ -1,6 +1,6 @@
 /* Interactive fibe-ui Bridge replica for /cloud-agents/.
    Visual tokens, layout proportions, agent rows, chat bubbles, thinking state,
-   progress drawer, and composer mirror fibe-ui + fibe-agent/apps/chat. */
+   progress drawer, and composer mirror fibe-ui + fibe-agent-go/apps/chat. */
 
 .section {
   max-width: var(--fx-wide);
@@ -1145,7 +1145,7 @@
 }
 
 /* =========================================================================
-   Right Chat Workspace (mirrors fibe-agent/apps/chat)
+   Right Chat Workspace (mirrors fibe-agent-go/apps/chat)
    ========================================================================= */
 
 .chatPane {
@@ -1308,7 +1308,7 @@
 }
 
 /* =========================================================================
-   TurnProgressRow (collapsible MCP tools bar matching fibe-agent)
+   TurnProgressRow (collapsible MCP tools bar matching fibe-agent-go)
    ========================================================================= */
 
 .progressBar {
@@ -1437,7 +1437,7 @@
 }
 
 /* =========================================================================
-   Scrollable Message History (mirrors fibe-agent MessageList)
+   Scrollable Message History (mirrors fibe-agent-go MessageList)
    ========================================================================= */
 
 .messagesWrap {
@@ -1476,7 +1476,7 @@
   background: #d8dce5;
 }
 
-/* Assistant message (editorial prose directly on #fafafa canvas, matching fibe-agent) */
+/* Assistant message (editorial prose directly on #fafafa canvas, matching fibe-agent-go) */
 .assistantMsg {
   max-width: 100%;
   color: #18181b;
@@ -1668,7 +1668,7 @@
   border-bottom: none;
 }
 
-/* Message footer (timestamp · tokens · copy · model badge, matching fibe-agent) */
+/* Message footer (timestamp · tokens · copy · model badge, matching fibe-agent-go) */
 .msgFooter {
   display: flex;
   flex-wrap: wrap;
@@ -1729,7 +1729,7 @@
   height: 12px;
 }
 
-/* User message bubble (right-aligned #18181b pill + circular avatar, matching fibe-agent) */
+/* User message bubble (right-aligned #18181b pill + circular avatar, matching fibe-agent-go) */
 .userRow {
   display: flex;
   justify-content: flex-end;
@@ -1783,7 +1783,7 @@
   height: 15px;
 }
 
-/* ThinkingState (exact 3 bouncing indigo dots from fibe-agent/thinking-state.tsx) */
+/* ThinkingState (exact 3 bouncing indigo dots from fibe-agent-go/thinking-state.tsx) */
 .thinkingRow {
   display: flex;
   flex-direction: column;
@@ -1860,7 +1860,7 @@
 }
 
 /* =========================================================================
-   Composer Area (mirrors fibe-agent ChatInputArea)
+   Composer Area (mirrors fibe-agent-go ChatInputArea)
    ========================================================================= */
 
 .composerArea {
