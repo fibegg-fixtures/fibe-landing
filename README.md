@@ -17,7 +17,7 @@ core. Operators supply their own installation URL, Hosts and integrations.
 | `/ecosystem/` | Fibe apps (Apple & Kotlin Multiplatform previews), CLI and open source tools, copy in `src/data/ecosystem.js` |
 | `/questions/` | Frequently asked questions (formerly faq.fibe.gg), copy in `src/data/questions.js` |
 | `/roadmap/` | Roadmap 2027 compares current capabilities with planned changes, with copy in `src/data/roadmap.js` |
-| `/early-access/` | Newsletter sign-up and native app beta early-access request (formerly when.fibe.gg) |
+| `/early-access/` | Hosted beta and Fibe Agents early-access request (formerly when.fibe.gg) |
 | `/privacy/`, `/terms/` | Public website, companion app (including opt-in `push.fibe.gg` relay), and self-hosted legal terms |
 
 The site's look is recorded in [DESIGN.md](DESIGN.md) and built in `src/css/custom.css`:
@@ -119,7 +119,7 @@ notes in `source-contracts/sdk/tool-guidance.json` before building.
 
 ## Publication
 
-The Early Access form in `src/components/site/EarlyAccessForm.jsx` posts the subscriber’s email directly to Buttondown. The footer links to the same newsletter. During local review, check validation and the form destination without submitting a subscription.
+The Early Access form in `src/components/site/EarlyAccessForm.jsx` posts the email to `https://saas.fibe.live/register`. The footer links to the independent Buttondown newsletter. During local review, check validation and the form destination without submitting a live signup.
 
 The origin is `fibegg-fixtures/fibe-landing`. Its canonical branch is `main`.
 Pushes to `main` publish the build to Cloudflare Pages (`fibe-landing`) on `fibe.gg` (`whats.fibe.gg` and legacy subdomains 301-redirect to `fibe.gg` via Cloudflare Redirect Rules). Publishing this site

@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           <p className="fx-eyebrow">Legal</p>
           <h1 className="fx-headline" style={{marginBottom: '0.75rem'}}>Privacy Policy</h1>
           <p className="fx-quiet" style={{marginBottom: '2rem'}}>
-            Effective date: <time dateTime="2026-12-19">2026-12-19</time> ·{' '}
+            Effective date: <time dateTime="2026-12-21">2026-12-21</time> ·{' '}
             <Link to="/terms/">Terms of Service</Link>
           </p>
 
@@ -36,12 +36,12 @@ export default function PrivacyPage() {
               are processed by our edge provider (Cloudflare) for security and reliability.
             </p>
             <p>
-              The Early Access form sends your email address directly to Buttondown. If you
-              subscribe to updates or request Early Access via{' '}
-              <Link to="/early-access/">/early-access/</Link> or email{' '}
-              <a href="mailto:support@fibe.gg">support@fibe.gg</a>, your email address is used only
-              to send the updates or reply to your request. You can unsubscribe or ask for deletion
-              at any time by contacting <a href="mailto:support@fibe.gg">support@fibe.gg</a>.
+              When you request <Link to="/early-access/">early access</Link>, Fibe stores your email
+              address and setup status to manage your request and provision your beta environment.
+              We use Brevo to send confirmation and setup emails. If we invite you to test Fibe
+              Agents, we share your email address with Apple for TestFlight. The Buttondown newsletter
+              is a separate subscription. To request deletion of your early access data, contact{' '}
+              <a href="mailto:support@fibe.gg">support@fibe.gg</a>.
             </p>
           </section>
 

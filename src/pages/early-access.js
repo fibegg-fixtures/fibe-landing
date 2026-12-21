@@ -11,12 +11,12 @@ export default function EarlyAccess() {
   return (
     <Layout
       title="Early access"
-      description="Join Fibe early access for Fibe Hosts and Fibe Agents invites across iPhone, iPad, Mac, Android, Windows, and Linux, plus upcoming releases—or self-host Fibe Community for free."
+      description="Request a personal Fibe Community environment and an invitation to test Fibe Agents."
     >
       <PageSeo
         path="/early-access/"
         title="Early access"
-        description="Join Fibe early access for Fibe Hosts and Fibe Agents invites across iPhone, iPad, Mac, Android, Windows, and Linux, plus upcoming releases—or self-host Fibe Community for free."
+        description="Request a personal Fibe Community environment and an invitation to test Fibe Agents."
         breadcrumbs={[
           {name: 'Home', path: '/'},
           {name: 'Early access', path: '/early-access/'},
@@ -26,7 +26,7 @@ export default function EarlyAccess() {
         <header className="fx-band fx-hero">
           <ProductHero
             title="Early access to"
-            subtitle="the Fibe apps."
+            subtitle="Fibe Community."
             image="early-access"
             alt="Fibe Hosts and Fibe Agents on iPhone showing virtual machines and a Playground status report."
             artwork={
@@ -59,17 +59,16 @@ export default function EarlyAccess() {
             }
           >
             <p className="fx-lede">
-              Sign up for Early Access invites to Fibe Hosts and Fibe Agents on iPhone, iPad, Mac, Android, Windows, and Linux.
-              Apple Watch and Wear OS support are coming soon.
+              Request a personal Fibe Community environment and a Fibe Agents beta invite.
+              We’ll email setup instructions when your environment is ready.
             </p>
 
             <div className={styles.formWrap}>
-              <EarlyAccessForm showPoweredBy />
+              <EarlyAccessForm />
             </div>
 
             <p className={styles.updates}>
-              We’ll also email you about hands-on previews, major Community and Enterprise releases, and
-              cloud marketplace availability.
+              Beta environments have no automatic backups. Keep a separate copy of your work.
             </p>
           </ProductHero>
         </header>

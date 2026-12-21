@@ -334,8 +334,7 @@ export default function Home() {
                 </h2>
                 <p className="fx-lede">
                   Start a virtual machine with Fibe Hosts. Check a reply or change direction with Fibe Agents.
-                  Join early access for Apple, Android, Windows and Linux beta invites, hands-on previews and release news.
-                  Apple Watch and Wear OS support are coming soon.
+                  Request a personal Fibe Community environment and a Fibe Agents beta invite.
                 </p>
                 <EarlyAccessForm variant="dark" className={styles.signup} />
                 <div className="fx-actions">

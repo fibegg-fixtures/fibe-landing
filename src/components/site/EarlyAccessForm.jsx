@@ -1,7 +1,7 @@
 import React, {useId, useState} from 'react';
 import styles from './EarlyAccessForm.module.css';
 
-// Reusable inline Early Access email capture form (Buttondown).
+// Reusable inline Early Access email capture form.
 // Follows Modern Web Guidance post-interaction validation: :user-invalid CSS paired with
 // synced aria-invalid and conditional aria-describedby so errors only appear after interaction.
 export default function EarlyAccessForm({
@@ -9,14 +9,12 @@ export default function EarlyAccessForm({
   align = 'left',
   buttonLabel = 'Join early access',
   placeholder = 'you@example.com',
-  note = 'Unsubscribe at any time.',
-  showPoweredBy = false,
+  note = 'We’ll email you to confirm your address.',
   className = '',
 }) {
   const inputId = useId();
   const noteId = `${inputId}-note`;
   const errorId = `${inputId}-error`;
-  const hasNote = Boolean(note || showPoweredBy);
   const [invalid, setInvalid] = useState(false);
 
   const syncValidity = (input, forceShow = false) => {
@@ -38,10 +36,10 @@ export default function EarlyAccessForm({
     >
       <form
         className={styles.form}
-        action="https://buttondown.com/api/emails/embed-subscribe/Fibe"
+        action="https://saas.fibe.live/register"
         method="post"
-        target="_blank"
       >
+        <input hidden tabIndex={-1} autoComplete="off" name="website" />
         <label className="fx-sr-only" htmlFor={inputId}>
           Email address
         </label>
@@ -56,7 +54,7 @@ export default function EarlyAccessForm({
             autoComplete="email"
             inputMode="email"
             aria-invalid={invalid ? 'true' : 'false'}
-            aria-describedby={invalid ? errorId : hasNote ? noteId : undefined}
+            aria-describedby={invalid ? errorId : noteId}
             onBlur={(e) => syncValidity(e.target)}
             onInput={(e) => {
               if (invalid) syncValidity(e.target);
@@ -71,17 +69,9 @@ export default function EarlyAccessForm({
           Enter an email address like name@example.com.
         </p>
       </form>
-      {hasNote && (
-        <p id={noteId} className={styles.note}>
-          {note}
-          {note && showPoweredBy ? ' · ' : null}
-          {showPoweredBy && (
-            <a href="https://buttondown.com/Fibe" target="_blank" rel="noopener noreferrer">
-              Powered by Buttondown
-            </a>
-          )}
-        </p>
-      )}
+      <p id={noteId} className={styles.note}>
+        {note} <a href="/privacy/">Privacy</a>
+      </p>
     </div>
   );
 }
