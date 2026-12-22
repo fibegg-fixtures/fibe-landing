@@ -225,6 +225,7 @@ The referenced Repository or Host does not exist or belongs to a different works
 ### Trigger does not fire *(Enterprise)*
 
 Common causes:
+- The **Schedule & Triggers** dialog reports that automatic execution is unavailable on this installation.
 - `enabled: false` in `trigger_config`.
 - Repository lacks a working GitHub App or Gitea webhook.
 - Event type or branch mismatch (`pull_request` triggers match the PR's source/head branch, not its target branch; wildcards like `"*"` are not supported).
@@ -234,7 +235,7 @@ Common causes:
 
 ### Scheduled Task does not fire *(Enterprise)*
 
-Invalid cron or plain-language expressions are rejected on save (`invalid schedule format`), so an existing saved schedule has valid syntax.
+Check **Triggers → Triggers & Schedule → Schedule** for the next run and the selected Host. Include any time zone in **Cron / Schedule**. A saved policy can remain inactive if the installation reports that automatic execution is unavailable.
 
 **Fix:** Confirm `enabled: true` and verify the target Host is active, reachable, and owned by the Spec's workspace.
 
@@ -288,7 +289,7 @@ The readiness endpoint responds `200 OK` before database or dependency initializ
 
 JSON Schema checks syntax and shape only; compilation and runtime layers catch missing required values, unwritable paths, ownership mismatches, and Host conflicts.
 
-**Fix:** Run `fibe_schema(resource: "compose", operation: "validate", payload: {"compose_yaml": "..."})`, preview with `fibe_templates_change(mode: "preview", ...)` (Enterprise) where applicable, and test on a disposable Host with `fibe_launch`. See [reference-validation-pipeline](reference-validation-pipeline.md).
+**Fix:** Run `fibe_schema(resource: "compose", operation: "validate", payload: {"compose_yaml": "..."})`, preview with [the hidden Template preview tool through `fibe_call`](/reference/tools/templates-change/) (Enterprise) where applicable, and test on a disposable Host with `fibe_launch`. See [reference-validation-pipeline](reference-validation-pipeline.md).
 
 ## Related skills
 

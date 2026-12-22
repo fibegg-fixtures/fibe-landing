@@ -9,6 +9,8 @@ Fibe uses the `fibe.gg/` label namespace on Compose services. Unknown `fibe.gg/*
 
 ## Supported labels
 
+The **Supported Labels** panel in **Launch** shows a subset. The schema also accepts `fibe.gg/create_branch`, `fibe.gg/base_branch` and `fibe.gg/one_shot` in both editions, plus `fibe.gg/job_watch` in Enterprise.
+
 | Label | Value | Default | Required / used when |
 | --- | --- | --- | --- |
 | `fibe.gg/repo_url` | GitHub HTTPS URL (`https://github.com/...`) or configured Gitea host URL | None | Service is dynamic/source-backed (required when Compose `build:`, `source_mount`, or `create_branch: true` is set) |
@@ -74,7 +76,7 @@ Container port integer or numeric string in `1..65535`. To make the port configu
 
 Lowercase `external` or `internal` (requires `fibe.gg/port`). Defaults to `external` when omitted.
 - `external`: public HTTPS route via Traefik.
-- `internal`: HTTPS route protected with Basic Auth using the Playground's internal access credentials.
+- `internal`: HTTPS route with Basic Auth. The default credentials are under **HTTP Basic Auth (internal)** on the Playground. Omit `fibe.gg/port` for a service that should have no Fibe HTTP route.
 
 ### `fibe.gg/subdomain`
 
@@ -194,6 +196,10 @@ services:
     labels:
       fibe.gg/port: 3000
       fibe.gg/path_rule: "PathPrefix(`/$$var__PATH_PREFIX`)"
+
+x-fibe.gg:
+  variables:
+    PATH_PREFIX: {name: "Path prefix", default: "api"}
 ```
 
 ## Runtime defaults and `source_defaults`

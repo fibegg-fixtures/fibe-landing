@@ -12,8 +12,8 @@ Walk through this checklist before publishing a reusable Fibe Compose template (
 1. **Valid YAML**: parses cleanly with no syntax or indentation errors.
 2. **Compose root shape**: root is a mapping with `services:` where every service entry is a mapping.
 3. **Validation passes**: `fibe_schema(resource: "compose", operation: "validate", payload: {"compose_yaml": "..."})` returns valid with all warnings reviewed (pass `"target_type": "task", "job_mode": true` for Enterprise Task templates).
-4. **Compile and deploy check**: preview changes on an existing template or Spec with `fibe_templates_change(mode: "preview", ...)` (Enterprise), then test a real deployment on a disposable Host with `fibe_launch`.
-5. **Local Compose parity**: starts locally with `docker compose up` once equivalent environment values are supplied.
+4. **Compile and deploy check**: preview changes on an existing template or Spec with [the hidden Template preview tool through `fibe_call`](/reference/tools/templates-change/) (Enterprise), then test a real deployment on a disposable Host with `fibe_launch`.
+5. **Local Compose parity**: test the compiled Compose output locally where practical. Plain Docker Compose leaves Fibe labels and template tokens for Fibe to process.
 
 Passing JSON Schema alone is not sufficient. See [reference-validation-pipeline](reference-validation-pipeline.md).
 
@@ -61,9 +61,9 @@ Enable `fibe.gg/zerodowntime: "true"` **only** when:
 ## Metadata
 
 - [ ] `x-fibe.gg.metadata.description` clearly explains what the template runs.
-- [ ] `x-fibe.gg.metadata.category` is set to a discoverable category (Web, CI, Operations, Database, Productivity, Development, AI, Storage).
+- [ ] For Enterprise Bazaar, check the Template’s **Description** and optional **Category** in **Library → Templates**. The YAML `metadata.category` field is independent.
 - [ ] Enterprise Task fields (`job_mode`, `schedule_config`, `trigger_config`) appear only on Task templates (with at least one `fibe.gg/job_watch: "true"` service and zero exposed services).
-- [ ] Environment-specific IDs (`host_id`, `repository_id`) are omitted or documented clearly for shared templates.
+- [ ] Document workspace-specific IDs. Before enabling a schedule, select a Host. For an enabled Git trigger, select the Repository, branch and Host.
 - [ ] `trigger_config.event_type` is `push` or `pull_request`.
 
 ## Runtime quality
@@ -99,8 +99,12 @@ Revise templates that:
 - [ ] Compare structure against the closest playbook in [convert-compose-to-fibe](convert-compose-to-fibe.md).
 - [ ] Double-check edge-case label rules in [reference-fibe-labels](reference-fibe-labels.md).
 - [ ] Run `fibe_schema(resource: "compose", operation: "validate", payload: {"compose_yaml": "..."})`.
-- [ ] Preview with `fibe_templates_change(mode: "preview", ...)` (Enterprise) and test-deploy on a disposable Host with `fibe_launch`.
+- [ ] [Preview the replacement through `fibe_call`](/reference/reference-validation-pipeline/#preview-a-replacement-in-enterprise) (Enterprise) and test-deploy on a disposable Host with `fibe_launch`.
 - [ ] Document exposed routes, required variables, and verification results in the template description.
+
+## Publishing in Enterprise
+
+Open **Library → Templates**, select the Template and locate the intended version in **Versions**. Choose **More → Make Public** on that version. Check the listing in **Bazaar**. Use **Make Private** on the same version to withdraw it.
 
 ## After publishing
 

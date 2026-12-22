@@ -73,7 +73,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.dev
+```
 
+```yaml
 # Fibe template
 services:
   web:

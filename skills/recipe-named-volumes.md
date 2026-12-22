@@ -122,7 +122,9 @@ services:
     volumes:
       - ./uploads:/app/uploads
       - ./logs:/var/log/app
+```
 
+```yaml
 # PORTABLE FIBE TEMPLATE
 services:
   app:

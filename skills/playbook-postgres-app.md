@@ -9,19 +9,20 @@ A reusable skeleton for any HTTP service backed by Postgres. Combine this with [
 
 ## Skeleton
 
+Replace the example image and port with your app’s image and listening port. The optional sections below show changes to merge into this base template.
+
 ```yaml
 services:
   app:
-    image: <YOUR_APP_IMAGE>          # or build from source via fibe.gg/repo_url
+    image: ghcr.io/example/app:1.0   # replace with your application image
     environment:
       DATABASE_URL: "postgres://app:$$var__DB_PASS@db:5432/app"
-      <APP_ENVS_HERE>: ...
     depends_on:
       db:
         condition: service_healthy
     restart: unless-stopped
     labels:
-      fibe.gg/port: <APP_PORT>
+      fibe.gg/port: 3000               # match the port inside your container
       fibe.gg/visibility: external
       fibe.gg/subdomain: app
 
@@ -139,8 +140,8 @@ The app connects to `pgbouncer:5432`, pgbouncer connects to `db:5432`, and all t
 ```yaml
 services:
   setup:
-    image: <YOUR_APP_IMAGE>
-    command: <MIGRATION_COMMAND>      # e.g. bin/rails db:prepare or alembic upgrade head
+    image: ghcr.io/example/app:1.0   # same image as the app above
+    command: bin/rails db:prepare     # replace with your migration command
     depends_on:
       db:
         condition: service_healthy

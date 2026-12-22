@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "sdk_release": "v0.4.9",
-  "reviewed_at": "2026-12-18",
+  "sdk_release": "v0.4.10",
+  "reviewed_at": "2026-12-22",
   "description_overrides": {
     "fibe_agent_defaults_get": "Read personal Agent Defaults overrides for the authenticated account (Enterprise).",
     "fibe_agent_defaults_reset": "Clear personal Agent Defaults overrides so installation defaults apply (Enterprise).",
@@ -13,6 +13,7 @@
     "fibe_gitea_repos_create": "Create a managed Gitea repository and its matching Fibe Repository (Enterprise).",
     "fibe_github_repos_create": "Create and connect a new GitHub Repository.",
     "fibe_greenfield_create": "Create one or more Repositories, a Template version, and a deployed Playground, wait until running, and link it locally.",
+    "fibe_launch": "Launch from a Template, version, Spec, Compose file or GitHub Repository. Compose and Repository launches can also save a Spec without starting a Playground.",
     "fibe_memorize": "Create or update Agent-generated Library Memories grounded in a local source conversation (Enterprise).",
     "fibe_monitor_follow": "Stream Agent-produced monitor events as live MCP progress notifications.",
     "fibe_monitor_list": "List Agent-produced monitor events.",
@@ -28,6 +29,32 @@
     "fibe_templates_search": "Search available Library Templates by text or a bounded regular expression (Enterprise).",
     "fibe_update_name": "Rename the current Agent identified by FIBE_AGENT_ID."
   },
+  "enterprise_only": [
+    "fibe_agent_defaults_get",
+    "fibe_agent_defaults_reset",
+    "fibe_agent_defaults_update",
+    "fibe_artefact_upload",
+    "fibe_env_pack_attachments_get",
+    "fibe_feedbacks_get",
+    "fibe_feedbacks_list",
+    "fibe_gitea_repos_create",
+    "fibe_memorize",
+    "fibe_mutter",
+    "fibe_mutters_get",
+    "fibe_playgrounds_switch_template",
+    "fibe_team_git_installation_connect",
+    "fibe_team_git_installation_remove",
+    "fibe_team_git_installations_list",
+    "fibe_team_principal_create",
+    "fibe_team_principal_revoke",
+    "fibe_team_principals_list",
+    "fibe_team_repository_operation_adopt",
+    "fibe_team_repository_operation_reconcile",
+    "fibe_team_repository_operations_list",
+    "fibe_team_runtime_principal_recover",
+    "fibe_templates_change",
+    "fibe_templates_search"
+  ],
   "notes": {
     "fibe_agent_defaults_get": [
       "Enterprise-only. Reads personal Agent Defaults overrides for the authenticated account; does not select a Team scope."
@@ -45,7 +72,7 @@
       "`conversation_id` is caller-supplied and required. Creates or updates that conversation; `title` is optional."
     ],
     "fibe_agents_delete_conversation": [
-      "Deletion requires explicit confirmation. Because this tool's advertised schema omits `confirm`, schema-validating clients can invoke it through `fibe_call` with top-level `confirm: true`."
+      "Pass `confirm: true` directly with `id_or_name` and `conversation_id` when the confirmation gate is enabled. Check both identifiers before deleting."
     ],
     "fibe_agents_duplicate": [
       "Duplicates configuration for the Agent identified by `id_or_name`; does not accept a replacement name. Inspect the returned Agent before starting it."
@@ -120,7 +147,7 @@
       "Pass `github_installation_id` to select a connected GitHub App installation when needed; this tool does not accept an `owner` argument."
     ],
     "fibe_greenfield_create": [
-      "Select one source: Template, exact Template version, inline Template body, or Repository config. Set `git_provider` to `github` (Community and Enterprise) or `gitea` (Enterprise); explicitly pass `github` on Community and Enterprise Teams.",
+      "Select a Template, an exact version, a Template body or a Repository config. Community supports GitHub only. Pass `git_provider: \"github\"` explicitly on Community and for Enterprise Teams. Personal workspaces in Enterprise can also use Gitea.",
       "Requires an active Host and Repository permissions in the target workspace."
     ],
     "fibe_help": [
@@ -128,7 +155,9 @@
     ],
     "fibe_launch": [
       "Supply exactly one source: `template_id_or_name`, `template_version_id`, `spec_id_or_name`, `compose_yaml`/`compose_yaml_path`, or `repository_url`.",
-      "This tool performs a real deployment (no dry run). Validate Compose YAML first with `fibe_schema(resource: \"compose\", operation: \"validate\", ...)`.",
+      "For inline Compose or a Compose file, supply `name`. A GitHub Repository launch can infer it from the Repository name.",
+      "A Compose or Repository launch creates a Playground by default. To save only the Spec, pass `create_playground: false` and leave Job Mode off. This still saves data. For validation only, use `fibe_schema` with `resource: \"compose\"`, `operation: \"validate\"` and `payload.compose_yaml`.",
+      "Community omits `job_mode` and `env_pack_attachments`. Enterprise Tasks need a Host even if `create_playground` is false.",
       "With `spec_id_or_name`, pass `stops_at` as an RFC 3339 timestamp to stop once and keep data volumes on a server that supports scheduled Stop."
     ],
     "fibe_local_conversations_get": [
@@ -147,17 +176,19 @@
       "Creates local links in `link_dir` (defaulting to `PLAYGROUNDS_DIR`, then `/app/playground`) for files visible to the MCP process."
     ],
     "fibe_logs_follow": [
-      "Select `target` (`playground` in both editions, or `task` in Enterprise) and bound streaming with `duration`. Reading logs does not change workload state."
+      "Community streams Playground logs only. Enterprise also accepts `target: \"task\"`. Supply the selected Playground or Task identifier in `id_or_name` and limit the stream with `duration`."
     ],
     "fibe_memorize": [
       "Enterprise-only. `conversation_id` is the local source conversation UUID, not a server row ID; the SDK reads that conversation locally and uploads its archive.",
       "Pass `memory_key` for an explicit memory identifier and `groundings` to link the memory to messages or raw events."
     ],
     "fibe_monitor_follow": [
-      "Filter by `type` and bound streaming with `duration` or `max_events`."
+      "Filter by `type` and bound streaming with `duration` or `max_events`.",
+      "Community supports `message` and `activity`. Enterprise also accepts `mutter` and `artefact`."
     ],
     "fibe_monitor_list": [
-      "Filter by `type` and text query `q`, and paginate with `page` and `per_page`."
+      "Filter by `type` and text query `q`, and paginate with `page` and `per_page`.",
+      "Community supports `message` and `activity`. Enterprise also accepts `mutter` and `artefact`."
     ],
     "fibe_mutter": [
       "Enterprise-only. Requires `FIBE_AGENT_ID` in the MCP process environment; pass the note text in `body` and its label in `type`."
@@ -179,13 +210,14 @@
     ],
     "fibe_playgrounds_debug": [
       "Read-only diagnostics only — does not execute shell commands inside containers.",
-      "Defaults to `mode: summary` and `refresh: true`; narrow output with `service` and `logs_tail`."
+      "Defaults to `mode: summary` and `refresh: true`; narrow output with `service` and `logs_tail`.",
+      "For retained build logs, use the CLI command `fibe playgrounds debug <id> --build-logs --output json`. This MCP tool has no `build_logs` input."
     ],
     "fibe_playgrounds_logs": [
       "Use `tail` to control line count; omit `service` to fetch logs across all services."
     ],
     "fibe_playgrounds_switch_template": [
-      "Enterprise-only. Run `mode: preview` before `apply`; `apply` requires confirmation unless the MCP gate is disabled.",
+      "Enterprise only. The default mode is `apply`. Set `mode: \"preview\"` explicitly to review the switch before making changes. Applying requires confirmation when the gate is enabled.",
       "`provision_missing_repositories` accepts `off`, `gitea`, or `github` (defaults to `gitea`). Review repository and variable requirements in the preview before applying."
     ],
     "fibe_playgrounds_wait": [
@@ -196,29 +228,36 @@
       "Pass one or more repository URLs in the required `github_urls` array."
     ],
     "fibe_resource_delete": [
+      "Community offers `agent`, `api_key`, `host`, `playground`, `repository`, `spec` for `resource`.",
       "Pass a valid `resource` name and its identifier. Nested resources also require `agent_id_or_name` or `template_id_or_name`.",
       "Deletion requires explicit confirmation unless the MCP confirmation gate is disabled."
     ],
     "fibe_resource_get": [
+      "Community offers `agent`, `agent_attachment`, `host`, `playground`, `repository`, `spec` for `resource`.",
       "Pass a valid `resource` name and its identifier. Attachment downloads also require the corresponding Agent, filename, or conversation parameters."
     ],
     "fibe_resource_list": [
+      "Community offers `agent`, `api_key`, `host`, `playground`, `repository`, `spec` for `resource`.",
       "Pass resource-specific filters and pagination inside `params`; inspect available fields with `fibe_schema(resource: \"<name>\", operation: \"list\")`."
     ],
     "fibe_resource_mutate": [
+      "Community offers `agent`, `api_key`, `host`, `playground`, `repository`, `spec` for `resource`. Check `fibe_schema` for supported resource and operation pairs on your installation.",
       "Look up the exact payload contract with `fibe_schema`, then pass identifiers and fields inside `payload` (there is no top-level `id_or_name`).",
       "Pass `dry_run: true` to validate the payload locally without sending an API request.",
-      "For a Playground, choose one schedule field in the payload. Use `stops_at` for a one-time Stop, `expires_at` for Destroy, or `never_expire: true` to clear the schedule."
+      "For a Playground, choose one schedule field in the payload. Use `stops_at` for a one-time Stop, `expires_at` for Destroy, or `never_expire: true` to clear the schedule.",
+      "On Community, omit Enterprise automation fields such as `job_mode`, `schedule_config`, `trigger_config` and `env_pack_attachments` from the payload."
     ],
     "fibe_resource_watch": [
-      "Use `agent` or `agents` as the resource selector. The watch ends at the event count or duration limit, whichever is reached first."
+      "Use `resource: \"agent\"` to match the advertised schema. The watch ends at the event count or duration limit, whichever comes first."
     ],
     "fibe_run": [
       "Invokes the local `fibe` CLI with the supplied `args` array — an escape hatch for CLI operations, not container command execution.",
       "Prefer dedicated MCP tools whenever one exists; destructive operations still require confirmation."
     ],
     "fibe_schema": [
-      "Reads the installed CLI's built-in resource schema registry (filtering unavailable Enterprise operations in Community mode). Omit `resource` to list resources, pass `resource` and `operation` for a payload schema, or use `resource: \"compose\", operation: \"validate\"` to validate Compose YAML."
+      "Community offers `agent`, `agent_attachment`, `api_key`, `compose`, `host`, `list`, `playground`, `repository`, `spec` for `resource`. Check `fibe_schema` for supported resource and operation pairs on your installation.",
+      "Reads the installed CLI's built-in resource schema registry (filtering unavailable Enterprise operations in Community mode). Omit `resource` to list resources, pass `resource` and `operation` for a payload schema, or use `resource: \"compose\", operation: \"validate\"` to validate Compose YAML.",
+      "For Compose validation, send `compose_yaml` inside `payload`. Only Enterprise accepts `target_type` and `job_mode` there. The SDK sends this validation request to the installation."
     ],
     "fibe_status": [
       "Reads server-reported account dashboard summary: resource counts, quotas (Enterprise), and rate limits."
@@ -251,11 +290,13 @@
       "Enterprise only. Use the receipt’s exact `request_id` for a follow-up reconcile or adopt operation in the same Team."
     ],
     "fibe_team_runtime_principal_recover": [
-      "Enterprise only. Provide the exact Agent IDs to rebind, or an empty array to create a replacement without rebinding Agents. Reuse the same selection when retrying the recovery."
+      "Enterprise only. Provide the exact Agent IDs to rebind, or an empty array to create a replacement without rebinding Agents. Reuse the same selection when retrying the recovery.",
+      "With confirmation enabled, pass `confirm: true` only after verifying the Team and replacement Agent list."
     ],
     "fibe_templates_change": [
-      "Enterprise-only hidden advanced tool. Inspect its schema with `fibe_tools_catalog` and invoke through `fibe_call` when not directly advertised.",
-      "Requires `target_type`, `target_id_or_name`, `mode`, and `change_type`. Run `preview` before `apply`; `apply` requires confirmation."
+      "This Enterprise tool is hidden from `tools/list`, even with `--tools full`. Use `fibe_call` with `tool: \"fibe_templates_change\"` and put the change fields inside `args`.",
+      "Supply `target_type`, `target_id_or_name`, `mode` and `change_type`. Include `patches` for a patch, a replacement body for an overwrite, or `target_template_version_id` for a switch.",
+      "Run `preview` first. For `apply`, pass `confirm: true` when the confirmation gate is enabled."
     ],
     "fibe_templates_search": [
       "Enterprise-only. Search by `query` or `regex`, and optionally restrict results with `template_id_or_name`.",

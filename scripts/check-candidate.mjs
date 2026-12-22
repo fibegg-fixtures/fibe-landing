@@ -101,6 +101,23 @@ const toolNames = sdkTools.tools.map(tool => tool.name).sort();
 assert.deepEqual(toolNames, sdkCapture.tools.map(tool => tool.name).sort());
 assert.deepEqual(publicSeeds, toolNames.map(name => `${name.replace(/^fibe_/, 'fibe-tool-').replaceAll('_', '-')}.md`).sort());
 assert(!/\[MODE:[^\]]+\]/.test(JSON.stringify(sdkTools)), 'Runtime mode prefixes must stay out of public tool text');
+const guidance = JSON.parse(read('source-contracts/sdk/tool-guidance.json'));
+for (const tool of sdkTools.tools) {
+  const name = tool.name.replace(/^fibe_/, '').replaceAll('_', '-');
+  const guide = read(`docs/reference/tools/${name}.md`).toString();
+  const edition = guidance.enterprise_only.includes(tool.name) ? 'Enterprise only' : 'Community and Enterprise';
+  assert(guide.includes(`\`${tool.name}\` · **${edition}**`), `Missing tool or edition: ${name}`);
+  if (tool.input_schema.properties?.confirm) {
+    assert(!/omits .?confirm/i.test(guide), `Guide contradicts the confirm input: ${name}`);
+  }
+  if (tool.hidden) assert(guide.includes('`fibe_call`'), `No invocation path for hidden tool: ${name}`);
+}
+const productGuides = fs.readdirSync(path.join(root, 'skills')).filter(name => name.endsWith('.md') && name !== 'README.md');
+for (const name of productGuides) {
+  assert(read(`build/skills/${name}`).equals(read(`skills/${name}`)), `Published raw guide differs: ${name}`);
+  assert(exists(`build/reference/${name.slice(0, -3)}/index.html`), `Missing product reference: ${name}`);
+}
+checks.push(`${productGuides.length} product and Compose guides match their raw downloads`);
 for (const name of publicSeeds) {
   assert(read(`build/seed-skills/${name}`).equals(read(`static/seed-skills/${name}`)), `Published raw guide differs: ${name}`);
   assert(exists(`build/reference/tools/${name.replace('fibe-tool-', '').replace('.md', '')}/index.html`));

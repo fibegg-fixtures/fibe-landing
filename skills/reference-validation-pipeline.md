@@ -5,9 +5,9 @@ description: Use to understand which validation stage catches which class of Fib
 
 # Reference: Fibe template validation pipeline
 
-Validation runs in ordered layers. Passing an early layer (such as JSON Schema) does not guarantee compilation or runtime deployment will succeed.
+Check the following layers when diagnosing a template. The API can report several kinds of error together. Passing an early layer (such as JSON Schema) does not guarantee compilation or runtime deployment will succeed.
 
-## The layers, in order
+## Validation layers
 
 ```
 [1] YAML syntax         ← parse the document
@@ -24,7 +24,7 @@ Early layers collect all errors they find in one response. Later layers validate
 
 ## [1] YAML syntax
 
-Catches bad indentation, unclosed quotes, and invalid YAML syntax. Any MCP or API endpoint accepting `compose_yaml` reports syntax failures first.
+Catches bad indentation, unclosed quotes, and invalid YAML syntax. The Compose validation endpoint checks YAML syntax. An MCP tool may first reject missing inputs or an unsupported operation.
 
 ## [2] Compose shape
 
@@ -41,7 +41,7 @@ The Fibe Compose JSON Schema validates:
   - `path_rule`: contains `Path|PathPrefix|PathRegexp(`, excludes `Host|HostRegexp|HostSNI|HostSNIRegexp|Headers|HeadersRegexp|Method|Query|ClientIP(`
   - `source_mount`, `dockerfile`, `env_file`: `^[A-Za-z0-9_./-]+$`
   - durations (`healthcheck_interval`, `healthcheck_timeout`, `healthcheck_start_period`): `^[0-9]+(ms|s|m)$`
-  - boolean labels (`production`, `zerodowntime`, `create_branch`, Enterprise `job_watch`): `true` or `false`
+  - boolean labels (`production`, `zerodowntime`, `create_branch`, `one_shot`, Enterprise `job_watch`): use `"true"` or `"false"`
   - `healthcheck_retries`: `[1-9][0-9]*`
 - `x-fibe.gg.variables.<KEY>` keys matching `^[A-Za-z0-9_]+$`.
 - `path` / `paths` matching `^[A-Za-z0-9_./\[\]-]+$` (backslashes are rejected).
@@ -103,8 +103,25 @@ Catches at save, preview, or launch time:
 | Layer | MCP tool |
 | --- | --- |
 | 1–5b (syntax, schema, labels, variables, Task rules) | `fibe_schema(resource: "compose", operation: "validate", payload: { "compose_yaml": "..." })` (add `"target_type": "task", "job_mode": true` for Enterprise Tasks) |
-| 6 (compile / preview on an existing template or Spec) | `fibe_templates_change(mode: "preview", ...)` *(Enterprise)* |
+| 6 (compile / preview on an existing template or Spec) | [the hidden Template preview tool through `fibe_call`](/reference/tools/templates-change/) *(Enterprise)* |
 | 7 (save or deploy) | `fibe_resource_mutate(resource: "spec", operation: "create", ...)` or `fibe_launch` (real deployment) |
+
+### Preview a replacement in Enterprise
+
+The SDK hides `fibe_templates_change` from the direct tool list. Invoke `fibe_call` with the following arguments. Replace `42` with the Template ID and `template_body` with the complete replacement YAML. Preview leaves the existing version unchanged.
+
+```json
+{
+  "tool": "fibe_templates_change",
+  "args": {
+    "target_type": "template",
+    "target_id_or_name": 42,
+    "mode": "preview",
+    "change_type": "overwrite",
+    "template_body": "services:\n  web:\n    image: nginx:alpine\n"
+  }
+}
+```
 
 ## Common misconceptions
 

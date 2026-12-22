@@ -35,12 +35,14 @@ Variable key regex: `^[A-Za-z0-9_]+$`.
 
 | Field | Compile-time effect |
 | --- | --- |
-| `name` | Required non-empty display label for launch forms (`missing_name` error if absent or blank). |
+| `name` | Required non-empty name (`missing_name` if absent or blank). Launch uses `label` when supplied, then `name`. |
 | `required: true` | Fails compilation with `Variable '<key>' is required` if no value, default, or `random: true` produces a value. |
 | `random: true` | Saved Spec imports, launches, and template-version switches generate a 32-character lowercase hex value when missing/blank, store it encrypted with the Spec, and reuse it on later compiles. Standalone compile calls check a non-empty `default` before generating and do not persist generated values. |
 | `default` | Literal fallback value (`string`, `number`, `integer`, `boolean`, or `null`). Template tokens (`$$var__*`, `$$random__*`, `$$root_domain`) are rejected inside `default`. |
 | `validation` | Empty string (disabled) or a `/.../`-wrapped regex. Non-empty values that fail to match fail compilation (`fails validation pattern`). |
 | `path` / `paths` | Whole-node YAML replacement applied after inline substitution. See [reference-yaml-paths](reference-yaml-paths.md). |
+
+In **Launch**, select **Template**, choose the Template and version, and enter the values there. A variable with `source: name` takes its value from **Name** instead of adding another input.
 
 ## Two binding mechanisms
 
@@ -85,6 +87,12 @@ services:
       fibe.gg/port: 3000
       fibe.gg/visibility: external
       fibe.gg/path_rule: "PathPrefix(`/$$var__PATH_PREFIX`)"
+
+x-fibe.gg:
+  variables:
+    PATH_PREFIX: {name: "Path prefix", default: "api"}
+    TAG: {name: "Image tag", default: "stable"}
+    DB_PASSWORD: {name: "Database password", random: true}
 ```
 
 Inline behavior:
@@ -202,7 +210,7 @@ Built-in token (**not** declared under `variables`). Replaced at compile time wi
 
 - In saved Spec imports, launches, and template-version switches, `random: true` generates 32 lowercase hex characters whenever a variable is absent, null, or blank — before falling back to `default` — and stores the value encrypted with the Spec for reuse on later compiles.
 - When both `random: true` and `required: true` are set, random generation runs before the required check, so omitted input succeeds.
-- `secret: true` and `sensitive: true` are UI form hints. For persistent owner-bound credentials use the Secret Vault (Enterprise), for Task credentials use Job ENV (Enterprise), and for reusable plain non-secret environment maps on Playgrounds or job-mode Specs use ENV packs (Enterprise).
+- **Launch shows values in plain text**, including generated values and fields marked `secret: true` or `sensitive: true`. Keep real credentials out of templates. Enterprise Tasks can use secret Job ENV entries backed by Secret Vault.
 
 ```yaml
 x-fibe.gg:
@@ -226,9 +234,21 @@ x-fibe.gg:
 
 ```yaml
 validation: ""                                # no validation
+```
+
+```yaml
 validation: "/^[a-z][a-z0-9-]*$/"             # slug
+```
+
+```yaml
 validation: "/^[0-9]+$/"                      # integer string
+```
+
+```yaml
 validation: "/^[A-Za-z0-9_.-]+$/"             # image tag
+```
+
+```yaml
 validation: "/^(?=.*\\d).{10,}$/"             # 10+ chars containing a digit
 ```
 

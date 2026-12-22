@@ -25,7 +25,7 @@ Remove `build:` only when the template is Fibe-only or when a service is source-
 ## Step-by-step
 
 1. **Identify the Repository URL**: use an HTTPS GitHub URL (`https://github.com/owner/repo`) or a URL matching one of the installation's configured Gitea hosts. `ssh://`, SCP-style `git@host:owner/repo.git`, and plain `http://github.com/...` URLs are rejected.
-2. **Add `fibe.gg/repo_url`** with that URL. To let users choose the Repository in the Spec form, keep a valid literal default and bind a `REPO_URL` variable with `path: services.<name>.labels.fibe.gg/repo_url`.
+2. **Add `fibe.gg/repo_url`** with that URL. To let users choose the Repository in the Launch form, keep a valid literal default and bind a `REPO_URL` variable with `path: services.<name>.labels.fibe.gg/repo_url`.
 3. **Set `fibe.gg/dockerfile`** if the Dockerfile is not `./Dockerfile`.
 4. **Set `fibe.gg/branch`** if you do not want the Repository's default branch.
 5. **Move `build.target`** to `fibe.gg/build_target` for multi-stage builds.
@@ -47,7 +47,9 @@ services:
       - "3000:3000"
     environment:
       RAILS_ENV: development
+```
 
+```yaml
 # AFTER (local + Fibe compatible)
 services:
   web:
@@ -75,7 +77,9 @@ services:
       args:
         NODE_VERSION: "20"
         BUILD_ENV: production
+```
 
+```yaml
 # AFTER
 services:
   api:

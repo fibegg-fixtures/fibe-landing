@@ -137,6 +137,8 @@ For multi-replica deployments, run those commands in a separate one-shot `setup`
 
 ## Production variant with zero-downtime
 
+Replace the development `app` service with this one. Keep `db`, `pg_data` and the `DB_NAME` and `DB_PASS` variables from the base template. Remove the development `REPO_URL` and `BRANCH` bindings and add the two variables below.
+
 ```yaml
 services:
   app:
@@ -171,18 +173,17 @@ x-fibe.gg:
       default: "2"
       validation: "/^[1-9][0-9]*$/"
       path: services.app.deploy.replicas
-    # ... other variables ...
+    # Keep DB_NAME, DB_PASS and SUBDOMAIN from the base template.
 ```
 
 Expose a fast readiness route (for example `GET /healthz` returning `200 OK` in FastAPI or a lightweight health view in Django).
 
 ## Adding a Celery worker
 
+Add these two services to the production variant. Reuse its `APP_TAG`, `DB_PASS` and `DB_NAME`, and declare `redis_data:` under the top-level `volumes:` alongside `pg_data:`.
+
 ```yaml
 services:
-  app:
-    # ... web service as above ...
-
   worker:
     image: ghcr.io/owner/app:$$var__APP_TAG
     environment:

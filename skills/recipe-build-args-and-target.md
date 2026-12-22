@@ -45,8 +45,14 @@ Embed `$$var__NAME` inside a comma-separated `build_args` string when only indiv
 services:
   web:
     labels:
+      fibe.gg/repo_url: https://github.com/owner/repo
       fibe.gg/build_args: "NODE_VERSION=$$var__NODE_VERSION,RAILS_ENV=$$var__RAILS_ENV"
       fibe.gg/build_target: production
+
+x-fibe.gg:
+  variables:
+    NODE_VERSION: {name: "Node version", default: "22"}
+    RAILS_ENV: {name: "RAILS ENV", default: "production"}
 ```
 
 To replace the entire `fibe.gg/build_args` or `fibe.gg/build_target` label at launch, keep a valid literal default and bind a variable with `path:`:
@@ -55,6 +61,7 @@ To replace the entire `fibe.gg/build_args` or `fibe.gg/build_target` label at la
 services:
   web:
     labels:
+      fibe.gg/repo_url: https://github.com/owner/repo
       fibe.gg/build_args: "NODE_VERSION=20"
       fibe.gg/build_target: production
 
@@ -84,7 +91,9 @@ services:
         RAILS_ENV: production
         NODE_VERSION: "20"
         DEBIAN_FRONTEND: noninteractive
+```
 
+```yaml
 # AFTER (Fibe)
 services:
   web:
@@ -102,7 +111,9 @@ Because `fibe.gg/build_args` splits on `,` with no escape syntax, avoid commas i
 ```yaml
 # BAD — comma inside value breaks splitting
 fibe.gg/build_args: "ALLOWED_HOSTS=a.com,b.com,LANG=en_US.UTF-8"
+```
 
+```yaml
 # GOOD — base64-encode or split into separate args
 fibe.gg/build_args: "ALLOWED_HOSTS_B64=YS5jb20sYi5jb20=,LANG=en_US.UTF-8"
 ```
@@ -113,7 +124,7 @@ Only the first `=` separates the key from the value; subsequent `=` characters s
 
 ## Confirming build arguments
 
-After launching, inspect the build output with `fibe_playgrounds_logs` or `fibe_playgrounds_debug` to confirm each `--build-arg KEY=VALUE` pair was passed to the build.
+For retained build output, run `fibe playgrounds debug <id> --build-logs --output json`. The MCP tools `fibe_playgrounds_logs` and `fibe_playgrounds_debug` show runtime logs and diagnostics. Verify the effect of a non-secret build argument in the resulting image. Keep credentials out of build arguments and logs.
 
 ## Pitfalls
 

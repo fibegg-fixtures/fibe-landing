@@ -14,8 +14,10 @@ Compose `ports:` binds a container port to a Host port. On Fibe, user-facing HTT
 | `- "3000:3000"` | `3000` | `fibe.gg/port: 3000` + `fibe.gg/visibility: external` |
 | `- "8080:80"` | `80` | `fibe.gg/port: 80` + `fibe.gg/visibility: external` |
 | `- "5173"` | `5173` | `fibe.gg/port: 5173` + `fibe.gg/visibility: external` |
-| `- "127.0.0.1:8000:8000"` (loopback-only) | `8000` | `fibe.gg/port: 8000` + `fibe.gg/visibility: internal` (Basic Auth) |
+| `- "127.0.0.1:8000:8000"` (loopback-only) | `8000` | Omit the route for Compose-only access. Choose `internal` only if a reachable HTTPS route with Basic Auth is intended. |
 | `- "9000:9000"` (admin console) | `9000` | `fibe.gg/port: 9000` + `fibe.gg/visibility: internal` |
+
+The `internal` setting still publishes a route through Traefik. It does not preserve a loopback-only binding.
 
 Always set `fibe.gg/port` to the **container** port (the right-hand number in `host:container`, or the only number when bare). Fibe manages Host ports and routes HTTPS through Traefik; host ports are not published directly unless `x-fibe.gg.metadata.preserve_ports: true` is enabled.
 
@@ -45,7 +47,9 @@ services:
     image: ghcr.io/owner/app:latest
     ports:
       - "3000:3000"
+```
 
+```yaml
 # AFTER
 services:
   web:
@@ -67,7 +71,9 @@ services:
     ports:
       - "8080:8080"   # HTTP
       - "9090:9090"   # metrics
+```
 
+```yaml
 # AFTER — route only HTTP
 services:
   app:
@@ -81,6 +87,8 @@ Other services in the Playground can still connect to `app:9090`.
 
 ### Internal admin UI
 
+Use this conversion only if you want to make the admin UI reachable through the proxy. The application still needs its own login.
+
 ```yaml
 # BEFORE
 services:
@@ -90,7 +98,9 @@ services:
       - "127.0.0.1:5050:80"
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@example.com
+```
 
+```yaml
 # AFTER
 services:
   pgadmin:
@@ -101,9 +111,18 @@ services:
       fibe.gg/subdomain: pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: placeholder
+
+x-fibe.gg:
+  variables:
+    ADMIN_PASSWORD:
+      name: "Initial pgAdmin password"
+      required: true
+      random: true
+      path: services.pgadmin.environment.PGADMIN_DEFAULT_PASSWORD
 ```
 
-Each Playground has a generated internal-access password (username `playground`) visible and rotatable in Playground details, with optional per-service password overrides.
+For the proxy login, open **HTTP Basic Auth (internal)** on the Playground. The username is `playground`. Use **Show** or **Copy** for the password. The separate pgAdmin login uses the email and initial password above. Launch displays that generated value in plain text.
 
 ### Database or cache (do not expose publicly)
 
@@ -114,7 +133,9 @@ services:
     image: postgres:17
     ports:
       - "5432:5432"
+```
 
+```yaml
 # AFTER
 services:
   db:
@@ -122,7 +143,7 @@ services:
     # no ports and no fibe.gg/port — reachable as "db:5432" inside the Compose network
 ```
 
-Services inside the Playground connect to Postgres at `db:5432`. If you need interactive `psql` access, open a Terminal session in Fibe (or SSH to the Host and run `docker compose exec`)—`fibe_playgrounds_debug` is a read-only diagnostics tool and does not execute commands in containers. Do not preserve database host ports unless the Host owner explicitly intends public TCP exposure.
+Services inside the Playground connect to Postgres at `db:5432`. For interactive `psql` access, an authorized Host operator can use SSH and run `docker compose exec db psql -U postgres` in the correct Compose project. The MCP tool `fibe_playgrounds_debug` provides read-only diagnostics.
 
 ## Variable-driven port
 

@@ -5,9 +5,9 @@ description: Use to configure `x-fibe.gg.metadata` fields including `description
 
 # Recipe: `x-fibe.gg.metadata`
 
-Templates published to the Enterprise Bazaar require metadata. Private templates can omit `metadata`, though filling in `description` and `category` keeps Specs readable in launch forms.
+Compose metadata travels with the YAML. In Enterprise, the Library stores the Template name, description and optional category separately. Choose those fields when creating or editing the Template, then publish the version you want people to find in Bazaar.
 
-## Minimum
+## Example
 
 ```yaml
 x-fibe.gg:
@@ -43,8 +43,8 @@ x-fibe.gg:
 
 | Field | Type | Edition | Purpose |
 |---|---|---|---|
-| `description` | string | Community & Enterprise | Spec form summary and Bazaar card description |
-| `category` | string | Community & Enterprise | Template grouping and Bazaar category alignment |
+| `description` | string | Community & Enterprise | Summary carried in the YAML |
+| `category` | string | Community & Enterprise | Free-form category in the YAML |
 | `source_defaults` | bool | Community & Enterprise | Auto-fills `repo_url` and `branch` from the source Repository on import |
 | `preserve_ports` | bool | Community & Enterprise | Keeps raw Compose `ports:` instead of stripping them (ports 80 and 443 stay reserved for Traefik) |
 | `job_mode` | bool | Enterprise | Marks the template as a one-shot Task |
@@ -55,7 +55,7 @@ Put `job_mode`, `schedule_config`, and `trigger_config` inside `x-fibe.gg.metada
 
 ## Writing `description`
 
-Write what others will see when they launch this template:
+Describe what the template launches. For example, use one of these summaries.
 
 - Good: `"Wiki.js with Postgres: collaborative documentation server"`
 - Good: `"Ruby on Rails web stack with Postgres, Redis, and Sidekiq workers"`
@@ -66,7 +66,7 @@ Keep it to one or two plain-text sentences with no Markdown formatting.
 
 ## `category` conventions
 
-Use a short noun phrase. `metadata.category` is a free-form string shown alongside the description; in Enterprise, the Bazaar's filterable category is selected from a curated list when creating or editing the template. Keep `metadata.category` aligned with one of those names:
+Use a short noun phrase for `metadata.category`. In Enterprise, choose the Template’s **Category** from the list offered by the Library. The examples below are suggestions for YAML, and the available Library categories can differ.
 
 - `Web`, `Productivity`, `CI`, `Operations`, `Development`, `Database`, `AI`, `Storage`, `Communication`, `Security`.
 
@@ -109,10 +109,7 @@ If you also mirror those keys at the root of `x-fibe.gg`, keep both copies ident
 
 ## Skipping metadata
 
-Private one-off templates can omit `metadata` entirely and still validate and launch, though:
-
-- They cannot be published to the Enterprise Bazaar without `description` and `category`.
-- Launch forms fall back to generic titles instead of a clear summary.
+You can omit `metadata` when the template needs no metadata settings. Publishing a version uses the Library record. The Template needs a name, and you can leave **Description** and **Category** empty.
 
 ## Variable-driven metadata
 
@@ -139,10 +136,9 @@ Most templates leave `description` and `category` fixed, but path bindings are v
 
 ## Pitfalls
 
-- **Putting Markdown in `description`**: Bazaar renders `description` as plain text, so backticks, headings, and bold markers appear literally.
+- **Editing only the YAML summary** leaves the Library description unchanged. Edit the Template in the Library to update its listing.
 - **Placing `job_mode`, `schedule_config`, or `trigger_config` only at the root of `x-fibe.gg`**: the file may pass schema checks without applying the execution settings on import. Keep them inside `x-fibe.gg.metadata`.
 - **Setting `source_defaults: true` without a source Repository**: Fibe leaves the template untouched and honors whatever explicit labels are present.
-- **Omitting `description` before publishing**: Bazaar publishing requires a description.
 - **Treating `description` as the template name**: the template name is set separately when creating or importing the template; `description` is the summary text.
 
 ## Related skills

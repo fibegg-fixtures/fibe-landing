@@ -120,7 +120,7 @@ Use Job ENV for Task credentials such as registry tokens. Use an ENV pack for re
 
 ## Running a Task
 
-- Manually: `fibe_resource_mutate(resource: "task", operation: "trigger", payload: {...})`.
+- Manually: `fibe_resource_mutate(resource: "task", operation: "trigger", payload: { spec_id_or_name: "nightly-checks", host_id_or_name: "ci-host" })`.
 - Rerun a past Task: `fibe_resource_mutate(resource: "task", operation: "rerun", payload: { id_or_name: <task id or name> })`.
 - On a schedule: combine with `metadata.schedule_config` ([mode-schedule-cron](mode-schedule-cron.md)).
 - On Git events: combine with `metadata.trigger_config` ([mode-trigger-vcs](mode-trigger-vcs.md)).
@@ -171,16 +171,26 @@ services:
 
 ### Backup job
 
+Use an image with both `pg_dump` and the AWS CLI. Replace the example image and settings, then supply credentials through secret Job ENV entries as shown in the [scheduled backup playbook](playbook-cron-scheduled.md).
+
 ```yaml
 services:
   backup:
-    image: postgres:17
+    image: ghcr.io/example/postgres-aws-cli:17
     environment:
-      PGHOST: db.prod.internal
+      PGHOST: db.example.internal
       PGUSER: backup_role
-      PGPASSWORD: placeholder
-    command: >
-      pg_dump --no-owner | gzip | aws s3 cp - s3://my-backups/db.gz
+      PGDATABASE: app
+      AWS_DEFAULT_REGION: us-east-1
+      S3_BUCKET: backups
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        TS=$$(date -u +%Y%m%dT%H%M%SZ)
+        FILE="/tmp/$$PGDATABASE-$$TS.dump"
+        pg_dump --format=custom --file="$$FILE"
+        aws s3 cp "$$FILE" "s3://$$S3_BUCKET/$$(basename "$$FILE")"
+    restart: "no"
     labels:
       fibe.gg/job_watch: "true"
 ```

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "sdk_release": "v0.4.9",
+  "sdk_release": "v0.4.10",
   "repository": "https://github.com/fibegg/sdk",
-  "source_revision": "0048fb2c3b1fd20e6191ac24beef54b704038717",
-  "release_archive": "fibe_0.4.9_darwin_arm64.tar.gz",
-  "release_archive_sha256": "acec6c9c799a89efd1749f62dd480e5dafcb8d5969667b9541440d0de0439f45",
+  "source_revision": "13d888e1557731e4a63d80df98604624cccb98a7",
+  "release_archive": "fibe_0.4.10_darwin_arm64.tar.gz",
+  "release_archive_sha256": "f99859aa975f6ba1857d8ea54edbc3c28b76760d3412e628731da00ffabe790a",
   "source_contract_sha256": "1b8ee3451cfebbb502d541f6610df2949dffd0ce57f4c004caf7b65a060c2400",
   "capture": "Tagged public SDK MCP contract. The archive checksum is from the published release manifest.",
   "tools": [

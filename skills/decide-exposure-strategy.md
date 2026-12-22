@@ -23,7 +23,7 @@ Services communicate over the Compose `default` network using service names as D
 ## Step 2: Pick external vs internal visibility
 
 - **`fibe.gg/visibility: external`** (default when `fibe.gg/port` is set): public HTTPS route via Traefik at `https://<subdomain>.<host-root-domain>` with no Fibe Basic Auth layer. Use for user-facing apps.
-- **`fibe.gg/visibility: internal`**: same HTTPS routing, protected by HTTP Basic Auth using the Playground's internal access credentials (shown on the Playground page). Use for admin consoles (Sidekiq Dashboard, Grafana, pgAdmin) that need browser access without public exposure.
+- **`fibe.gg/visibility: internal`**: same HTTPS routing, protected by HTTP Basic Auth. Find the default credentials under **HTTP Basic Auth (internal)** on the Playground. The route remains reachable by anyone who can reach the proxy. For Compose-only access, omit `fibe.gg/port`.
 
 To keep a service private to the Compose network, omit `fibe.gg/port` entirely.
 
@@ -36,7 +36,7 @@ The subdomain is the leftmost label of the public hostname. By default it matche
 | omitted | `<service-name>.<host-root-domain>` |
 | `api` | `api.<host-root-domain>` |
 | `@` | `<host-root-domain>` (Host root domain) |
-| `demo` + `x-fibe.gg.variables.SUBDOMAIN.path` | Configured at launch via Spec form |
+| `demo` + `x-fibe.gg.variables.SUBDOMAIN.path` | Configured at launch in the Launch form |
 
 Subdomain pattern: `^[a-z0-9]([a-z0-9-]*[a-z0-9])?$` (lowercase alphanumeric and hyphens; cannot start or end with a hyphen).
 
@@ -86,14 +86,29 @@ See [recipe-add-path-rule](recipe-add-path-rule.md).
 ```yaml
 fibe.gg/port: 80      # nginx static
 fibe.gg/visibility: external
+```
+
+```yaml
 fibe.gg/port: 3000    # rails / node
 fibe.gg/visibility: external
+```
+
+```yaml
 fibe.gg/port: 5173    # vite dev
 fibe.gg/visibility: external
+```
+
+```yaml
 fibe.gg/port: 8000    # python
 fibe.gg/visibility: external
+```
+
+```yaml
 fibe.gg/port: 9000    # admin console
 fibe.gg/visibility: internal
+```
+
+```yaml
 fibe.gg/port: "8080"  # placeholder updated via x-fibe.gg.variables.PORT.path
 fibe.gg/visibility: external
 ```

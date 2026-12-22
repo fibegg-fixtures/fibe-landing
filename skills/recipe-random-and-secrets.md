@@ -49,7 +49,18 @@ A random variable can also appear inline inside composite strings such as `DATAB
 
 ```yaml
 services:
+  postgres:
+    image: postgres:17.5
+    environment:
+      POSTGRES_PASSWORD: placeholder
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    environment:
+      DB_HOST: postgres
+      DB_USER: postgres
+      DB_PASSWORD: placeholder
   app:
+    image: ghcr.io/example/app:1.0
     environment:
       DATABASE_URL: "postgres://postgres:$$var__PGPASSWORD@pgbouncer:5432/app"
 

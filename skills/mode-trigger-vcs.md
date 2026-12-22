@@ -7,6 +7,8 @@ description: "Use to add `x-fibe.gg.metadata.trigger_config` to an Enterprise jo
 
 VCS-triggered Tasks are an **Enterprise** feature. A VCS-triggered template runs a Task whenever a matching GitHub or Gitea event arrives (a branch `push` or a `pull_request` event).
 
+In the Enterprise Spec editor, open **Triggers → Triggers & Schedule**. Under **Git event trigger**, turn on **Enable CI trigger**, then set **Trigger on**, **Trigger branch**, **Watch Repository** and **Trigger Host**. If the editor reports that automatic execution is unavailable, saving this policy alone will not start runs.
+
 ## Required pieces
 
 1. `x-fibe.gg.metadata.job_mode: true`.
@@ -14,7 +16,7 @@ VCS-triggered Tasks are an **Enterprise** feature. A VCS-triggered template runs
 3. `x-fibe.gg.metadata.trigger_config` with:
    - `enabled` (boolean)
    - `event_type`: `push` (default) or `pull_request`
-   - `repo_url` (GitHub HTTPS URL or configured Gitea host URL) and/or `repository_id` (positive integer or string form)
+   - `repository_id` of the connected Repository (a positive integer or its string form). A source URL can help resolve a Repository during import. The saved trigger needs its ID.
    - `branch` (exact branch name; wildcards such as `"*"` are not supported)
    - `host_id` (positive integer or string form)
    - Optional auto-fix fields: `agent_id`, `max_retries`, `prompt_template` (at most 16 `{{logs}}` placeholders)
@@ -85,7 +87,7 @@ services:
     working_dir: /app
     labels:
       fibe.gg/repo_url: https://github.com/owner/repo
-      fibe.gg/branch: main
+      fibe.gg/branch: develop
       fibe.gg/start_command: npm ci && npm test
       fibe.gg/job_watch: "true"
       fibe.gg/production: "false"
@@ -94,12 +96,13 @@ x-fibe.gg:
   variables:
     REPO_URL:
       name: "Repository URL"
+      default: "https://github.com/owner/repo"
       required: true
       path: services.test.labels.fibe.gg/repo_url
     BRANCH:
       name: "Branch"
       required: true
-      default: "main"
+      default: "develop"
       path: services.test.labels.fibe.gg/branch
 
   metadata:

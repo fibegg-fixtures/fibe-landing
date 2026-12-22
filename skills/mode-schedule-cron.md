@@ -25,6 +25,8 @@ x-fibe.gg:
       host_id: 1
 ```
 
+If the editor reports that automatic execution is unavailable, you can still save the policy. Check with the installation administrator before relying on scheduled runs.
+
 ## `cron` field
 
 The scheduler accepts three schedule styles:
@@ -46,7 +48,7 @@ The scheduler accepts three schedule styles:
    every monday at 9am in Asia/Kolkata
    ```
 
-Schedules default to **UTC** unless an IANA timezone name (`America/New_York`, `Europe/Berlin`), timezone alias (`CET`), or offset (`+09:00`) is appended (or set in the Spec schedule timezone field). Unknown timezones and malformed expressions are rejected when saving (`invalid schedule format`).
+In the Enterprise Spec editor, open **Triggers → Triggers & Schedule → Schedule**. Turn on **Enable schedule**, enter the expression in **Cron / Schedule** and choose **Schedule Host**. Include the time zone in the expression, for example `every day at 9am in America/New_York`. Without a zone, Fibe uses UTC. An invalid expression or unknown zone fails validation on save (`invalid schedule format`).
 
 ## `host_id`
 
@@ -98,76 +100,18 @@ List past runs with `fibe_resource_list(resource: "task", params: { ... })`, fil
 
 ## Worked example: nightly Postgres backup
 
-```yaml
-services:
-  backup:
-    image: postgres:17
-    environment:
-      PGHOST: db.example.internal
-      PGUSER: postgres
-      PGPASSWORD: placeholder
-      PGDATABASE: app
-      S3_BUCKET: backups
-      S3_KEY_ID: key-id
-      S3_SECRET: placeholder
-    command:
-      - /bin/bash
-      - -ec
-      - |
-        TS=$$(date -u +%Y%m%dT%H%M%SZ)
-        FILE=/tmp/$${PGDATABASE}-$${TS}.sql.gz
-        pg_dump --no-owner | gzip > "$$FILE"
-        AWS_ACCESS_KEY_ID="$$S3_KEY_ID" AWS_SECRET_ACCESS_KEY="$$S3_SECRET" \
-          aws s3 cp "$$FILE" "s3://$$S3_BUCKET/$$(basename "$$FILE")"
-    labels:
-      fibe.gg/job_watch: "true"
-    restart: "no"
+Start with the [Postgres backup service and secret Job ENV setup](playbook-cron-scheduled.md). Set the following metadata on that template. Replace `1` with your Schedule Host ID. The same schedule can use a local time such as `every day at 3am in Europe/Berlin`.
 
+```yaml
 x-fibe.gg:
   metadata:
-    description: "Nightly Postgres → S3 backup"
+    description: "Nightly Postgres backup to S3"
     category: "Operations"
     job_mode: true
     schedule_config:
       enabled: true
       cron: "0 3 * * *"
       host_id: 1
-
-  variables:
-    PG_HOST:
-      name: "Postgres host"
-      required: true
-      path: services.backup.environment.PGHOST
-    PG_USER:
-      name: "Postgres user"
-      required: true
-      default: "postgres"
-      path: services.backup.environment.PGUSER
-    PG_PASS:
-      name: "Postgres password"
-      required: true
-      secret: true
-      sensitive: true
-      path: services.backup.environment.PGPASSWORD
-    PG_DB:
-      name: "Postgres database"
-      required: true
-      path: services.backup.environment.PGDATABASE
-    S3_BUCKET:
-      name: "S3 bucket"
-      required: true
-      path: services.backup.environment.S3_BUCKET
-    S3_KEY_ID:
-      name: "S3 access key ID"
-      required: true
-      secret: true
-      path: services.backup.environment.S3_KEY_ID
-    S3_SECRET:
-      name: "S3 secret access key"
-      required: true
-      secret: true
-      sensitive: true
-      path: services.backup.environment.S3_SECRET
 ```
 
 ## Pitfalls

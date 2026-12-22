@@ -24,6 +24,7 @@ services:
 services:
   web:
     labels:
+      fibe.gg/repo_url: https://github.com/owner/repo
       fibe.gg/env_file: env.example
 ```
 
@@ -59,6 +60,7 @@ labels:
 services:
   web:
     labels:
+      fibe.gg/repo_url: https://github.com/owner/repo
       fibe.gg/env_file: .env.example
 
 x-fibe.gg:
@@ -82,7 +84,7 @@ Static services (services without `fibe.gg/repo_url`) do not clone a Repository,
 - **Traversing outside the Repository root**: `fibe.gg/env_file` is resolved relative to the cloned Repository root; do not use `../`.
 - **Confusing `fibe.gg/env_file` with Compose `env_file:`**: Compose `env_file:` loads a runtime file from disk, whereas `fibe.gg/env_file` reads default `KEY=value` pairs from Git at deploy time.
 - **Expecting live reload**: edits to the example file take effect on the next deploy, not while containers are running.
-- **Committing secrets to the example file**: example files live in Git. Supply real credentials through Spec variables, Playground overrides, or (in Enterprise) Secret Vault and Job ENV.
+- **Committing secrets to the example file** exposes them to Repository readers. Use non-secret defaults only. Launch shows template variables in plain text. For Enterprise Tasks, use secret Job ENV entries for credentials.
 
 ## Related skills
 

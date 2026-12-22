@@ -316,7 +316,7 @@ Rails apps need migrations and asset compilation to finish before web replicas a
 
 ## Pitfalls
 
-- **Hardcoding `RAILS_MASTER_KEY`**: always supply it through a Spec variable (or Secret Vault in Enterprise) rather than committing it into the template.
+- **Protect the Rails master key.** Use a disposable development key for this example. Launch displays template values in plain text. The `secret` and `sensitive` flags do not hide them or fetch values from Secret Vault.
 - **Production mode and working directories**: when `fibe.gg/production: "true"` is set, Fibe builds the image and does not add a source bind mount. Make sure `working_dir` (or `WORKDIR` in the Dockerfile) matches the app path inside the built image.
 - **Omitting `RAILS_LOG_TO_STDOUT: "1"`**: without it, Rails writes logs to a file inside the container instead of container stdout.
 - **Enabling zero-downtime on Sidekiq**: Sidekiq is not an HTTP server. Leave `fibe.gg/zerodowntime` off for worker services.

@@ -50,7 +50,7 @@ In both editions, Launch displays template variable values in plain text, includ
 
 ## `metadata`
 
-Template description, category, and runtime options. `description` and `category` appear on public Bazaar cards (Enterprise; omitted category displays as Uncategorized).
+Use metadata for runtime options and optional YAML documentation. For the Enterprise Bazaar listing, edit **Description** and **Category** on the Library Template. Setting these YAML keys alone does not update the listing.
 
 ```yaml
 metadata:
@@ -103,7 +103,7 @@ trigger_config:
   host_id: 1                              # positive integer or numeric string
 ```
 
-Used with `job_mode: true` to start Tasks on GitHub or Gitea push and pull-request events (PR triggers match the pull request's head branch; wildcards like `"*"` are not supported). With `source_defaults: true`, missing `repo_url` and `branch` values auto-fill from the source Repository.
+Used with `job_mode: true` to start Tasks on GitHub or Gitea push and pull-request events (PR triggers match the pull request's head branch; wildcards like `"*"` are not supported). The saved trigger needs a connected `repository_id`, a branch and an active `host_id`. With `source_defaults: true`, missing `repo_url` and `branch` values auto-fill from the source Repository.
 
 See [mode-trigger-vcs](mode-trigger-vcs.md).
 

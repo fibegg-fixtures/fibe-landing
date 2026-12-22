@@ -127,7 +127,7 @@ x-fibe.gg:
 | `DB_PASS: wikijsrocks` | `DB_PASS: placeholder` + `paths:` binding | Shares the same generated password with `wiki` |
 | `depends_on: - db` | `depends_on: { db: { condition: service_healthy } }` + `healthcheck:` | Waits until Postgres accepts connections before starting `wiki` |
 | `volumes: - db-data:...` | `db_data` | Underscore naming is conventional and avoids identifier friction |
-| No metadata | `x-fibe.gg.metadata.{description,category}` | Populates Spec forms and template catalog entries |
+| No metadata | `x-fibe.gg.metadata.{description,category}` | Documents the stack in YAML. Set the Enterprise Library listing separately. |
 | No subdomain | `fibe.gg/subdomain: wiki` + `SUBDOMAIN.path` | Lets the launcher pick a subdomain while keeping a valid default |
 
 ## Optional additions

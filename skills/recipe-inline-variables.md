@@ -47,6 +47,11 @@ services:
     environment:
       DATABASE_URL: "postgres://user:$$var__DB_PASSWORD@db:5432/$$var__DB_NAME"
       CALLBACK_URL: "https://api.$$root_domain/callback"
+
+x-fibe.gg:
+  variables:
+    DB_NAME: {name: "Database", default: "app"}
+    DB_PASSWORD: {name: "Database password", random: true}
 ```
 
 `$$root_domain` is a built-in marker that resolves to the Host's root domain. When an entire environment variable is a configurable URL, prefer a literal default with a `path:`/`paths:` binding.
@@ -57,8 +62,13 @@ services:
 services:
   web:
     labels:
+      fibe.gg/port: 3000
       fibe.gg/visibility: external
       fibe.gg/path_rule: PathPrefix(`/$$var__PATH_PREFIX`)
+
+x-fibe.gg:
+  variables:
+    PATH_PREFIX: {name: "Path prefix", default: "api"}
 ```
 
 ### Build args
@@ -67,7 +77,13 @@ services:
 services:
   web:
     labels:
+      fibe.gg/repo_url: https://github.com/owner/repo
       fibe.gg/build_args: "RUBY_VERSION=$$var__RUBY_VERSION,NODE_VERSION=$$var__NODE_VERSION"
+
+x-fibe.gg:
+  variables:
+    NODE_VERSION: {name: "Node version", default: "22"}
+    RUBY_VERSION: {name: "RUBY VERSION", default: "3.4"}
 ```
 
 ### Command line
@@ -79,21 +95,28 @@ services:
       - /bin/sh
       - -c
       - "echo Starting $$var__APP_NAME && exec ./serve --port $$var__PORT"
+
+x-fibe.gg:
+  variables:
+    APP_NAME: {name: "App name", default: "demo", validation: "/^[a-z0-9-]+$/"}
+    PORT: {name: "Port", default: "3000", validation: "/^[0-9]+$/"}
 ```
 
 ## How compilation resolves inline variables
 
 1. Fibe reads the template body as raw text.
-2. For each declared variable, it resolves the value in order: user-supplied value → non-empty `default` → generated 32-char hex string (if `random: true`) → empty string (failing if `required: true`).
+2. Standalone compilation resolves each variable in order: user-supplied value → non-empty `default` → generated 32-char hex string (if `random: true`) → empty string (failing if `required: true`).
 3. For every `$$var__NAME` occurrence, it substitutes the resolved value—or the literal string `placeholder` if an optional, non-random variable resolved to empty.
 4. `$$root_domain` is replaced with the Host's root domain.
 5. Fibe parses the resulting YAML and applies `path:`/`paths:` writes on top.
+
+Launch and saved Spec workflows generate missing `random: true` values before this step. An existing value is reused. See [random values and credentials](recipe-random-and-secrets.md).
 
 Because inline substitution runs before YAML parsing, `$$var__NAME` works inside YAML anchors too.
 
 ### Inline vs `path:` resolution matrix
 
-| Declaration | Binding style | Output when Spec form omits input |
+| Declaration | Binding style | Output when standalone compilation receives no input |
 |---|---|---|
 | `default` provided | Inline only | Substitutes the default value |
 | `required: true`, no `default`, no `random` | Inline only | Compile error (`Variable '<name>' is required`) |

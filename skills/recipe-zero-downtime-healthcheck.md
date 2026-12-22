@@ -94,7 +94,9 @@ Most templates hardcode a tested endpoint and timing profile. Expose them as var
 ```yaml
 services:
   web:
+    image: ghcr.io/example/app:1.0
     labels:
+      fibe.gg/port: 3000
       fibe.gg/zerodowntime: "true"
       fibe.gg/healthcheck_path: /up
       fibe.gg/healthcheck_interval: 10s

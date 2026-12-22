@@ -1,6 +1,6 @@
 ---
 name: recipe-extract-env-variables
-description: Use to lift `${VAR}` and `${VAR:-default}` Compose interpolations into `x-fibe.gg.variables` so Spec launch forms can configure them with defaults, validation, and path bindings.
+description: Use to lift `${VAR}` and `${VAR:-default}` Compose interpolations into `x-fibe.gg.variables` so Launch can configure them with defaults, validation, and path bindings.
 ---
 
 # Recipe: `${VAR}` to `x-fibe.gg.variables`
@@ -30,10 +30,10 @@ Launch variables are **not** passed into Compose's `${VAR}` environment. Without
 ## Step-by-step
 
 1. **Find all Compose interpolations**: scan the Compose file for `\$\{[A-Z_][A-Z_0-9]*[-:?]?[^}]*\}` and list every variable name.
-2. **Decide which ones belong in the Spec form**:
-   - Extract app configuration, credentials, subdomains, and image tags.
+2. **Decide which ones belong in the Launch form**:
+   - Extract non-secret app configuration, subdomains and image tags. Launch shows values in plain text, including fields marked `secret: true` or `sensitive: true`.
    - Leave fixed infrastructure constants (like `POOL_MODE: transaction`) hardcoded.
-   - Decide defaults, required status, and whether `random: true` or `secret: true` applies.
+   - Decide on defaults, required inputs and whether to generate a per-Spec value with `random: true`.
 3. **Declare each variable** under `x-fibe.gg.variables`.
 4. **Pick the binding style**:
    - Whole YAML node (env scalar, label, replica count, URL) → `path:` or `paths:`.
@@ -49,10 +49,17 @@ services:
     environment:
       RAILS_ENV: ${RAILS_ENV:-development}
       DB_PASSWORD: ${DB_PASSWORD}
+```
 
+```yaml
 # AFTER
 services:
+  db:
+    image: postgres:17.5
+    environment:
+      POSTGRES_PASSWORD: placeholder
   web:
+    image: ghcr.io/example/app:1.0
     environment:
       RAILS_ENV: development         # placeholder; overwritten by path binding
       DB_PASSWORD: ""                # placeholder
@@ -85,7 +92,9 @@ services:
     image: ghcr.io/owner/app:${TAG:-latest}
     environment:
       DATABASE_URL: postgres://user:${DB_PASSWORD}@db:5432/app
+```
 
+```yaml
 # AFTER
 services:
   web:
@@ -114,21 +123,27 @@ A single variable can bind whole nodes with `path:`/`paths:` (for example `servi
 ## Common `required`, `default`, and `random` combinations
 
 ```yaml
-# Required — must be supplied in the Spec form
+# Required — must be supplied in the Launch form
 APP_NAME:
   name: "App name"
   required: true
+```
 
+```yaml
 # Required with default — form pre-fills "demo"
 APP_NAME:
   name: "App name"
   required: true
   default: "demo"
+```
 
-# Optional — empty string if omitted
+```yaml
+# Optional — path bindings write an empty string, inline references use "placeholder"
 APP_NAME:
   name: "App name"
+```
 
+```yaml
 # Required and generated automatically
 DB_PASSWORD:
   name: "Database password"
@@ -163,9 +178,9 @@ EMAIL:
 
 ## Values not to extract
 
-Leave these hardcoded instead of cluttering the Spec form:
+Leave these hardcoded instead of cluttering the Launch form:
 
-- Fixed infrastructure settings (`POOL_MODE: transaction`, `POSTGRES_HOST_AUTH_METHOD: trust`).
+- Fixed infrastructure settings (`POOL_MODE: transaction`).
 - Internal Compose service hostnames (`db`, `redis`, `pgbouncer`).
 - Static runtime flags (`RAILS_LOG_TO_STDOUT: "1"`).
 

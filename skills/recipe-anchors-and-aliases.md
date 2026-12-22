@@ -34,11 +34,15 @@ x-rails-deps: &rails-deps
 services:
   web:
     build: .
+    labels:
+      fibe.gg/repo_url: https://github.com/owner/repo
     depends_on: *rails-deps
     environment: *app-environment
 
   jobs:
     build: .
+    labels:
+      fibe.gg/repo_url: https://github.com/owner/repo
     depends_on: *rails-deps
     environment: *app-environment
 ```
@@ -133,6 +137,11 @@ services:
     environment: *app-environment
   worker:
     environment: *app-environment
+
+x-fibe.gg:
+  variables:
+    APP_NAME: {name: "App name", default: "demo"}
+    DB_PASSWORD: {name: "Database password", random: true}
 ```
 
 Use inline `$$var__NAME` only for fragments inside larger strings; whole-node `$$var__NAME` triggers a validation warning.

@@ -64,7 +64,9 @@ services:
       target: prod
       args:
         NODE_VERSION: "20"
+```
 
+```yaml
 # AFTER (option A: keep build for local Compose parity)
 services:
   web:
@@ -74,7 +76,9 @@ services:
       fibe.gg/dockerfile: Dockerfile.prod
       fibe.gg/build_target: prod
       fibe.gg/build_args: "NODE_VERSION=20"
+```
 
+```yaml
 # AFTER (option B: Fibe-only)
 services:
   web:
@@ -150,7 +154,9 @@ services:
     network_mode: bridge
 
 volumes: {}
+```
 
+```yaml
 # AFTER
 services:
   app:

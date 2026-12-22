@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "sdk_release": "v0.4.9",
-  "reviewed_at": "2026-12-18",
-  "sdk_revision": "0048fb2c3b1fd20e6191ac24beef54b704038717",
+  "sdk_release": "v0.4.10",
+  "reviewed_at": "2026-12-22",
+  "sdk_revision": "13d888e1557731e4a63d80df98604624cccb98a7",
   "source_contract_sha256": "1b8ee3451cfebbb502d541f6610df2949dffd0ce57f4c004caf7b65a060c2400",
-  "release_archive_sha256": "acec6c9c799a89efd1749f62dd480e5dafcb8d5969667b9541440d0de0439f45",
-  "source_schema_snapshot_sha256": "20bc07b4bc25fb03d6be2b7e7d7cf61a7f6a4904c0becf7dc7f095e51384b438",
+  "release_archive_sha256": "f99859aa975f6ba1857d8ea54edbc3c28b76760d3412e628731da00ffabe790a",
+  "source_schema_snapshot_sha256": "1cb25e5130c602bd07daf53784998c11c012a4674f980414854b7589ad7a70cb",
   "qualification": "Input schemas from the tagged public SDK MCP contract, with reviewed descriptions. No product-operation execution is implied.",
   "tools": [
     {
@@ -213,7 +213,7 @@
         "type": "object"
       },
       "notes": [
-        "Deletion requires explicit confirmation. Because this tool's advertised schema omits `confirm`, schema-validating clients can invoke it through `fibe_call` with top-level `confirm: true`."
+        "Pass `confirm: true` directly with `id_or_name` and `conversation_id` when the confirmation gate is enabled. Check both identifiers before deleting."
       ]
     },
     {
@@ -1285,7 +1285,7 @@
         "type": "object"
       },
       "notes": [
-        "Select one source: Template, exact Template version, inline Template body, or Repository config. Set `git_provider` to `github` (Community and Enterprise) or `gitea` (Enterprise); explicitly pass `github` on Community and Enterprise Teams.",
+        "Select a Template, an exact version, a Template body or a Repository config. Community supports GitHub only. Pass `git_provider: \"github\"` explicitly on Community and for Enterprise Teams. Personal workspaces in Enterprise can also use Gitea.",
         "Requires an active Host and Repository permissions in the target workspace."
       ]
     },
@@ -1324,7 +1324,7 @@
     },
     {
       "name": "fibe_launch",
-      "description": "Launch from exactly one source: template, template version, Spec, Compose YAML, or GitHub repository config.",
+      "description": "Launch from a Template, version, Spec, Compose file or GitHub Repository. Compose and Repository launches can also save a Spec without starting a Playground.",
       "tier": "greenfield",
       "hidden": false,
       "read_only": false,
@@ -1467,7 +1467,9 @@
       },
       "notes": [
         "Supply exactly one source: `template_id_or_name`, `template_version_id`, `spec_id_or_name`, `compose_yaml`/`compose_yaml_path`, or `repository_url`.",
-        "This tool performs a real deployment (no dry run). Validate Compose YAML first with `fibe_schema(resource: \"compose\", operation: \"validate\", ...)`.",
+        "For inline Compose or a Compose file, supply `name`. A GitHub Repository launch can infer it from the Repository name.",
+        "A Compose or Repository launch creates a Playground by default. To save only the Spec, pass `create_playground: false` and leave Job Mode off. This still saves data. For validation only, use `fibe_schema` with `resource: \"compose\"`, `operation: \"validate\"` and `payload.compose_yaml`.",
+        "Community omits `job_mode` and `env_pack_attachments`. Enterprise Tasks need a Host even if `create_playground` is false.",
         "With `spec_id_or_name`, pass `stops_at` as an RFC 3339 timestamp to stop once and keep data volumes on a server that supports scheduled Stop."
       ]
     },
@@ -1746,7 +1748,7 @@
         "type": "object"
       },
       "notes": [
-        "Select `target` (`playground` in both editions, or `task` in Enterprise) and bound streaming with `duration`. Reading logs does not change workload state."
+        "Community streams Playground logs only. Enterprise also accepts `target: \"task\"`. Supply the selected Playground or Task identifier in `id_or_name` and limit the stream with `duration`."
       ]
     },
     {
@@ -1935,7 +1937,8 @@
         "type": "object"
       },
       "notes": [
-        "Filter by `type` and bound streaming with `duration` or `max_events`."
+        "Filter by `type` and bound streaming with `duration` or `max_events`.",
+        "Community supports `message` and `activity`. Enterprise also accepts `mutter` and `artefact`."
       ]
     },
     {
@@ -1995,7 +1998,8 @@
         "type": "object"
       },
       "notes": [
-        "Filter by `type` and text query `q`, and paginate with `page` and `per_page`."
+        "Filter by `type` and text query `q`, and paginate with `page` and `per_page`.",
+        "Community supports `message` and `activity`. Enterprise also accepts `mutter` and `artefact`."
       ]
     },
     {
@@ -2484,7 +2488,8 @@
       },
       "notes": [
         "Read-only diagnostics only — does not execute shell commands inside containers.",
-        "Defaults to `mode: summary` and `refresh: true`; narrow output with `service` and `logs_tail`."
+        "Defaults to `mode: summary` and `refresh: true`; narrow output with `service` and `logs_tail`.",
+        "For retained build logs, use the CLI command `fibe playgrounds debug <id> --build-logs --output json`. This MCP tool has no `build_logs` input."
       ]
     },
     {
@@ -2694,7 +2699,7 @@
         "type": "object"
       },
       "notes": [
-        "Enterprise-only. Run `mode: preview` before `apply`; `apply` requires confirmation unless the MCP gate is disabled.",
+        "Enterprise only. The default mode is `apply`. Set `mode: \"preview\"` explicitly to review the switch before making changes. Applying requires confirmation when the gate is enabled.",
         "`provision_missing_repositories` accepts `off`, `gitea`, or `github` (defaults to `gitea`). Review repository and variable requirements in the preview before applying."
       ]
     },
@@ -2853,6 +2858,7 @@
         "type": "object"
       },
       "notes": [
+        "Community offers `agent`, `api_key`, `host`, `playground`, `repository`, `spec` for `resource`.",
         "Pass a valid `resource` name and its identifier. Nested resources also require `agent_id_or_name` or `template_id_or_name`.",
         "Deletion requires explicit confirmation unless the MCP confirmation gate is disabled."
       ]
@@ -2936,6 +2942,7 @@
         "type": "object"
       },
       "notes": [
+        "Community offers `agent`, `agent_attachment`, `host`, `playground`, `repository`, `spec` for `resource`.",
         "Pass a valid `resource` name and its identifier. Attachment downloads also require the corresponding Agent, filename, or conversation parameters."
       ]
     },
@@ -2997,6 +3004,7 @@
         "type": "object"
       },
       "notes": [
+        "Community offers `agent`, `api_key`, `host`, `playground`, `repository`, `spec` for `resource`.",
         "Pass resource-specific filters and pagination inside `params`; inspect available fields with `fibe_schema(resource: \"<name>\", operation: \"list\")`."
       ]
     },
@@ -3084,9 +3092,11 @@
         "type": "object"
       },
       "notes": [
+        "Community offers `agent`, `api_key`, `host`, `playground`, `repository`, `spec` for `resource`. Check `fibe_schema` for supported resource and operation pairs on your installation.",
         "Look up the exact payload contract with `fibe_schema`, then pass identifiers and fields inside `payload` (there is no top-level `id_or_name`).",
         "Pass `dry_run: true` to validate the payload locally without sending an API request.",
-        "For a Playground, choose one schedule field in the payload. Use `stops_at` for a one-time Stop, `expires_at` for Destroy, or `never_expire: true` to clear the schedule."
+        "For a Playground, choose one schedule field in the payload. Use `stops_at` for a one-time Stop, `expires_at` for Destroy, or `never_expire: true` to clear the schedule.",
+        "On Community, omit Enterprise automation fields such as `job_mode`, `schedule_config`, `trigger_config` and `env_pack_attachments` from the payload."
       ]
     },
     {
@@ -3133,7 +3143,7 @@
         "type": "object"
       },
       "notes": [
-        "Use `agent` or `agents` as the resource selector. The watch ends at the event count or duration limit, whichever is reached first."
+        "Use `resource: \"agent\"` to match the advertised schema. The watch ends at the event count or duration limit, whichever comes first."
       ]
     },
     {
@@ -3275,7 +3285,9 @@
         "type": "object"
       },
       "notes": [
-        "Reads the installed CLI's built-in resource schema registry (filtering unavailable Enterprise operations in Community mode). Omit `resource` to list resources, pass `resource` and `operation` for a payload schema, or use `resource: \"compose\", operation: \"validate\"` to validate Compose YAML."
+        "Community offers `agent`, `agent_attachment`, `api_key`, `compose`, `host`, `list`, `playground`, `repository`, `spec` for `resource`. Check `fibe_schema` for supported resource and operation pairs on your installation.",
+        "Reads the installed CLI's built-in resource schema registry (filtering unavailable Enterprise operations in Community mode). Omit `resource` to list resources, pass `resource` and `operation` for a payload schema, or use `resource: \"compose\", operation: \"validate\"` to validate Compose YAML.",
+        "For Compose validation, send `compose_yaml` inside `payload`. Only Enterprise accepts `target_type` and `job_mode` there. The SDK sends this validation request to the installation."
       ]
     },
     {
@@ -3670,7 +3682,8 @@
         "type": "object"
       },
       "notes": [
-        "Enterprise only. Provide the exact Agent IDs to rebind, or an empty array to create a replacement without rebinding Agents. Reuse the same selection when retrying the recovery."
+        "Enterprise only. Provide the exact Agent IDs to rebind, or an empty array to create a replacement without rebinding Agents. Reuse the same selection when retrying the recovery.",
+        "With confirmation enabled, pass `confirm: true` only after verifying the Team and replacement Agent list."
       ]
     },
     {
@@ -3874,8 +3887,9 @@
         "type": "object"
       },
       "notes": [
-        "Enterprise-only hidden advanced tool. Inspect its schema with `fibe_tools_catalog` and invoke through `fibe_call` when not directly advertised.",
-        "Requires `target_type`, `target_id_or_name`, `mode`, and `change_type`. Run `preview` before `apply`; `apply` requires confirmation."
+        "This Enterprise tool is hidden from `tools/list`, even with `--tools full`. Use `fibe_call` with `tool: \"fibe_templates_change\"` and put the change fields inside `args`.",
+        "Supply `target_type`, `target_id_or_name`, `mode` and `change_type`. Include `patches` for a patch, a replacement body for an overwrite, or `target_template_version_id` for a switch.",
+        "Run `preview` first. For `apply`, pass `confirm: true` when the confirmation gate is enabled."
       ]
     },
     {

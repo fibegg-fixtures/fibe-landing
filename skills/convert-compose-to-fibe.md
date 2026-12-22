@@ -13,7 +13,7 @@ A Fibe template is valid Docker Compose plus:
 
 1. Service-level Fibe behavior expressed through `fibe.gg/*` labels under `services.<name>.labels`.
 2. An optional `x-fibe.gg` top-level block with `variables` and `metadata` (Enterprise job, schedule, and trigger settings go under `metadata`).
-3. Standard Compose structure (`services:` at the root; Docker Compose ignores `x-fibe.gg`, so the file stays runnable locally).
+3. Standard Compose structure (`services:` at the root; Docker Compose ignores `x-fibe.gg`. Supply local equivalents for Fibe-generated values, builds and mounts when testing outside Fibe).
 
 Validation runs in layers: JSON Schema checks shape first, followed by label semantics, template variables, compilation, and runtime checks. Load [reference-validation-pipeline](reference-validation-pipeline.md) to see what each stage catches.
 
@@ -92,7 +92,7 @@ Long-running services need no extra mode block. For Enterprise Tasks:
 
 ### Step 8: Add metadata
 
-Set `x-fibe.gg.metadata.description` and `x-fibe.gg.metadata.category` for publishable Templates. Set `source_defaults: true` on source-backed Templates so Fibe fills `repo_url` and `branch` from the source Repository on import.
+Use `x-fibe.gg.metadata.description` and `x-fibe.gg.metadata.category` to document the YAML. Set the Enterprise Bazaar listing separately in the Library. Set `source_defaults: true` on source-backed Templates so Fibe fills `repo_url` and `branch` from the source Repository on import.
 
 Load [recipe-add-metadata](recipe-add-metadata.md) and [reference-x-fibe-gg-namespace](reference-x-fibe-gg-namespace.md).
 

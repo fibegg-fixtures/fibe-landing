@@ -40,7 +40,7 @@ x-fibe.gg:
         - services.jobs.environment.RAILS_ENV
 ```
 
-One Spec form input updates all four nodes.
+One Launch input updates all four nodes.
 
 ## Automatic value typing
 
@@ -48,7 +48,7 @@ When `path:` or `paths:` writes a value, the compiler converts scalar strings au
 
 | Input matches | Written YAML type |
 |---|---|
-| `^[0-9]+$` | Integer |
+| `^[0-9]+$` within signed 64-bit range | Integer |
 | `^(?i)(true\|false)$` | Boolean |
 | Anything else | String |
 
@@ -212,7 +212,9 @@ services:
 # Single path
 APP_NAME:
   path: services.web.environment.APP_NAME
+```
 
+```yaml
 # Multiple paths
 APP_NAME:
   paths:
