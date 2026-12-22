@@ -1,6 +1,6 @@
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
-import guideVideos from './plugins/guideVideos';
+import guideVideos, {videoPages, videoSitemap} from './plugins/guideVideos';
 import path from 'path';
 import {fileURLToPath} from 'url';
 
@@ -36,7 +36,6 @@ const config = {
     {tagName: 'link', attributes: {rel: 'manifest', href: '/site.webmanifest'}},
     {tagName: 'meta', attributes: {name: 'theme-color', content: '#ffffff'}},
     {tagName: 'meta', attributes: {property: 'og:site_name', content: 'Fibe'}},
-    {tagName: 'meta', attributes: {property: 'og:type', content: 'website'}},
     {tagName: 'link', attributes: {rel: 'alternate', type: 'text/plain', title: 'LLMs index', href: '/llms.txt'}},
     {
       tagName: 'script',
@@ -93,9 +92,10 @@ const config = {
           customCss: './src/css/custom.css',
         },
         sitemap: {
-          changefreq: 'weekly',
-          priority: 0.5,
-          ignorePatterns: ['/tags/**'],
+          changefreq: null,
+          priority: null,
+          createSitemapItems: videoSitemap,
+          ignorePatterns: ['/tags/**', '/search', '/search/'],
           filename: 'sitemap.xml',
         },
       }),
@@ -119,6 +119,7 @@ const config = {
   ],
 
   plugins: [
+    videoPages,
     path.resolve(__dirname, './plugins/plugin-llms-txt.js'),
     path.resolve(__dirname, './plugins/plugin-og-images.js'),
   ],
@@ -131,10 +132,11 @@ const config = {
         {name: 'description', content: 'Launch Docker Compose Playgrounds and always-on 24/7 Cloud Agents on your own servers, from simple cloud setups to strict offline security.'},
         {name: 'keywords', content: 'Fibe, fibe.gg, Docker, Docker Compose, dev environment, AI agent, Agent, Host, Playground, Task, Bazaar, template, developer tools'},
         {name: 'author', content: 'Fibe'},
+        {property: 'og:type', content: 'website'},
         {property: 'og:image:width', content: '1200'},
         {property: 'og:image:height', content: '630'},
         {name: 'twitter:image:alt', content: 'Fibe user guide'},
-        {name: 'robots', content: 'index, follow, max-image-preview:large'},
+        {name: 'robots', content: 'index, follow, max-image-preview:large, max-video-preview:-1'},
       ],
       colorMode: {
         defaultMode: 'light',
@@ -158,6 +160,7 @@ const config = {
               {type: 'docSidebar', sidebarId: 'gettingStarted', label: 'Getting started'},
               {type: 'docSidebar', sidebarId: 'community', label: 'Community guide'},
               {type: 'docSidebar', sidebarId: 'enterprise', label: 'Enterprise guide'},
+              {to: '/videos/', label: 'Video walkthroughs'},
               {to: '/sdk/intro/', label: 'SDK, CLI & MCP'},
               {to: '/agents/', label: 'Developer & CI/CD Agents'},
             ],

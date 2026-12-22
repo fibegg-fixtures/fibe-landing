@@ -2,291 +2,407 @@
   "community": {
     "file": "community-overview",
     "duration": "1:47",
-    "title": "Fibe Community — Stop waiting for staging"
+    "title": "Fibe Community — Stop waiting for staging",
+    "description": "Run a second branch of a Docker Compose app in Fibe Community. Review guest checkout, ask an Agent about a stock conflict and stop the preview overnight.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "intro": {
     "file": "guides/intro-a5de5dd197",
     "duration": "0:44",
-    "title": "Welcome to Fibe — Give reviewers a live link"
+    "title": "Welcome to Fibe — Give reviewers a live link",
+    "description": "Launch a five-service Playground from Docker Compose on your own server. Share the checkout link with a reviewer and set the preview to stop at expiry.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/hosts": {
     "file": "guides/concepts-hosts-9593542424",
     "duration": "0:45",
-    "title": "Hosts — Put spare capacity to work"
+    "title": "Hosts — Put spare capacity to work",
+    "description": "Connect a Linux Docker server to Fibe with Autoconnect, check the domain and HTTPS settings, then run two checkout previews on the same Host.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/repositories": {
     "file": "guides/concepts-repositories-5bf219f278",
     "duration": "0:44",
-    "title": "Repositories — Test the right branch"
+    "title": "Repositories — Test the right branch",
+    "description": "Connect GitHub Repositories for the storefront and API. Choose a feature branch for the web service and compare it with the main branch in a second Playground.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/specs": {
     "file": "guides/concepts-specs-45697fb856",
     "duration": "0:44",
-    "title": "Specs — Skip the setup ritual"
+    "title": "Specs — Skip the setup ritual",
+    "description": "Save a five-service checkout stack as a Fibe Spec. Check both source Repositories and reuse the Spec to launch a separate Playground for a feature branch.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/playgrounds": {
     "file": "guides/concepts-playgrounds-0a65e6fcd7",
     "duration": "0:45",
-    "title": "Playgrounds — Let them try the change"
+    "title": "Playgrounds — Let them try the change",
+    "description": "Trace a slow cart request through a running Playground. Check the API’s database and cache, read the service logs and pause the preview between reviews.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/agents": {
     "file": "guides/concepts-agents-2fb649b4fd",
     "duration": "0:46",
-    "title": "Agents — Give your Agent a decision"
+    "title": "Agents — Give your Agent a decision",
+    "description": "Open an AI Agent from a Fibe Playground, set its instructions and decide how checkout should handle two shoppers trying to buy the last item.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/self-hosted": {
     "file": "guides/concepts-self-hosted-3c8bddb216",
     "duration": "0:47",
-    "title": "Self-hosted operation — Run previews on your terms"
+    "title": "Self-hosted operation — Run previews on your terms",
+    "description": "See where Fibe Community stores its data, how to connect a Docker Host and which volumes to back up separately before a migration.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/overview": {
     "file": "guides/advanced-overview-2595b208d0",
     "duration": "0:40",
-    "title": "Advanced Settings — A laptop goes missing"
+    "title": "Advanced Settings — A laptop goes missing",
+    "description": "Revoke a lost laptop’s session, scope a dashboard API key and find the installation-wide email settings in Fibe Admin.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/runtime-configuration": {
     "file": "guides/advanced-runtime-configuration-b6e03aa037",
     "duration": "0:39",
-    "title": "Runtime configuration — Catch a missing email"
+    "title": "Runtime configuration — Catch a missing email",
+    "description": "Investigate a missing password reset email. Find SMTP in Fibe Admin, review a draft mail server change and test the connection before saving.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/security": {
     "file": "guides/advanced-security-fcf9abd812",
     "duration": "0:38",
-    "title": "Security & Sessions — Still signed in elsewhere?"
+    "title": "Security & Sessions — Still signed in elsewhere?",
+    "description": "Review active sessions in Fibe, sign out a borrowed device, enable two-factor authentication and register a passkey or security key.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/google-sign-in": {
     "file": "guides/advanced-google-sign-in-fe8ffa8323",
     "duration": "0:43",
-    "title": "OpenID Connect & Google sign-in — Use the login you trust"
+    "title": "OpenID Connect & Google sign-in — Use the login you trust",
+    "description": "Link an existing Fibe account to an OpenID Connect provider. See how a verified sign-in claim can enroll a user in a Fibe Enterprise Team.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/api-keys": {
     "file": "guides/advanced-api-keys-671133a3a4",
     "duration": "0:39",
-    "title": "API Keys — Report status without handing over control"
+    "title": "API Keys — Report status without handing over control",
+    "description": "Create an expiring Fibe API key that lets a dashboard read Specs and Playgrounds without granting write permissions or Agent access.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/github-apps": {
     "file": "guides/advanced-github-apps-eb2e65c6a2",
     "duration": "0:41",
-    "title": "Git connections — Bring private code into a preview"
+    "title": "Git connections — Bring private code into a preview",
+    "description": "Install a GitHub App for selected private Repositories or connect an existing installation, then check branch access before launching a Fibe preview.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/github-app-setup": {
     "file": "guides/advanced-github-app-setup-ca54f65236",
     "duration": "0:50",
-    "title": "Set up the GitHub App — Remove a setup roadblock"
+    "title": "Set up the GitHub App — Remove a setup roadblock",
+    "description": "Register the GitHub App for a Fibe installation. Check the HTTPS address, test the credentials and verify access to a private branch.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/features": {
     "file": "guides/advanced-features-007d6d5d40",
     "duration": "0:31",
-    "title": "Feature Preferences — Prefer less motion?"
+    "title": "Feature Preferences — Prefer less motion?",
+    "description": "Turn off decorative motion, smooth scrolling, blur and glow in Fibe. See which open tabs share the preference and which devices keep their own settings.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/backup": {
     "file": "guides/advanced-backup-ff35bedbf9",
     "duration": "0:51",
-    "title": "Data Backup — Could you restore checkout?"
+    "title": "Data Backup — Could you restore checkout?",
+    "description": "Back up a stopped Fibe Community installation and its Host volumes. See what Enterprise workspace exports include and how to verify a restore.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "authoring/overview": {
     "file": "guides/authoring-overview-5f6b9f8c14",
     "duration": "0:38",
-    "title": "Authoring a template — Keep the Compose file"
+    "title": "Authoring a template — Keep the Compose file",
+    "description": "Give a Docker Compose web service a URL in Fibe. Set the container port, require a password for the preview and make the image tag configurable.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "authoring/compose-to-fibe": {
     "file": "guides/authoring-compose-to-fibe-7c1324ceb9",
     "duration": "0:45",
-    "title": "Compose → Fibe — Let someone else run it"
+    "title": "Compose → Fibe — Let someone else run it",
+    "description": "Turn a local Compose file into a Fibe preview. Configure the web service for an image or a development branch, then find the link to share with reviewers.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "authoring/service-labels": {
     "file": "guides/authoring-service-labels-38e050eae6",
     "duration": "0:39",
-    "title": "Service labels — One link for five services"
+    "title": "Service labels — One link for five services",
+    "description": "Use Fibe service labels to route web traffic to the correct container port, require a password for the storefront and keep the cache off the public web.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "authoring/settings-block": {
     "file": "guides/authoring-settings-block-7972019ae8",
     "duration": "0:40",
-    "title": "The x-fibe.gg settings block — One file for every release"
+    "title": "The x-fibe.gg settings block — One file for every release",
+    "description": "Define an image tag input in the x-fibe.gg settings block, set a default and describe the Template so teammates know what it launches.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "authoring/variables": {
     "file": "guides/authoring-variables-1ede655a90",
     "duration": "0:38",
-    "title": "Launch variables — Change scale without a fork"
+    "title": "Launch variables — Change scale without a fork",
+    "description": "Let someone choose a replica count or image tag at launch. Compare replacing a whole Compose value with substituting part of an image name.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "authoring/variable-placement": {
     "file": "guides/authoring-variable-placement-065c04eb1d",
     "duration": "0:39",
-    "title": "Variable placement (paths) — Two services, one answer"
+    "title": "Variable placement (paths) — Two services, one answer",
+    "description": "Use a single Fibe launch variable to set the region in both the storefront and worker, then check the environment of each running service.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "authoring/decisions": {
     "file": "guides/authoring-decisions-d88c1af80a",
     "duration": "0:37",
-    "title": "Decision guides — What should change with a branch?"
+    "title": "Decision guides — What should change with a branch?",
+    "description": "Choose which Compose services should follow a Git branch. Run the cache from a published image and load the web app from Repository source.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "authoring/execution-modes": {
     "file": "guides/authoring-execution-modes-9fd8c99ae2",
     "duration": "0:49",
-    "title": "Execution modes — Should it keep running?"
+    "title": "Execution modes — Should it keep running?",
+    "description": "Compare a long-running Playground with a Fibe Enterprise Task. Keep a preview online for review and let the test process decide when a job finishes.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "authoring/recipes": {
     "file": "guides/authoring-recipes-314563c3ca",
     "duration": "0:39",
-    "title": "Recipes — Fix one thing at a time"
+    "title": "Recipes — Fix one thing at a time",
+    "description": "Add a password-protected web route, live reload and a shared launch variable to an existing Docker Compose file for a Fibe preview.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "authoring/playbooks": {
     "file": "guides/authoring-playbooks-7b45c1d58d",
     "duration": "0:41",
-    "title": "App playbooks — Start closer to your app"
+    "title": "App playbooks — Start closer to your app",
+    "description": "Choose a Fibe playbook for a static site, a Node app or a multi-service store. Adapt the port and start command, then check the API’s dependencies.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "operate/common-problems": {
     "file": "guides/operate-common-problems-d2f0aed61f",
     "duration": "0:41",
-    "title": "Common problems & fixes — The preview won’t open"
+    "title": "Common problems & fixes — The preview won’t open",
+    "description": "Diagnose a broken Fibe preview link by checking the Host, service dependencies, container port, listening address and request logs.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "operate/cleanup-and-cascades": {
     "file": "guides/operate-cleanup-and-cascades-40486d6839",
     "duration": "0:38",
-    "title": "What deleting or disabling affects — Free capacity. Keep tomorrow’s work."
+    "title": "What deleting or disabling affects — Free capacity. Keep tomorrow’s work.",
+    "description": "Stop a Playground at expiry and resume with the same data. Check the Spec’s volume settings and save uncommitted changes before permanent deletion.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "operate/automatic-recovery": {
     "file": "guides/operate-automatic-recovery-208672b5c6",
     "duration": "0:42",
-    "title": "What Fibe recovers on its own — A missed check at demo time"
+    "title": "What Fibe recovers on its own — A missed check at demo time",
+    "description": "See how Fibe handles a missed health check, when it can retry a deployment and where to investigate a service that crashes on every start.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "sdk/intro": {
     "file": "guides/sdk-intro-31785f08f2",
     "duration": "0:41",
-    "title": "The Fibe SDK — Which previews are ready?"
+    "title": "The Fibe SDK — Which previews are ready?",
+    "description": "List running Fibe Playgrounds from the CLI, a Go program or an MCP client. Filter out stopped previews before sending links to a reviewer.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "sdk/install": {
     "file": "guides/sdk-install-6537945fe7",
     "duration": "0:41",
-    "title": "Install the fibe CLI — Check previews in your terminal"
+    "title": "Install the fibe CLI — Check previews in your terminal",
+    "description": "Install the fibe CLI, run fibe doctor, sign in through the browser and list the Playgrounds available on your own installation.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "sdk/authentication": {
     "file": "guides/sdk-authentication-aaca57ce4e",
     "duration": "0:41",
-    "title": "Authentication & profiles — Check before you launch"
+    "title": "Authentication & profiles — Check before you launch",
+    "description": "Check the active Fibe CLI profile, switch installations for one command and use a separate read-only API key for automated reports.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "sdk/cli-reference": {
     "file": "guides/sdk-cli-reference-38618286ff",
     "duration": "0:41",
-    "title": "CLI reference — Turn a status check into a script"
+    "title": "CLI reference — Turn a status check into a script",
+    "description": "Request Playground names and statuses as JSON from the fibe CLI. Use the command’s help and field selection to build a repeatable status check.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "sdk/go-library": {
     "file": "guides/sdk-go-library-81c28b3e07",
     "duration": "0:39",
-    "title": "Go library — Build your own review queue"
+    "title": "Go library — Build your own review queue",
+    "description": "Build a review list with the Fibe Go SDK. Create the client, request a page of Playgrounds, handle errors and keep only running previews.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "sdk/mcp-server": {
     "file": "guides/sdk-mcp-server-05d6f004b5",
     "duration": "0:50",
-    "title": "MCP server — Ask from your editor"
+    "title": "MCP server — Ask from your editor",
+    "description": "Connect an editor to the Fibe MCP server with a scoped key. Check the advertised tools and ask an assistant which checkout services are running.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "sdk/tools-catalog": {
     "file": "guides/sdk-tools-catalog-0e63a8e8a7",
     "duration": "0:40",
-    "title": "Tools catalog — Give an assistant a precise job"
+    "title": "Tools catalog — Give an assistant a precise job",
+    "description": "Inspect the tools and input schemas a Fibe connection exposes before asking an assistant to wait for a Playground or watch a resource.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "sdk/workflows": {
     "file": "guides/sdk-workflows-9d620ff829",
     "duration": "0:47",
-    "title": "Common workflows — Send a link when it’s ready"
+    "title": "Common workflows — Send a link when it’s ready",
+    "description": "Pass the new Playground ID into a readiness check, verify the web app and its dependencies, then share the preview and schedule a stop.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "sdk/troubleshooting": {
     "file": "guides/sdk-troubleshooting-1184e99b8e",
     "duration": "0:42",
-    "title": "Troubleshooting — Fix the connection first"
+    "title": "Troubleshooting — Fix the connection first",
+    "description": "Use fibe doctor to check the CLI connection and account. Compare API key permissions and inspect the local input schema when a request fails.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "api/intro": {
     "file": "guides/api-intro-75c2d402bb",
     "duration": "0:41",
-    "title": "API reference — Build a live preview picker"
+    "title": "API reference — Build a live preview picker",
+    "description": "Build a preview picker with the Fibe HTTP API. Authenticate from the server, list Playgrounds and check each preview’s state before offering a link.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "api/platform": {
     "file": "guides/api-platform-5a2b242fdc",
     "duration": "0:41",
-    "title": "Platform API — Which build can I open?"
+    "title": "Platform API — Which build can I open?",
+    "description": "Use the Fibe Platform API to find a Host, page through Playgrounds and fetch the current state of a selected preview by ID.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "api/agents-and-knowledge": {
     "file": "guides/api-agents-and-knowledge-ed35d77cc3",
     "duration": "0:50",
-    "title": "Agents and knowledge API — Pick up an Agent’s work"
+    "title": "Agents and knowledge API — Pick up an Agent’s work",
+    "description": "Retrieve an Agent’s conversation and activity through the Fibe API, then find saved Artefacts in the Enterprise Library for the next reviewer.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "api/integrations": {
     "file": "guides/api-integrations-e2bcca2033",
     "duration": "0:41",
-    "title": "Integrations API — Where did the alert go?"
+    "title": "Integrations API — Where did the alert go?",
+    "description": "Trace a missing Fibe Enterprise Task alert. Check API key permissions, webhook event filters, Audit Logs and delivery attempts.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "enterprise": {
     "file": "enterprise-overview",
     "duration": "2:09",
-    "title": "Fibe Enterprise — Let an Agent investigate broken builds"
+    "title": "Fibe Enterprise — Let an Agent investigate broken builds",
+    "description": "Follow a failing pull request through Fibe Enterprise. Run checkout tests, send the failure to an Agent and share the tested setup with another Team.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/teams": {
     "file": "guides/concepts-teams-98380eb3ba",
     "duration": "0:48",
-    "title": "Teams — Keep builds running after someone leaves"
+    "title": "Teams — Keep builds running after someone leaves",
+    "description": "Give checkout automation a Team and service account in Fibe Enterprise. Set up sign-in claim mapping and trace workspace changes in Audit Logs.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/tasks": {
     "file": "guides/concepts-tasks-ae5f12ff0e",
     "duration": "0:56",
-    "title": "Tasks — Catch the break before release"
+    "title": "Tasks — Catch the break before release",
+    "description": "Run checkout tests on a pull request with a Fibe Enterprise Task. Send a failed run’s logs to an Agent and compare results after the fix.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/library": {
     "file": "guides/concepts-library-e51efbc43b",
     "duration": "0:43",
-    "title": "Library — Stop rebuilding the same demo"
+    "title": "Library — Stop rebuilding the same demo",
+    "description": "Reuse a checkout environment in Fibe Enterprise. Find a Template version, an ENV pack, an Agent Preset and release checks in the Library.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/bazaar": {
     "file": "guides/concepts-bazaar-23565e68a4",
     "duration": "0:50",
-    "title": "Bazaar — Give new teammates a working app"
+    "title": "Bazaar — Give new teammates a working app",
+    "description": "Launch a published Template from Bazaar in Fibe Enterprise or fork a private copy. Find an Agent Preset to review the resulting Playground.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/env-packs": {
     "file": "guides/concepts-env-packs-f3a5d07534",
     "duration": "0:51",
-    "title": "ENV packs — Stop retyping the same settings"
+    "title": "ENV packs — Stop retyping the same settings",
+    "description": "Share a currency setting across previews in Fibe Enterprise. Choose which services receive it, resolve overlapping ENV packs and apply the change.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/agent-presets": {
     "file": "guides/concepts-agent-presets-d70a92d5ec",
     "duration": "0:52",
-    "title": "Agent Presets — Share how your best reviewer works"
+    "title": "Agent Presets — Share how your best reviewer works",
+    "description": "Share review instructions, files and skills in a Fibe Enterprise Agent Preset. Create an independent Agent from a published revision in Bazaar.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/agent-defaults": {
     "file": "guides/advanced-agent-defaults-62a17c73a7",
     "duration": "0:43",
-    "title": "Agent Defaults — Stop briefing every Agent from scratch"
+    "title": "Agent Defaults — Stop briefing every Agent from scratch",
+    "description": "Set personal Agent Defaults in Fibe, override a provider’s resource limit and append instructions while keeping inherited settings.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/limits": {
     "file": "guides/advanced-limits-3300bd0177",
     "duration": "0:41",
-    "title": "Limits & Quotas — Why can’t I add an Agent?"
+    "title": "Limits & Quotas — Why can’t I add an Agent?",
+    "description": "Find the quota that blocks a new Agent. Compare Personal and Team allowances, per-resource limits and installation capacity in Fibe Enterprise.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/secrets": {
     "file": "guides/advanced-secrets-46a0b35cb2",
     "duration": "0:52",
-    "title": "Secret Vault & Job ENV — Keep tokens out of the project"
+    "title": "Secret Vault & Job ENV — Keep tokens out of the project",
+    "description": "Reference a Vault Secret from Repository Job ENV in Fibe Enterprise. See which scheduled runs receive it and why pull request checks need a separate plan.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/webhooks": {
     "file": "guides/advanced-webhooks-75f557776c",
     "duration": "0:48",
-    "title": "Webhooks — Stop polling the test list"
+    "title": "Webhooks — Stop polling the test list",
+    "description": "Send Task completion events to an HTTPS endpoint in Fibe Enterprise. Check the signature, send a test event and inspect recent deliveries.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/notifications": {
     "file": "guides/advanced-notifications-613783cc1a",
     "duration": "0:37",
-    "title": "Inbox Notifications — Hear about failures, skip the noise"
+    "title": "Inbox Notifications — Hear about failures, skip the noise",
+    "description": "Choose which Playground failures and Task results appear in your Fibe Enterprise Inbox and check why a live notification did not appear.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/audit-log": {
     "file": "guides/advanced-audit-log-9ca63e2145",
     "duration": "0:41",
-    "title": "Audit Logs — Who changed checkout?"
+    "title": "Audit Logs — Who changed checkout?",
+    "description": "Use Fibe Enterprise Audit Logs to investigate a changed preview. Filter by action and channel to distinguish a Spec edit from a Playground start.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "operate/job-configuration": {
     "file": "guides/operate-job-configuration-738101fbef",
     "duration": "0:51",
-    "title": "Job configuration — Let the tests decide when to stop"
+    "title": "Job configuration — Let the tests decide when to stop",
+    "description": "Configure a Fibe Enterprise Task so the test process determines the result, supporting services stop and the Task record retains exit codes and logs.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   },
   "operate/publishing": {
     "file": "guides/operate-publishing-a654b1abca",
     "duration": "0:50",
-    "title": "Before publishing — Make the first launch work"
+    "title": "Before publishing — Make the first launch work",
+    "description": "Test a clean launch of a Fibe Enterprise Template, review routes and inputs, then publish the tested version to Bazaar and verify it as a recipient.",
+    "uploadDate": "2026-12-22T17:11:08Z"
   }
 }

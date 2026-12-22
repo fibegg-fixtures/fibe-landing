@@ -57,7 +57,7 @@ export default function PageSeo({path, title, description, ogTitle, ogDescriptio
       <meta property="og:url" content={url} />
       <meta name="twitter:title" content={resolvedOgTitle} />
       <meta name="twitter:description" content={resolvedOgDescription} />
-      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      <script type="application/ld+json">{JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
     </Head>
   );
 }

@@ -81,6 +81,8 @@ The Community and Enterprise sidebars have one narrated walkthrough per guide ou
 
 Keep the master edits, narration and synthetic fixtures in the private `fibe-assets/videos/2026-12-22-docs` project. Export only the web MP4, JPG poster and English WebVTT track to `static/video/`. The edition overviews retain their original URLs. Update the matching entry in `src/data/guideVideos.json` and run `npm run build` and `npm run check-candidate` before publication.
 
+Each entry also generates a watch page at `/videos/<guide-id>/`. Keep the video title consistent with the poster and write a short description of the specific workflow shown. Set `uploadDate` to the ISO 8601 timestamp when that recording first went public. The December 22 recordings use the completion time of the Cloudflare deployment in [run 51118883459](https://github.com/fibegg-fixtures/fibe-landing/actions/runs/51118883459). Keep that date when editing a description or guide. Use numbered plain-text WebVTT cues so the watch page and `llms-full.txt` reproduce the narration.
+
 ## Refresh
 
 Use `fibe-skills/fibe-browser-audit/scripts/checkout/README.md` with the release distribution. The site export also includes CLI authorization, Enterprise Library, Inbox preferences, Team webhook setup and an example completed export under Data Backup → History. The Admin and inspector examples are synthetic like the launch flow. Refresh the editable handbook bundles separately.

@@ -1,0 +1,21 @@
+# Renamed guides still linked from the former documentation domain.
+/concepts/marquees /concepts/hosts/ 301
+/concepts/marquees/ /concepts/hosts/ 301
+/concepts/playspecs /concepts/specs/ 301
+/concepts/playspecs/ /concepts/specs/ 301
+/concepts/props /concepts/repositories/ 301
+/concepts/props/ /concepts/repositories/ 301
+/concepts/tricks /concepts/tasks/ 301
+/concepts/tricks/ /concepts/tasks/ 301
+/concepts/scrolls /concepts/library/ 301
+/concepts/scrolls/ /concepts/library/ 301
+/reference/mode-job-trick /reference/mode-job-task/ 301
+/reference/mode-job-trick/ /reference/mode-job-task/ 301
+/reference/tools/launch-create /reference/tools/launch/ 301
+/reference/tools/launch-create/ /reference/tools/launch/ 301
+/reference/tools/templates-launch /reference/tools/launch/ 301
+/reference/tools/templates-launch/ /reference/tools/launch/ 301
+/reference/tools/playgrounds-logs-follow /reference/tools/logs-follow/ 301
+/reference/tools/playgrounds-logs-follow/ /reference/tools/logs-follow/ 301
+/reference/tools/playgrounds-transform /reference/tools/playgrounds-switch-template/ 301
+/reference/tools/playgrounds-transform/ /reference/tools/playgrounds-switch-template/ 301

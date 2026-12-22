@@ -9,6 +9,9 @@ import ComposeDemo from '@site/src/components/ComposeDemo';
 import PageSeo from '@site/src/components/site/PageSeo';
 import styles from './index.module.css';
 
+const title = 'Self-hosted Docker Compose Playgrounds and AI Agents';
+const description = 'Run Docker Compose previews and AI Agents on your own servers. Self-host Fibe Community for free or share Playgrounds and automate tests with Fibe Enterprise.';
+
 const HOME_APP_SCHEMA = {
   '@type': 'SoftwareApplication',
   '@id': 'https://fibe.gg/#software',
@@ -144,16 +147,12 @@ function InstallCommand() {
 
 export default function Home() {
   return (
-    <Layout
-      title="What's Fibe"
-      description="Turn any Docker Compose file into live Playgrounds and steer 24/7 Cloud Agents on your own servers. Free Community edition, and Enterprise licensed only per Host and per Team."
-    >
+    <Layout title={title} description={description}>
       <PageSeo
         path="/"
-        title="What's Fibe"
-        description="Turn any Docker Compose file into live Playgrounds and steer 24/7 Cloud Agents on your own servers. Free Community edition, and Enterprise licensed only per Host and per Team."
-        ogTitle="What's Fibe"
-        ogDescription="Launch Docker Compose Playgrounds and always-on 24/7 Cloud Agents together on your own hardware and AI subscriptions."
+        title={title}
+        description={description}
+        ogTitle={`Fibe | ${title}`}
         jsonLd={HOME_APP_SCHEMA}
       />
       <Hero />
@@ -316,7 +315,10 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <MoreLink to={edition.href}>{edition.cta}</MoreLink>
+                  <div className={styles.editionLinks}>
+                    <MoreLink to={edition.href}>{edition.cta}</MoreLink>
+                    <MoreLink to={`/videos/${edition.id}/`}>Watch Fibe {edition.name}</MoreLink>
+                  </div>
                 </article>
               ))}
             </div>

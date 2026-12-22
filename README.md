@@ -110,7 +110,7 @@ notes in `source-contracts/sdk/tool-guidance.json` before building.
 - `static/native/`: supported public contracts, released tool inputs and source/projection provenance; `static/schema.json` and
   `static/schemas/fibe-compose.v1.schema.json` are identical Compose schema mirrors.
 - `static/install.sh` and `static/install/{community,enterprise}/compose.yaml`: one-line Docker installer and hosted self-contained Compose manifests.
-- Each entry in `src/data/guideVideos.json` maps a guide to a video, poster and English captions under `static/video/`. See `SCREENSHOTS.md` for the process.
+- Each entry in `src/data/guideVideos.json` maps a guide to a video, poster and English captions under `static/video/`. The build generates the `/videos/` catalog, a watch page with a timestamped transcript for each recording, VideoObject metadata, video entries in `sitemap.xml` and links in the LLM exports. See `SCREENSHOTS.md` for the process.
 - The build writes public tool guides to `static/seed-skills/` and the catalog
   to `docs/sdk/tools-catalog.md`. Update reviewed descriptions in `source-contracts/sdk/`.
 - The build writes the public skills index to `static/llm-skills.txt` and the
