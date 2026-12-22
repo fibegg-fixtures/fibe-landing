@@ -88,7 +88,7 @@ Because a Task is standard Docker Compose with Fibe labels and `x-fibe.gg` metad
 
 A job-mode Spec can enable both a schedule and a Git trigger; each firing starts a separate Task run.
 
-In **Tasks**, select a job-mode Spec from the list beside the run history. Choose **Task settings** to open **Schedule & Triggers**. On **Triggers & Schedule**, configure a schedule or Git event, select **Apply to Spec draft**, then **Update Spec**. To [attach packs for future runs](/concepts/env-packs/#attach-packs-to-a-task), select **ENV Packs**. If the dialog closes, choose **Triggers** again to return to the selected tab. Choose **Trigger now** on the selected Task to start a run immediately.
+In **Tasks**, select a job-mode Spec from the list beside the run history. Choose **Task settings** to open **Schedule & Triggers**. On **Triggers & Schedule**, configure a schedule or Git event, select **Apply to Spec draft**, then **Update Spec**. To [attach packs for future runs](/concepts/env-packs/#attach-packs-to-a-task), select **ENV Packs**. Choose **Trigger now** on the selected Task to start a run immediately.
 
 See [Authoring → Execution modes](/authoring/execution-modes/), [`mode-schedule-cron`](/reference/mode-schedule-cron/), and [`mode-trigger-vcs`](/reference/mode-trigger-vcs/).
 

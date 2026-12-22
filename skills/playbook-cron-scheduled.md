@@ -106,7 +106,7 @@ x-fibe.gg:
 | `fibe.gg/job_watch: "true"` | Required by job-mode validation; watched services determine success or failure |
 | `restart: "no"` | Prevents restart loops; the runtime also enforces `restart: "no"` for job-mode runs |
 | Inline shell `command:` | Self-contained with no Dockerfile build needed |
-| `path:` bindings for credentials | Supplied via the Spec form and masked with `secret: true` |
+| `path:` bindings for credentials | The Launch form shows values in plain text, even with `secret: true` or `sensitive: true`. Use secret Job ENV entries for Task credentials. |
 | Schedules in UTC | The Enterprise scheduler evaluates schedules in UTC; convert local times explicitly |
 
 ## Variant: clean up old data

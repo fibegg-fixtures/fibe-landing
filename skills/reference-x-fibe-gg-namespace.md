@@ -43,7 +43,7 @@ variables:
 | `path` | template path | Whole-node YAML replacement. See [reference-yaml-paths](reference-yaml-paths.md). |
 | `paths` | single path or array | Writes the same value to one or more YAML nodes. |
 
-Optional form UI hints such as `secret: true` and `sensitive: true` mask values in supported forms; they do not replace encrypted Secret Vault storage (Enterprise).
+In both editions, Launch displays template variable values in plain text, including generated values. Neither `secret: true` nor `sensitive: true` hides the input or encrypts values in the template source.
 
 - **Unused check (`unused_var`)**: every declared variable must have a `path`/`paths` binding or an inline `$$var__NAME` reference.
 - **Undeclared check (`undeclared_var`)**: every `$$var__NAME` reference must be declared under `variables`.

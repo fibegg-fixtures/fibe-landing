@@ -29,7 +29,7 @@ Service Specs and job-mode Specs handle packs differently:
 ### Attach packs to a Task
 
 1. In **Tasks**, select the job and choose **Task settings**. If you already have the Spec editor open, choose **Triggers**.
-2. Select **ENV Packs** in **Schedule & Triggers**. If the dialog closes, choose **Triggers** again. It reopens on **ENV Packs**. With a keyboard, focus **Triggers & Schedule**, press the right arrow key, then press Enter.
+2. Select **ENV Packs** in **Schedule & Triggers**. With a keyboard, focus **Triggers & Schedule**, press the right arrow key, then press Enter.
 3. For an existing Spec, choose **Refresh** beside **Attachment revision** to review the current attachments. Select the checkboxes next to the packs you want. For a delegated pack, enter its ID in **Pack ID for delegated use** and choose **Attach**.
 4. Check the order under **Current attachments and grants** and choose **Save ENV pack references**.
 

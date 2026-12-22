@@ -17,7 +17,7 @@ Use this guide when a Compose definition needs a launch-time setting, a generate
 | Credential or setting for a Task (owner-wide or per Repository) | Job ENV entry (direct or referencing a Vault Secret) | Enterprise | Captured when a Task starts; secret entries override plain entries; within the same secrecy level, Repository-scoped entries override owner-wide entries. |
 | Reusable plain non-secret environment-variable map for a Playground or job-mode Spec | ENV pack attached to the Playground or job-mode Spec | Enterprise | Stored as a plain, readable map in the Library (not for secrets) and attachable to all or selected services. |
 
-Flags such as `secret: true` and `sensitive: true` on template variables are form masking hints. They do not encrypt literal values written in Compose YAML or replace the Secret Vault.
+The Launch form shows template variables in plain text, even with `secret: true` or `sensitive: true`. Neither flag encrypts values in Compose YAML. Use dummy values during screen sharing.
 
 ## Generated password for a database
 
@@ -58,7 +58,7 @@ Docker Compose also supports top-level and service-level `secrets:` for mounting
 ## Avoid
 
 - Putting provider API keys or passwords in image names, labels, URLs, `default:` values, or committed `.env` files.
-- Treating `secret: true` or `sensitive: true` form hints as encrypted storage.
+- Assuming a variable flag will hide credentials on the Launch screen or encrypt the template source.
 - Reusing one generated database password across unrelated Specs.
 - Exposing a database with `fibe.gg/port` to work around private credential wiring.
 

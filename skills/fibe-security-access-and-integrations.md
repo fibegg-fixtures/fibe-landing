@@ -40,9 +40,9 @@ Choose the right storage mechanism:
 - **ENV pack**: plain, reusable non-secret configuration attached to Playgrounds or job-mode Specs.
 - **Secret Vault**: long-lived owner-bound credentials encrypted at rest and referenced by ID.
 
-## Compose variables and form hints
+## Visibility of Compose variables
 
-Template variables under `x-fibe.gg.variables` parameterize Specs and bind to YAML paths. Flags such as `secret: true` and `sensitive: true` control form masking; they do not encrypt literals written in a Compose document or replace Vault storage. See [reference-template-variables](reference-template-variables.md) and [recipe-random-and-secrets](recipe-random-and-secrets.md).
+Template variables under `x-fibe.gg.variables` parameterize Specs and bind to YAML paths. Launch shows their values in plain text, even when `secret: true` or `sensitive: true` is set. Keep credentials out of Compose files. On Enterprise, use Secret Vault for supported integrations. See [reference-template-variables](reference-template-variables.md) and [recipe-random-and-secrets](recipe-random-and-secrets.md).
 
 ## Audit Logs (Enterprise)
 

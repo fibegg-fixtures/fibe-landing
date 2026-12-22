@@ -66,16 +66,11 @@ x-fibe.gg:
 
 Both the inline reference and every listed path resolve to the same 32-character hex value within the compile pass.
 
-## Display hints (`secret` and `sensitive`)
+## What the Launch form shows
 
-Configuration forms recognize these optional metadata hints:
+**Launch displays template variable values in plain text**, including generated values and fields marked `secret: true` or `sensitive: true`. Both Community and Enterprise behave this way. Use dummy values when sharing your screen. Keep credentials out of Compose files and defaults.
 
-- `secret: true`: asks the UI form to mask the input field.
-- `sensitive: true`: marks the variable as sensitive for display and handling.
-
-These are form hints rather than access controls. Never hardcode real credentials into a Compose file just because the variable sets `secret: true`.
-
-Example:
+In this example, the same optional value goes to three services.
 
 ```yaml
 SLACK_WEBHOOK_URL:
@@ -90,7 +85,7 @@ SLACK_WEBHOOK_URL:
     - services.notify.environment.SLACK_WEBHOOK_URL
 ```
 
-Combining `required: false`, `default: ""`, and `secret: true` makes an optional masked input.
+With `required: false` and `default: ""`, you can leave this field empty. If you enter a webhook URL, anyone watching the Launch screen can read it.
 
 ## Choosing between random values, Secret Vault, ENV packs, and Job ENV
 
@@ -110,7 +105,7 @@ To rotate a stored random password, save a replacement value on the Spec and coo
 ## When not to use `random: true`
 
 - **Credentials shared outside the Spec**: store them in the Enterprise Secret Vault (or supply them explicitly via Spec configuration) so every consumer uses the same value.
-- **Long-lived third-party API keys**: never generate these randomly; supply them through Secret Vault, Job ENV (Enterprise), or masked Spec inputs.
+- **Long-lived third-party API keys** belong in a credential store. On Enterprise, use Secret Vault for supported integrations or a secret Job ENV entry for Tasks.
 - **User-chosen values**: declare a normal variable with `path:`/`paths:` without `random: true`.
 
 ## Common credential patterns
@@ -175,7 +170,7 @@ JWT_SECRET:
 
 - **Regenerating a random value during a template-version switch**: template switches allow regenerating selected random variables. Only opt into regeneration when the database or application is ready for the password change.
 - **Format mismatch**: `random: true` always produces 32 lowercase hex characters. If an app requires a specific format (such as 64-byte Base64 or an asymmetric key), supply the value explicitly instead.
-- **Treating `secret: true` as vault storage**: `secret: true` is a form display hint. Store reusable owner-scoped credentials in the Enterprise Secret Vault.
+- **Relying on variable flags for security** leaves credentials exposed. Neither flag encrypts values in the template. Encryption of saved Spec values applies to storage.
 - **Omitting `paths:` when a variable is only used inline**: if a variable appears inline as `$$var__NAME`, omitting `path:`/`paths:` is valid. Validation only flags `unused_var` when a declared variable has neither an inline reference nor a `path:`/`paths:` binding.
 
 ## Related skills
