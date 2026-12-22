@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.667
+Already running the app with Docker Compose?
+
+2
+00:00:02.667 --> 00:00:04.267
+You’re one service label away
+
+3
+00:00:04.267 --> 00:00:06.967
+from a web link on a configured Fibe Host.
+
+4
+00:00:07.700 --> 00:00:09.367
+Take this tiny web server.
+
+5
+00:00:09.367 --> 00:00:12.267
+The port label tells Fibe to send web traffic
+
+6
+00:00:12.267 --> 00:00:14.833
+to port eighty inside the container.
+
+7
+00:00:15.200 --> 00:00:17.133
+By default the route is public.
+
+8
+00:00:17.133 --> 00:00:19.967
+For an early review, set visibility to internal
+
+9
+00:00:19.967 --> 00:00:22.200
+so visitors need a password.
+
+10
+00:00:22.700 --> 00:00:25.100
+Here’s that pattern on a running checkout.
+
+11
+00:00:25.100 --> 00:00:27.467
+The service address and internal access
+
+12
+00:00:27.467 --> 00:00:29.300
+are together beside the app.
+
+13
+00:00:29.700 --> 00:00:32.167
+If the next launch needs a different image,
+
+14
+00:00:32.167 --> 00:00:33.800
+make the tag a launch input.
+
+15
+00:00:33.800 --> 00:00:36.567
+One file can now serve several reviews.

@@ -8,17 +8,7 @@ image: /img/og/enterprise.png
 keywords: [Fibe Enterprise, Teams, Tasks, Library, Bazaar, ENV packs, Vault, webhooks, Audit Logs, PostgreSQL]
 ---
 
-import EditionVideo from '@site/src/components/EditionVideo';
-
 Fibe Enterprise is built for teams and organizations. It runs on PostgreSQL, Redis, and S3-compatible storage (bundled SeaweedFS or external S3), and includes everything in [Fibe Community](/community/)—Hosts, Repositories, Specs, Playgrounds, Agents, Fibe Templates, and the SDK—plus shared Team workspaces, automation, and governance.
-
-<EditionVideo
-  src="/video/enterprise-overview.mp4"
-  poster="/video/enterprise-overview.jpg"
-  title="Fibe Enterprise 24-second overview"
-  duration="0:24"
-  caption="24-second walkthrough of Fibe Enterprise using the Checkout sample project: Team Playgrounds, live logs, settings search, guided email setup, and settings draft review."
-/>
 
 :::tip[Handbook]
 

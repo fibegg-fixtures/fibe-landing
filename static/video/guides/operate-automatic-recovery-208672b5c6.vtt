@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.400
+One missed health check during a demo?
+
+2
+00:00:02.400 --> 00:00:04.433
+You may be able to keep presenting.
+
+3
+00:00:04.433 --> 00:00:07.500
+Fibe gives a reachable service time to recover.
+
+4
+00:00:08.200 --> 00:00:10.100
+Open the service dependencies.
+
+5
+00:00:10.100 --> 00:00:12.200
+A single failed check does not stop
+
+6
+00:00:12.200 --> 00:00:14.800
+an otherwise reachable Playground.
+
+7
+00:00:15.200 --> 00:00:17.833
+Automatic repair needs a reachable Host.
+
+8
+00:00:17.833 --> 00:00:20.800
+If the machine is offline, restore connectivity
+
+9
+00:00:20.800 --> 00:00:23.933
+before expecting Fibe to repair the app.
+
+10
+00:00:24.700 --> 00:00:27.267
+For a sustained outage Fibe can redeploy.
+
+11
+00:00:27.267 --> 00:00:29.400
+It leaves a pause between attempts
+
+12
+00:00:29.400 --> 00:00:32.067
+so a slow startup has time to finish.
+
+13
+00:00:32.700 --> 00:00:34.900
+A crash on every start needs a fix.
+
+14
+00:00:34.900 --> 00:00:37.233
+Check the service logs for the cause,
+
+15
+00:00:37.233 --> 00:00:40.467
+then look for a successful request like this one.

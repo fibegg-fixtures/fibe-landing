@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.267
+Why ask a reviewer to rebuild your app
+
+2
+00:00:02.267 --> 00:00:04.633
+when they could try your branch in a browser?
+
+3
+00:00:04.633 --> 00:00:06.567
+Fibe runs it on your server.
+
+4
+00:00:07.200 --> 00:00:09.700
+Start with a Linux machine running Docker.
+
+5
+00:00:09.700 --> 00:00:11.600
+Here, our Host already has room
+
+6
+00:00:11.600 --> 00:00:13.600
+for another checkout preview.
+
+7
+00:00:14.200 --> 00:00:16.367
+In Launch, name the preview and paste
+
+8
+00:00:16.367 --> 00:00:18.433
+the Compose file you already use.
+
+9
+00:00:18.433 --> 00:00:21.100
+Fibe can build the environment from it.
+
+10
+00:00:21.700 --> 00:00:23.167
+Open the new Playground.
+
+11
+00:00:23.167 --> 00:00:25.900
+The storefront, its API and three supporting
+
+12
+00:00:25.900 --> 00:00:28.067
+services are running together.
+
+13
+00:00:28.700 --> 00:00:30.633
+Send the web link to your reviewer.
+
+14
+00:00:30.633 --> 00:00:32.633
+They can try checking out as a guest
+
+15
+00:00:32.633 --> 00:00:35.133
+while the original version stays online.
+
+16
+00:00:35.700 --> 00:00:37.533
+Expect another round tomorrow?
+
+17
+00:00:37.533 --> 00:00:39.667
+Set the preview to stop at expiry.
+
+18
+00:00:39.667 --> 00:00:42.133
+You can start it again with its data.

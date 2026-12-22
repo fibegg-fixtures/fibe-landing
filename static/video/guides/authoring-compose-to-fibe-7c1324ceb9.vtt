@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.933
+Your local app works. Can a reviewer try it
+
+2
+00:00:02.933 --> 00:00:04.800
+without installing Docker or finding
+
+3
+00:00:04.800 --> 00:00:06.933
+a free port on their laptop?
+
+4
+00:00:07.700 --> 00:00:10.467
+Paste the existing Compose file into Launch.
+
+5
+00:00:10.467 --> 00:00:12.900
+Start with the service someone visits.
+
+6
+00:00:12.900 --> 00:00:15.433
+A prebuilt image can stay as it is.
+
+7
+00:00:16.200 --> 00:00:19.133
+Tell Fibe which container port serves the site.
+
+8
+00:00:19.133 --> 00:00:21.533
+Choose internal visibility if the review
+
+9
+00:00:21.533 --> 00:00:23.000
+needs a password.
+
+10
+00:00:23.700 --> 00:00:26.233
+For a development server, point to the source
+
+11
+00:00:26.233 --> 00:00:27.967
+and tell Fibe how to start it.
+
+12
+00:00:27.967 --> 00:00:30.100
+Now a branch can supply the app.
+
+13
+00:00:30.700 --> 00:00:33.167
+After launch, look under Service URLs.
+
+14
+00:00:33.167 --> 00:00:35.167
+Here’s the address for checkout.
+
+15
+00:00:35.167 --> 00:00:38.567
+The database and worker stay behind the web app.
+
+16
+00:00:39.200 --> 00:00:41.300
+Your reviewer can go straight to the cart
+
+17
+00:00:41.300 --> 00:00:43.767
+and tell you if guest checkout makes sense.

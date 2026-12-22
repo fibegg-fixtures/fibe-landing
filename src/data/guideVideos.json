@@ -1,0 +1,292 @@
+{
+  "community": {
+    "file": "community-overview",
+    "duration": "1:47",
+    "title": "Fibe Community — Stop waiting for staging"
+  },
+  "intro": {
+    "file": "guides/intro-a5de5dd197",
+    "duration": "0:44",
+    "title": "Welcome to Fibe — Give reviewers a live link"
+  },
+  "concepts/hosts": {
+    "file": "guides/concepts-hosts-9593542424",
+    "duration": "0:45",
+    "title": "Hosts — Put spare capacity to work"
+  },
+  "concepts/repositories": {
+    "file": "guides/concepts-repositories-5bf219f278",
+    "duration": "0:44",
+    "title": "Repositories — Test the right branch"
+  },
+  "concepts/specs": {
+    "file": "guides/concepts-specs-45697fb856",
+    "duration": "0:44",
+    "title": "Specs — Skip the setup ritual"
+  },
+  "concepts/playgrounds": {
+    "file": "guides/concepts-playgrounds-0a65e6fcd7",
+    "duration": "0:45",
+    "title": "Playgrounds — Let them try the change"
+  },
+  "concepts/agents": {
+    "file": "guides/concepts-agents-2fb649b4fd",
+    "duration": "0:46",
+    "title": "Agents — Give your Agent a decision"
+  },
+  "concepts/self-hosted": {
+    "file": "guides/concepts-self-hosted-3c8bddb216",
+    "duration": "0:47",
+    "title": "Self-hosted operation — Run previews on your terms"
+  },
+  "advanced/overview": {
+    "file": "guides/advanced-overview-2595b208d0",
+    "duration": "0:40",
+    "title": "Advanced Settings — A laptop goes missing"
+  },
+  "advanced/runtime-configuration": {
+    "file": "guides/advanced-runtime-configuration-b6e03aa037",
+    "duration": "0:39",
+    "title": "Runtime configuration — Catch a missing email"
+  },
+  "advanced/security": {
+    "file": "guides/advanced-security-fcf9abd812",
+    "duration": "0:38",
+    "title": "Security & Sessions — Still signed in elsewhere?"
+  },
+  "advanced/google-sign-in": {
+    "file": "guides/advanced-google-sign-in-fe8ffa8323",
+    "duration": "0:43",
+    "title": "OpenID Connect & Google sign-in — Use the login you trust"
+  },
+  "advanced/api-keys": {
+    "file": "guides/advanced-api-keys-671133a3a4",
+    "duration": "0:39",
+    "title": "API Keys — Report status without handing over control"
+  },
+  "advanced/github-apps": {
+    "file": "guides/advanced-github-apps-eb2e65c6a2",
+    "duration": "0:41",
+    "title": "Git connections — Bring private code into a preview"
+  },
+  "advanced/github-app-setup": {
+    "file": "guides/advanced-github-app-setup-ca54f65236",
+    "duration": "0:50",
+    "title": "Set up the GitHub App — Remove a setup roadblock"
+  },
+  "advanced/features": {
+    "file": "guides/advanced-features-007d6d5d40",
+    "duration": "0:31",
+    "title": "Feature Preferences — Prefer less motion?"
+  },
+  "advanced/backup": {
+    "file": "guides/advanced-backup-ff35bedbf9",
+    "duration": "0:51",
+    "title": "Data Backup — Could you restore checkout?"
+  },
+  "authoring/overview": {
+    "file": "guides/authoring-overview-5f6b9f8c14",
+    "duration": "0:38",
+    "title": "Authoring a template — Keep the Compose file"
+  },
+  "authoring/compose-to-fibe": {
+    "file": "guides/authoring-compose-to-fibe-7c1324ceb9",
+    "duration": "0:45",
+    "title": "Compose → Fibe — Let someone else run it"
+  },
+  "authoring/service-labels": {
+    "file": "guides/authoring-service-labels-38e050eae6",
+    "duration": "0:39",
+    "title": "Service labels — One link for five services"
+  },
+  "authoring/settings-block": {
+    "file": "guides/authoring-settings-block-7972019ae8",
+    "duration": "0:40",
+    "title": "The x-fibe.gg settings block — One file for every release"
+  },
+  "authoring/variables": {
+    "file": "guides/authoring-variables-1ede655a90",
+    "duration": "0:38",
+    "title": "Launch variables — Change scale without a fork"
+  },
+  "authoring/variable-placement": {
+    "file": "guides/authoring-variable-placement-065c04eb1d",
+    "duration": "0:39",
+    "title": "Variable placement (paths) — Two services, one answer"
+  },
+  "authoring/decisions": {
+    "file": "guides/authoring-decisions-d88c1af80a",
+    "duration": "0:37",
+    "title": "Decision guides — What should change with a branch?"
+  },
+  "authoring/execution-modes": {
+    "file": "guides/authoring-execution-modes-9fd8c99ae2",
+    "duration": "0:49",
+    "title": "Execution modes — Should it keep running?"
+  },
+  "authoring/recipes": {
+    "file": "guides/authoring-recipes-314563c3ca",
+    "duration": "0:39",
+    "title": "Recipes — Fix one thing at a time"
+  },
+  "authoring/playbooks": {
+    "file": "guides/authoring-playbooks-7b45c1d58d",
+    "duration": "0:41",
+    "title": "App playbooks — Start closer to your app"
+  },
+  "operate/common-problems": {
+    "file": "guides/operate-common-problems-d2f0aed61f",
+    "duration": "0:41",
+    "title": "Common problems & fixes — The preview won’t open"
+  },
+  "operate/cleanup-and-cascades": {
+    "file": "guides/operate-cleanup-and-cascades-40486d6839",
+    "duration": "0:38",
+    "title": "What deleting or disabling affects — Free capacity. Keep tomorrow’s work."
+  },
+  "operate/automatic-recovery": {
+    "file": "guides/operate-automatic-recovery-208672b5c6",
+    "duration": "0:42",
+    "title": "What Fibe recovers on its own — A missed check at demo time"
+  },
+  "sdk/intro": {
+    "file": "guides/sdk-intro-31785f08f2",
+    "duration": "0:41",
+    "title": "The Fibe SDK — Which previews are ready?"
+  },
+  "sdk/install": {
+    "file": "guides/sdk-install-6537945fe7",
+    "duration": "0:41",
+    "title": "Install the fibe CLI — Check previews in your terminal"
+  },
+  "sdk/authentication": {
+    "file": "guides/sdk-authentication-aaca57ce4e",
+    "duration": "0:41",
+    "title": "Authentication & profiles — Check before you launch"
+  },
+  "sdk/cli-reference": {
+    "file": "guides/sdk-cli-reference-38618286ff",
+    "duration": "0:41",
+    "title": "CLI reference — Turn a status check into a script"
+  },
+  "sdk/go-library": {
+    "file": "guides/sdk-go-library-81c28b3e07",
+    "duration": "0:39",
+    "title": "Go library — Build your own review queue"
+  },
+  "sdk/mcp-server": {
+    "file": "guides/sdk-mcp-server-05d6f004b5",
+    "duration": "0:50",
+    "title": "MCP server — Ask from your editor"
+  },
+  "sdk/tools-catalog": {
+    "file": "guides/sdk-tools-catalog-0e63a8e8a7",
+    "duration": "0:40",
+    "title": "Tools catalog — Give an assistant a precise job"
+  },
+  "sdk/workflows": {
+    "file": "guides/sdk-workflows-9d620ff829",
+    "duration": "0:47",
+    "title": "Common workflows — Send a link when it’s ready"
+  },
+  "sdk/troubleshooting": {
+    "file": "guides/sdk-troubleshooting-1184e99b8e",
+    "duration": "0:42",
+    "title": "Troubleshooting — Fix the connection first"
+  },
+  "api/intro": {
+    "file": "guides/api-intro-75c2d402bb",
+    "duration": "0:41",
+    "title": "API reference — Build a live preview picker"
+  },
+  "api/platform": {
+    "file": "guides/api-platform-5a2b242fdc",
+    "duration": "0:41",
+    "title": "Platform API — Which build can I open?"
+  },
+  "api/agents-and-knowledge": {
+    "file": "guides/api-agents-and-knowledge-ed35d77cc3",
+    "duration": "0:50",
+    "title": "Agents and knowledge API — Pick up an Agent’s work"
+  },
+  "api/integrations": {
+    "file": "guides/api-integrations-e2bcca2033",
+    "duration": "0:41",
+    "title": "Integrations API — Where did the alert go?"
+  },
+  "enterprise": {
+    "file": "enterprise-overview",
+    "duration": "2:09",
+    "title": "Fibe Enterprise — Let an Agent investigate broken builds"
+  },
+  "concepts/teams": {
+    "file": "guides/concepts-teams-98380eb3ba",
+    "duration": "0:48",
+    "title": "Teams — Keep builds running after someone leaves"
+  },
+  "concepts/tasks": {
+    "file": "guides/concepts-tasks-ae5f12ff0e",
+    "duration": "0:56",
+    "title": "Tasks — Catch the break before release"
+  },
+  "concepts/library": {
+    "file": "guides/concepts-library-e51efbc43b",
+    "duration": "0:43",
+    "title": "Library — Stop rebuilding the same demo"
+  },
+  "concepts/bazaar": {
+    "file": "guides/concepts-bazaar-23565e68a4",
+    "duration": "0:50",
+    "title": "Bazaar — Give new teammates a working app"
+  },
+  "concepts/env-packs": {
+    "file": "guides/concepts-env-packs-f3a5d07534",
+    "duration": "0:51",
+    "title": "ENV packs — Stop retyping the same settings"
+  },
+  "concepts/agent-presets": {
+    "file": "guides/concepts-agent-presets-d70a92d5ec",
+    "duration": "0:52",
+    "title": "Agent Presets — Share how your best reviewer works"
+  },
+  "advanced/agent-defaults": {
+    "file": "guides/advanced-agent-defaults-62a17c73a7",
+    "duration": "0:43",
+    "title": "Agent Defaults — Stop briefing every Agent from scratch"
+  },
+  "advanced/limits": {
+    "file": "guides/advanced-limits-3300bd0177",
+    "duration": "0:41",
+    "title": "Limits & Quotas — Why can’t I add an Agent?"
+  },
+  "advanced/secrets": {
+    "file": "guides/advanced-secrets-46a0b35cb2",
+    "duration": "0:52",
+    "title": "Secret Vault & Job ENV — Keep tokens out of the project"
+  },
+  "advanced/webhooks": {
+    "file": "guides/advanced-webhooks-75f557776c",
+    "duration": "0:48",
+    "title": "Webhooks — Stop polling the test list"
+  },
+  "advanced/notifications": {
+    "file": "guides/advanced-notifications-613783cc1a",
+    "duration": "0:37",
+    "title": "Inbox Notifications — Hear about failures, skip the noise"
+  },
+  "advanced/audit-log": {
+    "file": "guides/advanced-audit-log-9ca63e2145",
+    "duration": "0:41",
+    "title": "Audit Logs — Who changed checkout?"
+  },
+  "operate/job-configuration": {
+    "file": "guides/operate-job-configuration-738101fbef",
+    "duration": "0:51",
+    "title": "Job configuration — Let the tests decide when to stop"
+  },
+  "operate/publishing": {
+    "file": "guides/operate-publishing-a654b1abca",
+    "duration": "0:50",
+    "title": "Before publishing — Make the first launch work"
+  }
+}

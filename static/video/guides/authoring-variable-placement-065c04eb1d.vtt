@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.033
+What if the storefront takes an order in one region
+
+2
+00:00:03.033 --> 00:00:05.367
+and the worker tries to fill it in another?
+
+3
+00:00:05.367 --> 00:00:07.600
+Give both the same launch input.
+
+4
+00:00:08.200 --> 00:00:09.733
+Start at the web service.
+
+5
+00:00:09.733 --> 00:00:12.300
+Its environment contains a region setting.
+
+6
+00:00:12.300 --> 00:00:14.433
+That’s the first destination.
+
+7
+00:00:15.200 --> 00:00:17.733
+Use the paths list to target the region
+
+8
+00:00:17.733 --> 00:00:19.733
+in the web service and in the worker.
+
+9
+00:00:19.733 --> 00:00:22.567
+The rest of each environment stays intact.
+
+10
+00:00:23.200 --> 00:00:24.733
+Here the default is west.
+
+11
+00:00:24.733 --> 00:00:27.567
+When the person launching chooses a new region,
+
+12
+00:00:27.567 --> 00:00:30.033
+Fibe writes it to both locations.
+
+13
+00:00:30.700 --> 00:00:33.600
+After launch, open each service’s environment.
+
+14
+00:00:33.600 --> 00:00:36.067
+Compare the values before you run an order
+
+15
+00:00:36.067 --> 00:00:37.833
+through the whole system.

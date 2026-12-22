@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.333
+Want a button in your developer portal
+
+2
+00:00:02.333 --> 00:00:04.500
+that shows just the running previews?
+
+3
+00:00:04.500 --> 00:00:07.200
+Here’s the result of a small Go program.
+
+4
+00:00:07.700 --> 00:00:10.267
+The workspace also contains a stopped cart.
+
+5
+00:00:10.267 --> 00:00:12.067
+Our reviewers only need to see
+
+6
+00:00:12.067 --> 00:00:14.300
+the versions they can open now.
+
+7
+00:00:14.700 --> 00:00:17.467
+Build the client with the installation address
+
+8
+00:00:17.467 --> 00:00:19.733
+and an API key from the environment.
+
+9
+00:00:19.733 --> 00:00:23.100
+Ask its Playground service for a page of results.
+
+10
+00:00:23.700 --> 00:00:25.000
+Check the error first.
+
+11
+00:00:25.000 --> 00:00:27.033
+Then read the status on each record
+
+12
+00:00:27.033 --> 00:00:29.900
+and keep the names of the running previews.
+
+13
+00:00:30.700 --> 00:00:33.667
+Run the program. Both checkout versions appear,
+
+14
+00:00:33.667 --> 00:00:35.267
+and the stopped cart drops out.
+
+15
+00:00:35.267 --> 00:00:37.833
+That’s the list your portal can offer.

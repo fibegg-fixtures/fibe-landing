@@ -1,5 +1,6 @@
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
+import guideVideos from './plugins/guideVideos';
 import path from 'path';
 import {fileURLToPath} from 'url';
 
@@ -83,6 +84,7 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
+          beforeDefaultRemarkPlugins: [guideVideos],
           showLastUpdateTime: true,
           editUrl: undefined,
         },

@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.267
+The checkout preview must stay up for a reviewer.
+
+2
+00:00:03.267 --> 00:00:05.867
+The checkout tests should finish and give you
+
+3
+00:00:05.867 --> 00:00:08.233
+a result. Fibe supports both jobs.
+
+4
+00:00:08.700 --> 00:00:11.400
+For a website, launch a regular Playground.
+
+5
+00:00:11.400 --> 00:00:14.200
+The link stays useful while the services run.
+
+6
+00:00:14.200 --> 00:00:16.533
+Set an expiry to fit the review.
+
+7
+00:00:17.200 --> 00:00:19.767
+On Enterprise, use Job Mode for a Task.
+
+8
+00:00:19.767 --> 00:00:22.333
+Let the test service decide the outcome
+
+9
+00:00:22.333 --> 00:00:24.667
+while the database supports it.
+
+10
+00:00:25.200 --> 00:00:27.867
+Here the watch label is on the test process.
+
+11
+00:00:27.867 --> 00:00:29.933
+When that work ends, Fibe can close
+
+12
+00:00:29.933 --> 00:00:32.167
+the supporting containers too.
+
+13
+00:00:32.700 --> 00:00:35.300
+Schedule routine work like a nightly backup.
+
+14
+00:00:35.300 --> 00:00:37.867
+For a checkout change, use a pull request
+
+15
+00:00:37.867 --> 00:00:40.133
+to start the check when it matters.
+
+16
+00:00:40.700 --> 00:00:43.133
+The Task list keeps the outcomes together.
+
+17
+00:00:43.133 --> 00:00:45.700
+Now the reviewer can see which run passed
+
+18
+00:00:45.700 --> 00:00:47.433
+before opening the preview.

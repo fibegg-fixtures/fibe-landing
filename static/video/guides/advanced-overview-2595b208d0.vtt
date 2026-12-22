@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.600
+A laptop’s gone missing and it’s signed in
+
+2
+00:00:02.600 --> 00:00:04.367
+to the server that runs your code.
+
+3
+00:00:04.367 --> 00:00:06.233
+Where do you cut off access?
+
+4
+00:00:06.700 --> 00:00:09.667
+In your profile, open Security and Sessions.
+
+5
+00:00:09.667 --> 00:00:12.333
+Find the device by its recent activity
+
+6
+00:00:12.333 --> 00:00:14.533
+and revoke just that session.
+
+7
+00:00:15.200 --> 00:00:17.233
+If a dashboard needs access too,
+
+8
+00:00:17.233 --> 00:00:18.900
+create a separate API key.
+
+9
+00:00:18.900 --> 00:00:21.933
+Choose just the resources it needs to read.
+
+10
+00:00:22.700 --> 00:00:25.400
+On Enterprise, Inbox Notifications lets you
+
+11
+00:00:25.400 --> 00:00:27.767
+choose which events deserve an alert,
+
+12
+00:00:27.767 --> 00:00:29.867
+down to a failed Playground.
+
+13
+00:00:30.700 --> 00:00:33.233
+Changing email for the whole installation?
+
+14
+00:00:33.233 --> 00:00:34.767
+That belongs under Admin.
+
+15
+00:00:34.767 --> 00:00:38.000
+Your profile is where you manage your own access.

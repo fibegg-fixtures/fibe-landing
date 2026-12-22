@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.567
+What if your release tool heard the moment
+
+2
+00:00:02.567 --> 00:00:05.100
+a checkout Task finished? Enterprise webhooks
+
+3
+00:00:05.100 --> 00:00:07.633
+can send that result to your integration.
+
+4
+00:00:08.200 --> 00:00:10.667
+Create an endpoint for your receiver.
+
+5
+00:00:10.667 --> 00:00:13.267
+Here we’re sending checkout results
+
+6
+00:00:13.267 --> 00:00:15.500
+to a dedicated HTTPS address.
+
+7
+00:00:16.200 --> 00:00:17.567
+Select Task completed.
+
+8
+00:00:17.567 --> 00:00:20.200
+Your release tool can listen for that signal
+
+9
+00:00:20.200 --> 00:00:22.733
+without getting every Playground change.
+
+10
+00:00:23.200 --> 00:00:25.733
+Have your receiver verify the signature.
+
+11
+00:00:25.733 --> 00:00:28.600
+Then send a test event from the endpoint page
+
+12
+00:00:28.600 --> 00:00:31.067
+before relying on the integration.
+
+13
+00:00:31.700 --> 00:00:34.467
+Recent deliveries shows a successful test
+
+14
+00:00:34.467 --> 00:00:37.200
+and a real event type from our demo Task.
+
+15
+00:00:37.200 --> 00:00:39.967
+Both received a successful response.
+
+16
+00:00:40.700 --> 00:00:43.233
+When an alert is missing, check the response
+
+17
+00:00:43.233 --> 00:00:45.500
+and delivery status here before rerunning
+
+18
+00:00:45.500 --> 00:00:46.833
+a whole test suite.

@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.200
+Already paying for a Docker server?
+
+2
+00:00:02.200 --> 00:00:04.400
+Turn its spare capacity into previews
+
+3
+00:00:04.400 --> 00:00:06.833
+that reviewers can open from anywhere.
+
+4
+00:00:07.200 --> 00:00:08.767
+In Hosts, open Autoconnect.
+
+5
+00:00:08.767 --> 00:00:10.967
+Enter the remote machine’s address
+
+6
+00:00:10.967 --> 00:00:13.500
+and the domain you’ve pointed at it.
+
+7
+00:00:14.200 --> 00:00:16.033
+Choose how to handle HTTPS.
+
+8
+00:00:16.033 --> 00:00:18.700
+Run the one-time connection command
+
+9
+00:00:18.700 --> 00:00:20.900
+on the machine you control.
+
+10
+00:00:21.700 --> 00:00:23.367
+Look for an active Host.
+
+11
+00:00:23.367 --> 00:00:26.100
+Here we can confirm the preview domain
+
+12
+00:00:26.100 --> 00:00:28.467
+and see that HTTPS is enabled.
+
+13
+00:00:29.200 --> 00:00:31.567
+Now choose that Host for a Playground.
+
+14
+00:00:31.567 --> 00:00:33.800
+Set a stopping time so a short review
+
+15
+00:00:33.800 --> 00:00:36.300
+doesn’t tie up capacity all week.
+
+16
+00:00:36.700 --> 00:00:39.100
+Here, the same Host runs two versions
+
+17
+00:00:39.100 --> 00:00:41.467
+of checkout. Each reviewer can keep working
+
+18
+00:00:41.467 --> 00:00:43.000
+on the right version.

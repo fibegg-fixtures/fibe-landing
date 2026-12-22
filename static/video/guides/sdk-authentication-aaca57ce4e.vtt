@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.767
+Which server is about to get your new preview?
+
+2
+00:00:02.767 --> 00:00:04.967
+Fibe Doctor shows the active profile
+
+3
+00:00:04.967 --> 00:00:06.800
+and the account behind it.
+
+4
+00:00:07.200 --> 00:00:09.333
+For daily work, start browser login
+
+5
+00:00:09.333 --> 00:00:11.933
+against your installation. Approve access
+
+6
+00:00:11.933 --> 00:00:14.567
+for the workspace you intend to use.
+
+7
+00:00:15.200 --> 00:00:18.133
+Save separate profiles for separate installations.
+
+8
+00:00:18.133 --> 00:00:20.500
+Choose the profile for a single command
+
+9
+00:00:20.500 --> 00:00:22.700
+when you need to switch projects.
+
+10
+00:00:23.200 --> 00:00:26.133
+For a reporting job, use a dedicated API key.
+
+11
+00:00:26.133 --> 00:00:28.367
+Grant the read permissions it needs
+
+12
+00:00:28.367 --> 00:00:31.633
+and keep the key in your automation secrets.
+
+13
+00:00:32.200 --> 00:00:34.800
+List Playgrounds before changing anything.
+
+14
+00:00:34.800 --> 00:00:37.567
+If these names belong to a different project,
+
+15
+00:00:37.567 --> 00:00:39.800
+check the active profile first.

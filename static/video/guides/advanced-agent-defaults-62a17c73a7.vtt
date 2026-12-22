@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.500
+How often do you tell a new Agent to check
+
+2
+00:00:02.500 --> 00:00:05.233
+the failing test first? Set that instruction
+
+3
+00:00:05.233 --> 00:00:07.700
+once in your personal Agent Defaults.
+
+4
+00:00:08.200 --> 00:00:11.133
+Use Global for settings shared across providers.
+
+5
+00:00:11.133 --> 00:00:14.133
+Leave a field empty to follow the administrator’s
+
+6
+00:00:14.133 --> 00:00:16.367
+default where one is available.
+
+7
+00:00:17.200 --> 00:00:19.600
+Need a different resource limit for Codex?
+
+8
+00:00:19.600 --> 00:00:20.933
+Select that provider.
+
+9
+00:00:20.933 --> 00:00:23.433
+Only the overrides need to live here.
+
+10
+00:00:24.200 --> 00:00:26.833
+Under System Prompt, Append lets you add
+
+11
+00:00:26.833 --> 00:00:28.800
+a provider-specific rule while keeping
+
+12
+00:00:28.800 --> 00:00:30.867
+the inherited instructions.
+
+13
+00:00:31.700 --> 00:00:35.000
+A checkout Agent can add its own test directions.
+
+14
+00:00:35.000 --> 00:00:38.333
+Inherited runtime changes apply on the next start
+
+15
+00:00:38.333 --> 00:00:41.433
+or restart, leaving a running chat alone.

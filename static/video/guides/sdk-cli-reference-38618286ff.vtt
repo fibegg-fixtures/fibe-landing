@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.967
+Stop copying preview names out of a table.
+
+2
+00:00:02.967 --> 00:00:05.867
+Ask the Fibe CLI for exactly the fields
+
+3
+00:00:05.867 --> 00:00:07.733
+your automation needs.
+
+4
+00:00:08.200 --> 00:00:10.000
+Start with help for Playgrounds.
+
+5
+00:00:10.000 --> 00:00:12.533
+It explains the lifecycle states your script
+
+6
+00:00:12.533 --> 00:00:14.933
+will see on this version of the tool.
+
+7
+00:00:15.700 --> 00:00:17.900
+The default list is built for people.
+
+8
+00:00:17.900 --> 00:00:20.333
+Two previews are running, one is stopped,
+
+9
+00:00:20.333 --> 00:00:22.567
+and each has its own identifier.
+
+10
+00:00:23.200 --> 00:00:26.033
+Switch to JSON and select name and status.
+
+11
+00:00:26.033 --> 00:00:28.433
+Now the next command can read those values
+
+12
+00:00:28.433 --> 00:00:31.267
+without guessing where a column ends.
+
+13
+00:00:31.700 --> 00:00:33.967
+Use the identifier for checkout QA
+
+14
+00:00:33.967 --> 00:00:35.567
+to request its Spec and status.
+
+15
+00:00:35.567 --> 00:00:39.300
+That’s enough to route a review to the right project.

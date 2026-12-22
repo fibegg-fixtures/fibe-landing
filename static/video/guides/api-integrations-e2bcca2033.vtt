@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.600
+A checkout Task finished, but nobody saw
+
+2
+00:00:02.600 --> 00:00:04.967
+the notification. Trace the integration
+
+3
+00:00:04.967 --> 00:00:08.300
+from its permissions to its delivery settings.
+
+4
+00:00:08.700 --> 00:00:11.133
+Start by checking the keys you can manage.
+
+5
+00:00:11.133 --> 00:00:13.000
+Make sure the integration is using
+
+6
+00:00:13.000 --> 00:00:15.667
+the intended workspace and permissions.
+
+7
+00:00:16.200 --> 00:00:18.667
+On Enterprise, list webhook endpoints.
+
+8
+00:00:18.667 --> 00:00:21.033
+Filter by destination and check whether
+
+9
+00:00:21.033 --> 00:00:23.367
+the endpoint is still enabled.
+
+10
+00:00:24.200 --> 00:00:26.233
+Look at the event choices in Fibe.
+
+11
+00:00:26.233 --> 00:00:28.900
+A listener for a failed Playground won’t alert
+
+12
+00:00:28.900 --> 00:00:31.367
+you when a checkout Task completes.
+
+13
+00:00:32.200 --> 00:00:34.933
+Use the Audit Logs request to narrow history
+
+14
+00:00:34.933 --> 00:00:36.433
+by resource or action.
+
+15
+00:00:36.433 --> 00:00:39.700
+Then check delivery attempts for the endpoint.

@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.100
+Who runs the checkout tests when everyone’s busy?
+
+2
+00:00:03.100 --> 00:00:06.000
+Fibe Enterprise can run them on a pull request
+
+3
+00:00:06.000 --> 00:00:08.300
+and keep the result with the branch.
+
+4
+00:00:08.700 --> 00:00:11.033
+Use a Task for a check that finishes.
+
+5
+00:00:11.033 --> 00:00:14.000
+The test runner gets its own database and cache,
+
+6
+00:00:14.000 --> 00:00:16.800
+so it can exercise a complete checkout.
+
+7
+00:00:17.200 --> 00:00:20.200
+Choose the checkout Repository and a branch filter.
+
+8
+00:00:20.200 --> 00:00:22.667
+The pull request can now start the check
+
+9
+00:00:22.667 --> 00:00:24.967
+without a reminder from a reviewer.
+
+10
+00:00:25.700 --> 00:00:27.733
+Choose an Agent for a failed run
+
+11
+00:00:27.733 --> 00:00:30.300
+and include the logs in its instructions.
+
+12
+00:00:30.300 --> 00:00:33.367
+Now the investigation starts with evidence.
+
+13
+00:00:34.200 --> 00:00:37.000
+In this example, the Agent traces the failure
+
+14
+00:00:37.000 --> 00:00:39.633
+to a guest order. That gives the developer
+
+15
+00:00:39.633 --> 00:00:41.333
+a specific case to fix.
+
+16
+00:00:41.700 --> 00:00:44.000
+After the change, run the Task again.
+
+17
+00:00:44.000 --> 00:00:46.167
+The failed attempt stays visible
+
+18
+00:00:46.167 --> 00:00:47.767
+while the next one runs.
+
+19
+00:00:48.200 --> 00:00:49.833
+Now the later run has passed.
+
+20
+00:00:49.833 --> 00:00:51.733
+The reviewer can see both results
+
+21
+00:00:51.733 --> 00:00:54.267
+and decide whether the branch is ready.

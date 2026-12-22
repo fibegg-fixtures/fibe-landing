@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.233
+Want your coding assistant to check
+
+2
+00:00:02.233 --> 00:00:04.933
+a failing preview before it suggests a fix?
+
+3
+00:00:04.933 --> 00:00:07.200
+Give it Fibe tools through MCP.
+
+4
+00:00:07.700 --> 00:00:10.233
+The Fibe executable can register itself
+
+5
+00:00:10.233 --> 00:00:11.667
+with supported clients.
+
+6
+00:00:11.667 --> 00:00:14.933
+Check the install options for the one you use.
+
+7
+00:00:15.700 --> 00:00:18.233
+A local client can start Fibe directly.
+
+8
+00:00:18.233 --> 00:00:21.100
+Pick a tool tier and let automatic edition
+
+9
+00:00:21.100 --> 00:00:23.600
+discovery follow your installation.
+
+10
+00:00:24.200 --> 00:00:26.900
+Tool visibility and permission are separate.
+
+11
+00:00:26.900 --> 00:00:29.167
+For a status assistant, start with a key
+
+12
+00:00:29.167 --> 00:00:32.233
+that can only read the resources it needs.
+
+13
+00:00:32.700 --> 00:00:35.333
+Here’s the list returned by our demo server.
+
+14
+00:00:35.333 --> 00:00:37.833
+Look for the resource and Playground tools
+
+15
+00:00:37.833 --> 00:00:40.533
+before asking the assistant to use them.
+
+16
+00:00:41.200 --> 00:00:44.067
+Ask which services are running in checkout QA.
+
+17
+00:00:44.067 --> 00:00:46.400
+Compare the answer with the Playground
+
+18
+00:00:46.400 --> 00:00:48.267
+before expanding access.

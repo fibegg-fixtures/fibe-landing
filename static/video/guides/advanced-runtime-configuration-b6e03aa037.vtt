@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.200
+A password reset never arrives.
+
+2
+00:00:02.200 --> 00:00:04.300
+Before you chase the mail provider,
+
+3
+00:00:04.300 --> 00:00:06.867
+check what Fibe says needs attention.
+
+4
+00:00:07.700 --> 00:00:09.433
+Search Admin Settings for SMTP.
+
+5
+00:00:09.433 --> 00:00:12.533
+That takes you straight to the delivery settings,
+
+6
+00:00:12.533 --> 00:00:15.600
+even if you’ve never configured this server.
+
+7
+00:00:16.200 --> 00:00:18.833
+Guided setup breaks the change into steps.
+
+8
+00:00:18.833 --> 00:00:21.400
+Start with the mail server, then move on
+
+9
+00:00:21.400 --> 00:00:23.700
+to authentication and the sender.
+
+10
+00:00:24.200 --> 00:00:26.200
+Here we’re switching the server address.
+
+11
+00:00:26.200 --> 00:00:28.100
+It stays in a draft while you check
+
+12
+00:00:28.100 --> 00:00:30.000
+the rest of the delivery settings.
+
+13
+00:00:30.700 --> 00:00:33.567
+Open the review. Just one value will change.
+
+14
+00:00:33.567 --> 00:00:35.867
+Test the connection here before saving
+
+15
+00:00:35.867 --> 00:00:37.967
+a setting everyone depends on.

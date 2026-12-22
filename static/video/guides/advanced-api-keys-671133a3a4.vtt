@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.400
+Your dashboard needs to show which previews
+
+2
+00:00:02.400 --> 00:00:04.733
+are running. Should it also have the power
+
+3
+00:00:04.733 --> 00:00:05.800
+to delete them?
+
+4
+00:00:06.200 --> 00:00:08.400
+Create an API key in your profile.
+
+5
+00:00:08.400 --> 00:00:10.433
+Call it Checkout status dashboard
+
+6
+00:00:10.433 --> 00:00:13.700
+so you know which integration to retire later.
+
+7
+00:00:14.200 --> 00:00:16.433
+Pick Read for Specs and Playgrounds.
+
+8
+00:00:16.433 --> 00:00:19.000
+Now the dashboard can match each preview
+
+9
+00:00:19.000 --> 00:00:21.500
+to its project, with no write access.
+
+10
+00:00:22.200 --> 00:00:24.767
+Choose an expiration that fits your rollout.
+
+11
+00:00:24.767 --> 00:00:27.633
+When you create the key, store it right away.
+
+12
+00:00:27.633 --> 00:00:30.000
+A regular key is shown only once.
+
+13
+00:00:30.700 --> 00:00:32.867
+Leave Agent access off for this tool.
+
+14
+00:00:32.867 --> 00:00:35.067
+With a separate key per integration,
+
+15
+00:00:35.067 --> 00:00:37.900
+you can revoke one without breaking the rest.

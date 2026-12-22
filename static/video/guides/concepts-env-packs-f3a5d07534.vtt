@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.000
+Six previews need the same store currency.
+
+2
+00:00:03.000 --> 00:00:05.100
+Put that setting in one ENV pack
+
+3
+00:00:05.100 --> 00:00:07.633
+and decide where it should apply.
+
+4
+00:00:08.200 --> 00:00:10.967
+Here the Storefront review pack sets dollars.
+
+5
+00:00:10.967 --> 00:00:13.633
+Pack values are readable. Keep private tokens
+
+6
+00:00:13.633 --> 00:00:15.833
+in the Secret Vault instead.
+
+7
+00:00:16.200 --> 00:00:18.367
+Open ENV packs for the Playground.
+
+8
+00:00:18.367 --> 00:00:20.700
+The Storefront review pack is attached,
+
+9
+00:00:20.700 --> 00:00:23.933
+and we can choose which services receive it.
+
+10
+00:00:24.700 --> 00:00:27.300
+Only web is selected. If a second pack
+
+11
+00:00:27.300 --> 00:00:29.800
+sets the same key, the later one wins.
+
+12
+00:00:29.800 --> 00:00:32.733
+Order lets you make a regional exception.
+
+13
+00:00:33.200 --> 00:00:36.000
+The change is pending. Saving a pack leaves
+
+14
+00:00:36.000 --> 00:00:39.267
+running containers alone until an explicit start,
+
+15
+00:00:39.267 --> 00:00:42.333
+restart or rollout applies the new values.
+
+16
+00:00:42.700 --> 00:00:45.067
+Finish the current review, then roll out
+
+17
+00:00:45.067 --> 00:00:47.200
+the next configuration when you’re ready
+
+18
+00:00:47.200 --> 00:00:49.067
+to verify the new currency.

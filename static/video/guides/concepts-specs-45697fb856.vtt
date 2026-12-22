@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.967
+How often do you explain the same five services
+
+2
+00:00:02.967 --> 00:00:05.833
+to someone who just needs a working checkout?
+
+3
+00:00:05.833 --> 00:00:07.567
+Save the setup as a Spec.
+
+4
+00:00:08.200 --> 00:00:10.867
+Open Checkout. The Spec keeps the web app,
+
+5
+00:00:10.867 --> 00:00:13.033
+API and supporting services together
+
+6
+00:00:13.033 --> 00:00:14.833
+with their connections.
+
+7
+00:00:15.200 --> 00:00:17.333
+Before you launch, check the source.
+
+8
+00:00:17.333 --> 00:00:19.300
+Both Repositories are ready here.
+
+9
+00:00:19.300 --> 00:00:21.933
+That’s one less surprise during a demo.
+
+10
+00:00:22.700 --> 00:00:25.367
+Select the saved Spec for a new Playground.
+
+11
+00:00:25.367 --> 00:00:28.533
+Give this run its own name, Host and lifetime.
+
+12
+00:00:29.200 --> 00:00:31.867
+Now the feature preview can live beside main.
+
+13
+00:00:31.867 --> 00:00:33.367
+Each has a separate link,
+
+14
+00:00:33.367 --> 00:00:35.800
+and you only defined the stack once.
+
+15
+00:00:36.200 --> 00:00:38.600
+On Enterprise, put a reusable Template
+
+16
+00:00:38.600 --> 00:00:40.900
+in the Library so the next project
+
+17
+00:00:40.900 --> 00:00:42.900
+can start from a proven setup.

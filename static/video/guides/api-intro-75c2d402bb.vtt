@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.267
+What if your internal portal could show
+
+2
+00:00:02.267 --> 00:00:04.367
+the previews that are actually running?
+
+3
+00:00:04.367 --> 00:00:07.400
+Start with a read from your own Fibe installation.
+
+4
+00:00:08.200 --> 00:00:10.467
+Create a scoped key for the workspace.
+
+5
+00:00:10.467 --> 00:00:12.867
+Keep it on the server side of the portal
+
+6
+00:00:12.867 --> 00:00:15.333
+and use it to authenticate requests.
+
+7
+00:00:15.700 --> 00:00:19.033
+In the Platform API guide, open the list request.
+
+8
+00:00:19.033 --> 00:00:21.733
+Use your own installation as the origin
+
+9
+00:00:21.733 --> 00:00:24.167
+and check the pagination options.
+
+10
+00:00:24.700 --> 00:00:27.867
+For a particular preview, request it by identifier.
+
+11
+00:00:27.867 --> 00:00:30.267
+If you’ve just launched one, allow time
+
+12
+00:00:30.267 --> 00:00:32.600
+for the background work to finish.
+
+13
+00:00:33.200 --> 00:00:35.800
+Compare the response with the Playgrounds list.
+
+14
+00:00:35.800 --> 00:00:37.733
+Here two links belong in the picker
+
+15
+00:00:37.733 --> 00:00:39.933
+and the stopped cart can stay out.

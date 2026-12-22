@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.433
+A script can’t find your Playgrounds.
+
+2
+00:00:02.433 --> 00:00:04.700
+Is the server down, or is this shell
+
+3
+00:00:04.700 --> 00:00:07.500
+missing its login? Start with Fibe Doctor.
+
+4
+00:00:08.200 --> 00:00:10.433
+After signing in, run the check again.
+
+5
+00:00:10.433 --> 00:00:12.033
+Confirm the domain and account
+
+6
+00:00:12.033 --> 00:00:14.733
+before looking for a missing resource.
+
+7
+00:00:15.200 --> 00:00:17.967
+If sign-in works but an operation is refused,
+
+8
+00:00:17.967 --> 00:00:20.767
+compare the required permission with your key.
+
+9
+00:00:20.767 --> 00:00:23.733
+This dashboard can read, but cannot write.
+
+10
+00:00:24.200 --> 00:00:26.867
+For a rejected input, inspect the schema
+
+11
+00:00:26.867 --> 00:00:29.633
+in the installed CLI. You can check the list
+
+12
+00:00:29.633 --> 00:00:32.433
+filters without contacting a server.
+
+13
+00:00:33.200 --> 00:00:35.600
+Request just one preview and its status.
+
+14
+00:00:35.600 --> 00:00:38.267
+Once that works, add the rest of the workflow
+
+15
+00:00:38.267 --> 00:00:40.033
+back one step at a time.

@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.900
+A review is over for today.
+
+2
+00:00:01.900 --> 00:00:03.367
+How do you stop the containers
+
+3
+00:00:03.367 --> 00:00:05.967
+without throwing away the test data?
+
+4
+00:00:06.700 --> 00:00:08.167
+Choose Stop at expiry.
+
+5
+00:00:08.167 --> 00:00:10.500
+Fibe keeps the Playground, branches
+
+6
+00:00:10.500 --> 00:00:13.400
+and volumes so you can resume tomorrow.
+
+7
+00:00:14.200 --> 00:00:16.867
+See the stopped cart preview beside the live ones?
+
+8
+00:00:16.867 --> 00:00:18.867
+You can start that Playground again
+
+9
+00:00:18.867 --> 00:00:20.800
+when someone needs another look.
+
+10
+00:00:21.200 --> 00:00:24.067
+For a permanent teardown, look at the Spec first.
+
+11
+00:00:24.067 --> 00:00:26.500
+Stateful controls whether named volumes
+
+12
+00:00:26.500 --> 00:00:29.000
+survive when you destroy the Playground.
+
+13
+00:00:29.700 --> 00:00:32.600
+Manual deletion can take uncommitted changes
+
+14
+00:00:32.600 --> 00:00:34.500
+with it. Push the work you need
+
+15
+00:00:34.500 --> 00:00:36.100
+before using Delete.

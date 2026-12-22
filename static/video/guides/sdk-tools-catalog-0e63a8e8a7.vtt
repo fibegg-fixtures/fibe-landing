@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.300
+Can your assistant follow a preview until it’s ready?
+
+2
+00:00:03.300 --> 00:00:06.067
+Check the tools its Fibe server actually offers
+
+3
+00:00:06.067 --> 00:00:08.033
+before building the workflow.
+
+4
+00:00:08.700 --> 00:00:11.633
+The available set depends on the client connection,
+
+5
+00:00:11.633 --> 00:00:14.667
+the selected tool tiers and the server edition.
+
+6
+00:00:15.200 --> 00:00:18.100
+Here the server advertises a Playground wait tool
+
+7
+00:00:18.100 --> 00:00:19.633
+and a resource watch tool.
+
+8
+00:00:19.633 --> 00:00:22.333
+Pick the one that matches your question.
+
+9
+00:00:22.700 --> 00:00:25.167
+Use the tools catalog with schemas enabled
+
+10
+00:00:25.167 --> 00:00:27.933
+to check which inputs the tool accepts
+
+11
+00:00:27.933 --> 00:00:30.533
+before passing a preview identifier.
+
+12
+00:00:31.200 --> 00:00:33.933
+For checkout, a running Playground is a start.
+
+13
+00:00:33.933 --> 00:00:36.567
+Check the web service and its dependencies
+
+14
+00:00:36.567 --> 00:00:38.433
+before inviting the reviewer.

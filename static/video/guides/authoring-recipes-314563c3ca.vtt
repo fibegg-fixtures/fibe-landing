@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.667
+Need a private preview by this afternoon?
+
+2
+00:00:02.667 --> 00:00:04.833
+Start with a working Compose file
+
+3
+00:00:04.833 --> 00:00:07.167
+and borrow just the recipe you need.
+
+4
+00:00:07.700 --> 00:00:10.100
+Add a web port and internal visibility.
+
+5
+00:00:10.100 --> 00:00:12.100
+Reviewers get a password prompt,
+
+6
+00:00:12.100 --> 00:00:14.400
+and the cache stays off the web.
+
+7
+00:00:15.200 --> 00:00:17.567
+For faster feedback, mount the Repository
+
+8
+00:00:17.567 --> 00:00:20.433
+and use a development command that reloads
+
+9
+00:00:20.433 --> 00:00:22.333
+the app when the files change.
+
+10
+00:00:22.700 --> 00:00:25.467
+Does a setting appear in both web and worker?
+
+11
+00:00:25.467 --> 00:00:27.700
+Give one launch variable both paths
+
+12
+00:00:27.700 --> 00:00:30.833
+and eliminate a second place to make a mistake.
+
+13
+00:00:31.200 --> 00:00:33.467
+Finally, check the service relationships
+
+14
+00:00:33.467 --> 00:00:35.867
+in the Spec. When the arrangement works,
+
+15
+00:00:35.867 --> 00:00:37.900
+reuse it for the next preview.

@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.267
+Need two web containers for a test
+
+2
+00:00:02.267 --> 00:00:03.833
+and one for a quick review?
+
+3
+00:00:03.833 --> 00:00:06.733
+Let the person launching choose the number.
+
+4
+00:00:07.200 --> 00:00:09.333
+Give Web replicas a default of two.
+
+5
+00:00:09.333 --> 00:00:11.633
+The path points to the replica count
+
+6
+00:00:11.633 --> 00:00:14.667
+in the web service, replacing that whole value.
+
+7
+00:00:15.200 --> 00:00:16.800
+An image tag is different.
+
+8
+00:00:16.800 --> 00:00:18.867
+Here we want to keep the image name
+
+9
+00:00:18.867 --> 00:00:21.200
+and change only the part after it.
+
+10
+00:00:21.700 --> 00:00:23.433
+Declare the tag as an input.
+
+11
+00:00:23.433 --> 00:00:25.267
+Use it inside the image string
+
+12
+00:00:25.267 --> 00:00:27.900
+so the rest of the name stays fixed.
+
+13
+00:00:28.700 --> 00:00:31.167
+Need the same region in two services?
+
+14
+00:00:31.167 --> 00:00:33.700
+One input can set both destinations,
+
+15
+00:00:33.700 --> 00:00:36.067
+so the web app and worker agree.

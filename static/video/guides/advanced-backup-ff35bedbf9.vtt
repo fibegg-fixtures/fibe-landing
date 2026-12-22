@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.967
+Before moving Fibe, decide what you need back.
+
+2
+00:00:02.967 --> 00:00:05.133
+A copy of your project settings is only
+
+3
+00:00:05.133 --> 00:00:07.533
+one piece of a working checkout.
+
+4
+00:00:08.200 --> 00:00:10.467
+On Community, stop Fibe and back up
+
+5
+00:00:10.467 --> 00:00:11.767
+the whole data volume.
+
+6
+00:00:11.767 --> 00:00:15.500
+Save the application volumes on your Hosts separately.
+
+7
+00:00:16.200 --> 00:00:18.967
+Moving project definitions on Enterprise?
+
+8
+00:00:18.967 --> 00:00:21.633
+Choose the workspace and select resources
+
+9
+00:00:21.633 --> 00:00:24.467
+like Agents, Specs and Repositories.
+
+10
+00:00:25.200 --> 00:00:28.267
+When the export finishes, download it from History.
+
+11
+00:00:28.267 --> 00:00:30.600
+Vault values stay out of this archive,
+
+12
+00:00:30.600 --> 00:00:33.433
+so plan to supply them at the destination.
+
+13
+00:00:34.200 --> 00:00:36.367
+Pick how to handle existing resources
+
+14
+00:00:36.367 --> 00:00:38.367
+in the destination workspace.
+
+15
+00:00:38.367 --> 00:00:40.967
+Then check the imported connections.
+
+16
+00:00:41.700 --> 00:00:44.000
+Try a restore away from the original.
+
+17
+00:00:44.000 --> 00:00:46.700
+Open checkout and check the data you expect
+
+18
+00:00:46.700 --> 00:00:49.033
+before you depend on that backup.

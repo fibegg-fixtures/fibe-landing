@@ -75,9 +75,11 @@ NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/chec
 NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/check-demo-entry.mjs http://127.0.0.1:3000
 ```
 
-## Overview videos
+## Guide videos
 
-`docs/community.md` and `docs/enterprise.md` embed `static/video/community-overview.mp4` (`community-overview.jpg`) and `static/video/enterprise-overview.mp4` (`enterprise-overview.jpg`) via `src/components/EditionVideo.jsx`. Both 24-second walkthroughs are rendered from the screened Checkout gallery (`inspect`, `logs`, `search`, `guide`, `review`, `inspect`) using `fibe-assets/videos/render-checkout.cjs` and copied from `fibe-assets/videos/2026-12-19-fibe-{community,enterprise}/brag.{mp4,jpg}`.
+The Community and Enterprise sidebars have one narrated walkthrough per guide outside `reference/`. Getting Started and external links are excluded. The build inserts the player after the opening paragraph or before the first subsection. This also covers the generated SDK tools catalog. Raw guide exports stay unchanged.
+
+Keep the master edits, narration and synthetic fixtures in the private `fibe-assets/videos/2026-12-22-docs` project. Export only the web MP4, JPG poster and English WebVTT track to `static/video/`. The edition overviews retain their original URLs. Update the matching entry in `src/data/guideVideos.json` and run `npm run build` and `npm run check-candidate` before publication.
 
 ## Refresh
 

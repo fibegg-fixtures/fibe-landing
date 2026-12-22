@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.933
+Do you copy a Compose file for every image tag?
+
+2
+00:00:02.933 --> 00:00:05.233
+Give the person launching it one choice
+
+3
+00:00:05.233 --> 00:00:07.733
+and keep the rest of the setup intact.
+
+4
+00:00:08.200 --> 00:00:10.567
+Look at the image. Today the tag is alpine.
+
+5
+00:00:10.567 --> 00:00:13.000
+Tomorrow you might need a different build
+
+6
+00:00:13.000 --> 00:00:14.633
+of that same web server.
+
+7
+00:00:15.200 --> 00:00:17.600
+In the Fibe settings block, name the input
+
+8
+00:00:17.600 --> 00:00:19.367
+and give it a starting value.
+
+9
+00:00:19.367 --> 00:00:22.067
+Reference that input where the tag goes.
+
+10
+00:00:22.700 --> 00:00:24.567
+Add a description and category.
+
+11
+00:00:24.567 --> 00:00:26.867
+A teammate browsing a collection can see
+
+12
+00:00:26.867 --> 00:00:29.900
+what the Template launches before trying it.
+
+13
+00:00:30.700 --> 00:00:32.867
+On Enterprise, see how Checkout appears
+
+14
+00:00:32.867 --> 00:00:35.000
+beside the other published choices.
+
+15
+00:00:35.000 --> 00:00:38.200
+The description tells you which services come with it.

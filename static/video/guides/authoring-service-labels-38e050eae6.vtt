@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.100
+A shopper needs the storefront.
+
+2
+00:00:02.100 --> 00:00:04.800
+Does the database need a public address too?
+
+3
+00:00:04.800 --> 00:00:07.600
+Fibe lets you decide service by service.
+
+4
+00:00:08.200 --> 00:00:10.900
+Here the web server and cache live together.
+
+5
+00:00:10.900 --> 00:00:13.400
+Only the web service has a routing label.
+
+6
+00:00:13.400 --> 00:00:15.833
+The cache gets no public web link.
+
+7
+00:00:16.200 --> 00:00:18.100
+Use the port the app listens on
+
+8
+00:00:18.100 --> 00:00:20.533
+inside its container. This web server
+
+9
+00:00:20.533 --> 00:00:22.800
+accepts traffic on port eighty.
+
+10
+00:00:23.200 --> 00:00:25.467
+Add internal visibility when a preview
+
+11
+00:00:25.467 --> 00:00:27.667
+needs a password. Without that setting,
+
+12
+00:00:27.667 --> 00:00:29.867
+the web route defaults to public.
+
+13
+00:00:30.700 --> 00:00:32.767
+In checkout, open the web service.
+
+14
+00:00:32.767 --> 00:00:35.133
+Check the port and internal visibility
+
+15
+00:00:35.133 --> 00:00:37.033
+before sharing the preview.

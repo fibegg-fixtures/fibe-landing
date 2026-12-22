@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.733
+Imagine opening checkout on your first day
+
+2
+00:00:02.733 --> 00:00:05.000
+without hunting for a setup document.
+
+3
+00:00:05.000 --> 00:00:07.867
+Start with a published Template in Bazaar.
+
+4
+00:00:08.700 --> 00:00:10.867
+Here Checkout includes the storefront,
+
+5
+00:00:10.867 --> 00:00:13.167
+payments API and background jobs.
+
+6
+00:00:13.167 --> 00:00:16.200
+The listing shows which version is available.
+
+7
+00:00:16.700 --> 00:00:19.233
+Choose Launch, supply the requested values
+
+8
+00:00:19.233 --> 00:00:22.100
+and pick a Host. Your workspace gets a fresh Spec
+
+9
+00:00:22.100 --> 00:00:24.233
+linked to the published version.
+
+10
+00:00:24.700 --> 00:00:26.700
+Here’s the result for checkout QA.
+
+11
+00:00:26.700 --> 00:00:28.900
+Five services are running together.
+
+12
+00:00:28.900 --> 00:00:31.700
+You can open the web app and start reviewing.
+
+13
+00:00:32.200 --> 00:00:34.967
+Need a different backend? Choose Fork instead.
+
+14
+00:00:34.967 --> 00:00:37.367
+You get a private Template that can evolve
+
+15
+00:00:37.367 --> 00:00:39.733
+independently of the published version.
+
+16
+00:00:40.200 --> 00:00:43.167
+The Agent Presets tab offers another shortcut.
+
+17
+00:00:43.167 --> 00:00:45.333
+Here’s a reviewer prepared to reproduce
+
+18
+00:00:45.333 --> 00:00:48.200
+a checkout failure and run the tests.

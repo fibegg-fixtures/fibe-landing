@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.633
+Your reviewer is waiting on a broken link.
+
+2
+00:00:02.633 --> 00:00:04.933
+Before you rebuild the stack, use Fibe
+
+3
+00:00:04.933 --> 00:00:07.400
+to narrow down where the request stops.
+
+4
+00:00:08.200 --> 00:00:10.533
+Start with the Host. Check its status
+
+5
+00:00:10.533 --> 00:00:12.300
+and domain. If it’s unreachable,
+
+6
+00:00:12.300 --> 00:00:15.433
+test the connection before changing the app.
+
+7
+00:00:16.200 --> 00:00:18.533
+Back in the Playground, select the API.
+
+8
+00:00:18.533 --> 00:00:21.033
+The database and cache are both healthy.
+
+9
+00:00:21.033 --> 00:00:23.267
+That tells us where to look next.
+
+10
+00:00:23.700 --> 00:00:26.267
+Compare the web port to the app’s listener.
+
+11
+00:00:26.267 --> 00:00:28.167
+If it only listens on localhost,
+
+12
+00:00:28.167 --> 00:00:31.467
+traffic from outside the container can’t reach it.
+
+13
+00:00:32.200 --> 00:00:34.500
+Try the cart again and open its logs.
+
+14
+00:00:34.500 --> 00:00:37.433
+There’s a successful response for that request.
+
+15
+00:00:37.433 --> 00:00:39.800
+Now verify the page in a browser.

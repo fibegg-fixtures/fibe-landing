@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.700
+A screenshot can’t tell you if checkout works.
+
+2
+00:00:02.700 --> 00:00:04.567
+Give your reviewer a live Playground
+
+3
+00:00:04.567 --> 00:00:06.900
+where they can finish the purchase.
+
+4
+00:00:07.700 --> 00:00:09.500
+Pick the link for checkout QA.
+
+5
+00:00:09.500 --> 00:00:11.600
+The original version keeps running,
+
+6
+00:00:11.600 --> 00:00:14.600
+so a second review can continue in parallel.
+
+7
+00:00:15.200 --> 00:00:16.800
+A slow cart could be a problem
+
+8
+00:00:16.800 --> 00:00:18.333
+anywhere in the stack.
+
+9
+00:00:18.333 --> 00:00:21.400
+Open the Playground to see all five services.
+
+10
+00:00:22.200 --> 00:00:24.467
+Select the API to check the services
+
+11
+00:00:24.467 --> 00:00:26.667
+it needs. Both the database and cache
+
+12
+00:00:26.667 --> 00:00:28.267
+are healthy here.
+
+13
+00:00:28.700 --> 00:00:31.300
+Open the service logs and look for the cart.
+
+14
+00:00:31.300 --> 00:00:33.033
+There’s a successful response.
+
+15
+00:00:33.033 --> 00:00:36.133
+Now you have a concrete request to investigate.
+
+16
+00:00:36.700 --> 00:00:39.600
+If the review runs late, choose Stop at expiry.
+
+17
+00:00:39.600 --> 00:00:41.433
+Start again with the same volumes
+
+18
+00:00:41.433 --> 00:00:43.667
+when your reviewer is ready.

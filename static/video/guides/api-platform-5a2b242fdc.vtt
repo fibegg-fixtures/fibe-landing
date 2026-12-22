@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.567
+Give your developer portal an answer
+
+2
+00:00:02.567 --> 00:00:05.267
+without keeping a second list of environments.
+
+3
+00:00:05.267 --> 00:00:08.067
+The Platform API can read it from Fibe.
+
+4
+00:00:08.700 --> 00:00:10.700
+Look up the Hosts in the workspace.
+
+5
+00:00:10.700 --> 00:00:12.967
+A name filter helps narrow the search
+
+6
+00:00:12.967 --> 00:00:15.500
+to the server that handles your previews.
+
+7
+00:00:16.200 --> 00:00:18.433
+List the Playgrounds you can access.
+
+8
+00:00:18.433 --> 00:00:21.433
+Use pagination to work through larger workspaces
+
+9
+00:00:21.433 --> 00:00:23.900
+and keep each preview’s identifier.
+
+10
+00:00:24.700 --> 00:00:27.267
+Use that identifier in the detail request
+
+11
+00:00:27.267 --> 00:00:29.433
+when someone chooses checkout QA.
+
+12
+00:00:29.433 --> 00:00:32.667
+Check the current state before opening the link.
+
+13
+00:00:33.200 --> 00:00:35.167
+Here’s the same checkout in Fibe.
+
+14
+00:00:35.167 --> 00:00:37.200
+All five services are running,
+
+15
+00:00:37.200 --> 00:00:39.733
+so the reviewer can move on to the store.

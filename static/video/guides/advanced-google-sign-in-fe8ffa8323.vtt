@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.100
+Already manage sign-in through a company account?
+
+2
+00:00:03.100 --> 00:00:04.833
+Bring that identity into Fibe
+
+3
+00:00:04.833 --> 00:00:07.133
+and keep your existing workspace.
+
+4
+00:00:07.700 --> 00:00:10.433
+In Admin, open Sign-in and security.
+
+5
+00:00:10.433 --> 00:00:14.000
+Community supports one OpenID Connect provider.
+
+6
+00:00:14.000 --> 00:00:17.133
+Here, our Okta connection is enabled.
+
+7
+00:00:17.700 --> 00:00:20.400
+Sign in as the existing administrator first.
+
+8
+00:00:20.400 --> 00:00:22.533
+In Security and Sessions, choose Link
+
+9
+00:00:22.533 --> 00:00:25.733
+and confirm your identity with the provider.
+
+10
+00:00:26.200 --> 00:00:28.433
+Fibe won’t join accounts just because
+
+11
+00:00:28.433 --> 00:00:30.067
+their email addresses match.
+
+12
+00:00:30.067 --> 00:00:33.167
+Your second factor still protects your account.
+
+13
+00:00:33.700 --> 00:00:36.800
+On Enterprise, map an identity claim to a Team.
+
+14
+00:00:36.800 --> 00:00:38.733
+Someone who matches the rule can join
+
+15
+00:00:38.733 --> 00:00:41.567
+the right workspace as they sign in.

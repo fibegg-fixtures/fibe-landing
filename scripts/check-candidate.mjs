@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Check the built Native guide and generated content contracts. */
+import {checkGuideVideos} from './check-guide-videos.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +14,7 @@ const sources = JSON.parse(fs.readFileSync(path.join(root, 'content-sources.json
 const read = relative => fs.readFileSync(path.join(root, relative));
 const exists = relative => fs.existsSync(path.join(root, relative));
 const checks = [];
+checks.push(checkGuideVideos(root));
 
 for (const name of ['hosts', 'specs', 'repositories', 'tasks', 'library', 'agents', 'teams', 'env-packs', 'agent-presets']) {
   assert(exists(`build/concepts/${name}/index.html`), `Missing canonical page ${name}`);

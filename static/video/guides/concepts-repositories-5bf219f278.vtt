@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.700
+Ever lost a review to an outdated build?
+
+2
+00:00:02.700 --> 00:00:04.467
+Connect the Repository to Fibe
+
+3
+00:00:04.467 --> 00:00:07.267
+and choose the branch you want tested.
+
+4
+00:00:07.700 --> 00:00:09.800
+Give the GitHub Repository a name
+
+5
+00:00:09.800 --> 00:00:11.200
+and paste its address.
+
+6
+00:00:11.200 --> 00:00:14.133
+For private code, connect access first.
+
+7
+00:00:14.700 --> 00:00:16.700
+Checkout spans two Repositories.
+
+8
+00:00:16.700 --> 00:00:18.633
+Our Spec shows both are ready,
+
+9
+00:00:18.633 --> 00:00:21.533
+so the web app and API can launch together.
+
+10
+00:00:22.200 --> 00:00:23.467
+Open the web service.
+
+11
+00:00:23.467 --> 00:00:25.133
+Its branch is set to new-cart.
+
+12
+00:00:25.133 --> 00:00:27.333
+You can test that work alongside
+
+13
+00:00:27.333 --> 00:00:29.200
+the rest of the application.
+
+14
+00:00:29.700 --> 00:00:32.333
+The main branch still has its own Playground.
+
+15
+00:00:32.333 --> 00:00:34.800
+Open the second link to review the change
+
+16
+00:00:34.800 --> 00:00:37.167
+without interrupting the first test.
+
+17
+00:00:37.700 --> 00:00:39.900
+Now your reviewer can try the guest checkout
+
+18
+00:00:39.900 --> 00:00:42.233
+and tell you where a shopper gets stuck.

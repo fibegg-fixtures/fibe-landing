@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.533
+An Agent has a question about checkout.
+
+2
+00:00:02.533 --> 00:00:05.267
+Can your support tool bring back the context
+
+3
+00:00:05.267 --> 00:00:08.367
+without asking someone to paste a conversation?
+
+4
+00:00:09.200 --> 00:00:10.767
+Start with the Agent list.
+
+5
+00:00:10.767 --> 00:00:13.167
+Filter by name and keep the identifier
+
+6
+00:00:13.167 --> 00:00:15.967
+for the assistant that worked on checkout.
+
+7
+00:00:16.700 --> 00:00:18.767
+Open its conversations request.
+
+8
+00:00:18.767 --> 00:00:21.167
+The Agent identifier narrows the search
+
+9
+00:00:21.167 --> 00:00:23.367
+to that assistant’s history.
+
+10
+00:00:24.200 --> 00:00:26.967
+Use the activity endpoint with a conversation
+
+11
+00:00:26.967 --> 00:00:29.633
+filter to focus on the relevant exchange
+
+12
+00:00:29.633 --> 00:00:31.967
+instead of every project update.
+
+13
+00:00:32.700 --> 00:00:35.867
+On Enterprise, put reusable work in the Library.
+
+14
+00:00:35.867 --> 00:00:38.767
+Your integration can retrieve a saved Artefact
+
+15
+00:00:38.767 --> 00:00:41.000
+when the next person takes over.
+
+16
+00:00:41.700 --> 00:00:43.933
+Here’s the request for those Artefacts.
+
+17
+00:00:43.933 --> 00:00:46.300
+A handoff tool can point the next reviewer
+
+18
+00:00:46.300 --> 00:00:48.233
+to work that already exists.

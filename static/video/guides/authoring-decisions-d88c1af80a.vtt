@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.000
+Checkout has five services.
+
+2
+00:00:02.000 --> 00:00:03.733
+Only some need your latest code.
+
+3
+00:00:03.733 --> 00:00:06.867
+Model that difference once in your Template.
+
+4
+00:00:07.700 --> 00:00:10.400
+The cache can run straight from its published image.
+
+5
+00:00:10.400 --> 00:00:12.733
+There’s no project code to build there.
+
+6
+00:00:13.200 --> 00:00:15.733
+For the web app, use Repository source
+
+7
+00:00:15.733 --> 00:00:18.500
+and a development command that watches for edits.
+
+8
+00:00:18.500 --> 00:00:20.733
+Changes can appear as you work.
+
+9
+00:00:21.200 --> 00:00:23.300
+On the running checkout, the web service
+
+10
+00:00:23.300 --> 00:00:25.233
+points at new-cart. That’s the code
+
+11
+00:00:25.233 --> 00:00:27.267
+we want the reviewer to see.
+
+12
+00:00:27.700 --> 00:00:29.933
+Five services, one internal web link.
+
+13
+00:00:29.933 --> 00:00:32.600
+Reviewers can reach the app with a password
+
+14
+00:00:32.600 --> 00:00:35.133
+while the database stays behind it.

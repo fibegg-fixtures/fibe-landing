@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.600
+A preview link sent too early costs you
+
+2
+00:00:02.600 --> 00:00:04.267
+a second round of messages.
+
+3
+00:00:04.267 --> 00:00:07.333
+Let Fibe check readiness before the handoff.
+
+4
+00:00:07.700 --> 00:00:10.233
+Use a saved Spec for a familiar stack,
+
+5
+00:00:10.233 --> 00:00:12.267
+or point Launch at a Repository
+
+6
+00:00:12.267 --> 00:00:14.867
+or Compose file for a new project.
+
+7
+00:00:15.700 --> 00:00:17.833
+Carry the new Playground identifier
+
+8
+00:00:17.833 --> 00:00:20.600
+into the waiting step. This lets the workflow
+
+9
+00:00:20.600 --> 00:00:24.000
+follow the actual launch instead of guessing a delay.
+
+10
+00:00:24.700 --> 00:00:27.233
+For checkout, look beyond the web server.
+
+11
+00:00:27.233 --> 00:00:29.600
+The API, database and cache all need
+
+12
+00:00:29.600 --> 00:00:31.900
+to be ready for the first shopper.
+
+13
+00:00:32.700 --> 00:00:34.933
+Open the preview and try the guest order.
+
+14
+00:00:34.933 --> 00:00:38.100
+That’s the experience the review link should deliver.
+
+15
+00:00:38.700 --> 00:00:40.867
+Schedule a stop when the review ends.
+
+16
+00:00:40.867 --> 00:00:43.500
+The containers can rest while the volumes
+
+17
+00:00:43.500 --> 00:00:45.533
+stay available for another round.

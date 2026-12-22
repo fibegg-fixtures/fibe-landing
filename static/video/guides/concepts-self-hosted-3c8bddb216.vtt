@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.933
+Want review links without handing your builds
+
+2
+00:00:02.933 --> 00:00:04.333
+to another hosting service?
+
+3
+00:00:04.333 --> 00:00:07.333
+Run Fibe Community on your own infrastructure.
+
+4
+00:00:07.700 --> 00:00:10.433
+Community keeps the application, SQLite
+
+5
+00:00:10.433 --> 00:00:13.033
+and built-in storage in one installation.
+
+6
+00:00:13.033 --> 00:00:15.500
+Give its data a persistent home.
+
+7
+00:00:16.200 --> 00:00:18.100
+Use the prepared server itself,
+
+8
+00:00:18.100 --> 00:00:20.300
+or connect a separate Linux machine
+
+9
+00:00:20.300 --> 00:00:23.033
+for Docker workloads through Autoconnect.
+
+10
+00:00:23.700 --> 00:00:25.633
+Check the Host’s concurrency setting
+
+11
+00:00:25.633 --> 00:00:27.533
+and preview domain before you put
+
+12
+00:00:27.533 --> 00:00:29.600
+the first project on that machine.
+
+13
+00:00:30.200 --> 00:00:32.867
+Admin gives you a place to manage updates.
+
+14
+00:00:32.867 --> 00:00:35.167
+Before a migration, stop Community
+
+15
+00:00:35.167 --> 00:00:37.600
+and back up the entire data volume.
+
+16
+00:00:38.200 --> 00:00:40.567
+Your Playground data lives on the Host.
+
+17
+00:00:40.567 --> 00:00:42.467
+Back up those volumes separately
+
+18
+00:00:42.467 --> 00:00:45.533
+so you can recover both halves of the setup.

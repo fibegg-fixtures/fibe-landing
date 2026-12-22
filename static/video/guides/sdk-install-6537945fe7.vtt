@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.933
+Still opening a browser to see which branch
+
+2
+00:00:02.933 --> 00:00:05.600
+is running? Install the Fibe CLI and answer
+
+3
+00:00:05.600 --> 00:00:08.567
+that question from your project directory.
+
+4
+00:00:09.200 --> 00:00:11.733
+Use Homebrew, Go or a release binary.
+
+5
+00:00:11.733 --> 00:00:14.400
+Run Fibe Doctor. Here the tool is installed
+
+6
+00:00:14.400 --> 00:00:17.567
+and it tells us we still need to sign in.
+
+7
+00:00:18.200 --> 00:00:20.900
+Use the login command with your installation’s
+
+8
+00:00:20.900 --> 00:00:22.867
+address. For an interactive setup,
+
+9
+00:00:22.867 --> 00:00:25.700
+you can approve access through your browser.
+
+10
+00:00:26.200 --> 00:00:28.900
+Run Doctor again. We can now see the profile,
+
+11
+00:00:28.900 --> 00:00:31.367
+the installation address and the account
+
+12
+00:00:31.367 --> 00:00:33.100
+that answered our request.
+
+13
+00:00:33.700 --> 00:00:35.667
+List the Playgrounds you can access.
+
+14
+00:00:35.667 --> 00:00:37.500
+Here are both checkout previews,
+
+15
+00:00:37.500 --> 00:00:39.700
+ready for the next round of testing.

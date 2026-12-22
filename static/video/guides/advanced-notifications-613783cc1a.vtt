@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.833
+Want to know when checkout breaks
+
+2
+00:00:01.833 --> 00:00:03.333
+without watching every build?
+
+3
+00:00:03.333 --> 00:00:05.600
+Choose which events can interrupt you.
+
+4
+00:00:06.200 --> 00:00:08.267
+Here the failure event is selected,
+
+5
+00:00:08.267 --> 00:00:10.567
+but toasts are muted. That explains
+
+6
+00:00:10.567 --> 00:00:12.433
+why no live alert appeared.
+
+7
+00:00:13.200 --> 00:00:15.167
+Enable Toasts for a live alert.
+
+8
+00:00:15.167 --> 00:00:17.267
+Inbox gives you a place to return to
+
+9
+00:00:17.267 --> 00:00:19.767
+after the interruption has passed.
+
+10
+00:00:20.200 --> 00:00:22.767
+Choose Playground failed for broken previews
+
+11
+00:00:22.767 --> 00:00:25.000
+and Task completed for the test results
+
+12
+00:00:25.000 --> 00:00:26.500
+you’re waiting on.
+
+13
+00:00:27.200 --> 00:00:29.633
+Now leave the Task list and keep coding.
+
+14
+00:00:29.633 --> 00:00:32.000
+When a result needs attention, return here
+
+15
+00:00:32.000 --> 00:00:35.100
+to check the branch and decide what’s next.

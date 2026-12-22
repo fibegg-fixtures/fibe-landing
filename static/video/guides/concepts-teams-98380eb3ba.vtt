@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.533
+Your checkout automation shouldn’t depend
+
+2
+00:00:02.533 --> 00:00:04.233
+on the person who first set it up.
+
+3
+00:00:04.233 --> 00:00:06.300
+Give the work a Team of its own.
+
+4
+00:00:06.700 --> 00:00:09.267
+Here’s Storefront. Maya leads the Team,
+
+5
+00:00:09.267 --> 00:00:11.767
+Alex has joined, and Sam’s invitation
+
+6
+00:00:11.767 --> 00:00:13.067
+is still pending.
+
+7
+00:00:13.700 --> 00:00:16.867
+For a growing group, map a verified sign-in claim
+
+8
+00:00:16.867 --> 00:00:19.333
+to Storefront. Matching people can join
+
+9
+00:00:19.333 --> 00:00:20.533
+as they sign in.
+
+10
+00:00:21.200 --> 00:00:24.333
+Accepted members share the Team’s Hosts and Agents.
+
+11
+00:00:24.333 --> 00:00:27.300
+Use a separate Team for a different access group,
+
+12
+00:00:27.300 --> 00:00:29.667
+and require a second factor here.
+
+13
+00:00:30.200 --> 00:00:33.100
+Open Service accounts. Checkout automation
+
+14
+00:00:33.100 --> 00:00:35.367
+has its own identity and a status key.
+
+15
+00:00:35.367 --> 00:00:38.767
+That integration can outlast a change in staff.
+
+16
+00:00:39.200 --> 00:00:41.867
+When ownership changes hands, open Audit Logs
+
+17
+00:00:41.867 --> 00:00:45.333
+in the relevant workspace and trace recent changes
+
+18
+00:00:45.333 --> 00:00:46.733
+back to their source.

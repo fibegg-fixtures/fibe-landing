@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.767
+Answer that question from your terminal,
+
+2
+00:00:02.767 --> 00:00:05.167
+your own tool or an AI assistant.
+
+3
+00:00:05.167 --> 00:00:08.700
+The Fibe SDK connects all three to your server.
+
+4
+00:00:09.200 --> 00:00:11.233
+Here are the same projects in Fibe.
+
+5
+00:00:11.233 --> 00:00:13.200
+Two checkout previews are running
+
+6
+00:00:13.200 --> 00:00:15.200
+and an older cart is stopped.
+
+7
+00:00:15.700 --> 00:00:18.267
+For a script, request the name and status
+
+8
+00:00:18.267 --> 00:00:20.733
+as JSON. Your report can skip everything
+
+9
+00:00:20.733 --> 00:00:23.367
+except the fields it actually uses.
+
+10
+00:00:24.200 --> 00:00:26.133
+Here a short Go program filters out
+
+11
+00:00:26.133 --> 00:00:28.267
+the stopped preview. Two candidates
+
+12
+00:00:28.267 --> 00:00:29.900
+are left for the reviewer.
+
+13
+00:00:30.700 --> 00:00:32.633
+Prefer to ask from your editor?
+
+14
+00:00:32.633 --> 00:00:35.567
+The same executable runs an MCP server
+
+15
+00:00:35.567 --> 00:00:39.067
+with tools for listing and observing resources.

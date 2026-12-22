@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.067
+A preview changed just before a customer call.
+
+2
+00:00:03.067 --> 00:00:05.600
+Use Enterprise Audit Logs to reconstruct
+
+3
+00:00:05.600 --> 00:00:08.700
+what happened while the trail is still fresh.
+
+4
+00:00:09.200 --> 00:00:11.433
+Here a Spec update came before the latest
+
+5
+00:00:11.433 --> 00:00:13.567
+Playground start. The order gives us
+
+6
+00:00:13.567 --> 00:00:15.267
+two events worth checking.
+
+7
+00:00:15.700 --> 00:00:18.133
+Filter by the Playground action prefix.
+
+8
+00:00:18.133 --> 00:00:21.167
+The checkout QA start came through the interface.
+
+9
+00:00:21.167 --> 00:00:23.000
+That narrows the search.
+
+10
+00:00:23.700 --> 00:00:25.367
+Switch the channel to API.
+
+11
+00:00:25.367 --> 00:00:28.300
+There’s an earlier Host update through that channel.
+
+12
+00:00:28.300 --> 00:00:31.767
+Investigate it separately before drawing conclusions.
+
+13
+00:00:32.200 --> 00:00:34.067
+The log tells you what changed.
+
+14
+00:00:34.067 --> 00:00:36.367
+Open the Playground to see how checkout
+
+15
+00:00:36.367 --> 00:00:39.433
+is doing now. All five services are running.

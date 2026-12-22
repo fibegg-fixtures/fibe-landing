@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.833
+When a build breaks, let an Agent investigate
+
+2
+00:00:02.833 --> 00:00:04.833
+before it interrupts a developer.
+
+3
+00:00:04.833 --> 00:00:07.633
+Fibe Enterprise can do that for your whole team
+
+4
+00:00:07.633 --> 00:00:09.333
+without a per-seat fee.
+
+5
+00:00:09.700 --> 00:00:12.000
+Here, a pull request breaks checkout.
+
+6
+00:00:12.000 --> 00:00:14.967
+Usually someone stops work, digs up the logs,
+
+7
+00:00:14.967 --> 00:00:17.033
+and tries to reproduce the bug.
+
+8
+00:00:17.700 --> 00:00:20.100
+Checkout needs a database and a cache.
+
+9
+00:00:20.100 --> 00:00:22.467
+Save them with the tests in one Spec,
+
+10
+00:00:22.467 --> 00:00:25.700
+so nobody has to rebuild the shop on a laptop.
+
+11
+00:00:26.200 --> 00:00:28.700
+Tell Fibe which pull requests to watch.
+
+12
+00:00:28.700 --> 00:00:31.433
+A change to the cart can start a test run
+
+13
+00:00:31.433 --> 00:00:33.667
+even if the author has moved on.
+
+14
+00:00:34.200 --> 00:00:37.033
+Decide what the Agent should do with a failure.
+
+15
+00:00:37.033 --> 00:00:39.233
+Here we ask it to reproduce the bug,
+
+16
+00:00:39.233 --> 00:00:42.467
+write a test that catches it, and prepare a fix.
+
+17
+00:00:43.200 --> 00:00:45.867
+Fibe sends the failure straight to your Agent.
+
+18
+00:00:45.867 --> 00:00:47.133
+Here’s what it found.
+
+19
+00:00:47.133 --> 00:00:50.033
+Guest shoppers were getting sent back to sign-in.
+
+20
+00:00:50.033 --> 00:00:52.000
+Now there’s a fix to review.
+
+21
+00:00:52.700 --> 00:00:54.433
+When the fix lands on the branch,
+
+22
+00:00:54.433 --> 00:00:57.167
+the same tests run again on your own server.
+
+23
+00:00:57.700 --> 00:00:59.333
+Now the second run passes.
+
+24
+00:00:59.333 --> 00:01:01.900
+The reviewer can see what failed and what passed
+
+25
+00:01:01.900 --> 00:01:04.267
+before deciding whether to merge.
+
+26
+00:01:04.700 --> 00:01:07.067
+The payments team wants the same setup.
+
+27
+00:01:07.067 --> 00:01:09.367
+Put the starting point in the Library,
+
+28
+00:01:09.367 --> 00:01:12.667
+so they can reuse a template and an Agent preset.
+
+29
+00:01:13.200 --> 00:01:15.367
+What happens when checkout changes?
+
+30
+00:01:15.367 --> 00:01:17.900
+Connect the template to its Repository
+
+31
+00:01:17.900 --> 00:01:21.200
+so the next team can start from a maintained copy.
+
+32
+00:01:21.700 --> 00:01:24.167
+A new engineer joins Storefront on Monday.
+
+33
+00:01:24.167 --> 00:01:26.067
+Map company sign-in to that Team,
+
+34
+00:01:26.067 --> 00:01:28.900
+so they can get to work when they sign in.
+
+35
+00:01:29.700 --> 00:01:32.900
+Teammates share access to powerful Hosts and Agents.
+
+36
+00:01:32.900 --> 00:01:35.767
+Keep different access needs in separate Teams,
+
+37
+00:01:35.767 --> 00:01:38.733
+and require a second factor for Storefront.
+
+38
+00:01:39.200 --> 00:01:41.333
+Checkout starts behaving differently.
+
+39
+00:01:41.333 --> 00:01:43.233
+Look back through Audit Logs to see
+
+40
+00:01:43.233 --> 00:01:46.700
+who updated the Spec and when the Playground started.
+
+41
+00:01:47.200 --> 00:01:49.667
+Before adding a team, check your limits.
+
+42
+00:01:49.667 --> 00:01:52.233
+Here all three Agent slots are in use.
+
+43
+00:01:52.233 --> 00:01:55.133
+Enterprise pricing is per Host and per Team,
+
+44
+00:01:55.133 --> 00:01:58.067
+so adding a reviewer carries no seat fee.
+
+45
+00:01:58.700 --> 00:02:02.167
+Pick the test that pulls people away from work most often.
+
+46
+00:02:02.167 --> 00:02:04.133
+On the next failed pull request,
+
+47
+00:02:04.133 --> 00:02:07.733
+see how far the Agent gets before a developer steps in.

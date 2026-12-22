@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.767
+The checkout tests finish, but the database
+
+2
+00:00:02.767 --> 00:00:05.400
+keeps running. Should your build wait forever?
+
+3
+00:00:05.400 --> 00:00:08.400
+Tell Fibe which process determines the result.
+
+4
+00:00:09.200 --> 00:00:11.567
+Use Job Mode and mark the test service
+
+5
+00:00:11.567 --> 00:00:13.667
+as watched. Give it a command that exits
+
+6
+00:00:13.667 --> 00:00:15.500
+when the tests are done.
+
+7
+00:00:16.200 --> 00:00:18.700
+The database and cache support the check.
+
+8
+00:00:18.700 --> 00:00:21.400
+Leave those long-running services unwatched
+
+9
+00:00:21.400 --> 00:00:23.867
+and keep web routes out of the Task.
+
+10
+00:00:24.700 --> 00:00:27.333
+A nonzero exit from any watched service
+
+11
+00:00:27.333 --> 00:00:29.967
+fails the Task. A passing result requires
+
+12
+00:00:29.967 --> 00:00:33.300
+every watched service to exit successfully.
+
+13
+00:00:33.700 --> 00:00:36.133
+Fibe cleans up the runtime containers
+
+14
+00:00:36.133 --> 00:00:38.933
+and retains the Task record with exit codes
+
+15
+00:00:38.933 --> 00:00:42.133
+and recent logs until the record is removed.
+
+16
+00:00:42.700 --> 00:00:44.800
+Here the failed run and later success
+
+17
+00:00:44.800 --> 00:00:47.067
+sit together. You can rerun the check
+
+18
+00:00:47.067 --> 00:00:49.667
+without keeping a test database alive.

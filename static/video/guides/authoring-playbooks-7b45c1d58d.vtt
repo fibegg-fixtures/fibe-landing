@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.567
+Building a preview for a store with a worker,
+
+2
+00:00:02.567 --> 00:00:05.133
+database and cache? Start with a playbook
+
+3
+00:00:05.133 --> 00:00:07.567
+that already has the same moving parts.
+
+4
+00:00:08.200 --> 00:00:11.000
+For a static site the web server may be enough.
+
+5
+00:00:11.000 --> 00:00:13.300
+The routing label gives its container
+
+6
+00:00:13.300 --> 00:00:15.167
+a web address on your Host.
+
+7
+00:00:15.700 --> 00:00:18.633
+For Node development, start from the live reload
+
+8
+00:00:18.633 --> 00:00:21.267
+playbook. Adapt the Repository, start command
+
+9
+00:00:21.267 --> 00:00:23.600
+and listening port to your app.
+
+10
+00:00:24.200 --> 00:00:27.067
+For a larger system, follow the connections.
+
+11
+00:00:27.067 --> 00:00:30.067
+This API depends on both a database and cache.
+
+12
+00:00:30.067 --> 00:00:32.133
+Check that each is healthy.
+
+13
+00:00:32.700 --> 00:00:34.867
+Try the path your customer cares about.
+
+14
+00:00:34.867 --> 00:00:37.567
+For this store, that means getting from the cart
+
+15
+00:00:37.567 --> 00:00:39.833
+to a guest order in a fresh preview.

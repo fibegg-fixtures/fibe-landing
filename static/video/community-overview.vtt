@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.200
+Give your branch its own preview link
+
+2
+00:00:02.200 --> 00:00:04.767
+while the rest of the team keeps testing.
+
+3
+00:00:04.767 --> 00:00:07.067
+Fibe Community is free to self-host.
+
+4
+00:00:07.700 --> 00:00:10.100
+Your testers are checking the sign-in flow.
+
+5
+00:00:10.100 --> 00:00:13.200
+You need feedback on a version that lets guests skip it.
+
+6
+00:00:13.200 --> 00:00:14.633
+Do you have to wait?
+
+7
+00:00:15.200 --> 00:00:18.333
+Fibe uses the Docker Compose file you already have
+
+8
+00:00:18.333 --> 00:00:20.633
+to run a second copy of the whole shop.
+
+9
+00:00:20.633 --> 00:00:22.200
+That’s a Playground.
+
+10
+00:00:22.700 --> 00:00:24.600
+That page needs an order service,
+
+11
+00:00:24.600 --> 00:00:26.700
+a database and a background worker.
+
+12
+00:00:26.700 --> 00:00:28.467
+Save them together in a Spec,
+
+13
+00:00:28.467 --> 00:00:31.433
+so the next branch starts with the same setup.
+
+14
+00:00:32.200 --> 00:00:34.933
+A page can load even when the cart is broken.
+
+15
+00:00:34.933 --> 00:00:36.800
+Check the services behind it.
+
+16
+00:00:36.800 --> 00:00:39.200
+Here the storefront and the order service
+
+17
+00:00:39.200 --> 00:00:40.533
+are both healthy.
+
+18
+00:00:41.200 --> 00:00:43.600
+Send its link to a reviewer with access.
+
+19
+00:00:43.600 --> 00:00:45.933
+They can try buying a record as a guest
+
+20
+00:00:45.933 --> 00:00:48.367
+while the original test carries on.
+
+21
+00:00:49.200 --> 00:00:51.600
+Your reviewer tries the other path, too.
+
+22
+00:00:51.600 --> 00:00:53.900
+A returning customer can still sign in
+
+23
+00:00:53.900 --> 00:00:55.667
+and use a saved address.
+
+24
+00:00:56.200 --> 00:00:57.867
+Your reviewer spots a risk.
+
+25
+00:00:57.867 --> 00:01:00.333
+What if two people try to buy the last copy?
+
+26
+00:01:00.333 --> 00:01:02.567
+Open your checkout Agent right here
+
+27
+00:01:02.567 --> 00:01:04.367
+to work through that case.
+
+28
+00:01:05.200 --> 00:01:08.333
+No Agent yet? Bring your own supported provider.
+
+29
+00:01:08.333 --> 00:01:10.633
+Use a dedicated Host for this shop.
+
+30
+00:01:10.633 --> 00:01:14.100
+An Agent has full access to the Host it runs on.
+
+31
+00:01:14.700 --> 00:01:17.267
+Here’s the decision your Agent brings back.
+
+32
+00:01:17.267 --> 00:01:19.033
+The second shopper missed out.
+
+33
+00:01:19.033 --> 00:01:22.000
+Offer to email them when a new copy arrives.
+
+34
+00:01:22.700 --> 00:01:24.667
+Send the reviewer back to the preview.
+
+35
+00:01:24.667 --> 00:01:26.767
+They can join the waiting list and see
+
+36
+00:01:26.767 --> 00:01:28.600
+that the shop takes no payment.
+
+37
+00:01:29.200 --> 00:01:31.633
+The designer wants another look tomorrow.
+
+38
+00:01:31.633 --> 00:01:34.000
+Schedule the Playground to stop tonight.
+
+39
+00:01:34.000 --> 00:01:35.400
+Its volumes stay in place,
+
+40
+00:01:35.400 --> 00:01:38.500
+so you can start it again with the same data.
+
+41
+00:01:39.200 --> 00:01:41.033
+Both versions are still running.
+
+42
+00:01:41.033 --> 00:01:42.967
+Start with one Docker container
+
+43
+00:01:42.967 --> 00:01:45.400
+and the next branch that needs a review.
