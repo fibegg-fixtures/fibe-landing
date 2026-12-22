@@ -22,7 +22,7 @@ A Spec stores a Compose definition (either raw YAML or a reference to an Enterpr
 | **Host** | Chosen at launch rather than fixed on the Spec; each Playground records which Host it runs on. Scheduled and CI-triggered Enterprise Tasks name their target Host in automation settings. |
 | **Mounted files** | Optional files uploaded and mounted into containers at launch (for example seed data or config files). |
 | **Triggers** (Enterprise) | Optional cron/plain-language schedule or Git push/PR automation for job-mode Specs (Tasks). |
-| **ENV packs for scheduled runs** (Enterprise) | For a job-mode Spec, open **Triggers → ENV Packs** in the Spec editor. Service Specs never store ENV packs; pick [ENV packs](/concepts/env-packs/) when creating each Playground. |
+| **ENV packs for scheduled runs** (Enterprise) | For a job-mode Spec, open **Triggers → ENV Packs** in the Spec editor to [attach packs to a Task](/concepts/env-packs/#attach-packs-to-a-task). Service Specs never store ENV packs; pick [ENV packs](/concepts/env-packs/) when creating each Playground. |
 
 Relaunching a Spec produces an equivalent environment because its Compose definition and variable values stay fixed while the target Host is chosen per launch.
 

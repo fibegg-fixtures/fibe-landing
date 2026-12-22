@@ -24,7 +24,16 @@ Attach packs when creating a Playground: the Playground, Template-launch, and Gr
 Service Specs and job-mode Specs handle packs differently:
 
 - **Service Specs** never store ENV packs, and new service Playgrounds do not inherit packs from their Spec. Attempting to attach packs to a service Spec returns `422 env_pack_spec_job_mode_required`.
-- For **job-mode Specs**, manage packs for scheduled runs under **Triggers → ENV Packs** in the Spec editor. You can also select the job in **Tasks** and open **Task settings → ENV Packs**. To update an existing Spec, load the current attachments for review and select **Save ENV pack references** after editing them. Scheduled, triggered, and manual Task runs created from that Spec inherit those packs. A job-mode Spec with attached packs cannot switch back to service mode until the packs are detached.
+- **Job-mode Specs** pass their attached packs to scheduled, triggered, and manual Task runs. Detach all packs before switching a Spec back to service mode.
+
+### Attach packs to a Task
+
+1. In **Tasks**, select the job and choose **Task settings**. If you already have the Spec editor open, choose **Triggers**.
+2. Select **ENV Packs** in **Schedule & Triggers**. If the dialog closes, choose **Triggers** again. It reopens on **ENV Packs**. With a keyboard, focus **Triggers & Schedule**, press the right arrow key, then press Enter.
+3. For an existing Spec, choose **Refresh** beside **Attachment revision** to review the current attachments. Select the checkboxes next to the packs you want. For a delegated pack, enter its ID in **Pack ID for delegated use** and choose **Attach**.
+4. Check the order under **Current attachments and grants** and choose **Save ENV pack references**.
+
+For a new job-mode Spec, select the checkboxes under **ENV packs for scheduled runs** before saving the Spec.
 
 ### Ordering and service targeting
 
