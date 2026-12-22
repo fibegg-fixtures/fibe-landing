@@ -11,7 +11,7 @@ Installation administrators configure installation-wide behavior under **Admin �
 
 Press **/** in Settings to search across sections. Try `smtp` or a configuration key. Turn on **Show keys** to match a deployment variable to its field. **Esc** clears the search. On wide screens the section list stays beside the form. Use **Browse sections** on smaller screens where available.
 
-In **Email**, choose **Guided setup** to work through delivery settings. **All fields** returns to the full section. Test the draft where supported and open **Review & save** to compare values before saving. On phones the draft controls sit above quick navigation. **Discard** clears the draft across sections.
+In **Email**, choose **Guided setup** to work through delivery settings. **All fields** returns to the full section. Test the draft where supported and open **Review & save** to compare values. Confirm with the save button, which shows the number of changes. On phones the draft controls sit above quick navigation. **Discard** clears the draft across sections.
 
 Edits made across sections accumulate in a single draft until reviewed and committed with **Review & save**, which writes each changed configuration group atomically with optimistic revision checks. **OpenID Connect** identity providers under **Admin → Settings → Sign-in & security** save immediately through their own connection dialog (one provider in Community; multiple providers and Team claim mappings in Enterprise; see [OpenID Connect & Google sign-in](/advanced/google-sign-in/)). Under **Platform services**, **Mobile notifications** (`mobile_push.enabled`, shared across both editions for Fibe Agents on iOS and Android) is configured separately from Enterprise **Browser push notifications** (`push.*`).
 
@@ -61,7 +61,7 @@ Editing the draft or advancing the settings revision invalidates an older verifi
 
 - **Community** uses SQLite and built-in local storage (`/data/files/blobs`) exclusively; S3 object storage is not used.
 - **Enterprise** uses PostgreSQL, Redis, and S3-compatible object storage configured at deployment time through `FIBE_S3_URL` or `FIBE_S3_URL_FILE`. **Admin → Settings → Storage & data** displays the active deployment storage location, readiness, and a **Test connection** check.
-- **Email delivery** uses **SMTP relay URL** (`smtp.relay_url`) and **Sender address** under **Admin → Settings → Email**. For STARTTLS, use a relay URL such as `smtp+starttls://smtp.example.com:587`. Turn off **Email sending** to pause outgoing mail. When email is paused or unconfigured, Fibe reports that email delivery is unavailable.
+- In **Admin → Settings → Email**, use **All fields** to edit **SMTP relay URL** (`smtp.relay_url`) and **Sender address**. For STARTTLS, use a relay URL such as `smtp+starttls://smtp.example.com:587`. Turn off **Email sending** to pause outgoing mail. When email is paused or unconfigured, Fibe reports that email delivery is unavailable.
 
 ## Automatic updates
 

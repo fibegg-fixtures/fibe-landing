@@ -38,7 +38,7 @@ A Task that runs on a recurring schedule (Enterprise). Add `schedule_config` und
 The `cron` field accepts standard five-field POSIX cron expressions, macros such as `@daily`, and plain-language schedules such as `every day at 9am`, `every 5 minutes`, or `every weekday at 17:30`. Invalid schedules are rejected when the template is saved or imported. There is no minimum interval.
 
 :::caution Overlap
-Stateless runs can overlap if a run takes longer than the schedule interval. **Stateful (Persist Volumes)** Tasks queue overlapping runs and execute them one at a time. For stateless Tasks, choose an interval longer than the maximum run time or guard shared state with a lock. See [Tasks](/concepts/tasks/) for runtime limits, retention, and queueing.
+Stateless runs can overlap if a run takes longer than the schedule interval. If you enable **Stateful** in the Spec editor, Fibe queues overlapping Task runs and executes them one at a time. For stateless Tasks, choose an interval longer than the maximum run time or guard shared state with a lock. See [Tasks](/concepts/tasks/) for runtime limits, retention, and queueing.
 :::
 
 ```yaml

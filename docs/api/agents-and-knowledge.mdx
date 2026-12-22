@@ -1,6 +1,6 @@
 ---
 title: Agents and knowledge API
-description: Public /api endpoints for Agents, Conversations, Library Artefacts, Feedback, Mutters, Memories, and Agent Presets.
+description: Agent and Conversation operations in both editions, plus Enterprise Library, Memories, and Agent Presets.
 slug: /api/agents-and-knowledge
 sidebar_label: Agents and knowledge
 image: /img/og/api-agents-and-knowledge.png
@@ -14,9 +14,9 @@ import {agentsSections} from '@site/src/data/apiReference';
 # Agents and knowledge API
 
 :::info[Enterprise]
-Library endpoints (Artefacts, Feedback, Mutters), Memories, synced Conversations, Agent Defaults, and Agent Presets are Enterprise-only; Community installations expose core Agent management, runtime, and Mobile Push endpoints.
+Select **Enterprise** under **Edition** to see **Library Artefacts**, **Library Feedback**, **Memories**, and **Agent Presets**. Expand **Library** for synced Conversations and Mutters. For **Agent Defaults**, open the [Platform API](/api/platform/?edition=enterprise).
 :::
 
-Interactive OpenAPI reference for Agent lifecycle, configuration, Conversations, and Library endpoints.
+In either edition, expand **Agents** to list, create, or delete Conversations at `/api/agents/{id}/conversations`. **Mobile Push** lists the notification endpoints.
 
 <SwaggerApiReference sections={agentsSections} />

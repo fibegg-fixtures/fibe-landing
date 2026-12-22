@@ -26,18 +26,18 @@ Fibe guards destructive operations against accidental data loss. Actions that wo
 
 ## What happens to named volumes
 
-Routine lifecycle actions never remove named volumes. During teardown, the Spec's **Stateful (Persist Volumes)** setting controls retention:
+Routine lifecycle actions never remove named volumes. During teardown, the **Stateful** switch in the Spec editor controls retention:
 
 | Action | Named volumes |
 | --- | --- |
 | Stop (manual or scheduled `stops_at`) | Always kept |
 | Rollout / Hard restart | Always kept |
-| Destroy or Destroy expiration (`expires_at`) | Kept only when **Stateful (Persist Volumes)** is enabled |
+| Destroy or Destroy expiration (`expires_at`) | Kept only when **Stateful** is enabled |
 
 ## Three safety rules
 
 - **Running dependencies block deletion.** A Host cannot be deleted while Playgrounds or Tasks live on it, and a Repository cannot be deleted while a Spec references it. Fibe lists the blocking resources so they can be cleared first.
-- **Disabling is reversible; deleting and purging are not.** Re-enabling a Host restores placement and maintenance. **Clean up / Purge Volumes** and **Destroy** permanently remove container data after confirmation.
+- **Disabling is reversible; deleting and purging are not.** Re-enabling a Host restores placement and maintenance. **Purge Volumes** and **Destroy** permanently remove container data after confirmation.
 - **Configuration outlives any runtime.** Agent settings, mounted files, credentials, and Enterprise Templates live in Fibe rather than inside containers. Stopping, restarting, or purging a runtime never deletes saved configuration.
 
 ## See also

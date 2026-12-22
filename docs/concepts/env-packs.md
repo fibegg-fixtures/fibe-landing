@@ -13,16 +13,18 @@ ENV packs are Enterprise-only; Community installations do not have them.
 
 An **ENV pack** is a named Personal or Team map of plain, readable environment variables. Every value is stored as a string, preserving empty strings, quotes, and newlines. ENV packs are **not** for secrets — store sensitive credentials in the [Secret Vault](/advanced/secrets/) or Job ENV instead. Deleting a pack stops new attachments from using it while keeping existing references identifiable.
 
-Manage packs in **Library → ENV packs** (`/library/env_packs`), scoped to the active owner selected in the Team switcher (the owner column shows Personal or the Team name). Old `/env_packs` links redirect to Library.
+Manage packs in **Library → ENV packs** (`/library/env_packs`), scoped to the active owner selected in the Team switcher (**Owner** shows Personal or the Team name on each pack). Old `/env_packs` links redirect to Library.
+
+To create a pack, select **Create ENV pack**. Enter a **Name**, add each key and value with **Add variable** or use **Paste ENV values**, then select **Save pack**. Anyone who manages an attached resource can read the values. Keep credentials in [Secret Vault](/advanced/secrets/).
 
 ## Attaching ENV packs
 
-Attach packs when creating a Playground: the Playground, Template-launch, and Greenfield forms each include an ENV pack picker. After creation, open the **ENV packs** link on a Playground card to reorder packs, detach them, target specific services, renew grants, and compare desired versus applied state.
+Attach packs when creating a Playground: the Playground, Template-launch, and Greenfield forms each include an ENV pack picker. After creation, choose **More → ENV packs** on the Playground row to reorder packs, detach them, target specific services, renew grants, and compare desired versus applied state.
 
 Service Specs and job-mode Specs handle packs differently:
 
 - **Service Specs** never store ENV packs, and new service Playgrounds do not inherit packs from their Spec. Attempting to attach packs to a service Spec returns `422 env_pack_spec_job_mode_required`.
-- **Job-mode Specs** store **ENV packs for scheduled runs** inside the Triggers modal (opened from the gear icon on a `/tasks` row). Scheduled, triggered, and manual Task runs created from that Spec inherit those packs. A job-mode Spec with attached packs cannot switch back to service mode until the packs are detached.
+- For **job-mode Specs**, manage packs for scheduled runs under **Triggers → ENV Packs** in the Spec editor. You can also select the job in **Tasks** and open **Task settings → ENV Packs**. To update an existing Spec, load the current attachments for review and select **Save ENV pack references** after editing them. Scheduled, triggered, and manual Task runs created from that Spec inherit those packs. A job-mode Spec with attached packs cannot switch back to service mode until the packs are detached.
 
 ### Ordering and service targeting
 

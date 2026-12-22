@@ -51,9 +51,9 @@ API requests—including actions taken by an Agent using its linked API key—ap
 
 Use the filter bar at the top of **Audit Logs** to narrow the timeline:
 
-- **Action prefix**: filter by dot-delimited action prefix (for example `playground.`, `agent.`, or `api_key.`).
-- **Resource type**: filter by resource family (Host, Playground, Spec, Agent, Secret, API key, Webhook endpoint, Template, and others).
-- **Channel**: filter to **UI**, **API**, **Admin**, or **System**.
+- **Filter by action prefix** — Enter a dot-delimited prefix (for example `playground.`, `agent.`, or `api_key.`).
+- **All types** — Choose a resource family (Host, Playground, Spec, Agent, Secret, API key, Webhook endpoint, Template, and others).
+- **All channels** — Choose **UI**, **API**, **Admin**, or **System**.
 - **Mine**: limit results to actions initiated by the current user.
 
 ## Notifications vs. Audit Logs
@@ -77,9 +77,9 @@ The Audit Logs screen has no direct file-export button, and [Data Backup](/advan
 To find out who deleted a Playground or Task run:
 
 1. Open **Audit Logs** in the relevant workspace.
-2. Enter `playground.` in the action prefix filter (or select **Playground** under resource type) and optionally filter by **API** channel.
+2. Enter `playground.` in the action prefix filter (or select **Playground** under **All types**) and optionally filter by **API** channel.
 3. Expand the matching deletion entry to inspect the timestamp, actor, resource ID, and API key details in its JSON metadata.
-4. Review that key under **Profile → Advanced Settings → API Keys**, rotate or delete it if unexpected, and tighten its scopes.
+4. Review that key under **Profile → API Keys**, rotate or delete it if unexpected, and tighten its scopes.
 
 ## FAQ
 

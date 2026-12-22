@@ -12,29 +12,29 @@ Fibe separates **workspace resource transfers** (Enterprise-only JSONL export/im
 ## Export and import workspace resources
 
 :::info[Enterprise]
-**Profile → Advanced Settings → Data Backup** (labeled **Backup and restore**) is Enterprise-only. Community installations back up and restore the entire `/data` directory or Docker volume instead (see [Back up a Community installation](#back-up-a-community-installation)).
+**Profile → Data Backup** is Enterprise-only. Community installations back up and restore the entire `/data` directory or Docker volume instead (see [Back up a Community installation](#back-up-a-community-installation)).
 :::
 
 Select the Personal or Team workspace first. Data Backup transfers workspace resource definitions; it is not a full installation backup and does not capture container volumes or files on Hosts.
 
 ### Export selected resources
 
-1. Open **Profile → Advanced Settings → Data Backup** and select the **Export** tab.
+1. Open **Profile → Data Backup** and select the **Export** tab.
 2. Choose the resource families to include: ENV packs, Repositories, Hosts, Specs, Agents, Playgrounds, Templates, Secrets, and webhook endpoints.
 3. Optionally check **Email me when finished** and click **Start export**.
-4. Track progress on the **History** tab and click **Download archive** once completed (or download completed exports directly in **Fibe Agents → Settings → Backup and restore**). Finished exports remain downloadable for 24 hours.
+4. Track progress on the **History** tab and click **Download archive** once completed (or download completed exports directly in **Fibe Agents → Settings → Backup and restore**). By default, finished exports remain downloadable for 24 hours. An administrator can change the retention period.
 
 The archive uses a bounded JSONL transfer format. Secret Vault values are never exported—Secret entries carry names and descriptions only. Exports omit user profile and session records, API keys, Audit Logs, Host container data, and external Git or registry contents.
 
 <figure className="screenshot">
   <img src="/img/screens/enterprise/transfer.jpg" alt="Data Backup history with a completed export and a Download archive button" loading="lazy" />
-  <figcaption>Profile → Advanced Settings → Data Backup → History: download a completed export.</figcaption>
+  <figcaption>Profile → Data Backup → History: download a completed export.</figcaption>
 </figure>
 
 ### Import an archive
 
-1. Open **Profile → Advanced Settings → Data Backup** and select the **Import** tab.
-2. Choose the resource families to import and select the archive file. The limits are **50 MiB** per upload and **5,000** records per import.
+1. Open **Profile → Data Backup** and select the **Import** tab.
+2. Choose the resource families to import and select the archive file. Check the maximum upload size shown under **Archive**. The installation defaults are **50 MiB** per upload and **5,000** records per import. An administrator can change both limits.
 3. Choose a conflict strategy: **Skip existing resources** leaves matching destination records unchanged; **Merge existing resources** updates matching records where supported.
 4. Click **Start import** and monitor progress on the **History** tab. An active transfer can be cancelled, and a completed import that reports itself rollbackable offers **Rollback import** in History.
 

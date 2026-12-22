@@ -121,7 +121,6 @@ x-fibe.gg:
       name: "Database password"
       required: true
       random: true
-      secret: true
       path: services.db.environment.POSTGRES_PASSWORD
 ```
 
@@ -166,7 +165,7 @@ Then run a preview launch on a test Host before publishing. Schema validity catc
 A typical iteration loop:
 
 1. Edit the template.
-2. Launch it against a test Host.
+2. Open **Launch**, choose a test **Host**, select **Docker Compose** under **Source**, and paste the template into **Docker Compose YAML**. Choose **Launch Playground**.
 3. Follow the build and container logs.
 4. Open the routed service URL and verify the app.
 5. Repeat until the launch is clean.

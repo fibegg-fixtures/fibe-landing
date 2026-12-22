@@ -15,7 +15,7 @@ Every API key belongs to the workspace selected when it is created: Personal on 
 
 ## Available scopes
 
-The exact scope required by each endpoint is declared in the installation's OpenAPI specification and shown in the key creation form.
+The exact scope required by each endpoint is declared in the installation's OpenAPI specification and can be viewed in the key creation form by turning on **Show scope names**.
 
 ### Community and Enterprise scopes
 
@@ -42,12 +42,12 @@ These scopes are available on Enterprise installations; Community installations 
 
 ## Create and manage a key
 
-1. Open **Profile → Advanced Settings → API Keys** and confirm the active workspace (Personal, or Team on Enterprise).
-2. Enter a descriptive label, choose the minimum scopes required, and set an expiry if the integration has a fixed lifetime.
-3. Create the key and store the returned secret in a password manager or secret store. Regular key values are shown only once.
-4. Use **Rotate** to issue a replacement secret (invalidating the previous secret immediately), **Expire** to disable a key without deleting its record, or **Delete** to remove it permanently. Check connected automation before rotating.
+1. Open **Profile → API Keys** and confirm the active workspace (Personal, or Team on Enterprise).
+2. Select **Create API Key**, enter a **Label**, and choose an **Expiration**. Under **Scopes**, select the permissions the integration needs in the resource table. Turn on **Show scope names** to match them to the API documentation. Use **Granular permissions** to restrict access further.
+3. Select **Create API Key** and store the returned secret in a password manager or secret store. Regular key values are shown only once.
+4. Open **More** on the key and choose **Rotate** to issue a replacement secret (invalidating the previous secret immediately), **Expire now** to disable a key without deleting its record, or **Delete** to remove it permanently. Check connected automation before rotating.
 
-Keys marked for Agent use store an encrypted value that can be attached to an Agent runtime and revealed only after a recent-authentication check. Enable Agent access only on keys intended for Agents.
+Keys marked **Available to Agents** store an encrypted value that can be attached to an Agent runtime and revealed only after a recent-authentication check. Enable Agent access only on keys intended for Agents.
 
 On Enterprise, Personal accounts have a default quota of 20 undeleted API keys, including expired keys. Deleting a key frees a slot, and administrators can inspect or adjust owner quotas under [Limits & Quotas](/advanced/limits/). Community installations do not apply API key quotas.
 

@@ -20,32 +20,32 @@ Library is Enterprise-only; Community installations do not have it.
 | **Templates** | Reusable Docker Compose definitions with immutable versions. |
 | **ENV packs** | Named maps of readable environment values attached to Playgrounds and job-mode Specs. |
 | **Artefacts** | Files and documents created by users or Agents: reports, screenshots, mockups, CSVs, snippets, and interactive previews. |
-| **Mutters** | Short progress notes capturing what happened, what broke, and what remains. |
+| **Thinking notes** (Mutters) | Short progress notes capturing what happened, what broke, and what remains. |
 | **Feedbacks** | Ratings and comments attached to Agent outputs or source excerpts. |
 | **Messages** | Synced conversation messages surfaced outside individual chats. |
 | **Memories** | Tagged durable facts remembered across conversations, with links to source conversations. |
 | **Activity** | Timeline of command traces, Task runs, rollouts, and other lifecycle events. |
-| **Raw Providers** | Captured provider requests, responses, and metadata for debugging AI sessions. |
+| **Provider logs** (Raw Providers) | Captured provider requests, responses, and metadata for debugging AI sessions. |
 | **Agent Presets** | Personal reusable starter configurations for creating new Agents. |
 
 <figure className="screenshot">
-  <img src="/img/screens/enterprise/library.jpg" alt="Library overview with Templates, ENV packs, Artefacts, Mutters, Feedbacks, Messages, Memories, Activity, Raw Providers and Agent Presets" loading="lazy" />
+  <img src="/img/screens/enterprise/library.jpg" alt="Library overview with reusable items, Agent records and diagnostics" loading="lazy" />
   <figcaption>Library: workspace templates, packs, presets, and Agent outputs in one place.</figcaption>
 </figure>
 
 ## Authoring artefacts
 
-Create a manual artefact directly from **Library → Artefacts → New artefact**:
+From **Library**, choose **New artefact**. You can also start from the **Artefacts** list.
 
-- **Title:** reference name shown in lists and timelines.
-- **Description:** optional short summary.
-- **Body:** Markdown content.
+1. Enter a **Name** for the list and timeline.
+2. Add an optional **Description**.
+3. Write the content in **Markdown** and select **Create Artefact**.
 
 Agent-created artefacts appear in the same list with a creator badge and read-only body. While the creating Agent still exists, users can toggle an artefact's Skill and Enabled switches; attached files can also be downloaded.
 
 ## Raw Providers
 
-**Library → Raw Providers** displays captured provider requests, responses, and metadata. Depending on an Agent's capture configuration, traces may redact or truncate fields or omit request/response bodies. Use these traces to diagnose wrong answers, refused tool calls, or context-window failures.
+On the Library overview, select **Provider logs**. In the Library navigation, the same section is called **Raw Providers**. It displays captured provider requests, responses, and metadata. Depending on an Agent's capture configuration, traces may redact or truncate fields or omit request/response bodies. Use these traces to diagnose wrong answers, refused tool calls, or context-window failures.
 
 Treat raw provider traces as sensitive because they may contain prompts, replies, and session data.
 
@@ -59,7 +59,7 @@ Open **Library → Templates** to manage Templates for the Personal workspace or
 
 ## ENV packs
 
-**Library → ENV packs** lists packs for the active workspace selected in the Team switcher, with an owner column showing Personal or the Team name. Create, edit, and delete packs here, then attach them when creating a Playground or configuring scheduled runs on a job-mode Spec. See [ENV packs](/concepts/env-packs/).
+**Library → ENV packs** lists packs for the active workspace selected in the Team switcher, with **Owner** showing Personal or the Team name for each pack. Create, edit, and delete packs here, then attach them when creating a Playground or configuring scheduled runs on a job-mode Spec. See [ENV packs](/concepts/env-packs/).
 
 ## Agent Presets
 

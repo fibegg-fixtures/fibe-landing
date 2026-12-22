@@ -27,7 +27,7 @@ docker compose exec api fibe-enterprise setup token
 
 ## Authenticator app codes (TOTP)
 
-Open **Profile → Advanced Settings → Security & Sessions**, scan the QR code with an authenticator app, and verify a generated code to enroll TOTP. Codes are validated within a short time window and cannot be replayed once used.
+Open **Profile → Security & Sessions**. Under **2FA & passkeys**, select **Enable 2FA**. Scan the QR code with an authenticator app, enter its six-digit code, and choose **Verify & Enable**. Save the [recovery codes](#recovery-codes) and confirm that you have stored them. Codes are validated within a short time window and cannot be replayed once used.
 
 Whether password sign-in requires TOTP depends on the **Workspace security** policy below:
 
@@ -36,14 +36,14 @@ Whether password sign-in requires TOTP depends on the **Workspace security** pol
 
 ## Workspace security policy
 
-On **Profile → Advanced Settings → Security & Sessions** (for a Personal workspace) or in Team settings (for an Enterprise Team, editable by any Team administrator), two workspace-level switches control enforcement (both default off):
+On **Profile → Security & Sessions** (for a Personal workspace) or **Team settings → General & Security** (for an Enterprise Team, editable by any Team administrator), two workspace-level switches control enforcement (both default off):
 
 - **Require two-factor authentication**: enforces TOTP or recovery-code verification on password sign-in and requires enrolled two-factor trust for the workspace.
 - **Require identity verification for sensitive actions**: prompts for recent authentication before protected operations in that workspace.
 
 ## Security keys and passkeys
 
-Register a passkey or hardware security key (FIDO2 / WebAuthn) from **Profile → Advanced Settings → Security & Sessions**. It does not replace a password or authenticator code at initial sign-in.
+Open **Profile → Security & Sessions**. Under **Security Keys & Biometrics**, select **Add Security Key** and follow your browser’s prompts to register a passkey or hardware security key (FIDO2 / WebAuthn). It does not replace a password or authenticator code at initial sign-in.
 
 Once registered, a security key can:
 
@@ -72,7 +72,7 @@ External OpenID Connect (OIDC) or Google sign-in alone does not satisfy a Fibe s
 
 ## Active sessions
 
-The **Active sessions** list shows each open session with its device, browser, operating system, recent activity, and IP address. Sign out an individual session or revoke all other sessions after losing a device or using a shared machine.
+In **Active Sessions**, check each device, browser, operating system, last activity, and IP address. Select **Revoke** beside a session to end it. To keep only the current session, select **Stop all sessions** and confirm **End other sessions**.
 
 By default, sessions expire after 24 hours of inactivity or 30 days total. An installation administrator can override these limits by setting `sessions.duration_hours`, which replaces the default idle and total lifetimes.
 

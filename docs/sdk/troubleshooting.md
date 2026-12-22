@@ -78,7 +78,7 @@ The Fibe API enforces configurable rate limits. The Go library honors `Retry-Aft
 
 - Batch or throttle automation (for example, group multi-step agent work inside `fibe_pipeline`).
 - Pause briefly during bursty interactive loops.
-- On a self-hosted installation, an installation administrator can adjust rate limits in **Admin › Settings** (Rate limits).
+- On a self-hosted installation, an installation administrator can adjust rate limits in **Admin → Settings → Limits & quotas → Rate limits**.
 
 ### Circuit breaker open
 

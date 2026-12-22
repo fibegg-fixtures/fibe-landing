@@ -13,7 +13,7 @@ An **Agent** is a configured AI assistant that runs on its own Host runtime and 
 
 Open **Bridge** and click **Create Agent** below the Agent list (or open the floating Agent launcher and choose **Create Agent**). On desktop and mobile, drag the launcher to either edge to move it out of the way. With no Agents yet, Bridge shows **No agents yet** alongside the same **Create Agent** action. A new Agent that still needs credentials displays **Authenticate** in its pane.
 
-On Enterprise, a guided setup wizard walks through Hosts, Specs, Playgrounds, and Agents: open **Profile → Advanced Settings → Setup guide** and click **Start setup wizard** (`/wizard`). Clicking **Exit** returns to the Setup guide, and finishing the final step opens the new Agent in Bridge.
+On Enterprise, a guided setup wizard walks through Hosts, Specs, Playgrounds, and Agents: open **Profile → Setup guide** and click **Start setup wizard** (`/wizard`). Clicking **Exit** returns to the Setup guide, and finishing the final step opens the new Agent in Bridge.
 
 <figure className="screenshot">
   <img src="/img/screens/community/configure-agent.jpg" alt="Codex selected with a Fibe API key for reading Playgrounds and Specs" loading="lazy" />
@@ -22,15 +22,17 @@ On Enterprise, a guided setup wizard walks through Hosts, Specs, Playgrounds, an
 
 ## Configure an Agent
 
+After creation, open **Agent actions** (the three dots beside the Agent in Bridge) and choose **Edit**. The editor separates runtime settings from the provider sign-in flow.
+
 - **Provider:** choose from the providers enabled on this installation.
 - **Credentials:** OAuth, device flow, API key, or a credential bundle, depending on the selected provider and installation configuration.
-- **System prompt:** instructions that shape the Agent's behavior.
-- **Environment values:** variables exposed to the Agent process.
+- **System Prompt:** instructions that shape the Agent's behavior.
+- **Environment:** variables exposed to the Agent process.
 - **Model options:** model selection, context window, temperature, and provider-specific settings.
-- **Tool servers:** additional MCP servers available to the Agent.
-- **Mounted files:** docs, prompts, fixtures, and scripts mounted into the Agent's workspace.
-- **Post-init script:** setup commands such as `npm install`, run once when the Agent runtime initializes.
-- **Agent password:** protects the chat URL. Set a custom passphrase before the chat first starts on a Host; existing chats keep their original password. Start on another Host or duplicate the Agent to assign a new passphrase.
+- **MCP Servers:** additional MCP servers available to the Agent.
+- **Mounts:** docs, prompts, fixtures, and scripts mounted into the Agent's workspace.
+- **Post-Init:** setup commands such as `npm install`, run once when the Agent runtime initializes.
+- Open **Secrets** to manage the **Agent password** that protects the chat URL. To replace it, select **Regenerate password** and confirm **Regenerate**. Restart any running chat to apply the change and reopen the Agent to reconnect.
 
 ## Credentials and status
 
@@ -79,8 +81,8 @@ The [CLI](/sdk/cli-reference/#agent-provider-usage) and [MCP server](/sdk/mcp-se
 When resolving effective Agent settings, more specific levels override more generic ones:
 
 1. This Agent.
-2. Per-provider account or Team default (Enterprise).
-3. General account or Team default (Enterprise).
+2. Your provider-specific default (Enterprise).
+3. Your **Global** default (Enterprise).
 4. Installation defaults.
 5. Built-in defaults.
 
@@ -98,8 +100,8 @@ If a runtime operation fails, inspect the Host status and Agent runtime status b
 
 A running Agent keeps chat state and caches in a Host workspace:
 
-- **Stop:** shut down the runtime while keeping its workspace. Restarting resumes it.
-- **Clean up / Purge Volumes:** stop the runtime and permanently delete its container workspace and local message history. Use this to reclaim disk space or start fresh.
+- **Stop chat** shuts down the runtime and keeps its workspace. Use **Start chat** to resume.
+- **Purge Volumes** stops the runtime and permanently deletes its container workspace and local message history. Use this to reclaim disk space or start fresh.
 
 Agent configuration, mounted files, credentials, and Build-in-Public settings survive both actions; cleanup deletes only the Host workspace data.
 
@@ -123,7 +125,7 @@ The **Inbox** collects activity outside a specific conversation, including broad
 Agent schedules are Enterprise-only; Community installations do not have them.
 :::
 
-Open **Agent settings → Schedules** to send a recurring prompt to a Conversation. Common uses include:
+Open **Agent actions → Edit → Schedules** to send a recurring prompt to a Conversation. Common uses include:
 
 - A morning summary of recent commits.
 - An hourly check on deployment logs.
@@ -132,8 +134,8 @@ Open **Agent settings → Schedules** to send a recurring prompt to a Conversati
 For each schedule, configure:
 
 - **Schedule:** a 5-field POSIX cron expression (such as `0 9 * * 1-5`), a macro like `@daily`, or a plain-language schedule (such as `every day at 9am`, `every 5 minutes`, or `every weekday at 17:30`).
-- **Prompt body:** the message sent on each run.
-- **Target Conversation (optional):** leave blank to deliver to the Inbox (the Inbox cannot be selected explicitly by ID).
+- **Prompt:** the message sent on each run.
+- **Conversation** — Keep **Default conversation** to deliver to the Inbox, or choose a specific Conversation. Select **Add Schedule** to save.
 
 The minimum interval between runs is five minutes. Pause or resume a schedule from Agent settings. If its target Conversation is deleted, scheduled runs fail until the schedule is paused or another Conversation is chosen.
 
@@ -314,5 +316,5 @@ A **Repository file** is source code versioned in Git. An **artefact** is a save
 - [Playgrounds](/concepts/playgrounds/): long-running Docker Compose environments managed alongside Agents.
 - [Agent Presets](/concepts/agent-presets/) (Enterprise): reusable starter configurations for new Agents.
 - [Run the MCP server](/sdk/mcp-server/): how Agents and external tools call Fibe.
-- [Advanced → Agent Defaults](/advanced/agent-defaults/) (Enterprise): account and Team defaults for Agents.
+- [Advanced → Agent Defaults](/advanced/agent-defaults/) (Enterprise): personal defaults by provider and across all providers.
 - Reference: [`fibe-agents-and-automation`](/reference/fibe-agents-and-automation/).

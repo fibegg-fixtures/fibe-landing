@@ -27,7 +27,7 @@ Focused building blocks for common template authoring tasks. Each link opens the
 - [Lift Compose `${VAR}`](/reference/recipe-extract-env-variables/): turn Compose interpolations into launch variables.
 - [Inline a variable into a string](/reference/recipe-inline-variables/): `$$var__NAME` inside image tags, URLs, and partial strings.
 - [Bind a whole node with a path](/reference/recipe-whole-node-paths/): `path:` / `paths:` for whole values.
-- [Generate & mark sensitive](/reference/recipe-random-and-secrets/): `random: true` for generated secrets stored encrypted with the Spec.
+- [Generate a value once](/reference/recipe-random-and-secrets/) with `random: true`. Fibe encrypts the saved Spec value, but it remains [visible in the launch form](/authoring/variables/#random-values).
 
 ## Compose hygiene
 

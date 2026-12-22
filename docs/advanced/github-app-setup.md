@@ -8,7 +8,7 @@ image: /img/og/advanced-github-app-setup.png
 keywords: [GitHub App, register GitHub App, GitHub setup, callback URL, setup URL, webhook secret, private key, Fibe Community, self-hosted]
 ---
 
-A self-hosted Fibe installation (Community or Enterprise) has no GitHub App until an administrator registers one. Until then, **Profile → Advanced Settings → Git connections** displays "The GitHub App is not set up on this installation", and private GitHub repositories require a [personal access token](#without-a-github-app).
+A self-hosted Fibe installation (Community or Enterprise) has no GitHub App until an administrator registers one. Until then, **Profile → Git connections** displays "The GitHub App is not set up on this installation", and private GitHub repositories require a [personal access token](#without-a-github-app).
 
 This walkthrough is for installation administrators and takes about ten minutes:
 
@@ -146,7 +146,7 @@ Treat the client secret, private key, and webhook secret as secrets: paste them 
 3. Open the downloaded `.pem` file in a text editor and paste the full PEM block—including the `-----BEGIN` and `-----END` lines—into **Private key**. If single-line input is easier, encode it with `base64 < key.pem | tr -d '\n'` and paste into **Private key (Base64)** under the advanced fields instead; Base64 takes precedence over **Private key**.
 4. Leave **GitHub App connection** at its default mode.
 5. Click **Test connection**. Fibe authenticates to GitHub as the App and verifies that the App ID, private key, and Client ID match. (This probe does not check the client secret or webhook secret.)
-6. Click **Review & save**, review the diff, and click **Save**.
+6. Select **Review & save**, check the changes, and confirm with the save button showing the number of changes.
 
 For GitHub Enterprise Server, expand the advanced fields and set **API base URL** (for example `https://github.example.com/api/v3`) and **Web base URL** (`https://github.example.com`). Enable **Allow private network GitHub** only when that server runs on a private network.
 
@@ -154,7 +154,7 @@ For GitHub Enterprise Server, expand the advanced fields and set **API base URL*
 
 Each user (including the installation owner) installs the App on the GitHub accounts and organizations whose repositories they need:
 
-1. Open **Profile → Advanced Settings → Git connections** (`https://fibe.example.com/git_connections`).
+1. Open **Profile → Git connections** (`https://fibe.example.com/git_connections`).
 2. Click **Install GitHub App**.
 3. Select the GitHub account or organization and the repositories to grant, then click **Install**.
 4. GitHub returns the browser to Fibe, which confirms "GitHub App installation linked." and lists the installation under **App installations**.
@@ -207,7 +207,7 @@ Generate a new secret and update it on GitHub. In Fibe's **Source control → Gi
 Public repositories clone without any GitHub App setup. For private repositories without a GitHub App:
 
 - paste a [personal access token on each Repository](/concepts/repositories/#3-paste-a-personal-access-token-per-repository),
-- add a personal access token under **Profile → Advanced Settings → Git connections**, or
+- add a personal access token under **Profile → Git connections**, or
 - configure one shared token for the installation under **Admin → Settings → Source control → GitHub → Personal access token**.
 
 Personal access tokens do not receive GitHub webhooks, so push and pull-request events do not trigger automatically.

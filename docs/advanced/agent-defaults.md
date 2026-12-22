@@ -8,7 +8,7 @@ keywords: [agent defaults, Agent defaults, system prompt, MCP, mounted files, CL
 ---
 
 :::info[Enterprise]
-Personal Agent Defaults (**Profile → Advanced Settings → Agent Defaults**) are Enterprise-only. On Community installations, installation administrators configure default Agent settings under **Admin → Settings**.
+Personal Agent Defaults (**Profile → Agent Defaults**) are Enterprise-only. On Community installations, installation administrators configure default Agent settings under **Admin → Settings**.
 :::
 
 Personal Agent Defaults are inherited by new Agents and by existing Agents for any field left inherited. Most runtime settings resolve from the active defaults whenever Fibe starts, restarts, or redeploys an Agent; changing defaults does not mutate an already-running chat.
@@ -26,7 +26,7 @@ The resolution cascade is:
 
 **per-Agent → per-provider default → Global default → administrator default → built-in default**
 
-Installation administrators also see an **Edit the administrator's defaults** link on this page that opens the matching installation settings group. See [Agents → Settings cascade](/concepts/agents/#settings-cascade).
+Installation administrators also see an **Edit the administrator’s defaults** link on this page that opens the matching installation settings group. See [Agents → Settings cascade](/concepts/agents/#settings-cascade).
 
 ## Configurable tabs and fields
 
@@ -49,7 +49,7 @@ Installation administrators also see an **Edit the administrator's defaults** li
 | Tab | What it controls |
 | --- | --- |
 | **System Prompt** | Custom default system prompt prepended to Agents that inherit it. Supports content modes below. |
-| **Agent Rules** | Instruction file synced to the Agent workspace (such as `CLAUDE.md`, `GEMINI.md`, or `AGENTS.md`). Supports content modes below. |
+| **AGENTS.md**, **CLAUDE.md**, or **GEMINI.md** | The tab shows the rules filename for the selected provider. Global defaults use **AGENTS.md**, Claude Code uses **CLAUDE.md**, and Gemini and Antigravity use **GEMINI.md**. |
 | **Environment** | `KEY=VALUE` pairs, one per line. Takes highest precedence over administrator environment defaults; per-Agent entries override matching keys. |
 | **CLI Args** | Extra provider CLI flags passed to Agents that inherit them. Unsafe or blocked flags (such as `--yolo` or `-p`) are ignored. |
 | **Post-Init** | Shell script executed once after the Agent container starts. |
@@ -61,7 +61,7 @@ For bulk edits, toggle **Edit complete configuration as JSON** at the bottom of 
 
 ## Content modes
 
-For **System Prompt** and **Agent Rules**, three modes control how entered text combines with inherited custom instructions (core Fibe instructions are always included):
+For **System Prompt** and the rules file tab, three modes control how entered text combines with inherited custom instructions (core Fibe instructions are always included):
 
 - **Use default**: inherit the upstream custom value verbatim.
 - **Append**: extend the upstream custom value with the entered text.
@@ -69,7 +69,7 @@ For **System Prompt** and **Agent Rules**, three modes control how entered text 
 
 ## Resetting overrides
 
-Clear an individual field to inherit from the next level up, or open the panel overflow menu (`...`) and select **Reset overrides** to discard all personal Agent default overrides and fall back to administrator defaults.
+Clear an individual field to inherit from the next level up, or choose **More → Reset overrides** and confirm to discard all personal Agent default overrides and fall back to administrator defaults.
 
 ## Related
 

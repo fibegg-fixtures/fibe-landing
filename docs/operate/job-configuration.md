@@ -13,6 +13,8 @@ Job-mode Specs and Tasks are Enterprise-only; Community installations do not hav
 
 Job-mode Specs run as one-shot [Tasks](/concepts/tasks/) for tests, backups, data syncs, migrations, report generation, and other finite work.
 
+In **Tasks**, select **New Task** to open a new Spec with **Job Mode** enabled. For an existing job, choose its name in **Tasks** and open **Task settings** to adjust the schedule or Git trigger. Use **Trigger now** for a fresh run or **Re-run** on a previous run.
+
 ## Required settings
 
 Validation requires three conditions on every job-mode Spec:

@@ -9,6 +9,8 @@ keywords: [fibe.gg labels, repo_url, source_mount, create_branch, base_branch, p
 
 The complete set of `fibe.gg/*` labels supported under `labels:` on a service. Unrecognized `fibe.gg/*` labels are rejected during validation so typos surface immediately.
 
+To check a label while editing, open **Launch**, set **Source** to **Docker Compose**, and expand **Supported Labels** below **Docker Compose YAML**. The panel shows a subset of the labels. For branch creation and automation labels, use the tables below.
+
 ## Source & build
 
 | Label | Purpose |

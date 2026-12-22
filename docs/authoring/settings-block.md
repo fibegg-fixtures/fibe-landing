@@ -38,7 +38,7 @@ A map of launch-time inputs keyed by variable name. Each entry supports:
 - `random`: generate a value automatically (useful for initial database passwords and secrets).
 - `validation`: slash-wrapped regular expression the value must match.
 - `path` or `paths`: dotted YAML location(s) where the value is written.
-- `secret` / `sensitive`: hints telling the launch form to mask the value.
+- The **Launch** form shows variable values as plain text, even with `secret: true` or `sensitive: true`.
 
 See [Launch variables](/authoring/variables/) for full rules and precedence.
 
@@ -105,7 +105,6 @@ x-fibe.gg:
       name: "Database password"
       required: true
       random: true
-      secret: true
       paths:
         - services.wiki.environment.DB_PASS
         - services.db.environment.POSTGRES_PASSWORD

@@ -19,6 +19,8 @@ Secret Vault is an encrypted store for long-lived credentials that must never ap
 
 Authorized API clients can address a Secret by its key or ID. Supported Agent credentials and Job ENV entries can reference a same-owner Vault Secret explicitly. Vault entries are never substituted automatically into arbitrary Playground launches or Compose variables.
 
+In the intended workspace, open **Profile → Secret Vault → Add Secret**. Enter the **Key** and **Value**, add a description, and choose **Save Secret**. The list masks saved values.
+
 ### Common uses
 
 - An LLM provider API key used by Agents.
@@ -41,6 +43,10 @@ Each Job ENV entry has one of two scopes:
 - **Owner-wide**: injected into Task runs in the selected Personal or Team workspace (for example, a shared Slack webhook URL).
 - **Repository-scoped**: injected only into Task runs linked to that specific Repository under the same owner (for example, separate deploy keys for Repository A and Repository B so neither sees the other's credentials).
 
+In **Repositories**, use the **More** menu at the top of the page and select **Shared Job Env Variables** for an owner-wide entry. For a single Repository, choose **More → ENV** on its row instead.
+
+Check that the panel says **Global Job ENV** or **Repository Job ENV** for the scope you want. Enter a **Key** and **Value**, turn on **Secret** for credentials, and check **Enabled** before choosing **Add Job ENV entry**.
+
 When keys overlap, secret entries take precedence over plain entries; within the same secrecy class, a Repository-scoped entry overrides an owner-wide entry with the same key.
 
 A Job ENV entry can store an encrypted value directly or reference a same-owner Vault Secret. Secret entries are always withheld from pull-request-triggered runs. Edits apply to future Task runs without altering inputs already captured by a running Task. Variable names beginning with `FIBE_` are reserved.
@@ -60,7 +66,7 @@ A Job ENV entry can store an encrypted value directly or reference a same-owner 
 | Generated database password retained with one Spec | Variable with `random: true` (reusing the Spec's saved value) |
 | External API token (LLM provider, third-party API) | **Secret Vault** |
 | Credential reused across Task runs | **Job ENV entry** (optionally referencing a Vault Secret) |
-| Sensitive value supplied manually per launch | Variable marked `sensitive` |
+| Sensitive value supplied manually at launch | Enter it privately. **Launch** displays template variables as plain text even with `secret: true` or `sensitive: true`. |
 
 ## Anti-patterns
 

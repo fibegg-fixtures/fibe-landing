@@ -74,7 +74,10 @@ Defaults must be literal values. Putting `$$var__*`, `$$random__*`, or `$$root_d
 
 - Set `random: true` when Fibe should generate a secret automatically on first launch.
 - Saved Spec workflows generate missing random values once and store them encrypted with the Spec, reusing them across later compiles and template-version switches. Outside a saved Spec, generated values are reused only within a single compile run, so pass the value explicitly if it needs to remain stable across runs.
-- Mark passwords and tokens with `secret: true` or `sensitive: true` so the launch form masks them.
+
+:::caution[Visible values on the Launch screen]
+The **Launch** form displays template variables in plain text, including generated values and fields marked `secret: true` or `sensitive: true`. Encryption of saved Spec values does not hide them on screen. Use dummy values during demos and screen sharing.
+:::
 
 ## Validation patterns
 
@@ -112,7 +115,6 @@ x-fibe.gg:
       name: "Database password"
       required: true
       random: true
-      secret: true
       paths:
         - services.web.environment.DB_PASS
         - services.db.environment.POSTGRES_PASSWORD

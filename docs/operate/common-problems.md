@@ -27,7 +27,7 @@ Verify the configured Git event and branch name, Repository webhook delivery (Gi
 
 ## Runtime, Host connectivity, & lifecycle
 
-If a Host cannot be reached or deployments stall during provisioning, run **Test connection** on the [Host](/concepts/hosts/) page to verify SSH access, permissions, and Docker prerequisites.
+If a Host cannot be reached or deployments stall during provisioning, open [Hosts](/concepts/hosts/) and choose **More → Test** on the affected Host to verify SSH access, permissions, and Docker prerequisites.
 
 For stalled builds, rollout failures, repository mirror issues, or Task errors, consult the [runtime diagnostics](/reference/common-errors-and-fixes/#runtime-errors). For one-shot service rules and completion timeouts, see [Job configuration](/operate/job-configuration/).
 

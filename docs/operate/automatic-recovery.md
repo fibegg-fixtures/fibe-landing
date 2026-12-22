@@ -25,7 +25,7 @@ These failures do not clear on their own:
 
 - **Startup crash:** bad image tag, missing environment variable, or wrong listen address (`localhost` instead of `0.0.0.0`). Inspect the service logs.
 - **Template or Spec validation error:** fix the field or label reported in the validation message.
-- **Down or unreachable Host:** firewall block, full disk, stopped Docker daemon, or changed SSH key. Run **Test connection** on the Host page to diagnose.
+- **Down or unreachable Host:** firewall block, full disk, stopped Docker daemon, or changed SSH key. In **Hosts**, choose **More → Test** on the affected Host to diagnose the connection.
 - **Task that never exits (Enterprise):** the watched service is staying alive instead of terminating when its work finishes.
 
 See [Common problems & fixes](/operate/common-problems/) for targeted diagnostics.

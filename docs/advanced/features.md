@@ -7,7 +7,7 @@ image: /img/og/advanced-features.png
 keywords: [feature preferences, settings, animations, interface effects, browser]
 ---
 
-Open **Profile → Advanced Settings → Feature Preferences** to adjust browser-local interface behavior.
+Open **Profile → Feature Preferences** to adjust browser-local interface behavior.
 
 ## Enable interface effects
 

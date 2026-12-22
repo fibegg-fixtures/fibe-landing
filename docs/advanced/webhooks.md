@@ -32,12 +32,11 @@ Subscribing to an entire event family often sends more traffic than a consumer n
 
 ## Create an endpoint
 
-Open **Profile → Advanced Settings → Webhooks** in the intended workspace (Personal or Team) and configure:
+In the intended workspace (Personal or Team), open **Profile → Webhooks → New webhook**.
 
-- **URL**: receiver endpoint address.
-- **Events**: one or more event types (or `*`).
-- **Description**: optional label for identifying the receiver.
-- **Active**: toggle to pause deliveries without deleting the endpoint.
+1. Enter the receiver’s **URL** and an optional **Description**. Leave **Webhook secret** blank to have Fibe generate a signing secret.
+2. Under **Events**, choose the events you need. **Select all** selects the events currently listed. For supported event types, use the resource selectors to narrow delivery to specific resources.
+3. Select **Create webhook**. New endpoints start enabled. To pause delivery later, open **More → Edit** on the endpoint, turn off **Enabled**, and select **Update webhook**.
 
 Save the generated signing secret immediately so the receiver can validate incoming requests.
 
@@ -91,12 +90,12 @@ def verify(body: bytes, header: str, secret: str) -> bool:
 
 ## Test and inspect deliveries
 
-- Send a **Test delivery** (`webhook.test`) from the endpoint page before relying on an integration.
-- **Delivery history** displays captured payloads, timestamps, HTTP status codes, and truncated receiver responses. Completed deliveries age out of ordinary history after 30 days or the endpoint's configured history cap (default 1,000), while pending or uncertain deliveries remain visible.
+- Select **Send test event** (`webhook.test`) on the enabled endpoint’s page before relying on an integration.
+- **Recent deliveries** displays captured payloads, timestamps, HTTP status codes, and truncated receiver responses. Completed deliveries age out of ordinary history after 30 days or the endpoint's configured history cap (default 1,000), while pending or uncertain deliveries remain visible.
 
 ## Recovery after auto-disable
 
-An auto-disabled endpoint stays paused until switched back on manually with the **Active** toggle or via the API. Re-enabling an endpoint does not replay events missed while it was disabled; check [Audit Logs](/advanced/audit-log/) to inspect missed changes.
+An auto-disabled endpoint stays paused until switched back on manually with the **Enabled** switch in **Edit** or via the API. Re-enabling an endpoint does not replay events missed while it was disabled; check [Audit Logs](/advanced/audit-log/) to inspect missed changes.
 
 ## Common pitfalls
 

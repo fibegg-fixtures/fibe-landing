@@ -42,7 +42,7 @@ Best when an individual or Team manages multiple private repositories in an orga
 
 On a self-hosted installation, an administrator first registers the installation's GitHub App: see [Set up the GitHub App](/advanced/github-app-setup/).
 
-1. Open **Profile → Advanced Settings → Git connections** (or, on Enterprise, **Team Settings → GitHub** for a Team-owned Repository).
+1. Open **Profile → Git connections** (or, on Enterprise, **Team Settings → GitHub** for a Team-owned Repository).
 2. Connect a GitHub identity and install the configured GitHub App on the target account or organization.
    - On Enterprise Teams, once a Team admin has linked a personal GitHub verification identity, **Team Settings → GitHub** lists eligible organization installations for one-click connection (**Connect to Team**), or allows linking by installation ID.
 3. Grant access to the desired repositories.
@@ -52,7 +52,7 @@ Multiple installations per account are supported (one per organization or reposi
 
 ### 2. Link a GitHub account
 
-Open **Profile → Advanced Settings → Git connections** and choose **Connect GitHub**. Linking a GitHub identity verifies the account without granting private repository access by itself. Public repositories can be read without an App installation; private repositories require installing the GitHub App or supplying a Personal Access Token.
+Open **Profile → Git connections** and choose **Connect GitHub account**. Linking a GitHub identity verifies the account without granting private repository access by itself. Public repositories can be read without an App installation; private repositories require installing the GitHub App or supplying a Personal Access Token.
 
 Registering a GitHub Repository also verifies write access: Personal owners need a connected GitHub identity with push access or a per-Repository PAT with push access, and Enterprise Team Repositories require a verified Team GitHub installation. Being able to read a public repository alone does not authorize registering it.
 
@@ -60,14 +60,15 @@ Registering a GitHub Repository also verifies write access: Personal owners need
 
 Best for one-off integrations or when organization permissions are unavailable to install the GitHub App.
 
-When creating a Repository on the **GitHub Repository** tab:
+In a Personal workspace, open **Repositories → New Repository**. On Enterprise, select **GitHub**. Community opens **Attach GitHub Repository** directly.
 
-- **Repo URL:** `https://github.com/owner/repo` (short `owner/repo` and GitHub SSH URLs are normalized on save; remember to use `https://github.com/owner/repo` in Compose `fibe.gg/repo_url` labels).
-- **Default branch:** defaults to the repository's default branch.
-- **Credentials (Personal Access Token):** paste a token:
+- Enter a **Name** for the Fibe Repository. In **GitHub Repository**, enter `owner/repo` or `https://github.com/owner/repo`. Fibe also normalizes GitHub SSH URLs on save. Use the HTTPS URL in Compose `fibe.gg/repo_url` labels.
+- Check **Default Branch** and enter the branch you want to sync and deploy.
+- Turn on **Private repository** to reveal **Credentials (Personal Access Token)**. Enter one of the following token types.
   - **Classic PAT** (`ghp_…`) with `repo` scope, **or**
   - **Fine-grained PAT** (`github_pat_…`) scoped to the repository with contents read/write and metadata read permissions.
-  - Stored encrypted on the Repository and used for cloning and GitHub API calls.
+
+Select **Create Repository**. Fibe stores the token encrypted on the Repository for cloning and GitHub API calls.
 
 PATs are scoped to one Repository and are not shared across Repositories. Rotate expired tokens from the Repository's settings page.
 
@@ -104,23 +105,23 @@ Use these credentials to clone or push directly to Gitea over HTTPS or browse it
 
 To recover or rotate a Gitea password:
 
-1. Open **Profile → Advanced Settings → Git connections** and choose **Reset Git credentials** on the Fibe Git service card.
+1. Open **Profile → Git connections** and choose **Reset Git credentials** on the Fibe Git service card.
 2. Confirm identity verification if required by the workspace security policy.
 3. Fibe generates a new password and access token (`write:repository`, `read:repository`, `write:user`, `read:user`). All Gitea Repositories pick up the rotated token automatically, while any custom token pasted into an individual Repository's Credentials field remains untouched.
 
 ### Creating a Gitea repository
 
-In **Repositories → New Repository**, choose the **New Repository** tab:
+In a Personal workspace on Enterprise, open **Repositories → New Repository → Blank**.
 
-- **Repo name:** letters, digits, dashes, underscores, or dots; must be unique in the Gitea account (for example `my-new-app`).
-- **Private:** toggle visibility (defaults to private).
+- **Repository Name:** letters, digits, dashes, underscores, or dots; must be unique in the Gitea account (for example `my-new-app`).
+- Turn on **Private** before creating the Repository if you want to restrict access. The switch starts off on the **Blank** form.
 - Click **Create Repository**. Fibe creates the repository in Gitea and registers it in Fibe.
 
 Push over HTTPS using the Gitea credentials or access token; the managed Fibe Git service does not expose SSH access.
 
 ### Provisioning failures
 
-If Gitea provisioning stays pending after retries, open **Profile → Advanced Settings → Git connections** and click **Retry connection** on the Fibe Git service card. Uncertain remote mutations are held for administrator review rather than blindly repeated.
+If Gitea provisioning stays pending after retries, open **Profile → Git connections** and click **Retry connection** on the Fibe Git service card. Uncertain remote mutations are held for administrator review rather than blindly repeated.
 
 ## What happens on connect
 
@@ -199,7 +200,7 @@ Re-authenticate the connection or paste a new PAT in Repository settings, then r
 <details>
 <summary>Where is the Gitea password if it was never saved? (Enterprise)</summary>
 
-Open **Profile** and reveal the password on the Gitea account card. If no password is stored ("Password is not saved for this account"), click **Reset Git credentials** under **Profile → Advanced Settings → Git connections** to generate a new one.
+Open **Profile** and reveal the password on the Gitea account card. If no password is stored ("Password is not saved for this account"), click **Reset Git credentials** under **Profile → Git connections** to generate a new one.
 </details>
 
 <details>
@@ -211,7 +212,7 @@ No. The configured Fibe Git service uses HTTPS. Clone and push with the credenti
 <details>
 <summary>Are repositories created through Fibe public or private?</summary>
 
-Controlled by the **Private** toggle in the creation form. New Fibe Git service (Enterprise) repositories default to private; attached GitHub repositories keep their upstream visibility. See the SDK [greenfield workflow](/sdk/workflows/).
+On the **Blank** tab, turn on **Private** before choosing **Create Repository** to create a private repository. Attaching an existing GitHub repository preserves its upstream visibility. See the SDK [greenfield workflow](/sdk/workflows/).
 </details>
 
 <details>

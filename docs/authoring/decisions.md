@@ -72,10 +72,10 @@ Secret Vault and Job ENV are Enterprise-only; Community installations store laun
 | --- | --- |
 | Non-secret launch config (app name, subdomain, environment label) | Template variable |
 | Reusable non-secret variable map across Playgrounds or job-mode Specs | ENV pack in Library (Enterprise; plain readable text—never secrets) |
-| Generated database password stored encrypted with a Spec | Template variable with `random: true` and `secret: true` |
+| Generated database password stored encrypted with a Spec | Template variable with `random: true`. The generated value is visible in **Launch**. |
 | Long-lived external API token (Stripe, OpenAI, etc.) | Secret Vault (Enterprise) |
 | Shared variable reused across many Tasks | Job ENV entry (Enterprise) |
-| Sensitive value supplied manually per launch | Template variable with `sensitive: true` |
+| Sensitive value supplied manually at launch | Enter it privately. **Launch** displays template variables as plain text even with `secret: true` or `sensitive: true`. |
 
 :::caution Avoid these patterns
 - Putting a real secret in `default:` stores it in plain text in the template source.

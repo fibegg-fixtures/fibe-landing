@@ -8,7 +8,7 @@ image: /img/og/advanced-github-apps.png
 keywords: [Git connections, GitHub, GitHub Apps, integration, private repos, CI, webhooks, Gitea]
 ---
 
-Open **Profile → Advanced Settings → Git connections** (`/git_connections`) to manage how Fibe accesses private Git repositories, receives repository webhooks, and authenticates runtime Git operations.
+Open **Profile → Git connections** (also available at `/git_connections`) to manage how Fibe accesses private Git repositories, receives repository webhooks, and authenticates runtime Git operations.
 
 ## What a GitHub App installation grants
 
@@ -23,7 +23,7 @@ Public repositories clone without any Git connection. Private repositories requi
 
 A self-hosted installation needs a registered GitHub App before members can install it. If **Git connections** displays "The GitHub App is not set up on this installation", an administrator registers one first; see [Set up the GitHub App](/advanced/github-app-setup/).
 
-1. Open **Profile → Advanced Settings → Git connections**.
+1. Open **Profile → Git connections**.
 2. Click **Install GitHub App**. GitHub asks which personal account or organization and which repositories to grant.
 3. Choose the target account and repositories, then complete installation on GitHub. Installing the App ends with GitHub user authorization so the installation links automatically upon returning to Fibe.
 

@@ -8,14 +8,14 @@ keywords: [notifications, toasts, inbox, events, push, browser push, Enterprise]
 ---
 
 :::info[Enterprise]
-**Inbox Notifications** (**Profile → Advanced Settings → Inbox Notifications**) and **Browser push notifications** are Enterprise-only. Opt-in **Mobile push notifications** for **Fibe Agents** on iOS and Android are available on **both Community and Enterprise** (see [Mobile push notifications](#mobile-push-notifications-community-and-enterprise) below).
+**Inbox Notifications** (**Profile → Inbox Notifications**) and **Browser push notifications** are Enterprise-only. Opt-in **Mobile push notifications** for **Fibe Agents** on iOS and Android are available on **both Community and Enterprise** (see [Mobile push notifications](#mobile-push-notifications-community-and-enterprise) below).
 :::
 
 Configure which categories and workspace events trigger in-app notifications and toasts. Newly introduced event notification types remain off until explicitly enabled.
 
 ## Category switches
 
-The top **Inbox Notifications** panel provides six switches that control delivery channels and broad areas:
+Under **Delivery channels**, choose **Inbox** and **Toasts** independently. Under **Inbox categories**, choose which types of activity reach the Inbox.
 
 - **Inbox**: records notifications in the in-app Inbox drawer.
 - **Toasts**: displays live toast alerts in the interface.
@@ -35,7 +35,7 @@ Below the category switches, the **Event notifications** panel organizes individ
 - **Content & Dev**: Hosts, Repositories, Specs, and Templates.
 - **Integrations**: webhooks, GitHub Apps, and related integrations.
 
-Each event displays its label and action key with an individual toggle. Open the overflow menu (`...`) in the **Event notifications** panel header to choose **Enable all** or **Disable all** in one step.
+Turn on **Show event keys** to see the action key beside each label. Use **More → Enable all** or **More → Disable all** to change all event switches together. Turn on **Toasts** under **Delivery channels** to see alerts for enabled events.
 
 :::tip
 Commit notifications have a second gate on each [Repository](/concepts/repositories/): every Repository has a **Notifications** switch (on by default). Turn it off on a specific Repository to mute commit alerts from that repository without changing account-wide toggles.
@@ -43,14 +43,14 @@ Commit notifications have a second gate on each [Repository](/concepts/repositor
 
 <figure className="screenshot">
   <img src="/img/screens/enterprise/inbox.jpg" alt="Inbox Notifications settings with group toggles and per-event switches" loading="lazy" />
-  <figcaption>Profile → Advanced Settings → Inbox Notifications: category switches and per-event toggles.</figcaption>
+  <figcaption>Profile → Inbox Notifications: category switches and per-event toggles.</figcaption>
 </figure>
 
 ## Browser push notifications (Enterprise)
 
 In addition to in-app toasts, Enterprise installations can deliver **browser push notifications** when the Fibe tab is closed (provided the installation administrator has configured VAPID keys under **Admin → Settings → Platform services → Browser push notifications**).
 
-- Turn browser push on or off from the main **Profile** page (`/profile`), not from Inbox Notifications.
+- On **Profile**, find **Browser notifications**. Select **Enable notifications** and allow notifications in your browser. Use **Disable notifications** there to unsubscribe.
 - Each browser or device subscribes independently and can be unsubscribed on its own.
 - Installing Fibe as a web app on a phone or desktop delivers push notifications there as well.
 - Browser push notifications follow the same per-event preferences configured here.

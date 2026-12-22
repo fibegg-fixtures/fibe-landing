@@ -80,11 +80,11 @@ The [Enterprise Platform API](/api/platform/?edition=enterprise) lists the licen
 
 Fibe sends its first aggregate usage report to the Fibe-managed PostHog project after successful activation and sends another every 24 hours, including during Playguard pauses. The report includes an opaque installation reporting ID, license ID, build number, current and peak Host and Team counts, verified limits, overage start times, and Playguard status. Reports exclude the license key, installation fingerprint, names, email addresses, and Host addresses. PostHog discards client IP data.
 
-The License page shows **Last report**, and **Admin → Jobs** shows queued, retrying, and failed reports in `enterprise-usage`. A PostHog outage leaves license validation and Playguard operating under the current license while the worker retries delivery.
+On the License page, expand **Sync & license details** to find **Last usage report**. **Admin → Jobs** shows queued, retrying, and failed reports in `enterprise-usage`. A PostHog outage leaves license validation and Playguard operating under the current license while the worker retries delivery.
 
 ## Operate the installation
 
 - **Deploy:** run Enterprise with [Docker Compose (Enterprise)](/getting-started/docker-compose-enterprise/) or over SSH via [Fibe Hosts + Fibe Agents](/getting-started/hosts-and-agents/).
-- **Hosts:** connect this server with the **This server** switch, enroll remote Linux servers through **Hosts → Automatic connection**, or register SSH Hosts manually. See [Hosts](/concepts/hosts/).
+- **Hosts:** connect this server under **Hosts → New Host → This server**, enroll remote Linux servers through **Hosts → Autoconnect**, or register SSH Hosts manually. See [Hosts](/concepts/hosts/).
 - **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater and report update status in **Admin → Updates**.
 - **Backups:** Enterprise data moves by manual PostgreSQL and object-storage export rather than a single stopped-directory copy. See [Backup](/advanced/backup/) and [Self-hosted operation](/concepts/self-hosted/).

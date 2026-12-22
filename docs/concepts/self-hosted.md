@@ -42,7 +42,7 @@ Enterprise enforces owner-scoped quotas across Hosts, Repositories, Specs, Playg
 
 - Personal and Team workspaces maintain independent quota allowances; Team resources count toward the Team rather than its creator's Personal quota.
 - Lowering a limit never deletes existing resources, but blocks creating new ones above the new cap.
-- Users can review their current usage under **Profile → Advanced Settings → Limits & Quotas**.
+- Users can review their current usage under **Profile → Limits & Quotas**.
 - Installation administrators adjust per-account quota overrides under **Admin → Users** (`/admin/players`). See [Limits & Quotas](/advanced/limits/).
 
 ## Teams

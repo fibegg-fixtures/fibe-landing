@@ -28,12 +28,11 @@ From the Bazaar page:
 
 ## Launch from the Bazaar
 
-Pick a Template and click **Launch**:
+Choose **Launch** on the Template you want. To keep your own editable copy instead, select **Fork**.
 
-1. Fibe creates a fresh [Spec](/concepts/specs/) bound to the Template's latest published version.
-2. Fill in the variables the Template requests.
-3. Choose a target [Host](/concepts/hosts/).
-4. Launch.
+1. Check the selected Template version and fill in the requested variables.
+2. Choose a target [Host](/concepts/hosts/).
+3. Launch to create a [Spec](/concepts/specs/) bound to that version.
 
 The result is a normal [Playground](/concepts/playgrounds/) owned by the active workspace. The original Template stays untouched; the new Spec keeps a reference to the launched version.
 
@@ -53,7 +52,7 @@ From a Template owned by the active workspace:
 
 1. Fill in publish-ready metadata: a clear description, an appropriate category, and safe defaults that work on a clean Host.
 2. Walk through [Before publishing](/operate/publishing/).
-3. Mark a version public using **Make public** on that version.
+3. Open the Template in **Library → Templates**. Under **Versions**, open **More** beside the version you reviewed and choose **Make Public**.
 
 That version appears in the Bazaar immediately with no review queue; anyone on the installation can search for it, open its link, fork it, or launch it. Visibility is per version, so private drafts and published versions can coexist on one Template. Unpublishing a version leaves other versions and existing forks intact.
 

@@ -14,9 +14,9 @@ import {integrationsSections} from '@site/src/data/apiReference';
 # Integrations API
 
 :::info[Enterprise]
-Secret Vault, Job ENV, Webhooks, Team GitHub installations, managed Gitea, Google sign-in with Team domains, and Audit Logs are Enterprise-only; Community installations expose API Keys, Personal Git connections, and OpenID Connect provider and sign-in endpoints.
+Select **Enterprise** under **Edition** to see **Secrets**, **Job Env**, **Webhooks**, **Team Git Installations**, **Gitea Repositories**, **Google Sign-In**, and **Audit Logs**.
 :::
 
-Interactive OpenAPI reference for API Keys, Secret Vault, Job ENV, Git connections, Webhooks, and Audit Logs.
+Both editions include **API Keys**, **Git Connections**, and **OpenID Connect**. Expand a group to check the route prefix. For instance, API keys use `/api/api_keys`, while OpenID Connect setup uses `/admin-api/v1/oidc/connections`.
 
 <SwaggerApiReference sections={integrationsSections} />

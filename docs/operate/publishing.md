@@ -14,12 +14,12 @@ Templates and Bazaar publication are Enterprise-only; Community installations do
 Walk this checklist before publishing a Template version to the [Bazaar](/concepts/bazaar/), and repeat it after major updates. The goal is simple: anyone launching the Template gets a working environment on the first try without guessing missing values or hidden steps.
 
 :::tip Publishing is per version
-Each version has its own **Make public** toggle: private drafts stay private alongside published versions, and unpublishing one version leaves other versions and existing forks intact. Published versions go live immediately with no review queue. See [Publish to the Bazaar](/concepts/bazaar/#publish-to-the-bazaar).
+Open **Library → Templates** and select the Template. Under **Versions**, open **More** beside the reviewed version and choose **Make Public**. Use **Make Private** in the same menu to unpublish just that version. Other versions and existing forks stay intact. Published versions go live immediately with no review queue. See [Publish to the Bazaar](/concepts/bazaar/#publish-to-the-bazaar).
 :::
 
 ## Review the exact version
 
-Publishing exposes the selected Template version to everyone on the installation. Inspect the exact Compose body, declared variables, image tags, description, and screenshots before clicking **Make public**, and confirm no credentials or private customer details appear anywhere.
+Publishing exposes the selected Template version to everyone on the installation. Inspect the exact Compose body, declared variables, image tags, description, and screenshots before clicking **Make Public**, and confirm no credentials or private customer details appear anywhere.
 
 ## The basics
 

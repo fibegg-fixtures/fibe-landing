@@ -88,7 +88,7 @@ Because a Task is standard Docker Compose with Fibe labels and `x-fibe.gg` metad
 
 A job-mode Spec can enable both a schedule and a Git trigger; each firing starts a separate Task run.
 
-Click the gear icon on any `/tasks` row to open the Spec's Triggers modal and attach **ENV packs for scheduled runs** that all runs from that Spec inherit. See [ENV packs](/concepts/env-packs/).
+In **Tasks**, select a job-mode Spec from the list beside the run history. Choose **Task settings** to open **Schedule & Triggers**. On **Triggers & Schedule**, configure a schedule or Git event, select **Apply to Spec draft**, then **Update Spec**. Use **ENV Packs** to attach [ENV packs](/concepts/env-packs/) for future runs. Choose **Trigger now** on the selected Task to start a run immediately.
 
 See [Authoring → Execution modes](/authoring/execution-modes/), [`mode-schedule-cron`](/reference/mode-schedule-cron/), and [`mode-trigger-vcs`](/reference/mode-trigger-vcs/).
 
@@ -153,7 +153,7 @@ By default, a Task can run for about four hours (1,440 polls at 10-second interv
 <details>
 <summary>What happens if a Task runs longer than its schedule interval?</summary>
 
-Stateless runs can overlap. Stateful Tasks with **Stateful (Persist Volumes)** enabled queue overlapping runs oldest-first and execute them one at a time. For stateless Tasks that must not overlap, use a longer interval or an application-level lock.
+Stateless runs can overlap. Tasks from a Spec with **Stateful** enabled queue overlapping runs oldest-first and execute them one at a time. For stateless Tasks that must not overlap, use a longer interval or an application-level lock.
 </details>
 
 <details>

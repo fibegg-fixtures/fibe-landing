@@ -9,7 +9,7 @@ keywords: [Playground, rollout, hard restart, lifecycle, maintenance mode, Docke
 
 A **Playground** is a running environment launched from a [Spec](/concepts/specs/). It includes running Compose services, routed HTTPS URLs, live logs, in-browser terminals, environment overrides, and lifecycle controls.
 
-Select a Playground in the directory to inspect its services. Choose a service to see its dependencies and open **Live logs** in place. **Open console** opens the full Playground. Use **Hide inspector** for the full table and **Show inspector** to return. On phones, expand **Service details** above quick navigation.
+Select a row in **Playgrounds** to open the inspector. On **Overview**, select a service to see its dependencies, then choose **Service logs** to follow its output in the **Logs** tab. Select **Full logs** for a larger view or **Open console** to work in the Playground. Use **Hide inspector** for the full table and **Show inspector** to bring it back. On phones, expand **Service details** above quick navigation.
 
 Playground operations require a reachable [Host](/concepts/hosts/) whose state allows the requested action. A disabled Host cannot accept new launches. If an operation is rejected, check Host connection and runtime status; the API returns the specific validation or availability error.
 
@@ -60,7 +60,7 @@ If a Playground expires while it has uncommitted Git changes, Fibe keeps it runn
 - **Live logs** per service.
 - **In-browser terminal** per service.
 - **Environment overrides:** adjust values without rebuilding images.
-- **ENV packs (Enterprise):** pick [ENV packs](/concepts/env-packs/) from Library when creating the Playground, or open the **ENV packs** link later to reorder, detach, retarget, or renew them.
+- **ENV packs (Enterprise):** pick [ENV packs](/concepts/env-packs/) from Library when creating the Playground, or choose **More → ENV packs** on its row later to reorder, detach, retarget, or renew them.
 - **Service discovery:** containers reach each other by service name over the Compose network.
 - **Status timeline:** step-by-step progress from build to ready.
 

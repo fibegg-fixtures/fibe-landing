@@ -21,7 +21,7 @@ Select the active owner in the UI first (Personal, or a Team on Enterprise), the
 
 On installations prepared for self-hosting, an installation administrator can run workloads on the same server that hosts Fibe:
 
-1. Open **Hosts → New Host** and flip the **This server** switch.
+1. As an installation administrator, open **Hosts → New Host** and turn on the **This server** switch.
 2. Fibe registers the local machine as a Host for the current workspace and opens its Host page.
 
 The light installer prepares the machine automatically when run as root or a user with passwordless `sudo`. To prepare an existing installation later, run `deploy/prepare-self-host.sh` (or check readiness with `operator self-host status`).
@@ -35,7 +35,7 @@ The light installer prepares the machine automatically when run as root or a use
 For a remote Linux machine, guided setup prepares the machine in one step:
 
 1. Open **Hosts → Autoconnect** (or **Automatic connection** on the New Host page).
-2. Enter the server address, root domain, and TLS mode (HTTPS with a certificate email, or HTTP without HTTPS for local networks).
+2. On **Server**, you can enter a certificate email, domain, and public IPv4 address. Leave the address blank to detect it on the server. If you omit the domain, Fibe uses the server’s IPv4 address with sslip.io. Select **Next** to choose the TLS mode.
 3. Run the generated one-time connection script on the target machine as root or as the SSH user with passwordless `sudo`. The script prepares `/opt/fibe`, authorizes the SSH key, and connects the Host back to Fibe.
 
 <figure className="screenshot">
@@ -46,7 +46,7 @@ For a remote Linux machine, guided setup prepares the machine in one step:
 ### 3. Manual setup
 
 1. Open **Hosts → New Host** and enter the SSH connection details, root domain, and routing/TLS settings.
-2. Save the Host, then click **Test connection** to verify SSH reachability, permissions, and Docker prerequisites. Fix any reported issue on the machine and test again.
+2. Select **Create Host**. In **Hosts**, open **More → Test** on the new Host to verify SSH reachability, permissions, and Docker prerequisites. Fix any reported issue on the machine and test again.
 3. Confirm the Host status and runtime details before targeting it for a Playground, Agent, or Enterprise Task.
 
 Hosts can also be managed through the API (create, update, delete, connection tests, runtime inspection and reconciliation, SSH keys, ingress, and registry credentials). See the [API reference](/api/).
@@ -61,7 +61,7 @@ Avoid publishing container ports directly with Compose `ports:` unless the insta
 
 ## Capacity and maintenance
 
-Edit a Host and set **Playground concurrency** to a whole number from 1 to 16. The default allows two simultaneous operations across Playgrounds. Lower it if several builds competing for resources slow down that machine. Running Playgrounds do not each occupy an operation slot.
+In **Hosts**, select **Edit**, expand **Advanced SSH & build settings**, and set **Playground concurrency** to a whole number from 1 to 16. The default allows two simultaneous operations across Playgrounds. Lower it if several builds competing for resources slow down that machine. Running Playgrounds do not each occupy an operation slot.
 
 Host capacity comes directly from the underlying machine and Docker Engine. Fibe inspects runtime state, but it does not reserve CPU, memory, disk, or network bandwidth — monitor system resources directly on the Host as well as in Fibe.
 

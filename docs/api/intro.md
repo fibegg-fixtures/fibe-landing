@@ -41,11 +41,13 @@ Long-running operations return durable operation or request identifiers with a s
 
 | Group | Contents |
 | --- | --- |
-| [Platform](./platform.mdx) | Hosts, Repositories, Specs, Playgrounds, Tasks (Enterprise), ENV packs (Enterprise), Teams (Enterprise), launches, Compose validation, and license administration (Enterprise). |
-| [Agents and knowledge](./agents-and-knowledge.mdx) | Agents, runtime controls, Mobile Push subscriptions and mutes, Conversations (Enterprise), Library Artefacts, Feedback, Mutters, Memories, and Agent Presets (Enterprise). |
+| [Platform](./platform.mdx) | Hosts, Repositories, Specs, Playgrounds, Tasks (Enterprise), ENV packs (Enterprise), Teams (Enterprise), launches, Compose validation, license status, and Enterprise license activation, refresh, and Agent Defaults. |
+| [Agents and knowledge](./agents-and-knowledge.mdx) | Agents, runtime controls, Mobile Push subscriptions and mutes, Agent Conversations, and Enterprise Library records, Memories, and Agent Presets. |
 | [Integrations](./integrations.mdx) | API Keys, Git connections, OpenID Connect & Google sign-in, Secret Vault (Enterprise), Job ENV (Enterprise), Webhooks (Enterprise), and Audit Logs (Enterprise). |
 
-Choose **Community** or **Enterprise** in the edition selector on each interactive reference page. Community is selected by default. Both downloads reflect the matching edition’s server contract.
+Use **Edition** to switch between **Community** (the default) and **Enterprise**. Expand a resource group, then an operation to see its parameters and responses. **Download OpenAPI** and **Download route manifest** cover the entire selected edition.
+
+For public API calls, look for paths starting with `/api/`. The interactive pages also list browser and administration routes. For example, both editions offer `/api/agents/{id}/conversations`, while the Enterprise Library uses separate `/ui-api/` routes for synced Conversations.
 
 | Edition | OpenAPI | Route manifest |
 | --- | --- | --- |

@@ -36,7 +36,7 @@ One service, one label. Fibe routes HTTPS traffic to container port 80 with a pu
 The private Templates collection and the Bazaar are Enterprise-only; Community installations launch Compose files, Repositories, and operator templates directly.
 :::
 
-While a template is in progress, it stays in the author's private **Templates** collection. Once it has a clear description, sensible defaults, and no hardcoded private values, it can be published to the **Bazaar** for others to launch.
+In Enterprise, open **Library → Templates** to work on a private Template. When a version is ready to share, select it under **Versions** and choose **More → Make Public**. Anyone on the installation can then launch that version from the **Bazaar**.
 
 See [Before publishing](/operate/publishing/) for the release checklist.
 

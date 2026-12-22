@@ -21,8 +21,8 @@ A Spec stores a Compose definition (either raw YAML or a reference to an Enterpr
 | **Variable values** | Inputs requested by the Compose definition or Template. |
 | **Host** | Chosen at launch rather than fixed on the Spec; each Playground records which Host it runs on. Scheduled and CI-triggered Enterprise Tasks name their target Host in automation settings. |
 | **Mounted files** | Optional files uploaded and mounted into containers at launch (for example seed data or config files). |
-| **Schedules & triggers** (Enterprise) | Optional cron/plain-language schedule or Git push/PR automation for job-mode Specs (Tasks). |
-| **ENV packs for scheduled runs** (Enterprise) | Job-mode Specs only, configured in the Triggers modal. Service Specs never store ENV packs; pick [ENV packs](/concepts/env-packs/) when creating each Playground. |
+| **Triggers** (Enterprise) | Optional cron/plain-language schedule or Git push/PR automation for job-mode Specs (Tasks). |
+| **ENV packs for scheduled runs** (Enterprise) | For a job-mode Spec, open **Triggers → ENV Packs** in the Spec editor. Service Specs never store ENV packs; pick [ENV packs](/concepts/env-packs/) when creating each Playground. |
 
 Relaunching a Spec produces an equivalent environment because its Compose definition and variable values stay fixed while the target Host is chosen per launch.
 
@@ -133,7 +133,7 @@ Yes. Two Specs can point at the same Template version with identical variable va
 <details>
 <summary>Can two Playgrounds run from one stateful Spec?</summary>
 
-No. A Spec with **Stateful (Persist Volumes)** enabled allows only **one active Playground** at a time so two instances cannot contend over the same named volumes. Create a second Spec from the same Template (each gets its own volumes), or stop/destroy the first Playground first.
+No. A Spec with **Stateful** enabled in the editor allows only **one active Playground** at a time so two instances cannot contend over the same named volumes. Create a second Spec from the same Template (each gets its own volumes), or stop/destroy the first Playground first.
 </details>
 
 <details>

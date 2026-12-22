@@ -15,7 +15,7 @@ Fibe Enterprise enforces configurable resource limits per workspace (Personal or
 
 ## Inspecting and managing limits
 
-- **Workspace members**: open **Profile → Advanced Settings → Limits & Quotas** to inspect the selected workspace's **Resource Quotas** (current usage, effective limit, progress meter, and `OK` / `Near limit` / `Exceeded` status) and **Per-Parent Caps**.
+- **Workspace members** can open **Profile → Limits & Quotas**. **Resource Quotas** shows usage against each limit. Look for **Near limit** or **Limit reached** when a resource approaches or reaches its cap. **Per-Resource Limits** lists nested limits such as files per Agent.
 - **Installation administrators**: open **Admin → Users** (`/admin/players`, titled **All Users**), select an account, and edit its **Resource Quotas**.
 - **API**: owner-scoped quota reads are available at `/ui-api/v1/quotas`, and administrator reads and overrides are exposed at `/admin-api/v1/quotas`.
 

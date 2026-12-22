@@ -101,6 +101,8 @@ For a newly started Agent, call `fibe_agents_wait` with `id_or_name` and `target
 
 On tools that support them, use `only` to select fields within each result item or `output_path` to select part of the JSON result. For example, `$.data[0].id` returns the first ID. These filters leave the caller’s permissions unchanged.
 
+If your client cannot find a tool, call `fibe_tools_catalog` with `include_schema: true`. For example, on Enterprise, `fibe_templates_change` stays hidden from `tools/list` even with `--tools full`. To use it, call `fibe_call` with `tool` set to `fibe_templates_change` and the template change parameters in `args`.
+
 Every public tool has a detailed page in the [Tools catalog](/sdk/tools-catalog/). At a high level:
 
 | Family | Examples |

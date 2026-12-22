@@ -40,6 +40,8 @@ When someone creates an Agent from a preset, they supply values for its declared
 
 ## Creating an independent Agent
 
+Open **Bazaar → Agent Presets** and select a preset to inspect its revision. Choose **Create Agent** to prepare your own Agent. For a private copy you can edit and reuse, choose **Remix into my private Library**.
+
 Creating an Agent from a preset produces an independent Personal or Team Agent after workspace permission, quota, and authentication checks pass.
 
 - The new Agent keeps the preset revision's concrete values (including empty strings, empty maps, and `false` flags) independently of later edits to the preset or account defaults.
