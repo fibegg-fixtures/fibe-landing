@@ -21,14 +21,22 @@ A **Team** is a shared workspace with its own owner scope. Hosts, Repositories, 
 
 ## Membership, security, and administration
 
-Open **Teams**, select a Team, and open **Settings** (or use the gear next to the Team selector). Team Settings has three tabs for Team admins: **Members**, **Service accounts**, and **GitHub**.
+Open **Teams**, select a Team, and open **Settings**. You can also use the gear next to the Team selector. Team admins see four tabs.
 
-- **Members, invitations, and automatic enrollment:** Team admins invite members by email or verified domain, change roles, transfer Team leadership, remove members, and review removed-member restoration requests. Installation administrators can also map verified OpenID Connect ID-token claims (such as IdP groups or roles) directly to Teams so matching sign-ins join automatically; see [OpenID Connect & Google sign-in](/advanced/google-sign-in/). Removing a member revokes their Fibe Team access immediately—rotate SSH keys, Agent passwords, and external credentials that were accessible on Team Hosts when offboarding a member.
-- **Shared workspace Host and Agent access:** Accepted Team members share access to every Host and can see all current and future Agents in that Team workspace. When two groups need separate Host or Agent access, create a separate Team with its own Hosts, and use resource-scoped [API Keys](/advanced/api-keys/) to restrict programmatic or Agent credentials.
-- **Workspace security:** Any accepted Team admin can require two-factor authentication and identity verification for sensitive actions across the Team workspace.
-- **GitHub organization linking:** Under **Team Settings → GitHub**, a Team admin who has linked their personal GitHub verification identity can connect an eligible GitHub App organization installation to the Team in one click (**Connect to Team**), or link an installation by installation ID.
-- **Installation administrators are not automatic Team members:** access to a Team workspace always depends on accepted Team membership.
-- **Leaving or closing:** Members can leave a Team (subject to leadership rules), and Team admins can close a Team once its resources and pending operations are cleared.
+- **Members** — Invite people by username, change roles, remove members, or request restoration for removed members.
+- **General & Security** — Rename the Team, set its [workspace security policy](/advanced/security/#workspace-security-policy), or transfer leadership to an accepted member. Under **Workspace security**, turn on **Require two-factor authentication**, **Require identity verification for sensitive actions**, or both. Select **Save security settings** to apply the policy to the Team.
+- **Service accounts** — Create and manage identities for Team automation. Only Team admins see this tab.
+- **GitHub** — Connect a GitHub App organization installation. After linking your personal GitHub verification identity, select **Connect to Team** for an eligible installation or enter its installation ID.
+
+Under **General & Security → Leave or close**, members can leave when leadership rules allow. Team admins can close the Team once its resources and pending operations are cleared.
+
+### Team access
+
+Installation administrators need accepted membership to access a Team workspace. They can map verified OpenID Connect ID-token claims, such as groups or roles, to Teams so matching users join automatically at sign-in. See [OpenID Connect & Google sign-in](/advanced/google-sign-in/).
+
+Accepted members share access to every Host and can see all current and future Agents in the Team. When two groups need separate access, create a separate Team with its own Hosts. Use resource-scoped [API Keys](/advanced/api-keys/) to restrict programmatic or Agent credentials.
+
+Removing a member revokes their Fibe Team access immediately. Rotate SSH keys, Agent passwords, and external credentials that the member could access on Team Hosts.
 
 ## Resources, credentials, and service accounts
 
