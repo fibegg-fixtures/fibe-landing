@@ -11,12 +11,14 @@ export default function VideoPage({video}) {
   const {siteConfig} = useDocusaurusContext();
   const {title, description, file, watchPath, guideTitle, guidePath, duration, seconds} = video;
   const media = `${siteConfig.url}/video/${file}`;
+  const pageTitle = `${title} (video)`;
   return (
-    <Layout title={title} description={description}>
+    <Layout title={pageTitle} description={description}>
       <PageSeo
         path={watchPath}
-        title={title}
+        title={pageTitle}
         description={description}
+        mainEntity={{'@id': `${siteConfig.url}${watchPath}#video`}}
         breadcrumbs={[
           {name: 'Video walkthroughs', path: '/videos/'},
           {name: title, path: watchPath},
@@ -34,17 +36,19 @@ export default function VideoPage({video}) {
         <meta property="og:image:alt" content={title} />
         <meta name="twitter:image:alt" content={title} />
       </PageMetadata>
-      <main className={styles.watch}>
-        <nav className={styles.navigation} aria-label="Related guides">
-          <Link to="/videos/">All video walkthroughs</Link>
-          <Link to={guidePath}>Read the guide · {guideTitle}</Link>
-        </nav>
-        <h1 className="fx-title">{title}</h1>
-        <div className={styles.info}>
-          <time dateTime={`PT${seconds}S`}>{duration}</time> · English captions ·{' '}
-          <a href="#transcript">Transcript</a>
-        </div>
-        <GuideVideo {...video} />
+      <main className={styles.watch} aria-labelledby="video-title">
+        <GuideVideo {...video}>
+          <h1 id="video-title" className="fx-title">{title}</h1>
+          <div className={styles.info}>
+            <time dateTime={`PT${seconds}S`}>{duration}</time> · English captions ·{' '}
+            <a href="#transcript">Transcript</a>
+          </div>
+          <p>{description}</p>
+          <nav className={styles.navigation} aria-label="Related guides">
+            <Link to={guidePath}>Read the guide · {guideTitle}</Link>
+            <Link to="/videos/">All video walkthroughs</Link>
+          </nav>
+        </GuideVideo>
       </main>
     </Layout>
   );

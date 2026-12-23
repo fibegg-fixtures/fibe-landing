@@ -1,15 +1,12 @@
-.watch,
-.index {
-  padding-block: clamp(1.5rem, 4vw, 3.5rem) var(--fx-band);
-}
-
 .watch {
-  width: min(54rem, 100% - 2 * var(--fx-gutter));
+  width: min(64rem, 100% - 2 * var(--fx-gutter));
   margin-inline: auto;
+  padding-block: clamp(0.75rem, 2vw, 1.5rem) var(--fx-band);
 }
 
 .index {
   width: calc(100% - 2 * var(--fx-gutter));
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) var(--fx-band);
 }
 
 .navigation {
@@ -17,12 +14,12 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  margin-bottom: 1.25rem;
   font-weight: 600;
 }
 
 .watch h1 {
-  margin-bottom: 0.5rem;
+  margin-block: 1.25rem 0.5rem;
+  text-wrap: balance;
 }
 
 .info,
@@ -31,9 +28,10 @@
   font-variant-numeric: tabular-nums;
 }
 
-.watch figcaption {
+.watch figcaption p {
+  max-width: 46rem;
   font-size: 1.125rem;
-  margin-top: 1.25rem;
+  margin-block: 0.75rem 1rem;
 }
 
 .index section {

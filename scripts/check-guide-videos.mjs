@@ -6,11 +6,15 @@ import {load} from 'cheerio';
 
 const origin = 'https://fibe.gg';
 
-function videoSchema($, id) {
-  const entries = $('script[type="application/ld+json"]')
+function structuredData($) {
+  return $('script[type="application/ld+json"]')
     .toArray()
     .map(script => JSON.parse($(script).text()))
-    .filter(entry => entry['@type'] === 'VideoObject');
+    .flatMap(entry => entry['@graph'] ?? [entry]);
+}
+
+function videoSchema(data, id) {
+  const entries = data.filter(entry => entry['@type'] === 'VideoObject');
   assert.equal(entries.length, 1, id);
   return entries[0];
 }
@@ -83,8 +87,14 @@ export function checkGuideVideos(root) {
     assert.doesNotMatch(watch('meta[name=robots]').attr('content'), /noindex/, id);
     assert.equal(watch('h1').text(), title, id);
     assert.equal(watch('meta[name=description]').attr('content'), description, id);
-    assert.equal(watch('main figcaption').text(), description, id);
-    assert.equal(watch('main video').length, 1, id);
+    assert.equal(watch('main figcaption p').text(), description, id);
+    // Keep the player first in the initial HTML even when the heading wraps.
+    assert.equal(watch('video').length, 1, id);
+    const primary = watch('main > :first-child').find('video#video[controls][preload=metadata]');
+    assert.equal(primary.length, 1, id);
+    assert.equal(watch('main').find('video, h1, nav, #transcript').first().get(0), primary.get(0), id);
+    assert(!primary.is('[autoplay]'), id);
+    assert.equal(primary.attr('aria-label'), title, id);
     assert.equal(watch('video source').attr('src'), stem + '.mp4', id);
     assert.equal(watch('video').attr('poster'), stem + '.jpg', id);
     assert.equal(watch('video track[kind=captions]').attr('src'), stem + '.vtt', id);
@@ -95,8 +105,9 @@ export function checkGuideVideos(root) {
 
     const [minutes, remainder] = duration.split(':').map(Number);
     const seconds = minutes * 60 + remainder;
-    const schema = videoSchema(watch, id);
-    const embed = videoSchema(guide, id);
+    const data = structuredData(watch);
+    const schema = videoSchema(data, id);
+    const embed = videoSchema(structuredData(guide), id);
     for (const video of [schema, embed]) {
       assert.equal(video['@id'], url + '#video', id);
       assert.equal(video.contentUrl, origin + stem + '.mp4', id);
@@ -107,6 +118,9 @@ export function checkGuideVideos(root) {
       assert.equal(video.uploadDate, uploadDate, id);
     }
     assert.equal(schema.mainEntityOfPage['@id'], url + '#webpage', id);
+    const page = data.find(entry => entry['@id'] === schema.mainEntityOfPage['@id']);
+    assert.equal(page?.['@type'], 'WebPage', id);
+    assert.equal(page.mainEntity?.['@id'], schema['@id'], id);
     assert(!embed.mainEntityOfPage, id);
     const lines = captions
       .trim()

@@ -7,7 +7,7 @@ const SITE_URL = 'https://fibe.gg';
  * Emits consistent canonical, OpenGraph, Twitter, and JSON-LD structured data
  * for standalone marketing/landing React pages.
  */
-export default function PageSeo({path, title, description, ogTitle, ogDescription, breadcrumbs, jsonLd}) {
+export default function PageSeo({path, title, description, ogTitle, ogDescription, breadcrumbs, mainEntity, jsonLd}) {
   const normalizedPath = path === '/' ? '/' : `/${path.replace(/^\/+|\/+$/g, '')}/`;
   const url = `${SITE_URL}${normalizedPath}`;
   const resolvedOgTitle = ogTitle || (path === '/' ? title : `${title} | Fibe`);
@@ -33,6 +33,7 @@ export default function PageSeo({path, title, description, ogTitle, ogDescriptio
     url,
     name: resolvedOgTitle,
     description: resolvedOgDescription,
+    mainEntity,
     inLanguage: 'en',
     isPartOf: {'@id': `${SITE_URL}/#website`},
     publisher: {'@id': `${SITE_URL}/#organization`},

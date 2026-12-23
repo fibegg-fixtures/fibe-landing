@@ -304,7 +304,7 @@
     "file": "enterprise-overview",
     "duration": "2:09",
     "title": "Fibe Enterprise — Let an Agent investigate broken builds",
-    "description": "Follow a failing pull request through Fibe Enterprise. Run checkout tests, send the failure to an Agent and share the tested setup with another Team.",
+    "description": "Watch a Fibe Enterprise Agent investigate a failed checkout test. See the fix pass on the next run and share the tested setup with another Team.",
     "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/teams": {
@@ -332,7 +332,7 @@
     "file": "guides/concepts-bazaar-23565e68a4",
     "duration": "0:50",
     "title": "Bazaar — Give new teammates a working app",
-    "description": "Launch a published Template from Bazaar in Fibe Enterprise or fork a private copy. Find an Agent Preset to review the resulting Playground.",
+    "description": "Watch a new teammate launch a five-service checkout app from Bazaar in Fibe Enterprise. See when to fork the Template for a private copy.",
     "uploadDate": "2026-12-22T17:11:08Z"
   },
   "concepts/env-packs": {
@@ -346,7 +346,7 @@
     "file": "guides/concepts-agent-presets-d70a92d5ec",
     "duration": "0:52",
     "title": "Agent Presets — Share how your best reviewer works",
-    "description": "Share review instructions, files and skills in a Fibe Enterprise Agent Preset. Create an independent Agent from a published revision in Bazaar.",
+    "description": "See how to create a checkout reviewer from an Agent Preset in Fibe Enterprise. The video shows how to tailor its instructions while keeping the Preset intact.",
     "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/agent-defaults": {
@@ -367,7 +367,7 @@
     "file": "guides/advanced-secrets-46a0b35cb2",
     "duration": "0:52",
     "title": "Secret Vault & Job ENV — Keep tokens out of the project",
-    "description": "Reference a Vault Secret from Repository Job ENV in Fibe Enterprise. See which scheduled runs receive it and why pull request checks need a separate plan.",
+    "description": "Watch how a nightly checkout test gets its token from Secret Vault through Repository Job ENV in Fibe Enterprise. See why pull request runs skip the token.",
     "uploadDate": "2026-12-22T17:11:08Z"
   },
   "advanced/webhooks": {
@@ -395,14 +395,14 @@
     "file": "guides/operate-job-configuration-738101fbef",
     "duration": "0:51",
     "title": "Job configuration — Let the tests decide when to stop",
-    "description": "Configure a Fibe Enterprise Task so the test process determines the result, supporting services stop and the Task record retains exit codes and logs.",
+    "description": "Watch how Job Mode in Fibe Enterprise ends a Task when the checkout tests finish. Compare exit codes and logs from a failed run and a passing run.",
     "uploadDate": "2026-12-22T17:11:08Z"
   },
   "operate/publishing": {
     "file": "guides/operate-publishing-a654b1abca",
     "duration": "0:50",
     "title": "Before publishing — Make the first launch work",
-    "description": "Test a clean launch of a Fibe Enterprise Template, review routes and inputs, then publish the tested version to Bazaar and verify it as a recipient.",
+    "description": "Follow a Fibe Enterprise Template from a clean test launch to a public Bazaar listing in this video. Check routes and inputs, then launch it as a teammate would.",
     "uploadDate": "2026-12-22T17:11:08Z"
   }
 }

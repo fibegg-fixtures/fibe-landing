@@ -27,7 +27,7 @@ function Transcript({paragraphs, onSeek}) {
   );
 }
 
-function Player({file, title, duration, description, watchPath, uploadDate, seconds, transcript}) {
+function Player({file, title, duration, description, watchPath, uploadDate, seconds, transcript, children}) {
   const {siteConfig} = useDocusaurusContext();
   const video = useRef(null);
   const [hydrated, setHydrated] = useState(false);
@@ -35,6 +35,7 @@ function Player({file, title, duration, description, watchPath, uploadDate, seco
   const [failed, setFailed] = useState(false);
   const url = `/video/${file}`;
   const watchUrl = siteConfig.url + watchPath;
+  const isWatchPage = Boolean(transcript);
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
@@ -75,14 +76,15 @@ function Player({file, title, duration, description, watchPath, uploadDate, seco
       <Head>
         <script type="application/ld+json">{JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
       </Head>
-      <figure className={styles.figure} data-guide-video={file}>
+      <figure className={isWatchPage ? styles.primary : styles.figure} data-guide-video={file}>
         <div className={styles.frame}>
           <video
             ref={video}
+            id={isWatchPage ? 'video' : undefined}
             className={styles.video}
-            controls={started || !hydrated}
+            controls={isWatchPage || started || !hydrated}
             playsInline
-            preload="none"
+            preload={isWatchPage ? 'metadata' : 'none'}
             width={1920}
             height={1080}
             poster={`${url}.jpg`}
@@ -94,7 +96,7 @@ function Player({file, title, duration, description, watchPath, uploadDate, seco
             <track kind="captions" src={`${url}.vtt`} srcLang="en" label="English" />
             <a href={`${url}.mp4`}>{title}</a>
           </video>
-          {hydrated && !started && !failed && (
+          {!isWatchPage && hydrated && !started && !failed && (
             <button
               type="button"
               className={styles.overlay}
@@ -110,10 +112,8 @@ function Player({file, title, duration, description, watchPath, uploadDate, seco
             </button>
           )}
         </div>
-        <figcaption className={styles.caption}>
-          {transcript ? (
-            description
-          ) : (
+        <figcaption className={isWatchPage ? undefined : styles.caption}>
+          {children ?? (
             <>
               <span>{title}</span>
               <Link to={watchPath} aria-label={`Video and transcript for ${title}`}>

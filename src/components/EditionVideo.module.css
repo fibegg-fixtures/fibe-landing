@@ -3,6 +3,16 @@
   break-inside: avoid;
 }
 
+.primary {
+  margin: 0 0 2rem;
+}
+
+/* Keep the whole 16:9 player above the fold, including in landscape. */
+.primary .frame {
+  max-width: calc((100svh - var(--ifm-navbar-height) - 3rem) * 16 / 9);
+  margin-inline: auto;
+}
+
 .caption {
   display: flex;
   flex-wrap: wrap;
@@ -20,6 +30,7 @@
 
 .transcript {
   max-width: 46rem;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
 }
 
 .transcript p {
@@ -135,7 +146,8 @@
 }
 
 @media print {
-  .figure {
+  .figure,
+  .primary .frame {
     display: none;
   }
 }
