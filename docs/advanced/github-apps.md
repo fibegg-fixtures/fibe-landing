@@ -43,9 +43,17 @@ An installation token acts as the App, not as a person. Calls about a signed-in 
 
 ## Managing installations
 
-Each linked installation appears under **App installations** with its GitHub account or organization name, installation ID, install date, and connection status (`Connected` or `Needs reconnect`). Two actions are available on each entry:
+Each linked installation appears under **App installations** with its GitHub account or organization name, installation ID, install date, and connection status (`Connected`, `Needs reconnect`, `Approval pending`, or `Permissions outdated`).
 
-- **Configure on GitHub**: opens GitHub's installation page to adjust repository selection or permissions; Fibe picks up changes from GitHub events.
+Click **Check permissions** under **App installations** at any time to query GitHub for each linked installation's live permissions and compare them against the current Fibe release:
+
+- **Approval pending**: the GitHub App already has updated permissions that an owner of that account or organization has not accepted yet. Click **Review & approve on GitHub** to accept them — renewing GitHub OAuth in Fibe is not needed.
+- **Permissions outdated**: the GitHub App or installation is missing a required permission or event (such as **Organization → Members: Read-only**), or holds an unsupported **Admin** level. An administrator should update the App's permissions on GitHub (see [Change the App's permissions](/advanced/github-app-setup/#change-the-apps-permissions)) and then approve the update on each installation.
+- **Optional Agent permissions**: when required permissions are present, Fibe also shows how many optional Agent permissions (pull requests, issues, CI, security alerts) are enabled on the installation.
+
+Two actions are available on each entry:
+
+- **Configure on GitHub**: opens GitHub's installation page to adjust repository selection or approve pending permissions; Fibe picks up changes from GitHub events.
 - **Unlink**: disconnects the installation from Fibe without uninstalling the App on GitHub. Repositories using it lose GitHub access, while already-running Playgrounds continue running.
 
 ## Revoking or uninstalling
@@ -68,7 +76,7 @@ When a GitHub App is not used (for example, against a GitHub Enterprise Server i
 Team GitHub organization installations and the built-in Fibe Git service (managed Gitea) are Enterprise-only; Community installations support Personal GitHub connections and personal access tokens only.
 :::
 
-- **Team GitHub organizations**: Team administrators open **Team settings → GitHub** to link GitHub organizations where they have already installed the Fibe GitHub App with one click (**Connect to Team**). Fibe verifies organization administration with GitHub before linking. Administrators can also link an organization installation created by someone else by entering its **Organization installation ID** and selecting a verified GitHub identity.
+- **Team GitHub organizations**: Team administrators open **Team settings → GitHub** to link GitHub organizations where they have already installed the Fibe GitHub App with one click (**Connect to Team**). Fibe verifies organization administration with GitHub before linking and automatically flags any connected Team installation whose GitHub App permissions are out of date, with a direct **Configure on GitHub** link and optional Agent permission coverage. Administrators can also link an organization installation created by someone else by entering its **Organization installation ID** and selecting a verified GitHub identity.
 - **Fibe Git service**: when configured by the installation administrator, Enterprise maintains a built-in managed Gitea account on the **Git connections** page, with options to reveal or reset Git credentials.
 
 ## Related
