@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "sdk_release": "v0.4.10",
+  "sdk_release": "v0.4.12",
   "reviewed_at": "2026-12-22",
-  "sdk_revision": "13d888e1557731e4a63d80df98604624cccb98a7",
+  "sdk_revision": "483f4a52fda9e3265fd587b23181ba6d1593a36e",
   "source_contract_sha256": "1b8ee3451cfebbb502d541f6610df2949dffd0ce57f4c004caf7b65a060c2400",
-  "release_archive_sha256": "f99859aa975f6ba1857d8ea54edbc3c28b76760d3412e628731da00ffabe790a",
-  "source_schema_snapshot_sha256": "1cb25e5130c602bd07daf53784998c11c012a4674f980414854b7589ad7a70cb",
+  "release_archive_sha256": "a843731889d8d68b1df685811e2b23c41a05e7fc585f98845db21e308f9504d3",
+  "source_schema_snapshot_sha256": "a82b26337d1f89a5221a156fa59bad5f93a9c9109d09f7bd2e86d15f0ffa50b6",
   "qualification": "Input schemas from the tagged public SDK MCP contract, with reviewed descriptions. No product-operation execution is implied.",
   "tools": [
     {

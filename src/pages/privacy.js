@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           <p className="fx-eyebrow">Legal</p>
           <h1 className="fx-headline" style={{marginBottom: '0.75rem'}}>Privacy Policy</h1>
           <p className="fx-quiet" style={{marginBottom: '2rem'}}>
-            Effective date: <time dateTime="2026-12-21">2026-12-21</time> ·{' '}
+            Effective date: <time dateTime="2026-12-24">2026-12-24</time> ·{' '}
             <Link to="/terms/">Terms of Service</Link>
           </p>
 
@@ -55,19 +55,21 @@ export default function PrivacyPage() {
               include third-party advertising SDKs or behavioral analytics tracking.
             </p>
             <p>
-              <strong>Opt-in mobile push notifications:</strong> When an installation administrator
-              enables <strong>Mobile notifications</strong> (disabled by default) and you enable
-              push notifications in <strong>Fibe Agents</strong> on iOS or Android, the app
-              registers a device push token with <code>push.fibe.gg</code> (for delivery through
-              Apple Push Notification service or Firebase Cloud Messaging) and your self-hosted
-              installation sends Ed25519-signed event metadata (notification type and opaque
-              identifiers only by default). Prompts, full conversation transcripts, attachments,
-              Agent names, and workspace URLs stay on your self-hosted installation. If you
-              separately opt an individual device into <strong>Reply previews</strong> (off by
+              <strong>Opt-in mobile push notifications and Live Activity updates:</strong> When an
+              installation administrator enables <strong>Mobile notifications</strong> (disabled by
+              default) and you enable push notifications or run Live Activities in{' '}
+              <strong>Fibe Agents</strong> on iOS or Android, the app registers a device push token
+              (or, on iOS, an ephemeral 8-hour ActivityKit push token for active Live Activities)
+              with <code>push.fibe.gg</code> (for delivery through Apple Push Notification service
+              or Firebase Cloud Messaging) and your self-hosted installation sends Ed25519-signed
+              event metadata (notification type and opaque identifiers only by default, and always
+              opaque for Live Activity updates). Prompts, full conversation transcripts,
+              attachments, Agent names, and workspace URLs stay on your self-hosted installation. If
+              you separately opt an individual device into <strong>Reply previews</strong> (off by
               default, requiring per-device consent on both the installation and relay binding),{' '}
-              <code>reply_ready</code> notifications also carry a short Ed25519-signed plain-text
-              excerpt of the saved assistant reply for transient forwarding to APNs or FCM;{' '}
-              <code>push.fibe.gg</code> never stores preview text.
+              <code>reply_ready</code> alerts—never Live Activity updates—also carry a short
+              Ed25519-signed plain-text excerpt of the saved assistant reply for transient
+              forwarding to APNs or FCM; <code>push.fibe.gg</code> never stores preview text.
             </p>
           </section>
 

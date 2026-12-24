@@ -2,20 +2,20 @@
   "reviewed_at": "2026-12-24",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "48b88785a58e4c550aabd68ee90205600a13fef8"
+    "revision": "8c93ec3754cca20b909e4cc0a9dddc6848da35c1"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "4fac1187576f6cd2fc3a3a6bd7e3bb017871a6f6"
+    "revision": "249aab9456a491e3b165cd206b1ed0498ea904da"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "6c968489f79e0d3f9db3cb75fb3312a6373eb8e6"
+    "revision": "55f239dd4744c4f7c2a8981a802a3d3c4acb8e69"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
-    "revision": "13d888e1557731e4a63d80df98604624cccb98a7"
+    "revision": "483f4a52fda9e3265fd587b23181ba6d1593a36e"
   },
-  "sdk_release": "v0.4.10",
+  "sdk_release": "v0.4.12",
   "qualification": "Generated reference review against both editions’ committed API contracts, the web UI with presentation data, the Compose validators and the tagged SDK with local route manifests. No live workload or provider qualification is implied."
 }
