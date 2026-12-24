@@ -375,7 +375,7 @@ export const BRIDGE_AGENTS = [
         prompt: 'Is checkout-qa running this branch?',
         thinkingLabel: 'Checking checkout-qa Playground via fibe-mcp…',
         tools: [
-          {name: 'fibe_resource_list', args: 'type="playgrounds" search="checkout-qa"', durationMs: 92, result: 'Running feat/checkout on dev-host'},
+          {name: 'fibe_resource_list', args: 'resource="playground" search="checkout-qa"', durationMs: 92, result: 'Running feat/checkout on dev-host'},
         ],
         reply: {
           tokens: '690 in / 135 out',
@@ -434,7 +434,7 @@ export const BRIDGE_AGENTS = [
         thinkingLabel: 'Checking v2.4 milestone and checkout-e2e Task…',
         tools: [
           {name: 'linear.list_issues', args: 'milestone="v2.4"', durationMs: 132, result: '11 completed · 1 open (CHK-118)'},
-          {name: 'fibe_resource_list', args: 'type="tasks" search="checkout-e2e" limit=1', durationMs: 88, result: 'Task #814 passed (exit 0 · 3m 18s)'},
+          {name: 'fibe_resource_list', args: 'resource="task" search="checkout-e2e" limit=1', durationMs: 88, result: 'Task #814 passed (exit 0 · 3m 18s)'},
         ],
         reply: {
           time: '9:30 AM',
@@ -491,7 +491,7 @@ export const BRIDGE_AGENTS = [
         prompt: 'Did checkout-e2e have any retries?',
         thinkingLabel: 'Inspecting Task #814 output summary…',
         tools: [
-          {name: 'fibe_resource_get', args: 'type="tasks" id="814"', durationMs: 68, result: '48 passed · 0 retries · exit 0'},
+          {name: 'fibe_resource_get', args: 'resource="task" id_or_name="814"', durationMs: 68, result: '48 passed · 0 retries · exit 0'},
         ],
         reply: {
           tokens: '610 in / 120 out',
@@ -566,7 +566,7 @@ export const BRIDGE_AGENTS = [
         user: {time: '9:40 AM', body: 'Where can QA test the new checkout, and is the main demo still up?'},
         thinkingLabel: 'Reading live Playgrounds on dev-host via fibe-mcp…',
         tools: [
-          {name: 'fibe_resource_list', args: 'type="playgrounds" search="dev-host"', durationMs: 114, result: '2 Playgrounds running'},
+          {name: 'fibe_resource_list', args: 'resource="playground" search="dev-host"', durationMs: 114, result: '2 Playgrounds running'},
           {name: 'status_check.probe', args: 'targets=["checkout-qa", "checkout-main"]', durationMs: 92, result: 'Both healthy · HTTP 200'},
         ],
         reply: {
@@ -587,7 +587,7 @@ export const BRIDGE_AGENTS = [
         user: {time: '9:41 AM', body: 'Can you restart checkout-qa to pick up fresh seed data?'},
         thinkingLabel: 'Checking Team API key scopes…',
         tools: [
-          {name: 'fibe_playgrounds_action', args: 'id="checkout-qa" action="restart"', durationMs: 38, result: 'Denied — key has playgrounds:read only', failed: true},
+          {name: 'fibe_playgrounds_action', args: 'id_or_name="checkout-qa" action_type="hard_restart"', durationMs: 38, result: 'Denied — key has playgrounds:read only', failed: true},
         ],
         reply: {
           time: '9:41 AM',
@@ -603,7 +603,7 @@ export const BRIDGE_AGENTS = [
         prompt: 'What’s the API health endpoint for checkout-qa?',
         thinkingLabel: 'Reading checkout-qa service routes…',
         tools: [
-          {name: 'fibe_resource_get', args: 'type="playgrounds" id="checkout-qa"', durationMs: 74, result: '2 services: frontend, backend'},
+          {name: 'fibe_resource_get', args: 'resource="playground" id_or_name="checkout-qa"', durationMs: 74, result: '2 services: frontend, backend'},
         ],
         reply: {
           tokens: '680 in / 130 out',
@@ -615,7 +615,7 @@ export const BRIDGE_AGENTS = [
         prompt: 'Is dev-host healthy right now?',
         thinkingLabel: 'Checking dev-host status via fibe-mcp…',
         tools: [
-          {name: 'fibe_resource_list', args: 'type="hosts" search="dev-host"', durationMs: 66, result: 'Online · Docker healthy · 2 Playgrounds'},
+          {name: 'fibe_resource_list', args: 'resource="host" search="dev-host"', durationMs: 66, result: 'Online · Docker healthy · 2 Playgrounds'},
         ],
         reply: {
           tokens: '620 in / 120 out',
@@ -718,24 +718,28 @@ export const CREATE_AGENT_KEYS = [
     id: 'automatic',
     label: 'Automatic Team runtime key',
     granted: 'playgrounds:read, specs:read, tasks:read (Team runtime)',
+    githubAccess: 'No GitHub access',
     blocked: 'playgrounds:delete, hosts:write — scoped automatically to Storefront Team',
   },
   {
     id: 'checkout-read',
     label: 'Checkout · Read Playgrounds and Specs',
     granted: 'playgrounds:read, specs:read, hosts:read',
+    githubAccess: '1 selected repository · contents read',
     blocked: 'playgrounds:write, playgrounds:delete, hosts:write — read-only Fibe access',
   },
   {
     id: 'checkout-rw',
     label: 'Checkout · Read and write Playgrounds',
     granted: 'playgrounds:read, playgrounds:write, specs:read, tasks:write',
+    githubAccess: '2 selected repositories · contents & pull requests write',
     blocked: 'playgrounds:delete, hosts:write — scoped to Storefront Playgrounds',
   },
   {
     id: 'none',
     label: 'No key (no Fibe access)',
     granted: 'External MCP tools only (no Fibe API scopes)',
+    githubAccess: 'No GitHub access',
     blocked: 'All Fibe API endpoints — isolated from Hosts and Playgrounds',
   },
 ];

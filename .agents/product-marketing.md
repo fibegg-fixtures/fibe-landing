@@ -1,16 +1,16 @@
 # Product Marketing Context
 
-**Document version:** v7
-**Last updated:** 2026-12-19
+**Document version:** v8
+**Last updated:** 2026-12-24
 
 ## Product Overview
 **One-liner:** Run Docker Compose Playgrounds and AI Agents on your own servers. Guide the work from your browser, iPhone, iPad, Mac, Android, Windows, or Linux.
-**What it does:** Launch a Playground from your Docker Compose files, including services across multiple repositories. An Agent can keep working on your Host after you close your laptop. Receive opt-in mobile push alerts through `push.fibe.gg` (metadata-only by default, with optional per-device signed reply previews never persisted by the relay), inspect 3D `.glb` models or file deliverables inline, answer a question, or steer the next change with Fibe Agents. Use a supported AI subscription, provider API key, or configured local model, and sign in with a password or OpenID Connect (OIDC). Apple and Kotlin Multiplatform (Android, Windows 11, Ubuntu Linux) apps are in Early Access; Apple Watch and Wear OS support are coming soon.
+**What it does:** Launch a Playground from your Docker Compose files, including services across multiple repositories. An Agent (`ghcr.io/fibegg/fibe-agent-go`) can keep working on your Host after you close your laptop. Receive opt-in mobile push alerts through `push.fibe.gg` (metadata-only by default, with optional per-device signed reply previews never persisted by the relay), inspect 3D `.glb` models or file deliverables inline, answer a question, or steer the next change with Fibe Agents. Use a supported AI subscription, provider API key, or configured local model, scope each Agent's Fibe API key (per-record permissions, opt-in created-resource grants, and per-key GitHub App repository grants), connect remote MCP clients directly via the hosted stateless `/mcp` endpoint, and sign in with a password, passkey, or OpenID Connect (OIDC). Apple (Fibe Agents Build 40, Fibe Hosts Build 26) and Kotlin Multiplatform (Android, Windows 11, Ubuntu Linux) apps are in Early Access; Apple Watch and Wear OS support are coming soon.
 **Product category:** Self-hosted Docker Compose Playground & 24/7 Cloud AI Agent platform
-**Product type:** Self-hosted software (Docker Compose deployment + native Apple and Kotlin Multiplatform companion apps in Early Access + open-source CLI, Go SDK, and Agent runtime). Strictly self-hosted—no managed SaaS `fibe.gg` hosting.
+**Product type:** Self-hosted software (Docker Compose deployment + native Apple and Kotlin Multiplatform companion apps in Early Access + open-source CLI, Go SDK, hosted & local MCP, and Go+React Agent runtime). Both editions are self-hosted on your own Linux servers; `/early-access/` additionally offers optional personal Fibe Community beta environments (provisioned via `saas.fibe.live`, evaluation only with no automatic backups) alongside companion app beta invites.
 **Business model:** Two-edition self-hosted open-core model:
-- **Fibe Community:** Free to self-host on your own servers (single container, built-in SQLite and local storage, Personal workspace, 1 OpenID Connect identity provider, opt-in Fibe Agents mobile push notifications).
-- **Fibe Enterprise:** Licensed self-hosted edition for teams (scales on PostgreSQL, Redis, and S3-compatible storage; Keygen-verified license; multiple OpenID Connect providers, Google sign-in, and OIDC claim-to-Team enrollment). **Pay only per Host and per Team** (concrete pricing TBD). No per-seat / per-team-member fees and no CPU-core or compute markups.
+- **Fibe Community:** Free to self-host on your own servers (single container, built-in SQLite and local storage, Personal workspace, 1 OpenID Connect identity provider with custom PNG icon, hosted stateless `/mcp`, scoped API keys with per-key GitHub and created-resource grants, opt-in Fibe Agents mobile push notifications).
+- **Fibe Enterprise:** Licensed self-hosted edition for teams (scales on PostgreSQL, Redis, and S3-compatible storage; Keygen-verified license; multiple OpenID Connect providers with custom PNG icons, Google sign-in, and OIDC claim + verified email domain `@example.com` Team mappings; logical workspace export/import via `fibe-enterprise operator transfer`). **Pay only per Host and per Team** (concrete pricing TBD). No per-seat / per-team-member fees and no CPU-core or compute markups.
 
 ## Target Audience
 **Target companies:** Solo builders, indie founders, small businesses, lean product startups, engineering teams, and security-conscious or regulated organizations (including private-VPC and air-gapped environments) and AI researchers.
@@ -36,8 +36,8 @@
 |---------|-------------|-----------|------------------|
 | **User** (Developer / Builder / Ops User) | Fast deploys, multi-repo Compose parity, keeping their own AI subscriptions/rules/skills, steering work from anywhere | Server/SSL plumbing eats weekends; local Agents stop when the laptop closes; switching providers or tools breaks workflow | Launch a Playground and steer an always-on Agent from web, phone, desktop, CLI, or MCP—with opt-in mobile push alerts, widgets, scoped search, 3D GLB previews, and your own `docker-compose.yml`, skills, MCPs, and AI subscriptions |
 | **Champion** (Senior Engineer / Platform Lead / Technical Founder) | Shipping faster with a lean team, eliminating shared-staging bottlenecks, automating routine engineering chores | Ad-hoc VPS scripts don't scale; shared staging blocks QA; repetitive Sentry checks, PR reviews, and dependency updates drain focus | Reusable Specs for complex multi-repo stacks, ephemeral Playgrounds, automated Enterprise Tasks & Agents, and standardized Agent Presets/Defaults |
-| **Decision Maker** (CTO / VP Engineering / Small Business Owner) | Team velocity, predictable costs as the team grows, governance without lock-in | Per-seat SaaS pricing penalizes broad adoption; local AI scripts lack visibility, secret hygiene, and audit trails | Shared Team workspaces, multi-provider OIDC SSO with claim-to-Team enrollment, Secret Vault, Audit Logs, and self-hosted ownership—paying only per Host and per Team, never per member |
-| **Technical Influencer** (Security / Infra Engineer) | Choosing the exact security posture, network boundaries, least privilege, auditability, offline capability | Coding Agents running on laptops with unrestricted SSH keys and egress, or SaaS tools requiring code to leave the perimeter | Full dial from cloud simplicity to strict private VPC security groups, per-Agent resource-scoped API keys, internal Git, local models, and open-source Go + React runtime (`fibe-agent-go`) |
+| **Decision Maker** (CTO / VP Engineering / Small Business Owner) | Team velocity, predictable costs as the team grows, governance without lock-in | Per-seat SaaS pricing penalizes broad adoption; local AI scripts lack visibility, secret hygiene, and audit trails | Shared Team workspaces, multi-provider OIDC SSO with claim and verified email domain Team enrollment, per-key GitHub repository grants, logical workspace transfer CLI, Secret Vault, Audit Logs, and self-hosted ownership—paying only per Host and per Team, never per member |
+| **Technical Influencer** (Security / Infra Engineer) | Choosing the exact security posture, network boundaries, least privilege, auditability, offline capability | Coding Agents running on laptops with unrestricted SSH keys and egress, or SaaS tools requiring code to leave the perimeter | Full dial from cloud simplicity to strict private VPC security groups, per-Agent resource-scoped & GitHub-scoped API keys (with opt-in created-resource grants), hosted stateless `/mcp`, internal Git, local models, and open-source Go + React runtime (`fibe-agent-go`) |
 | **Financial Buyer** (Founder / Engineering Leadership) | Predictable TCO, using existing servers and AI subscriptions without seat or compute taxes | Per-user SaaS pricing and per-core / PaaS compute markups compound as teams and workloads scale | Free Community edition; Enterprise charges only per Host and per Team—no per-team-member fees, no CPU-core pricing, bring your own hardware and AI subscriptions |
 
 ## Problems & Pain Points
@@ -69,7 +69,7 @@
 - **Your hardware, your subscriptions, your tools:** Run Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode or Pi. Where supported, use existing AI subscriptions (`fibe-oauth`) or provider API keys. Pi uses keys or local endpoints.
 - **Full control over the simplicity-vs.-security trade-off:** Dial anywhere from fast cloud convenience (automatic HTTPS, guided setup in Fibe Agents) to strict private VPCs, operator security groups, resource-scoped Fibe API keys, and completely offline / air-gapped operation.
 - **Per-Host and per-Team Enterprise pricing (no seat or CPU-core tax):** Add your whole team—engineering, QA, PM, ops—and size your servers freely without paying per team member or per CPU core.
-- **Assistant-driven onboarding & full scriptability:** Connect via `fibe.gg/llms.txt`, `fibe` CLI, Go SDK, or built-in MCP server.
+- **Assistant-driven onboarding & full scriptability:** Connect via `fibe.gg/llms.txt`, `fibe` CLI, Go SDK, or local and hosted stateless `/mcp` servers.
 **How we do it differently:** A Playground and an Agent can run together on a Host you operate. Bring your Compose files, choose a supported provider, and review the work against running services.
 **Why it matters:** You can close your laptop while the Agent works. When it needs input or finishes a reply, an opt-in push alert wakes Fibe Agents on your phone (sending signed opaque metadata by default through `push.fibe.gg`, with optional per-device signed reply previews) so you can answer, inspect diffs or 3D models, and move on without setting up a second development environment.
 **Reasons to choose Fibe:** Run a Playground and its Agent on hardware you control, use your existing Compose files, and choose the provider and network access that fit the work.
@@ -101,11 +101,11 @@
 **How they describe us:**
 - *(Not yet captured — add verbatim quotes as users describe Fibe in their own words.)*
 **Words to use:** self-hosted, your own hardware, your own servers, your own subscriptions, automatic HTTPS, 24/7 Cloud Agents, Playground, Spec, Host, Repository, Task, Library, Bazaar, Team, Audit Logs, least privilege, resource-scoped API keys, private VPC, fully offline / air-gapped, pay only per Host and per Team (never per seat or CPU core).
-**Words to avoid:** hosted Fibe / Fibe Cloud SaaS (Fibe is strictly self-hosted); generic substitutes for fixed product nouns ("instance", "cluster", "bot", "project" instead of Playground, Host, Agent, Spec); empty hype ("seamless", "revolutionary", "all-in-one"); heavy technical jargon on top-level marketing pages.
+**Words to avoid:** hosted Fibe SaaS / managed Enterprise cloud (both editions are self-hosted; only optional personal Community evaluation beta environments are provisioned via `/early-access/`); generic substitutes for fixed product nouns ("instance", "cluster", "bot", "project" instead of Playground, Host, Agent, Spec); empty hype ("seamless", "revolutionary", "all-in-one"); heavy technical jargon on top-level marketing pages.
 **Glossary:**
 | Term | Meaning |
 |------|---------|
-| **Host** | A Docker-capable Linux machine (remote SSH or "This server", with configurable Playground concurrency) configured to run Fibe workloads. |
+| **Host** | A Docker-capable Linux machine (remote SSH or "This server", with configurable Playground concurrency `1–16`, default `2`) configured to run Fibe workloads. |
 | **Repository** | A connected Git repository (GitHub in both editions; managed Gitea and mirroring in Enterprise) used as source or build input. |
 | **Spec** | A saved Docker Compose definition and launch configuration used to deploy a Playground or run a Task. |
 | **Playground** | A long-running, isolated environment deployed from a Spec on a Host, with automatic HTTPS URLs, one-time scheduled Stop or expiry, logs, and terminals. |
@@ -146,7 +146,7 @@ We state our public support for Ukraine quietly and consistently, without perfor
 *Costs us:*
 
 **Where each one is enforced:**
-1. Strictly self-hosted architecture (`docs/concepts/self-hosted.md`), VPC/offline topology & resource-scoped API keys (`src/pages/security.js`, `docs/advanced/api-keys.md`).
+1. Self-hosted architecture (`docs/concepts/self-hosted.md`), VPC/offline topology & resource-scoped / GitHub-scoped API keys (`src/pages/security.js`, `docs/advanced/api-keys.md`).
 2. Standard `docker-compose.yml` + `fibe.gg/*` labels, multi-provider `fibe-oauth` / OpenCode and Pi local models, and Enterprise Host/Team licensing (`docs/enterprise.md`).
 3. Real screenshots only and explicit ban on invented logos, testimonials, benchmarks, or prices (`PRODUCT.md`, `DESIGN.md`).
 4. Contract-checked docs and OpenAPI/SDK schema synchronization (`README.md`, `PRODUCT.md`).
@@ -168,7 +168,7 @@ We state our public support for Ukraine quietly and consistently, without perfor
 - **Social:** Sharp, builder-to-builder; show real screens, Compose files, or live Agent workflows rather than abstract claims.
 **Terms we own:** Host, Spec, Repository, Team, Task, Agent, Library, Bazaar, Playground, ENV pack, Secret Vault, Job ENV, Mutter, Audit Logs, Bridge, Fibe Hosts, Fibe Agents, Fibe Templates.
 **Never use (and why):**
-- *"Fibe Cloud" / "hosted Fibe SaaS"* — Fibe is strictly self-hosted; implying hosted SaaS creates false expectations.
+- *"Fibe Cloud" / "managed Fibe SaaS"* — Both editions are self-hosted; Early Access offers only optional personal Fibe Community evaluation beta environments (no automatic backups), so implying a production managed SaaS creates false expectations.
 - *"Seamless", "effortless", "revolutionary", "all-in-one platform"* — Empty clichés that contradict the calm, evidence-first voice.
 - *Invented customer logos, testimonials, benchmarks, or placeholder prices* — Explicitly banned by product/brand commitments (`PRODUCT.md`, `DESIGN.md`).
 - *Substituting generic nouns ("sandbox", "bot", "cluster") for fixed product terms* — Breaks consistency between marketing copy and the guide contract.
@@ -182,13 +182,13 @@ We state our public support for Ukraine quietly and consistently, without perfor
 |-------|-------|
 | Real working interface | Authentic product screenshots (`static/img/screens/`, `static/img/ecosystem/`) and interactive demos on `fibe.gg` (Compose, Cloud Agents, Isolation) |
 | Inspectable open-source tooling | Public GitHub repos (`github.com/fibegg`): `fibe-agent-go` (Go + React Agent runtime, MIT, `ghcr.io/fibegg/fibe-agent-go`), `sdk` (CLI/Go SDK/MCP), `fibe-oauth`; public multi-arch Docker Hub images (`linux/amd64`, `linux/arm64`) |
-| Documented contract & AI-ready onboarding | Full OpenAPI spec, JSON Schema, `fibe.gg/llms.txt`, and printable Community (22 pp.) & Enterprise (36 pp.) PDF handbooks |
+| Documented contract, videos & AI-ready onboarding | Full OpenAPI spec, JSON Schema, `fibe.gg/llms.txt`, 58 narrated guide video walkthroughs with WebVTT transcripts and watch pages (`/videos/`), and printable Community (22 pp.) & Enterprise (36 pp.) PDF handbooks |
 
 ## Goals
 **Business goal:** Capture visitor emails through the Early Access funnel (`/early-access/`), grow self-hosted Fibe Community adoption, build the Fibe Hosts & Fibe Agents Early Access beta cohort across Apple and Kotlin platforms, and convert engineering teams to licensed Fibe Enterprise deployments (per Host and per Team).
 **Conversion action:**
-1. **Primary site funnel:** Capture email via `/early-access/` (Buttondown signup). *Internal strategy (do not spell out directly on the public site):* occasionally provision dedicated Fibe Community demo VMs with pre-configured Agent tokens and email access details to Early Access subscribers, alongside native app Early Access invites and release updates.
-2. Self-host Fibe Community (`curl -fsSL https://fibe.gg/install.sh | sh`, bare `docker run`, or hosted Docker Compose) and connect the CLI (`brew install --cask fibegg/sdk/fibe`)
+1. **Primary site funnel:** Request a personal Fibe Community beta environment and Fibe Agents beta invite via `/early-access/` (posts to `https://saas.fibe.live/register`; Brevo sends confirmation/setup emails; beta environments have no automatic backups). The site footer separately links to the independent Buttondown newsletter (`https://buttondown.com/Fibe`).
+2. Self-host Fibe Community (`curl -fsSL https://fibe.gg/install.sh | sh`, bare `docker run`, or hosted Docker Compose) and connect the CLI (`brew install --cask fibegg/sdk/fibe`) or hosted `/mcp` endpoint
 3. Contact `support@fibe.gg` for Fibe Enterprise licensing
 **Current metrics:** *(TBD)*
 
@@ -212,6 +212,7 @@ Open checkout-qa in Playgrounds. Select web, follow its API dependency and inspe
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
 
+- v8 (2026-12-24) — Updated Early Access funnel for personal Fibe Community beta environments (`saas.fibe.live`, separate Buttondown newsletter), added hosted stateless `/mcp`, per-key GitHub App repository grants, opt-in created-resource grants, verified email domain OIDC Team mappings & custom PNG icons, Enterprise logical workspace transfer CLI, `fibe-agent-go` default runtime, 58 narrated guide videos, UX simplification wave across web/Agent/Apple (Builds 40 & 26), and corrected Host concurrency `1–16`.
 - v7 (2026-12-19) — Aligned native app Early Access across all six platforms (iPhone, iPad, Mac, Android, Windows, Linux), added optional per-device signed reply previews (never persisted on `push.fibe.gg`), workspace security policies, and expandable per-resource limits.
 - v6 (2026-12-19) — Added OpenID Connect SSO (both editions + Enterprise Team claim mappings), opt-in mobile push notifications (`push.fibe.gg`), shared Team workspace Agent access (E1397), Kotlin Multiplatform Early Access platforms, native settings/search/App Lock/3D GLB exports, one-line installer, and updated handbook page counts.
 - v5 (2026-12-18) — Show how to switch Agents from a Playground on desktop or mobile. Updated the demo, captures and handbooks.

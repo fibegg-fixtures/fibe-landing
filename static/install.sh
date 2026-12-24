@@ -141,7 +141,8 @@ if [ "$UPGRADE" -eq 1 ]; then
   if [ "$EDITION" = "community" ]; then
     docker compose stop fibe || true
   else
-    docker compose stop api worker || true
+    docker compose stop worker || true
+    docker compose stop api || true
   fi
   docker compose pull
   docker compose up -d

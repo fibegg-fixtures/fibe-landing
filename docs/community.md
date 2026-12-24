@@ -12,7 +12,7 @@ Fibe Community is the free self-hosted edition for solo builders. It ships as on
 
 :::tip[Handbook]
 
-Prefer a printable walkthrough? Download the [Fibe Community handbook](pathname:///handbooks/fibe-community-handbook.pdf) (PDF, 22 pages): connect a Host, launch a Compose app, write templates, deploy from GitHub, configure 24/7 cloud Agents, and use Fibe Agents on iPhone, iPad, and Mac.
+Prefer a printable walkthrough? Download the [Fibe Community handbook](pathname:///handbooks/fibe-community-handbook.pdf) (PDF, 22 pages): connect a Host, launch a Compose app, write templates, deploy from GitHub, configure 24/7 cloud Agents, and use Fibe Agents on mobile and desktop.
 
 :::
 
@@ -26,7 +26,7 @@ Prefer a printable walkthrough? Download the [Fibe Community handbook](pathname:
 | 4. Describe the app | A Spec records a Compose definition and its launch inputs. | [Specs](/concepts/specs/) |
 | 5. Launch | A long-running Playground serves the app at its own URLs. | [Playgrounds](/concepts/playgrounds/) |
 | 6. Add an Agent | An AI coding assistant runs in its own container runtime on a Host, reached through **Bridge**. | [Agents](/concepts/agents/) |
-| 7. Automate | The CLI, Go library and MCP server drive the same workflows. | [SDK, CLI & MCP](/sdk/intro/) |
+| 7. Automate | The CLI, Go library, and both local and hosted stateless `/mcp` MCP servers drive the same workflows. | [SDK, CLI & MCP](/sdk/intro/) |
 
 <figure className="screenshot">
   <img src="/img/screens/community/playgrounds-list.jpg" alt="Checkout QA and main running on dev-host alongside a stopped cart and other preview environments" loading="lazy" />
@@ -58,7 +58,7 @@ The assistant installs the newest `fibe` CLI, opens the browser sign-in flow for
 
 ## Operate the installation
 
-- [Settings](/advanced/overview/): **Security & Sessions** (including passkeys and optional [OpenID Connect](/advanced/google-sign-in/) sign-in for one provider), **API Keys**, **Git connections**, **Feature Preferences**, and opt-in [mobile push notifications](/advanced/notifications/#mobile-push-notifications-community-and-enterprise) for Fibe Agents.
+- [Settings](/advanced/overview/): **Security & Sessions** (including passkeys and optional [OpenID Connect](/advanced/google-sign-in/) sign-in for one provider with a custom PNG icon), **API Keys** (with per-record grants, opt-in created-resource grants, and per-key GitHub access), **Git connections**, **Feature Preferences**, and opt-in [mobile push notifications](/advanced/notifications/#mobile-push-notifications-community-and-enterprise) for Fibe Agents.
 - **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater and report update status in **Admin → Updates**.
 - [Backup](/advanced/backup/): back up the complete stopped `/data` directory or Docker volume before manual upgrades.
 - [Automatic recovery](/operate/automatic-recovery/) and [Common problems](/operate/common-problems/).

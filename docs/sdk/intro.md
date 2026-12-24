@@ -12,7 +12,7 @@ The Fibe SDK provides a Go library and a single `fibe` executable that runs as e
 
 - **CLI**: terminal workflows and scripts — `fibe playgrounds list`, `fibe agents chat`, `fibe tasks trigger` (Enterprise).
 - **Go library**: typed Go client at `github.com/fibegg/sdk/fibe` for embedding Fibe in custom tools, automation, or control planes.
-- **MCP server**: Model Context Protocol server (`fibe mcp serve`) exposing `fibe_*` tools to AI clients such as Claude Code, Cursor, Codex, and Antigravity.
+- **MCP server**: connect directly to any Fibe installation's hosted stateless `/mcp` endpoint (no local CLI install required) or run `fibe mcp serve` locally to expose `fibe_*` tools to AI clients such as Claude Code, Cursor, Codex, and Antigravity.
 
 ## When to use which mode
 
@@ -21,7 +21,7 @@ The Fibe SDK provides a Go library and a single `fibe` executable that runs as e
 | Working interactively at a terminal | **CLI**: `fibe ...` |
 | Writing a shell script or CI step | **CLI** with `--output json` for machine-readable responses |
 | Driving Fibe from Go code | **Go library**: `github.com/fibegg/sdk/fibe` |
-| Giving an AI assistant direct Fibe tools | **MCP server**: `fibe mcp serve` |
+| Giving an AI assistant direct Fibe tools | **Hosted `/mcp`** (`POST <origin>/mcp`) or local **MCP server** (`fibe mcp serve`) |
 | Automating a self-hosted installation | **CLI** or **Go library** with a scoped API key |
 
 :::info Editions and server capabilities
@@ -87,12 +87,14 @@ Read on: [Go library](/sdk/go-library/).
 
 ### MCP server
 
+Connect directly to any installation's built-in stateless Streamable HTTP endpoint at `https://<your-fibe-domain>/mcp` with `Authorization: Bearer <FIBE_API_KEY>`, or run the local MCP server from the CLI:
+
 ```sh
 fibe mcp serve
 fibe mcp install --client claude-code
 ```
 
-By default, the MCP server uses `--edition auto` to adapt its tool surface to the target installation's `/route-manifest.json`. See [Runtime edition discovery](/sdk/mcp-server/#runtime-edition-discovery).
+Hosted `/mcp` automatically filters tools to the installation's edition and excludes local-only tools. By default, the local MCP server uses `--edition auto` to adapt its tool surface to the target installation's `/route-manifest.json`. See [MCP server](/sdk/mcp-server/).
 
 Read on: [MCP server](/sdk/mcp-server/), [Tools catalog](/sdk/tools-catalog/).
 

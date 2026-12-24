@@ -21,8 +21,9 @@ core. Operators supply their own installation URL, Hosts and integrations.
 | `/privacy/`, `/terms/` | Public website, companion app (including opt-in `push.fibe.gg` relay), and self-hosted legal terms |
 
 The site's look is recorded in [DESIGN.md](DESIGN.md) and built in `src/css/custom.css`:
-white and grey bands, one indigo accent, the system SF Pro face with Inter Variable and
-JetBrains Mono from `@fontsource-variable` packages. It is English only. Mark Enterprise-only parts
+white and grey bands, Night Shell (`#1B1B42`) dark bands, one indigo accent, and
+Bricolage Grotesque, Instrument Sans, Inter Variable and JetBrains Mono from
+`@fontsource-variable` packages. It is English only. Mark Enterprise-only parts
 of shared pages with a `:::info[Enterprise]` admonition or a trailing `(Enterprise)`.
 
 ## Content authority

@@ -7,11 +7,11 @@ image: /img/og/concepts-agents.png
 keywords: [Agent, AI assistant, providers, conversations, Build in Public, Schedules, Artefact, Mutter, Feedback]
 ---
 
-An **Agent** is a configured AI assistant that runs on its own Host runtime and serves a protected chat URL in Bridge. Keep separate Agents for different roles and run multiple Conversations in each.
+An **Agent** is a configured AI assistant running the open-source `ghcr.io/fibegg/fibe-agent-go` runtime on its own Host and serving a protected chat URL in Bridge. Keep separate Agents for different roles and run multiple Conversations in each.
 
 ## Create an Agent
 
-Open **Bridge** and click **Create Agent** below the Agent list (or open the floating Agent launcher and choose **Create Agent**). On desktop and mobile, drag the launcher to either edge to move it out of the way. With no Agents yet, Bridge shows **No agents yet** alongside the same **Create Agent** action. A new Agent that still needs credentials displays **Authenticate** in its pane.
+Open **Bridge** and click **Create Agent** below the Agent list (or open the floating Agent launcher and choose **Create Agent**). On desktop and mobile, drag the launcher to either edge to move it out of the way. With no Agents yet, Bridge shows **No agents yet** alongside the same **Create Agent** action. When selecting a Fibe API key during creation, Bridge displays the key's **GitHub access** summary (for example, `1 selected repository · contents read`, or `No GitHub access` when no GitHub grant is configured on the key). A new Agent that still needs provider credentials displays **Authenticate** in its pane.
 
 On Enterprise, a guided setup wizard walks through Hosts, Specs, Playgrounds, and Agents: open **Profile → Setup guide** and click **Start setup wizard** (`/wizard`). Clicking **Exit** returns to the Setup guide, and finishing the final step opens the new Agent in Bridge.
 
@@ -25,13 +25,14 @@ On Enterprise, a guided setup wizard walks through Hosts, Specs, Playgrounds, an
 After creation, open **Agent actions** (the three dots beside the Agent in Bridge) and choose **Edit**. The editor separates runtime settings from the provider sign-in flow.
 
 - **Provider:** choose from the providers enabled on this installation.
-- **Credentials:** OAuth, device flow, API key, or a credential bundle, depending on the selected provider and installation configuration.
-- **System Prompt:** instructions that shape the Agent's behavior.
+- **Credentials:** OAuth, device flow, API key, or a credential bundle, depending on the selected provider and installation configuration (choose **Start authentication** to run the provider sign-in flow).
+- **System Prompt & provider rules:** instructions and provider rules files (labeled directly by the active provider's rules filename, such as `CLAUDE.md`, `GEMINI.md`, or `AGENTS.md`) that shape the Agent's behavior.
 - **Environment:** variables exposed to the Agent process.
 - **Model options:** model selection, context window, temperature, and provider-specific settings.
 - **MCP Servers:** additional MCP servers available to the Agent.
 - **Mounts:** docs, prompts, fixtures, and scripts mounted into the Agent's workspace.
 - **Post-Init:** setup commands such as `npm install`, run once when the Agent runtime initializes.
+- **Fibe API key & GitHub access:** attach a scoped key marked **Available to Agents**; GitHub tokens are minted only for the repositories and permission profile configured on that key under **Profile → API Keys**.
 - Open **Secrets** to manage the **Agent password** that protects the chat URL. To replace it, select **Regenerate password** and confirm **Regenerate**. Restart any running chat to apply the change and reopen the Agent to reconnect.
 
 ## Credentials and status

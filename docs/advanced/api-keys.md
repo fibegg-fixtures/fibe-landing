@@ -7,11 +7,11 @@ image: /img/og/advanced-api-keys.png
 keywords: [API keys, authentication, scopes, programmatic access, CLI, integration]
 ---
 
-API keys authenticate HTTP requests from scripts, CI jobs, the `fibe` CLI, and the Go SDK. Treat each key like a password, issue a dedicated key per integration, and grant only the scopes that workflow requires.
+API keys authenticate HTTP requests from scripts, CI jobs, the `fibe` CLI, the Go SDK, and the hosted stateless `/mcp` endpoint. Treat each key like a password, issue a dedicated key per integration or Agent, and grant only the scopes, records, and GitHub permissions that workflow requires.
 
 ## Owner and authority
 
-Every API key belongs to the workspace selected when it is created: Personal on Community and Enterprise, or a Team workspace on Enterprise. A key's scopes never bypass resource-owner checks, and switching workspaces in a client cannot widen the key's access. On Enterprise, Team keys also check active Team membership or service-principal authority.
+Every API key belongs to the workspace selected when it is created: Personal on Community and Enterprise, or a Team workspace on Enterprise. A key's scopes never bypass resource-owner checks, and switching workspaces in a client cannot widen the key's access. To prevent privilege escalation or unauthorized delegation, API-key callers cannot create or rotate keys via `/api/api_keys` (key creation and rotation require an interactive browser or app session). On Enterprise, Team keys also check active Team membership or service-principal authority.
 
 ## Available scopes
 
@@ -43,11 +43,15 @@ These scopes are available on Enterprise installations; Community installations 
 ## Create and manage a key
 
 1. Open **Profile → API Keys** and confirm the active workspace (Personal, or Team on Enterprise).
-2. Select **Create API Key**, enter a **Label**, and choose an **Expiration**. Under **Scopes**, select the permissions the integration needs in the resource table. Turn on **Show scope names** to match them to the API documentation. Use **Granular permissions** to restrict access further.
-3. Select **Create API Key** and store the returned secret in a password manager or secret store. Regular key values are shown only once.
-4. Open **More** on the key and choose **Rotate** to issue a replacement secret (invalidating the previous secret immediately), **Expire now** to disable a key without deleting its record, or **Delete** to remove it permanently. Check connected automation before rotating.
+2. Select **Create API Key**, enter a **Label**, and choose an **Expiration**. Under **Scopes**, select the permissions the integration needs in the checkbox matrix (use **Select all** or **Clear** as needed). Turn on **Show scope names** to match them to the API documentation.
+3. Expand **Granular permissions** to restrict access further:
+   - **Per-record grants**: pin supported resource scopes (including Hosts, Repositories, Specs, Playgrounds, Agents, and Enterprise Templates via `import_templates`) to specific workspace records instead of all records.
+   - **Opt-in created-resource grants**: for granularly restricted scopes, opt in per action (`"created:<permission>": []`) so the key automatically gains access to future resources it creates itself (tracked in `api_key_resource_creations`), without exposing pre-existing workspace resources. Inspect active created-resource grants any time from the key's detail view.
+   - **GitHub access** (when **Available to Agents** or GitHub credentials are needed): choose one linked GitHub App installation, select either all repositories on that installation or up to 500 specific repositories, and pick a permission profile (**Reader**, **Developer**, **Reviewer**, or **Custom**). Personal keys stay within a single personal installation; Enterprise Team keys can target only Team-owned or verified creator-shared installations. Keys without GitHub access mint no GitHub tokens for Agents.
+4. Select **Create API Key** and store the returned secret in a password manager or secret store. Regular key values are shown only once.
+5. Open **More** on the key and choose **Rotate** to issue a replacement secret (invalidating the previous secret immediately), **Expire now** to disable a key without deleting its record, or **Delete** to remove it permanently. Check connected automation before rotating.
 
-Keys marked **Available to Agents** store an encrypted value that can be attached to an Agent runtime and revealed only after a recent-authentication check. Enable Agent access only on keys intended for Agents.
+Keys marked **Available to Agents** store an encrypted value that can be attached to an Agent runtime and revealed only after a recent-authentication check. Enable Agent access only on keys intended for Agents. When creating or editing an Agent, Bridge shows the selected key's live GitHub access summary (for example, `1 selected repository · contents read`).
 
 On Enterprise, Personal accounts have a default quota of 20 undeleted API keys, including expired keys. Deleting a key frees a slot, and administrators can inspect or adjust owner quotas under [Limits & Quotas](/advanced/limits/). Community installations do not apply API key quotas.
 
@@ -58,13 +62,13 @@ On Enterprise, Personal accounts have a default quota of 20 undeleted API keys, 
 
 ## Use a key
 
-Send the key in the HTTP `Authorization` header:
+Send the key in the HTTP `Authorization` header to either the REST API or the built-in stateless MCP endpoint (`POST <FIBE_PUBLIC_ORIGIN>/mcp`):
 
 ```http
 Authorization: Bearer <FIBE_API_KEY>
 ```
 
-For CLI profiles and environment variables, see [SDK authentication](/sdk/authentication/). Never place API keys in URLs, client-side browser code, logs, or source control.
+For CLI profiles, hosted MCP client setup, and environment variables, see [SDK authentication](/sdk/authentication/) and [MCP server](/sdk/mcp-server/). Never place API keys in URLs, client-side browser code, logs, or source control.
 
 ## Related
 

@@ -86,6 +86,10 @@ fibe mcp install --client codex
 
 Restart the assistant app or start a new session to load the registered Fibe MCP tools.
 
+## Option C: Connect directly to hosted `/mcp` (no local install)
+
+Every Fibe Community and Enterprise installation also serves a stateless Streamable HTTP MCP endpoint at `https://<your-fibe-domain>/mcp` authenticated with `Authorization: Bearer <FIBE_API_KEY>`. Point any remote-MCP client directly at that URL when you want edition-filtered Fibe tools without installing the `fibe` CLI on the client machine. See [Hosted `/mcp` endpoint](/sdk/mcp-server/#hosted-mcp-endpoint-community--enterprise) for headers, limits, and reverse-proxy notes.
+
 ## Next steps
 
 - [CLI reference](/sdk/cli-reference/): complete command tree and flags.

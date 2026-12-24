@@ -77,7 +77,7 @@ Docker named volumes on Hosts and external object storage have lifecycles indepe
 Audit Logs and Team workspaces are Enterprise-only; Community installations operate with a single Personal workspace.
 :::
 
-Enterprise records workspace mutations and security events in [Audit Logs](/advanced/audit-log/) and exposes paginated read access through `/api/audit_logs`. Access to every resource follows its Personal or Team owner boundary and credential scopes; within an Enterprise Team workspace, accepted members share access to the Team's Hosts and Agents. Both editions support passkeys and optional [OpenID Connect](/advanced/google-sign-in/) sign-in (`1` provider in Community; multiple providers and claim-to-Team mappings in Enterprise).
+Enterprise records workspace mutations and security events in [Audit Logs](/advanced/audit-log/) and exposes paginated read access through `/api/audit_logs`. Access to every resource follows its Personal or Team owner boundary and credential scopes (including per-record grants, opt-in created-resource grants, per-key GitHub App repository grants, and non-delegation on `/api/api_keys`); within an Enterprise Team workspace, accepted members share access to the Team's Hosts and Agents. Both editions serve a stateless Streamable HTTP MCP endpoint at `POST /mcp` (authenticated by bearer API key), enforce IP-based password sign-in throttling, and support passkeys and optional [OpenID Connect](/advanced/google-sign-in/) sign-in (`1` provider in Community; multiple providers, custom PNG icons, and claim or verified email domain Team mappings in Enterprise).
 
 ## Related contracts and tools
 

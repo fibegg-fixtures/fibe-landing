@@ -12,7 +12,7 @@ Fibe Enterprise is built for teams and organizations. It runs on PostgreSQL, Red
 
 :::tip[Handbook]
 
-Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname:///handbooks/fibe-enterprise-handbook.pdf) (PDF, 36 pages): set up a Team workspace, launch and reuse templates, automate with Tasks, run 24/7 cloud Agents across web, iPhone, iPad, and Mac, and operate the installation.
+Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname:///handbooks/fibe-enterprise-handbook.pdf) (PDF, 36 pages): set up a Team workspace, launch and reuse templates, automate with Tasks, run 24/7 cloud Agents across web, mobile, and desktop, and operate the installation.
 
 :::
 
@@ -29,7 +29,7 @@ Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname
 | Secret Vault and Job ENV | Credentials kept out of templates and injected at run time. | [Secrets](/advanced/secrets/) |
 | Webhooks and Inbox | Outgoing events and in-app notification groups. | [Webhooks](/advanced/webhooks/), [Notifications](/advanced/notifications/) |
 | Audit Logs | Recorded changes and their actors. | [Audit Logs](/advanced/audit-log/) |
-| Access & governance | Multiple OpenID Connect providers, OIDC claim-to-Team mappings, Google sign-in with Team domains, resource quotas, Setup guide, and Data Backup. | [OpenID Connect & Google sign-in](/advanced/google-sign-in/), [Limits](/advanced/limits/) |
+| Access & governance | Multiple OpenID Connect providers (with custom PNG icons), OIDC claim and verified email domain Team mappings, Google sign-in with Team domains, resource quotas, Setup guide, Data Backup, and logical workspace transfer CLI. | [OpenID Connect & Google sign-in](/advanced/google-sign-in/), [Limits](/advanced/limits/), [Data Backup](/advanced/backup/) |
 
 <figure className="screenshot">
   <img src="/img/screens/enterprise/library.jpg" alt="Library overview with Templates, ENV packs, Artefacts, Mutters, Feedbacks, Messages, Memories, Activity, Raw Providers and Agent Presets" loading="lazy" />
@@ -87,4 +87,4 @@ On the License page, expand **Sync & license details** to find **Last usage repo
 - **Deploy:** run Enterprise with [Docker Compose (Enterprise)](/getting-started/docker-compose-enterprise/) or over SSH via [Fibe Hosts + Fibe Agents](/getting-started/hosts-and-agents/).
 - **Hosts:** connect this server under **Hosts → New Host → This server**, enroll remote Linux servers through **Hosts → Autoconnect**, or register SSH Hosts manually. See [Hosts](/concepts/hosts/).
 - **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater and report update status in **Admin → Updates**.
-- **Backups:** Enterprise data moves by manual PostgreSQL and object-storage export rather than a single stopped-directory copy. See [Backup](/advanced/backup/) and [Self-hosted operation](/concepts/self-hosted/).
+- **Backups & transfers:** Enterprise installation data moves by manual PostgreSQL and object-storage export rather than a single stopped-directory copy; move individual Personal or Team workspaces across Enterprise installations with `fibe-enterprise operator transfer`. See [Backup](/advanced/backup/) and [Self-hosted operation](/concepts/self-hosted/).

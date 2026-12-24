@@ -386,7 +386,7 @@ export default function Ecosystem() {
             <EarlyAccessBand
               id="close-heading"
               title="Start with Fibe."
-              lede="Every app and tool connects to your self-hosted Fibe server. Leave your email for early access to Fibe Hosts and Fibe Agents across Apple, Android, Windows, and Linux."
+              lede="Every app and tool connects to your self-hosted Fibe server. Request a personal Fibe Community environment and early access to Fibe Hosts and Fibe Agents across Apple, Android, Windows, and Linux."
               links={[
                 {label: 'Get started', to: '/getting-started/'},
                 {label: 'Read the Community guide', to: '/community/'},

@@ -1,16 +1,37 @@
 ---
 title: MCP server
-description: Run the fibe MCP server over stdio or HTTP, install it into an AI client, and configure tool tiers and authentication.
+description: Connect to a Fibe installation's hosted stateless /mcp endpoint or run the local fibe MCP server over stdio or HTTP, install it into an AI client, and configure tool tiers and authentication.
 slug: /sdk/mcp-server
 sidebar_position: 6
 sidebar_label: MCP server
 image: /img/og/sdk-mcp-server.png
-keywords: [MCP, Model Context Protocol, Claude Code, Cursor, AI agent, fibe mcp serve, Antigravity, Codex]
+keywords: [MCP, Model Context Protocol, hosted MCP, Claude Code, Cursor, AI agent, fibe mcp serve, Antigravity, Codex]
 ---
 
-The `fibe` binary can expose Model Context Protocol (MCP) tools to AI clients over stdio or HTTP. The active tool list depends on the selected tool tiers, the target server's edition, and the transport; API key scopes control which operations succeed.
+You can connect AI clients to Fibe over the Model Context Protocol (MCP) in two ways:
 
-## Run the server
+1. **Hosted stateless `/mcp` endpoint (no local CLI install required):** every Fibe Community and Enterprise installation exposes `POST <FIBE_PUBLIC_ORIGIN>/mcp` over Streamable HTTP using the checksum-pinned `fibe` binary bundled in the application image.
+2. **Local `fibe mcp serve`:** run the `fibe` binary locally over stdio, SSE, or Streamable HTTP when you need local workspace linking (`fibe_local_*`), interactive profile switching, or multi-installation workflows.
+
+In both modes, the active tool list reflects the installation's edition, and the caller's Fibe API key scopes and granular permissions control which operations succeed.
+
+## Hosted `/mcp` endpoint (Community & Enterprise)
+
+Every Fibe installation serves MCP requests directly at `<FIBE_PUBLIC_ORIGIN>/mcp` without installing `fibe` on the client machine:
+
+- **Method & headers:** send a single JSON-RPC request via `POST <FIBE_PUBLIC_ORIGIN>/mcp` with `Authorization: Bearer <FIBE_API_KEY>`, `Content-Type: application/json`, and `Accept: application/json, text/event-stream`.
+- **Stateless transport:** each `POST /mcp` executes one stateless Streamable HTTP request (no persistent server-side MCP session ID, no `GET /mcp` SSE stream, and no `DELETE /mcp`).
+- **Edition-aware & sandboxed toolset:** Community and Enterprise installations automatically filter tools to their own edition and exclude local-only, multi-profile, and auth-mutating tools (`fibe_auth_*`, `fibe_local_*`).
+- **Limits & safeguards:** request bodies are capped at **4 MiB**, each request times out after **120 seconds**, and saturated workers return `429 Too Many Requests` with a `Retry-After` header. Cross-origin browser requests must match `FIBE_PUBLIC_ORIGIN`, and domain/key override headers (`X-Fibe-Domain`, `X-Fibe-API-Key`) are rejected.
+- **Reverse proxies:** disable response buffering for `/mcp` (for example `proxy_buffering off;` in Nginx or `flush_interval -1` in Caddy) and forward the `Authorization` and `Accept` headers untouched so streaming MCP responses work cleanly.
+
+Point any Streamable HTTP MCP client at `https://<your-fibe-domain>/mcp` with `Authorization: Bearer <FIBE_API_KEY>`, or generate client config with:
+
+```sh
+fibe mcp install --client antigravity --transport streamable-http --url "https://<your-fibe-domain>/mcp"
+```
+
+## Run the local server
 
 ```sh
 # Stdio (default) — for local single-tenant clients like Claude Code.
@@ -182,7 +203,7 @@ On Community with `--edition auto`, the catalog, schema, and help omit known uns
 | Tools list is empty | Check `FIBE_MCP_TOOLS`: an empty or mismatched tier selection hides all tools. |
 | Assistant stops on `CONFIRM_REQUIRED` | Have the assistant retry with `confirm: true`, or pass `--yolo` / `FIBE_MCP_YOLO=1` in a trusted environment. |
 | Server prints vanish in stdio mode | Expected. In stdio mode, `stdout` carries JSON-RPC messages, so logs and panics go to `stderr` (shown in the MCP host's debug logs). Any wrapper script that writes to `stdout` breaks framing and causes parse errors. |
-| `Authorization` header is ignored | Confirm the server was started with `--http host:port` (add `--streamable` for Streamable HTTP); stdio mode ignores HTTP headers. Also verify the header is `Authorization: Bearer <key>` (or `X-Fibe-API-Key`) and does not conflict with credentials already pinned via `fibe_auth_set`. |
+| `Authorization` header is ignored or rejected on `/mcp` | For local `fibe mcp serve`, confirm the server was started with `--http host:port` (add `--streamable` for Streamable HTTP); stdio mode ignores HTTP headers. For hosted `POST <FIBE_PUBLIC_ORIGIN>/mcp`, send a single `Authorization: Bearer <FIBE_API_KEY>` header (never `X-Fibe-API-Key` or `X-Fibe-Domain`), include `Accept: application/json, text/event-stream`, and confirm your reverse proxy forwards `Authorization` and disables response buffering. |
 
 ## Next step
 

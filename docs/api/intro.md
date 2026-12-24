@@ -27,7 +27,7 @@ Accept: application/json
 Content-Type: application/json
 ```
 
-Every request checks scopes, workspace ownership, and current account or Team authority. Switching workspaces in the web UI never widens an API key's permissions. Call `GET /api/me` to inspect the active API identity and granted scopes. Never place API keys in URLs, source control, or client-side JavaScript.
+Every request checks scopes, workspace ownership, and current account or Team authority. Switching workspaces in the web UI never widens an API key's permissions, and API-key callers cannot create or rotate keys via `/api/api_keys`. The same bearer key also authenticates the built-in stateless MCP endpoint at `POST <FIBE_PUBLIC_ORIGIN>/mcp` (see [MCP server](/sdk/mcp-server/)). Call `GET /api/me` to inspect the active API identity and granted scopes. Never place API keys in URLs, source control, or client-side JavaScript.
 
 Browser routes (`/ui-api/*`, `/admin-api/*`) use session cookies, CSRF checks, and recent-authentication guards defined in their endpoint schemas; bearer API keys do not substitute for browser session routes.
 
@@ -41,9 +41,9 @@ Long-running operations return durable operation or request identifiers with a s
 
 | Group | Contents |
 | --- | --- |
-| [Platform](./platform.mdx) | Hosts, Repositories, Specs, Playgrounds, Tasks (Enterprise), ENV packs (Enterprise), Teams (Enterprise), launches, Compose validation, license status, and Enterprise license activation, refresh, and Agent Defaults. |
-| [Agents and knowledge](./agents-and-knowledge.mdx) | Agents, runtime controls, Mobile Push subscriptions and mutes, Agent Conversations, and Enterprise Library records, Memories, and Agent Presets. |
-| [Integrations](./integrations.mdx) | API Keys, Git connections, OpenID Connect & Google sign-in, Secret Vault (Enterprise), Job ENV (Enterprise), Webhooks (Enterprise), and Audit Logs (Enterprise). |
+| [Platform](./platform.mdx) | Hosts, Repositories, Specs, Playgrounds, Tasks (Enterprise), ENV packs (Enterprise), Teams (Enterprise), launches, Compose validation, license status, and Enterprise license activation and refresh. |
+| [Agents and knowledge](./agents-and-knowledge.mdx) | Agents, runtime controls, Mobile Push subscriptions and mutes, Agent Conversations, and Enterprise Agent Defaults, Library records, Memories, and Agent Presets. |
+| [Integrations](./integrations.mdx) | Hosted `/mcp`, API Keys, Git connections, OpenID Connect & Google sign-in, Secret Vault (Enterprise), Job ENV (Enterprise), Webhooks (Enterprise), and Audit Logs (Enterprise). |
 
 Use **Edition** to switch between **Community** (the default) and **Enterprise**. Expand a resource group, then an operation to see its parameters and responses. **Download OpenAPI** and **Download route manifest** cover the entire selected edition.
 

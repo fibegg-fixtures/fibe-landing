@@ -23,7 +23,7 @@ export default function TermsPage() {
           <p className="fx-eyebrow">Legal</p>
           <h1 className="fx-headline" style={{marginBottom: '0.75rem'}}>Terms of Service</h1>
           <p className="fx-quiet" style={{marginBottom: '2rem'}}>
-            Effective date: <time dateTime="2026-12-16">2026-12-16</time> ·{' '}
+            Effective date: <time dateTime="2026-12-24">2026-12-24</time> ·{' '}
             <Link to="/privacy/">Privacy Policy</Link>
           </p>
 
@@ -41,12 +41,19 @@ export default function TermsPage() {
           </section>
 
           <section id="self-hosted" style={{marginBottom: '2rem'}}>
-            <h2>2. Self-hosted software and operator responsibility</h2>
+            <h2>2. Self-hosted software, beta environments, and operator responsibility</h2>
             <p>
-              Fibe is strictly self-hosted software that you deploy and operate on your own servers
-              and Hosts. You are responsible for securing your infrastructure, backups, credentials,
-              API keys, and connected Git or AI provider accounts, and for complying with the terms
-              of any third-party providers you connect.
+              Fibe Community and Fibe Enterprise are self-hosted software that you deploy and
+              operate on your own servers and Hosts. You are responsible for securing your
+              infrastructure, backups, credentials, API keys, and connected Git or AI provider
+              accounts, and for complying with the terms of any third-party providers you connect.
+            </p>
+            <p>
+              If you receive an optional personal Fibe Community beta environment through{' '}
+              <Link to="/early-access/">Early access</Link>, that environment is provided
+              &ldquo;as is&rdquo; for evaluation with no uptime guarantee and no automatic backups;
+              keep a separate copy of your work and do not rely on beta environments for production
+              workloads.
             </p>
             <p>
               When accessing a self-hosted Fibe installation operated by an organization or

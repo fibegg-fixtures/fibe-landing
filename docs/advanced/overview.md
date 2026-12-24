@@ -15,7 +15,7 @@ Select your name in the sidebar to open **Profile**. Choose a section from the l
 | Section | What it covers |
 | --- | --- |
 | [Security & Sessions](/advanced/security/) | Password changes, OpenID Connect (and Enterprise Google) account linking, authenticator app (TOTP), security keys, workspace security policy, and active sessions. |
-| [API Keys](/advanced/api-keys/) | Owner-scoped bearer credentials for scripts, the CLI, and the SDK. |
+| [API Keys](/advanced/api-keys/) | Owner-scoped bearer credentials for scripts, the CLI, the SDK, hosted `/mcp`, and Agents (including per-record grants, opt-in created-resource grants, and per-key GitHub access). |
 | [Git connections](/advanced/github-apps/) | GitHub App installations, connected GitHub accounts, personal access tokens, and (on Enterprise) the built-in Fibe Git service. |
 | [Feature Preferences](/advanced/features/) | Per-browser interface effects toggle. |
 
@@ -32,7 +32,7 @@ These sections are available on Enterprise installations; Community installation
 | [Webhooks](/advanced/webhooks/) | Outbound HMAC-signed HTTP callbacks for workspace events. |
 | [Agent Defaults](/advanced/agent-defaults/) | Personal global and per-provider defaults for Agents. |
 | [Inbox Notifications](/advanced/notifications/) | Category switches and per-event toast notification toggles. |
-| [Data Backup](/advanced/backup/) | Owner-scoped JSONL export and import of selected resources (plus installation backup guidance for both editions). |
+| [Data Backup](/advanced/backup/) | Owner-scoped JSONL export and import of selected resources, Enterprise logical workspace transfer CLI (`operator transfer`), and installation backup guidance for both editions. |
 | Setup guide | Step-by-step workspace checklist and entry point for the setup wizard (`/wizard`) covering Hosts, Repositories, Specs, Playgrounds, Tasks, and Agents. |
 
 ## Other settings areas

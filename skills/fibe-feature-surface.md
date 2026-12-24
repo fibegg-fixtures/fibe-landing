@@ -27,13 +27,13 @@ Compose services communicate over the Compose network using service names. User-
 ## Agents, Teams, and Library
 
 - **Agents** (Community & Enterprise): AI coding assistants that run on their own Host runtime and interact through Bridge conversations and Fibe Agents across mobile and desktop (with opt-in mobile push notifications via `push.fibe.gg`, per-Agent mutes, deliverable file attachments, and inline 3D `.glb` previews). Agents run independently of Playgrounds rather than inside a Playground side panel.
-- **Teams** (Enterprise): shared workspaces with role-based membership, domain invitations, and optional OpenID Connect claim-to-Team enrollment. Accepted members share access to the Team's Hosts and Agents.
+- **Teams** (Enterprise): shared workspaces with role-based membership, domain invitations, and optional OpenID Connect claim or verified email domain (`@example.com`) Team enrollment. Accepted members share access to the Team's Hosts and Agents.
 - **Library** (Enterprise): reusable workspace resources including Import Templates (and Bazaar publishing), Agent Presets, ENV packs (plain non-secret maps attachable to Playgrounds or job-mode Specs), Artefacts, Mutters, Feedbacks, Conversations, and Memories.
 - **Agent Defaults** (Enterprise): personal and Team Agent configuration overrides layered over installation defaults.
 
 ## Security, automation, and audit
 
-- **API keys, passkeys, and SSO** (Community & Enterprise): scoped API keys, session management, passkeys, optional TOTP two-factor authentication, and OpenID Connect sign-in (`1` provider in Community; multiple OIDC providers, claim-to-Team mappings, and Google sign-in in Enterprise).
+- **API keys, hosted `/mcp`, passkeys, and SSO** (Community & Enterprise): scoped API keys (with per-record grants, opt-in created-resource grants, per-key GitHub App repository access, and hosted stateless `POST /mcp`), session management, IP-based login throttling, passkeys, optional TOTP two-factor authentication, and OpenID Connect sign-in (`1` provider in Community; multiple OIDC providers with custom PNG icons, claim and verified email domain Team mappings, and Google sign-in in Enterprise).
 - **Secret Vault and Job ENV** (Enterprise): encrypted owner-bound credentials and Task environment variables.
 - **Webhooks, Notifications, Quotas, and Audit Logs** (Enterprise): outbound event delivery, event notifications, resource quotas, and read-only Audit Logs.
 

@@ -25,15 +25,15 @@ Fibe is a self-hosted platform for running 24/7 configurable cloud Agents (backe
 
 ## Capabilities and Constraints
 
-- Community: SQLite and built-in local storage, one application image, single-account Personal workspace (with optional OpenID Connect sign-in and account linking), Hosts (remote
-  SSH or this server, with configurable Playground concurrency), Repositories, Specs, Fibe Templates, Playgrounds (including one-time scheduled Stop), Agents (including Pi and opt-in mobile push notifications via `push.fibe.gg`), automatic updates, SDK, CLI and MCP.
-- Enterprise: everything in Community on PostgreSQL, Redis and S3, plus multiple OpenID Connect providers, built-in Google sign-in, domain invitations and OIDC claim-to-Team mappings, Teams (with shared workspace Host and Agent access), Library, Bazaar, Agent Presets, Agent
+- Community: SQLite and built-in local storage, one application image, single-account Personal workspace (with optional OpenID Connect sign-in, custom PNG provider icons and account linking), Hosts (remote
+  SSH or this server, with configurable Playground concurrency `1–16`), Repositories, Specs, Fibe Templates, Playgrounds (including one-time scheduled Stop), Agents (`ghcr.io/fibegg/fibe-agent-go`, including Pi and opt-in mobile push notifications via `push.fibe.gg`), scoped API keys (per-record grants, opt-in created-resource grants and per-key GitHub App repository grants), automatic updates, SDK, CLI and both local and hosted stateless `/mcp`.
+- Enterprise: everything in Community on PostgreSQL, Redis and S3, plus multiple OpenID Connect providers, built-in Google sign-in, domain invitations and OIDC claim-to-Team mappings (including verified email domains `@example.com`), Teams (with shared workspace Host and Agent access, scoped Team GitHub grants and `General & Security` settings), logical workspace export/import (`fibe-enterprise operator transfer` and import Tasks), Library, Bazaar, Agent Presets, Agent
   Defaults, Tasks with schedules and triggers, ENV packs, Secret Vault, webhooks, Inbox and browser push notifications, quotas and Audit Logs.
 - Ecosystem covers Fibe Hosts and Fibe Agents, the fibe CLI and Go SDK, fibe-agent-go (Go + React Agent runtime) and fibe-oauth.
   The Apple apps use TestFlight. Android, Windows and Linux screenshots show early-access builds.
   Confirm public availability separately before adding store or download links.
   Community and Enterprise marketplace images for AWS and DigitalOcean are coming soon.
-- Fibe is strictly self-hosted (no managed/SaaS `fibe.gg` hosting); Early Access covers betas for Fibe Hosts and Fibe Agents across Apple and Kotlin platforms plus release updates via newsletter or beta@fibe.gg.
+- Both Community and Enterprise are self-hosted on your own Linux servers; `/early-access/` requests a personal beta Fibe Community environment (via `saas.fibe.live`, with no automatic backups) and a Fibe Agents beta invite, while the footer links to the independent Buttondown newsletter and `beta@fibe.gg` accepts direct app beta requests.
 - Docusaurus 3 site, English only, deployed to Cloudflare Pages on every push to `main`.
 
 ## Brand Commitments

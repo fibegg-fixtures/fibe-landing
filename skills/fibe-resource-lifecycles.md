@@ -9,7 +9,7 @@ Use this guide to trace how Fibe resources depend on one another and how changes
 
 ## Host
 
-A Host is a Docker-capable machine registered with Fibe — either a remote SSH server (manual setup or guided Autoconnect) or "This server" (the installation server itself), with configurable simultaneous Playground deploy concurrency (`playground_concurrency`, `1..32`, default `2`). Confirm the Host is connected and healthy before deploying a Playground, Agent, or Task.
+A Host is a Docker-capable machine registered with Fibe — either a remote SSH server (manual setup or guided Autoconnect) or "This server" (the installation server itself), with configurable simultaneous Playground deploy concurrency (`playground_concurrency`, `1..16`, default `2`). Confirm the Host is connected and healthy before deploying a Playground, Agent, or Task.
 
 Use the Host connection test after changing SSH or access settings, and inspect Host runtime status when a workload fails to start. Before removing a Host, check running Playgrounds, Agents, and persistent volumes stored on it.
 

@@ -277,7 +277,7 @@ export default function UseCases() {
             <EarlyAccessBand
               id="close-heading"
               title="Ready to try it?"
-              lede="Get mobile and desktop app beta invites, hands-on previews and release news. You can also self-host Community for free today."
+              lede="Request a personal Fibe Community environment and mobile and desktop app beta invites, or self-host Community for free today."
               links={[
                 {label: 'Get started', to: '/getting-started/'},
                 {label: 'Read the guide', to: '/community/'},

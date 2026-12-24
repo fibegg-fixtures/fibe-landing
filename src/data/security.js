@@ -137,12 +137,12 @@ export const VPC_POINTS = [
 
 export const KEY_POINTS = [
   [
-    'Per-record granular permissions',
-    'Grant only the scopes an Agent’s job needs—such as playgrounds:write or hosts:read—and pin them to individual Playground or Host records in Granular permissions so production stays untouchable.',
+    'Per-record, created-resource, and GitHub grants',
+    'Grant only the scopes an Agent’s job needs—pinning individual Playgrounds or Hosts, opting in to resources the key creates later, and scoping GitHub App repository tokens per key.',
   ],
   [
     'Locked to one workspace',
-    'Every API key belongs to a single Personal or Enterprise Team workspace and cannot widen its access or bypass owner checks.',
+    'Every API key belongs to a single Personal or Enterprise Team workspace, cannot widen its access or create new keys, and works with both the REST API and hosted /mcp.',
   ],
   [
     'Expiry, rotation, and revocation',
@@ -173,12 +173,12 @@ export const LAYERS = [
   },
   {
     title: 'Granular Fibe API keys',
-    blurb: 'Per-resource read, write, delete, and manage scopes with expiry, rotation, and workspace boundaries.',
+    blurb: 'Per-resource scopes, opt-in created-resource grants, per-key GitHub App repository access, expiry, rotation, and workspace boundaries.',
     href: '/advanced/api-keys/',
   },
   {
     title: 'OIDC SSO, 2FA & passkeys',
-    blurb: 'OpenID Connect sign-in and account linking (plus Enterprise claim-to-Team mappings), TOTP, hardware passkeys, and recent-auth checks.',
+    blurb: 'OpenID Connect sign-in, custom provider icons, and account linking (plus Enterprise claim and verified email domain Team mappings), TOTP, hardware passkeys, and recent-auth checks.',
     href: '/advanced/security/',
   },
   {

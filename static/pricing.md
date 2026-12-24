@@ -1,7 +1,7 @@
 # Pricing & Licensing — Fibe
 
 > Self-hosted Docker Compose Playgrounds and always-on 24/7 Cloud Agents on your own Linux servers.
-> Fibe is strictly self-hosted: your code, containers, databases, and secrets stay on your own Hosts.
+> Both editions are self-hosted so your code, containers, databases, and secrets stay on your own Hosts. Optional personal Fibe Community beta environments are available through Early Access at https://fibe.gg/early-access/.
 > Canonical site: https://fibe.gg/
 
 ## Fibe Community
@@ -10,13 +10,13 @@
 - **Deployment:** Single Docker container with built-in SQLite and local storage on your own Linux server
 - **Workspace:** Personal workspace
 - **Included features:**
-  - Hosts (remote SSH Linux servers or local server)
+  - Hosts (remote SSH Linux servers or local server, configurable Playground concurrency 1–16)
   - Multi-repository Docker Compose Specs (with `x-fibe.gg` launch variables and `fibe.gg/*` service labels) and live Playgrounds with automatic HTTPS
-  - 24/7 Cloud Agents (Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, and Pi / local models)
-  - OpenID Connect (OIDC) sign-in and account linking (1 identity provider for the administrator), plus TOTP 2FA and passkeys
+  - 24/7 Cloud Agents (`ghcr.io/fibegg/fibe-agent-go` supporting Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode, and Pi / local models)
+  - OpenID Connect (OIDC) sign-in, custom PNG provider icons, and account linking (1 identity provider for the administrator), plus TOTP 2FA and passkeys
   - Opt-in mobile push notifications for Fibe Agents (iOS & Android via `push.fibe.gg`, opaque metadata by default; optional per-device signed reply previews never stored by the relay)
-  - Resource-scoped Fibe API keys
-  - `fibe` CLI, Go SDK, and built-in MCP server
+  - Resource-scoped Fibe API keys (per-record permissions, opt-in created-resource grants, and per-key GitHub App repository grants)
+  - `fibe` CLI, Go SDK, and both local and hosted stateless `/mcp` MCP server
 - **Guide:** https://fibe.gg/community/
 - **Install:** https://fibe.gg/getting-started/docker-compose-community/
 
@@ -29,8 +29,9 @@
 - **Deployment:** Scales on PostgreSQL, Redis, and S3-compatible storage; Keygen-verified license activated in Admin -> License
 - **Included features:**
   - Everything in Fibe Community
-  - Multiple OpenID Connect (OIDC) identity providers, built-in Google sign-in, domain invitations, and OIDC claim-to-Team automatic enrollment
-  - Teams with role-based administration, invitations, separate quotas, and shared workspace Host and Agent access
+  - Multiple OpenID Connect (OIDC) identity providers, built-in Google sign-in, domain invitations, and OIDC claim-to-Team automatic enrollment (including verified email domains `@example.com`)
+  - Teams with role-based administration, invitations, separate quotas, shared workspace Host and Agent access, and scoped Team GitHub grants
+  - Logical workspace export/import (`fibe-enterprise operator transfer` and import Tasks)
   - Library (versioned Templates, Agent Presets, ENV packs, Artefacts, Mutters, Feedbacks, Conversations, Memories)
   - Bazaar (catalog to publish and launch Templates and Agent Presets)
   - Tasks with schedules, Git triggers, and CI/CD automation
@@ -43,7 +44,8 @@
 
 - **Markup:** $0 from Fibe — bring your own AI subscriptions (`fibe-oauth`), provider API keys, or local GPU models (Ollama / vLLM via OpenCode or Pi).
 
-## Companion Apps (Early Access)
+## Early Access & Companion Apps
 
+- **Hosted beta:** Request a personal Fibe Community beta environment (evaluation only; no automatic backups) alongside companion app invites at https://fibe.gg/early-access/
 - **Apps:** Fibe Hosts and Fibe Agents across iPhone, iPad, Mac, Android, Windows 11, and Ubuntu Linux (Apple Watch and Wear OS coming soon)
 - **Access:** Request early access at https://fibe.gg/early-access/ or email beta@fibe.gg

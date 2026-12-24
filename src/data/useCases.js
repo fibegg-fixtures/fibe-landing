@@ -256,7 +256,7 @@ export const SOLUTIONS = [
   },
   {
     title: '24/7 Cloud Agents',
-    desc: 'Run always-on Agents on your own hardware using your subscriptions or API keys—reading emails, analyzing marketing, reviewing PRs, updating org state, and handling team requests from web, iPhone, or Mac.',
+    desc: 'Run always-on Agents on your own hardware using your subscriptions or API keys—reading emails, analyzing marketing, reviewing PRs, updating org state, and handling team requests from web, mobile, or desktop.',
   },
   {
     title: 'Private & offline Agents',

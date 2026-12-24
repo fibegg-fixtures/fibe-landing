@@ -212,7 +212,7 @@ export default function Home() {
               </h2>
               <p className="fx-lede">
                 Ask an Agent to reproduce a Sentry error, make a fix and check it in a live Playground. Follow
-                along in your browser or in Fibe Agents on iPhone, iPad and Mac.
+                along in your browser or in Fibe Agents on iPhone, iPad, Mac, Android, Windows and Linux.
               </p>
               <p className="fx-lede">
                 Agents can also review pull requests, update dependencies, analyze campaigns and answer team requests

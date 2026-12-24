@@ -73,7 +73,8 @@ function AgentDetails({agent, show}) {
     <div className={ui.inspector}>
       <h3>{agent.name}</h3>
       <Facts rows={[['Status', agent.running ? 'Running' : 'Stopped'], ['Provider', agent.provider],
-        ['Host', agent.host], ['API key', state.activeAgent === 0 ? access : 'Demo data only']]} />
+        ['Host', agent.host], ['API key', state.activeAgent === 0 ? access : 'Demo data only'],
+        ...(state.activeAgent === 0 ? [['GitHub access', '1 selected repository · contents read']] : [])]} />
       {state.activeAgent === 0 && (
         <>
           <h3>System prompt</h3>

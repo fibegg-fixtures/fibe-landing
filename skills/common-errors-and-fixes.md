@@ -200,7 +200,7 @@ A whole YAML value is set directly to `$$var__NAME` (for example `fibe.gg/subdom
 
 Check the account vs organization ownership, selected repositories in the GitHub App installation, and OAuth token status. A personal-account installation does not cover organization repositories, and an expired GitHub user token prevents linking.
 
-**Fix:** Reconnect GitHub under **Profile → Advanced Settings → Git connections** with an account that can access the target Repository, then retry linking.
+**Fix:** Reconnect GitHub under **Profile → Git connections** with an account that can access the target Repository, then retry linking.
 
 ### Gitea destination exists after provisioning failed *(Enterprise)*
 

@@ -39,7 +39,7 @@ export function Teams() {
   return (
     <>
       <Head />
-      <Tabs options={['Members', 'Service accounts', 'GitHub']} current={tab} onChange={select} />
+      <Tabs options={['Members', 'General & Security', 'Service accounts', 'GitHub']} current={tab} onChange={select} />
       <Grid>
         <Pane title="Storefront">
           {tab === 'Members' && (
@@ -47,6 +47,12 @@ export function Teams() {
               <Facts rows={[['Maya Chen · You', 'Team admin'], ['Alex Kim', 'Member']]} />
               <Pick label="Sam Rivera’s role" options={['Member', 'Team admin']} value={state.role} onChange={value => send({type: 'role', value})} />
               <p role="status">{state.role === 'Member' ? 'Sam can work with shared projects.' : 'Sam can now manage members and Team settings.'}</p>
+            </>
+          )}
+          {tab === 'General & Security' && (
+            <>
+              <p>Control workspace identity, domain invitations, and Team security settings from one tab.</p>
+              <Facts rows={[['Workspace', 'Storefront'], ['Domain invites', 'acme.example (Member)'], ['OIDC mapping', 'Verified email domain @acme.example']]} />
             </>
           )}
           {tab === 'Service accounts' && (
@@ -57,7 +63,7 @@ export function Teams() {
           )}
           {tab === 'GitHub' && (
             <>
-              <p>The acme GitHub App installation supplies this Team’s Repositories. Personal Git credentials stay separate.</p>
+              <p>The acme GitHub App installation supplies this Team’s Repositories. Dedicated Agent API keys can be scoped to selected Team repositories while personal Git credentials stay separate.</p>
               <button className={styles.link} onClick={() => go('Repositories')}>Browse connected Repositories ›</button>
             </>
           )}
@@ -168,8 +174,8 @@ export function Admin() {
           <button className={styles.link} onClick={() => go('Audit Logs')}>Review changes ›</button>
         </Pane>}
         {index === 3 && <Pane title="Sign-in & security · OpenID Connect">
-          <p>Connect an external OpenID Connect provider on either edition. Enterprise also maps verified ID-token group claims to Team roles on sign-in.</p>
-          <Facts rows={[['Connection', 'Acme Okta · Enabled'], ['Issuer', 'https://id.acme.example.test'], ['Team mapping', 'groups:storefront → Storefront (Member)']]} />
+          <p>Connect an external OpenID Connect provider with a custom PNG icon on either edition. Enterprise also maps verified ID-token group claims or verified email domains (@acme.example) to Team roles on sign-in.</p>
+          <Facts rows={[['Connection', 'Acme Okta · Enabled'], ['Issuer', 'https://id.acme.example.test'], ['Team mappings', 'groups:storefront · email:@acme.example → Storefront (Member)']]} />
           <button className={styles.link} onClick={() => go('Teams')}>View Storefront members ›</button>
         </Pane>}
         {index === 4 && <Pane title="Platform services · Notifications">
@@ -191,9 +197,9 @@ export function Settings() {
       <Tabs options={['API Keys', 'Webhooks', 'Inbox', 'Secret Vault', 'Limits & Quotas']} current={tab} onChange={select} />
       {tab === 'API Keys' && (
         <Pane title="checkout-reader">
-          <Facts rows={[['Workspace', 'Storefront'], ['Used by', 'checkout-agent'], ['Scopes', 'playgrounds:read · specs:read']]} />
+          <Facts rows={[['Workspace', 'Storefront'], ['Used by', 'checkout-agent'], ['Scopes', 'playgrounds:read · specs:read'], ['GitHub access', '1 selected repository · contents read'], ['Endpoints', 'REST API · hosted stateless /mcp']]} />
           <label className={styles.check}><input type="checkbox" checked={state.allowRollout} onChange={e => send({type: 'allowRollout', value: e.target.checked})} />Also grant playgrounds:write</label>
-          <p role="status">{state.allowRollout ? 'The key can now change Playgrounds. Delete access stays off.' : 'The Agent can inspect Playgrounds and Specs with this key.'}</p>
+          <p role="status">{state.allowRollout ? 'The key can now change Playgrounds (plus any opt-in created-resource grants). Delete access stays off.' : 'The Agent can inspect Playgrounds and Specs with this key.'}</p>
           <button className={styles.link} onClick={() => go('Bridge', {agent: 0, tab: 'Agent settings'})}>Check Agent settings ›</button>
         </Pane>
       )}

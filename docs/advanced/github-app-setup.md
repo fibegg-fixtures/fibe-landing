@@ -59,7 +59,7 @@ Smaller permission sets work for narrower use cases: cloning and reading require
 
 #### Agent permissions
 
-Agents use the installation's token through `git`, the `gh` CLI and the GitHub MCP server. With only the core permissions they can push branches but cannot open pull requests, work with issues or read CI results. To give Agents full access to the organizations where the App is installed, add:
+Agents use short-lived installation tokens minted through their attached Fibe API key for `git`, the `gh` CLI and the GitHub MCP server. The App's permissions set the maximum ceiling; individual Agent keys then choose which repositories and permission profile (**Reader**, **Developer**, **Reviewer**, or **Custom**) each Agent actually receives (see [Git connections](/advanced/github-apps/#what-a-github-app-installation-grants)). With only the core permissions Agents can push branches (when granted on their key) but cannot open pull requests, work with issues or read CI results. To let Agent keys request pull-request, issue, and CI permissions where the App is installed, add:
 
 | Group | Permission | Access | Lets Agents |
 | --- | --- | --- | --- |
@@ -78,20 +78,20 @@ Agents use the installation's token through `git`, the `gh` CLI and the GitHub M
 
 Leave out any row an organization does not want Agents to have. Choose **Read-only** or **Read and write** only: some permissions, such as Projects, also offer **Admin**, and Fibe cannot verify an installation that holds an Admin-level permission.
 
-To limit Agents to some repositories instead of fewer permissions, install the App with **Only select repositories**.
+To limit Agents to specific repositories or narrower permissions, configure **GitHub access** on each Agent's dedicated Fibe API key (under **Profile → API Keys**) and/or install the App with **Only select repositories**.
 
 ## Option A: register from Fibe Agents
 
 Administrators using **Fibe Agents** (on iPhone, iPad, Mac, Android, Windows, or Linux) can let Fibe pre-fill GitHub's manifest form automatically:
 
-1. Open the installation's settings in the app and choose **GitHub App**.
+1. Open the installation's settings in the app and choose **GitHub App** (on iPhone, iPad, and Mac, you can also start guided personal GitHub App registration directly from **Git connections** when no App is configured yet).
 2. To register the App under a GitHub organization, enter its login under **Organization**; leave it blank for a personal account.
-3. To give Agents full access where the App is installed, turn on **Agent permissions**.
+3. **Agent permissions** is enabled by default on current Fibe Agents builds so Agent API keys can request pull-request, issue, and CI scopes; turn it off if you only want core cloning/pushing permissions on the App.
 4. Choose **Register on GitHub**, review the details on GitHub, and confirm creation.
 
 GitHub returns the App ID, client credentials, private key, and webhook secret directly to Fibe, which validates and saves them automatically. Continue with [Install the App](#install-the-app). The registration link expires after 10 minutes. Manifest registration is refused if the installation already has a GitHub App configured; replace an existing App manually instead.
 
-This registration requests the [core permissions](#core-permissions) and, with **Agent permissions** on, every row of the [Agent permissions](#agent-permissions) table. On Enterprise it also requests **Pull requests: Read-only** and subscribes to the **Pull request** event. To leave out some Agent permissions, or to add them later, [change the App's permissions](#change-the-apps-permissions). Fibe app versions without the **Agent permissions** switch never request the Agent permissions.
+This registration requests the [core permissions](#core-permissions) and, with **Agent permissions** on, every row of the [Agent permissions](#agent-permissions) table (individual Agents still only receive the subset granted on their Fibe API key). On Enterprise it also requests **Pull requests: Read-only** and subscribes to the **Pull request** event. To leave out some Agent permissions, or to add them later, [change the App's permissions](#change-the-apps-permissions). Older Fibe app versions without the **Agent permissions** switch request core permissions only.
 
 ## Option B: register the App on GitHub
 
@@ -218,6 +218,6 @@ When an administrator shares this page and asks how to configure GitHub, the bro
 
 1. Obtain the installation's public address (as in [step 1 of the quickstart](https://fibe.gg/llms.txt)) and confirm `https://<address>/up.json` returns `"status":"ok"`. Substitute that address into every URL above.
 2. Confirm administrator access: the user can open `https://<address>/admin/settings`.
-3. Ask whether they use **Fibe Agents** on mobile or desktop. If yes, Option A is fastest. Otherwise help choose the App's owner and provide every Option B field pre-filled with their real installation address. Ask whether Agents should work with pull requests, issues and CI; if so, include the [Agent permissions](#agent-permissions): turn on **Agent permissions** in Option A, or set them in Option B.
+3. Ask whether they use **Fibe Agents** on mobile or desktop. If yes, Option A is fastest. Otherwise help choose the App's owner and provide every Option B field pre-filled with their real installation address. Ask whether Agents should work with pull requests, issues and CI; if so, keep **Agent permissions** enabled in Option A (default on current builds) or set them in Option B, and remind them to grant each Agent only the repositories and profile it needs on its dedicated Fibe API key.
 4. Never ask the administrator to paste the client secret, private key, or webhook secret into chat. To generate a webhook secret locally without echoing it, copy directly to the clipboard (for example `openssl rand -hex 32 | pbcopy` on macOS) or let the administrator run `openssl rand -hex 32` themselves.
 5. Walk through [Enter the App in Fibe](#enter-the-app-in-fibe), **Test connection**, [Install the App](#install-the-app), and [Verify the setup](#verify-the-setup), using [Troubleshooting](#troubleshooting) for any error reported.

@@ -34,8 +34,9 @@ The core 24/7 configurable cloud Agent experience works in **both Fibe Community
 | Custom instructions, Skills, MCP servers, mounted files, environment values, and startup tools | Included | Included |
 | Access from web (Bridge) and **Fibe Agents** (iPhone, iPad, Mac, Android, Windows & Linux) | Included | Included |
 | Opt-in mobile push notifications in **Fibe Agents** (via `push.fibe.gg`, opaque metadata by default; optional per-device signed reply previews) | Included | Included |
-| OpenID Connect (OIDC) sign-in and account linking | 1 provider | Multiple providers + Team claim mappings |
-| Configure through Claude, Codex, or other assistants via Fibe CLI & MCP | Included | Included |
+| OpenID Connect (OIDC) sign-in, custom provider icons, and account linking | 1 provider | Multiple providers + Team claim & verified email domain mappings |
+| Configure through Claude, Codex, or other assistants via Fibe CLI or hosted `/mcp` | Included | Included |
+| Per-key GitHub App repository grants & opt-in created-resource grants | Included | Included |
 | Shared Team workspaces so Agents receive requests from your team | — | Included |
 | Built-in recurring Schedules (for example, `every weekday at 9am`) | — | Included |
 | Reusable Agent Presets, Team Agent Defaults, Inbox & browser push notifications, Secret Vault, and Library | — | Included |
@@ -59,7 +60,7 @@ Agent on my Host, and tell me how to open it in Fibe Agents on mobile or desktop
 
 ### Step-by-step recipe (for you or your AI assistant)
 
-1. **Connect Fibe CLI & MCP:** your assistant installs the latest `fibe` CLI, signs in via browser approval (`fibe login --domain https://fibe.example.com`, or `fibe login --team` on Enterprise), and registers Fibe's built-in MCP server (`fibe mcp install --client claude-code --user`, `--client claude-desktop`, or `--client codex`).
+1. **Connect Fibe CLI & MCP (or hosted `/mcp`):** your assistant installs the latest `fibe` CLI, signs in via browser approval (`fibe login --domain https://fibe.example.com`, or `fibe login --team` on Enterprise), and registers Fibe's built-in MCP server (`fibe mcp install --client claude-code --user`, `--client claude-desktop`, or `--client codex`), or connects a Streamable HTTP MCP client directly to `POST https://fibe.example.com/mcp` with a scoped bearer key.
 2. **Inspect available Hosts and exact payload schema:**
    - List connected Hosts with `fibe_resource_list` (`resource: "host"`) or `fibe hosts list`.
    - Read the live Agent creation schema with `fibe_schema` (`resource: "agent"`, `operation: "create"`).
@@ -87,7 +88,7 @@ You can also create and customize a cloud Agent directly in Fibe's interface—n
 1. Open **Bridge** in your Fibe web app (or open **Fibe Agents** on mobile or desktop) and choose **Create Agent**.
 2. Name the Agent after its role (for example, **Inbox Assistant**, **Marketing Analyst**, or **PR Reviewer**) and pick a provider: **Claude Code**, **OpenAI Codex**, **Gemini**, **Antigravity**, **OpenCode**, or **Pi**.
 3. If the provider offers **Subscription**, enable it for an existing subscription or turn it off to use an API key. Pi uses provider credentials or a local model endpoint. Configure these after creating the Agent.
-4. Optionally attach a least-privilege [Fibe API key](/advanced/api-keys/) so the Agent can inspect or manage selected Fibe resources.
+4. Optionally attach a least-privilege [Fibe API key](/advanced/api-keys/) so the Agent can inspect or manage selected Fibe resources (and only the GitHub repositories and permissions configured under that key's **GitHub access**).
 
 <figure className="screenshot">
   <img src="/img/screens/community/configure-agent.jpg" alt="Codex selected with a Fibe API key for reading Playgrounds and Specs" loading="lazy" />

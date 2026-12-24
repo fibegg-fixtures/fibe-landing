@@ -114,7 +114,7 @@ function buildCreatedAgent({provider, subscription, keyChoice, preset, existingA
     : [
         keyChoice.id === 'none' ? 'custom-mcp (ready to attach)' : 'fibe-mcp',
         `runtime: ${provider.id === 'pi' ? 'pi.dev' : provider.id}`,
-        `auth: ${provider.id === 'pi' || !subscription ? 'api-key' : 'subscription'}`,
+        `auth: ${provider.id === 'antigravity' ? 'google-oauth' : provider.id === 'pi' || !subscription ? 'api-key' : 'subscription'}`,
       ];
 
   const tasks = preset
@@ -154,6 +154,7 @@ function buildCreatedAgent({provider, subscription, keyChoice, preset, existingA
           heading: 'Permissions & guardrails',
           facts: [
             ['Granted', keyChoice.granted],
+            ['GitHub access', keyChoice.githubAccess],
             ['Blocked', keyChoice.blocked],
           ],
         },
@@ -175,8 +176,8 @@ function buildCreatedAgent({provider, subscription, keyChoice, preset, existingA
         thinkingLabel: `Reading ${provider.label} runtime configuration…`,
         tools: [
           {
-            name: 'fibe.agent_info',
-            args: `provider="${provider.id}" key="${keyChoice.id}"`,
+            name: 'fibe_agents_runtime_status',
+            args: `id_or_name="${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}"`,
             durationMs: 62,
             result: `${provider.defaultModel} · ${authSummary}`,
           },
@@ -193,8 +194,8 @@ function buildCreatedAgent({provider, subscription, keyChoice, preset, existingA
         thinkingLabel: 'Checking Fibe API key scope on dev-host…',
         tools: [
           {
-            name: 'fibe.playgrounds_list',
-            args: 'host="dev-host"',
+            name: 'fibe_resource_list',
+            args: 'resource="playground" search="dev-host"',
             durationMs: 78,
             result: keyChoice.id === 'none' ? 'Denied — no Fibe API key attached' : 'checkout-qa, checkout-main running',
             failed: keyChoice.id === 'none',
@@ -484,7 +485,9 @@ function CreateAgentModal({onClose, onCreate}) {
                   <Glyph name={refreshed ? 'check' : 'replay'} />
                 </button>
               </div>
-              <p className={styles.keyScopeHint}>Scope: {selectedKey.granted}</p>
+              <p className={styles.keyScopeHint}>
+                Scope: {selectedKey.granted} · GitHub: {selectedKey.githubAccess}
+              </p>
             </div>
 
             <p className={styles.modalHint}>

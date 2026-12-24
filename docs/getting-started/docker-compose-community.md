@@ -85,11 +85,13 @@ Fibe uses `FIBE_PUBLIC_ORIGIN` for CSRF checks, session cookies, passkeys, and O
 
 ## 3. Enable HTTPS in production
 
-Terminate TLS in front of `127.0.0.1:8080` with any reverse proxy (Caddy, Traefik, or Nginx). A minimal [Caddy](https://caddyserver.com/) configuration with automatic Let's Encrypt certificates:
+Terminate TLS in front of `127.0.0.1:8080` with any reverse proxy (Caddy, Traefik, or Nginx). If clients connect to the built-in hosted `/mcp` endpoint, disable response buffering on `/mcp` (for example `flush_interval -1` in Caddy or `proxy_buffering off;` in Nginx) and forward `Authorization` and `Accept` headers untouched. A minimal [Caddy](https://caddyserver.com/) configuration with automatic Let's Encrypt certificates:
 
 ```text title="/etc/caddy/Caddyfile"
 fibe.example.com {
-  reverse_proxy 127.0.0.1:8080
+  reverse_proxy 127.0.0.1:8080 {
+    flush_interval -1
+  }
 }
 ```
 

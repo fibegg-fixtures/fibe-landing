@@ -1,10 +1,10 @@
 # Screenshot provenance
 
-## Checkout examples, 19 December 2026
+## Checkout examples, 24 December 2026
 
 The public site and guides show one fictional project across the web app, Fibe Agents and the interactive examples. Use consistent names and data when refreshing these images. Keep production data and credentials out of captures.
 
-The screenshots below use Fibe UI revision `6ac2f368fd7436144262297c74e7e40d0f61b693` in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
+The screenshots below use Fibe UI revision `6c968489f79e` in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
 
 | Image under `static/img/screens/` | Screen and sample data |
 | --- | --- |
@@ -28,7 +28,7 @@ The iPhone captures use a disposable Debug build of Fibe Agents (Build 34) at `1
 
 ## Ecosystem platform previews
 
-The platform tabs use `src/data/ecosystem.js` and `src/pages/ecosystem.js`. The eight Kotlin previews in `static/img/ecosystem/` match the screened 18–19 December 2026 gallery (`agents-kotlin@1.2026-12-18.3` on Android at `38b3fc028f80e14bbe8f3d5f35534bc92295589c`, `agents-kotlin@1.2026-12-18.2` and `hosts-kotlin@1.2026-12-18.1` on Linux and Windows at `dca489f31445`, and `hosts-kotlin@1.2026-12-18` on Android). Match by application, platform and state within those screened builds. The JPEGs retain the full frame. Android uses 540 × 1200 and the desktops use 1440 × 900.
+The platform tabs use `src/data/ecosystem.js` and `src/pages/ecosystem.js`. The eight Kotlin previews in `static/img/ecosystem/` match the screened 21 December 2026 gallery (`agents-kotlin@1.2026-12-21` and `hosts-kotlin@1.2026-12-21` at `35babb35`). Match by application, platform and state within those screened builds. The JPEGs retain the full frame. Android uses 540 × 1200 and the desktops use 1440 × 900.
 
 | Gallery platform | Agents | Hosts |
 | --- | --- | --- |
@@ -87,6 +87,6 @@ Each entry also generates a watch page at `/videos/<guide-id>/`. Keep the video 
 
 Use `fibe-skills/fibe-browser-audit/scripts/checkout/README.md` with the release distribution. The site export also includes CLI authorization, Enterprise Library, Inbox preferences, Team webhook setup and an example completed export under Data Backup → History. The Admin and inspector examples are synthetic like the launch flow. Refresh the editable handbook bundles separately.
 
-The Hosts Machines and detail phone images were recaptured on 19 December 2026 from clean Hosts revision `0060943ddc409def7755ea070d0d701005a63ddd` (Build 24) in light mode on an iPhone 17 simulator running iOS 26.5; the ecosystem social preview was regenerated from the refreshed images.
+The Hosts Machines and detail phone images were recaptured on 24 December 2026 from clean Hosts revision `07c4629` (Build 26) in light mode on an iPhone 17 simulator running iOS 26.5; all nine hero social previews were regenerated from the refreshed images.
 
 Editable handbook bundles in `handbook-sources/` retain separate screenshot inventories and build instructions. The checkout examples above apply to the site and online guide.

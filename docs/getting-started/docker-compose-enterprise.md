@@ -82,7 +82,7 @@ Download or inspect the full [compose.yaml](pathname:///install/enterprise/compo
 
 ### HTTPS and scaling replicas
 
-Put a TLS-terminating reverse proxy (Caddy, Traefik, or Nginx) in front of `127.0.0.1:8080` and set `FIBE_PUBLIC_ORIGIN=https://fibe.example.com` in `.env`. When scaling `api` beyond one replica, remove `ports:` from `api` and route directly to `api:8080`; `worker` replicas scale independently with no published ports.
+Put a TLS-terminating reverse proxy (Caddy, Traefik, or Nginx) in front of `127.0.0.1:8080` and set `FIBE_PUBLIC_ORIGIN=https://fibe.example.com` in `.env`. Disable response buffering on `/mcp` and forward `Authorization` and `Accept` headers untouched for hosted stateless MCP clients. When scaling `api` beyond one replica, remove `ports:` from `api` and route directly to `api:8080`; `worker` replicas scale independently with no published ports.
 
 ### Use external PostgreSQL, Redis, or S3 (AWS RDS, ElastiCache, AWS S3)
 
@@ -104,7 +104,7 @@ Pending PostgreSQL schema migrations require exclusive database access. Export P
 curl -fsSL https://fibe.gg/install.sh | sh -s -- enterprise --upgrade
 ```
 
-`--upgrade` stops `api` and `worker`, updates `FIBE_IMAGE` in `.env` while keeping all credentials intact, pulls the new image, runs migrations via `setup`, and restarts serving replicas. See [Data Backup](/advanced/backup/#back-up-an-enterprise-installation) for full backup and restore steps.
+`--upgrade` drains and stops `worker` before stopping `api`, updates `FIBE_IMAGE` in `.env` while keeping all credentials intact, pulls the new image, runs migrations via `setup`, and restarts serving replicas. See [Data Backup](/advanced/backup/#back-up-an-enterprise-installation) for full backup, restore, and logical workspace transfer CLI steps.
 
 ## Next steps
 

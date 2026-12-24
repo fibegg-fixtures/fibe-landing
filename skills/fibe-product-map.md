@@ -7,8 +7,8 @@ description: Use to understand Fibe's self-hosted product model, Community and E
 
 Fibe is a self-hosted platform for running Docker Compose environments and AI coding Agents on Hosts the operator controls.
 
-- **Community** runs as a single application image backed by SQLite and built-in local storage for a Personal workspace (with optional OpenID Connect sign-in for one provider and opt-in mobile push notifications via `push.fibe.gg`).
-- **Enterprise** runs on PostgreSQL, Redis, and S3-compatible object storage (bundled SeaweedFS or external S3) with separate API and worker roles, adding multiple OpenID Connect providers with Team claim mappings, Google sign-in, Teams (with shared workspace Host and Agent access), Tasks, Library, Bazaar, Agent Defaults, Secret Vault, Job ENV, Webhooks, Inbox & browser push notifications, Quotas, and Audit Logs.
+- **Community** runs as a single application image backed by SQLite and built-in local storage for a Personal workspace (with optional OpenID Connect sign-in for one provider with custom PNG icons, per-key GitHub and created-resource grants, hosted stateless `/mcp`, and opt-in mobile push notifications via `push.fibe.gg`).
+- **Enterprise** runs on PostgreSQL, Redis, and S3-compatible object storage (bundled SeaweedFS or external S3) with separate API and worker roles, adding multiple OpenID Connect providers with claim and verified email domain Team mappings, Google sign-in, Teams (with shared workspace Host and Agent access), logical workspace transfers (`fibe-enterprise operator transfer`), Tasks, Library, Bazaar, Agent Defaults, Secret Vault, Job ENV, Webhooks, Inbox & browser push notifications, Quotas, and Audit Logs.
 
 A Host is the Docker-capable machine where Fibe runs workloads — either a remote Linux machine reached over SSH (manual setup or guided Autoconnect) or "This server" (the installation server itself).
 

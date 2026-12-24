@@ -195,7 +195,7 @@ export default function Security() {
             <EarlyAccessBand
               id="close-heading"
               title="Run Agents on your own terms."
-              lede="Sign up for mobile and desktop app beta invites and release updates. You can already run Fibe Community on your own network for free."
+              lede="Request a personal Fibe Community environment and a Fibe Agents beta invite, or run Fibe Community on your own network for free."
               links={[
                 {label: 'Deploy Community', to: '/getting-started/docker-compose-community/'},
                 {label: 'Enterprise guide', to: '/enterprise/'},

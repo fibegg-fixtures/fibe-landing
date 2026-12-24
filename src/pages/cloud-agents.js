@@ -74,14 +74,14 @@ export default function CloudAgents() {
   return (
     <Layout
       title="24/7 Cloud Agents"
-      description="Run always-on 24/7 cloud Agents on your own hardware using your AI subscriptions or API keys—customized with your skills, MCP tools, and files, and ready from web, iPhone, and Mac."
+      description="Run always-on 24/7 cloud Agents on your own hardware using your AI subscriptions or API keys—customized with your skills, MCP tools, and files, and ready from web, mobile, and desktop."
     >
       <PageSeo
         path="/cloud-agents/"
         title="24/7 Cloud Agents"
-        description="Run always-on 24/7 cloud Agents on your own hardware using your AI subscriptions or API keys—customized with your skills, MCP tools, and files, and ready from web, iPhone, and Mac."
+        description="Run always-on 24/7 cloud Agents on your own hardware using your AI subscriptions or API keys—customized with your skills, MCP tools, and files, and ready from web, mobile, and desktop."
         ogTitle="24/7 Cloud Agents | Fibe"
-        ogDescription="Launch totally configurable 24/7 cloud Agents on your own hardware—backed by your AI subscriptions or API keys, connected to your tools, and controlled from web, iPhone, and Mac."
+        ogDescription="Launch totally configurable 24/7 cloud Agents on your own hardware—backed by your AI subscriptions or API keys, connected to your tools, and controlled from web, mobile, and desktop."
         breadcrumbs={[
           {name: 'Home', path: '/'},
           {name: '24/7 Cloud Agents', path: '/cloud-agents/'},
@@ -105,7 +105,7 @@ export default function CloudAgents() {
               Join early access
             </Link>
             <MoreLink to="/getting-started/cloud-agents/">Set up a Cloud Agent</MoreLink>
-            <MoreLink to="/ecosystem/">Apple apps</MoreLink>
+            <MoreLink to="/ecosystem/">Mobile &amp; desktop apps</MoreLink>
           </div>
         </ProductHero>
       </header>
@@ -278,7 +278,7 @@ export default function CloudAgents() {
             <EarlyAccessBand
               id="close-heading"
               title="Try Fibe Agents on your phone."
-              lede="Get beta invites for Fibe Agents across iPhone, iPad, Mac, Android, Windows, and Linux, plus hands-on previews and release news. Apple Watch and Wear OS support are coming soon."
+              lede="Request a personal Fibe Community environment and beta invites for Fibe Agents across iPhone, iPad, Mac, Android, Windows, and Linux. Apple Watch and Wear OS support are coming soon."
               links={[
                 {label: 'Set up a Cloud Agent', to: '/getting-started/cloud-agents/'},
                 {label: 'Developer & CI/CD view', to: '/agents/'},

@@ -83,6 +83,7 @@ If Fibe detects an unexpected change in network context, it prompts to restore t
 | Protection | Behavior |
 | --- | --- |
 | Password length | 8 to 72 characters. Installations can optionally enable known-breach password screening (off by default). |
+| Password sign-in throttling | Password sign-in requests are rate-limited per client IP (10 attempts per 15-minute window). |
 | Failed password sign-ins | 10 consecutive failed attempts lock the account for 30 minutes. Fibe sends an unlock link when email delivery is configured. A successful sign-in resets the counter. |
 | Password reset links | Expire after 2 hours. |
 

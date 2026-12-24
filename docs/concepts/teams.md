@@ -32,7 +32,7 @@ Under **General & Security → Leave or close**, members can leave when leadersh
 
 ### Team access
 
-Installation administrators need accepted membership to access a Team workspace. They can map verified OpenID Connect ID-token claims, such as groups or roles, to Teams so matching users join automatically at sign-in. See [OpenID Connect & Google sign-in](/advanced/google-sign-in/).
+Installation administrators need accepted membership to access a Team workspace. They can map verified OpenID Connect ID-token claims (such as groups or roles) or verified email domains (`@example.com`) to Teams so matching users join automatically at sign-in. See [OpenID Connect & Google sign-in](/advanced/google-sign-in/).
 
 Accepted members share access to every Host and can see all current and future Agents in the Team. When two groups need separate access, create a separate Team with its own Hosts. Use resource-scoped [API Keys](/advanced/api-keys/) to restrict programmatic or Agent credentials.
 
@@ -40,7 +40,7 @@ Removing a member revokes their Fibe Team access immediately. Rotate SSH keys, A
 
 ## Resources, credentials, and service accounts
 
-Every resource has one owner. Cross-resource references stay within the same workspace unless an explicit grant flow (such as an ENV pack attachment) applies. Personal Repositories and credentials never act as an implicit fallback for Team workloads — connect GitHub installations, Secrets, and Hosts directly under the Team.
+Every resource has one owner. Cross-resource references stay within the same workspace unless an explicit grant flow (such as an ENV pack attachment) applies. Personal Repositories and credentials never act as an implicit fallback for Team workloads — connect GitHub installations, Secrets, and Hosts directly under the Team. Team Agent API keys can grant scoped GitHub App tokens only against Team-owned or verified creator-shared GitHub installations, with live ownership re-checked on every token issuance.
 
 API keys are bound to both an owner and a principal. For durable CI or automation that should outlive individual member accounts, create a Team service account under **Team Settings → Service accounts** rather than relying on a personal API key.
 

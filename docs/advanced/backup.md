@@ -22,7 +22,7 @@ Select the Personal or Team workspace first. Data Backup transfers workspace res
 1. Open **Profile → Data Backup** and select the **Export** tab.
 2. Choose the resource families to include: ENV packs, Repositories, Hosts, Specs, Agents, Playgrounds, Templates, Secrets, and webhook endpoints.
 3. Optionally check **Email me when finished** and click **Start export**.
-4. Track progress on the **History** tab and click **Download archive** once completed (or download completed exports directly in **Fibe Agents → Settings → Backup and restore**). By default, finished exports remain downloadable for 24 hours. An administrator can change the retention period.
+4. Track progress on the **History** tab and click **Download archive** once completed (or download completed exports directly in **Fibe Agents → Settings → Backup and restore**). Finished exports remain downloadable for 24 hours.
 
 The archive uses a bounded JSONL transfer format. Secret Vault values are never exported—Secret entries carry names and descriptions only. Exports omit user profile and session records, API keys, Audit Logs, Host container data, and external Git or registry contents.
 
@@ -34,11 +34,18 @@ The archive uses a bounded JSONL transfer format. Secret Vault values are never 
 ### Import an archive
 
 1. Open **Profile → Data Backup** and select the **Import** tab.
-2. Choose the resource families to import and select the archive file. Check the maximum upload size shown under **Archive**. The installation defaults are **50 MiB** per upload and **5,000** records per import. An administrator can change both limits.
+2. Choose the resource families to import and select the archive file. Check the maximum upload size shown under **Archive**. Workspace archive imports accept up to **50 MiB** per upload and **5,000** records per import.
 3. Choose a conflict strategy: **Skip existing resources** leaves matching destination records unchanged; **Merge existing resources** updates matching records where supported.
 4. Click **Start import** and monitor progress on the **History** tab. An active transfer can be cancelled, and a completed import that reports itself rollbackable offers **Rollback import** in History.
 
 Imported Secrets contain metadata with no secret value—enter usable values in **Secret Vault** before running workloads that depend on them. Imported resources stay bound to the selected workspace and never transfer authority from the source workspace.
+
+### Logical workspace transfer CLI (Enterprise)
+
+For operator-driven moves of a Personal or Team workspace between Enterprise installations—including optional encrypted secrets, access rules, and cross-workspace remapping—use the `fibe-enterprise operator transfer` CLI:
+
+- **Export:** `fibe-enterprise operator transfer export` writes an encrypted archive (up to **256 MiB**) paired with a separate 32-byte key file. Add `--include-access` to include workspace membership/access definitions or `--include-secrets` to include encrypted Secret Vault values when both operators intend to migrate secrets.
+- **Import:** `fibe-enterprise operator transfer import` runs as a **dry run by default** so you can inspect conflicts and `--mappings` before passing `--apply`. Imports execute as tracked Enterprise **Tasks**. Imported Playground definitions arrive in `imported_definition` state rather than auto-starting on Hosts—verify Host bindings and secrets, then bring them live with `fibe pg rollout`.
 
 ## Back up a Community installation
 

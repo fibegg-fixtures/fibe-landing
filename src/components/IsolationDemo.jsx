@@ -301,7 +301,7 @@ export default function IsolationDemo() {
     {
       id: 'restart-qa',
       action: 'Restart checkout-qa (#12)',
-      endpoint: 'POST /api/playgrounds/12/hard_restart',
+      endpoint: 'POST /api/playgrounds/12/operations (hard_restart)',
       status: qaRestart.allowed ? '200 Allowed' : '403 Blocked',
       kind: qaRestart.kind,
       reason: qaRestart.reason,
@@ -309,7 +309,7 @@ export default function IsolationDemo() {
     {
       id: 'restart-prod',
       action: 'Restart checkout-prod (#14)',
-      endpoint: 'POST /api/playgrounds/14/hard_restart',
+      endpoint: 'POST /api/playgrounds/14/operations (hard_restart)',
       status: prodRestart.allowed ? '200 Allowed' : '403 Blocked',
       kind: prodRestart.kind,
       reason: prodRestart.reason,
@@ -521,7 +521,7 @@ export default function IsolationDemo() {
                       setGranular({});
                     }}
                   >
-                    Deselect all
+                    Clear
                   </button>
                 </div>
               </div>

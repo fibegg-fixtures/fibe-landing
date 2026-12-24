@@ -58,7 +58,7 @@ export default function Agents() {
               Join early access
             </Link>
             <MoreLink to="/concepts/agents/">Configure an Agent</MoreLink>
-            <MoreLink to="/ecosystem/">Apple apps</MoreLink>
+            <MoreLink to="/ecosystem/">Mobile &amp; desktop apps</MoreLink>
           </div>
         </ProductHero>
         <div className="fx-wrap">
@@ -207,7 +207,7 @@ export default function Agents() {
             <EarlyAccessBand
               id="close-heading"
               title="Check on a build from your phone."
-              lede="Get Fibe Agents beta invites for iPhone, iPad, Mac, Android, Windows, and Linux, plus hands-on previews and release news. Apple Watch and Wear OS support are coming soon."
+              lede="Request a personal Fibe Community environment and Fibe Agents beta invites for iPhone, iPad, Mac, Android, Windows, and Linux. Apple Watch and Wear OS support are coming soon."
               links={[
                 {label: 'Get started', to: '/getting-started/'},
                 {label: 'Read the Agents guide', to: '/concepts/agents/'},

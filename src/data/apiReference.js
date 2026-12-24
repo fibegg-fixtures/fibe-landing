@@ -8,18 +8,19 @@ export const editions = {
 };
 
 const belongsTo = path => {
-  if (/\/(?:agents|agent_|mobile-push|bridge|library|artefacts|feedbacks|mutters|memories|conversations|presets|agent_presets)(?:\/|_|$)/.test(path)) return 'agents';
-  if (/\/(?:webhooks?|webhook_endpoints|git_connections|github|gitea|team_git_installations|oauth|oidc|google|identity\/(?:oidc|google)|provider|api_keys|secrets|vault|job_env|automation_env|audit|audit_logs)(?:\/|_|$)/.test(path)) return 'integrations';
+  if (/\/(?:agents|agent_defaults|agent_messages|agent_presets|agent-presets|mobile-push|bridge|library|artefacts|feedbacks|mutters|memories|conversations|presets)(?:\/|_|$)/.test(path)) return 'agents';
+  if (/\/(?:mcp|webhooks?|webhook_endpoints|git_connections|github|gitea|team_git_installations|oauth|oidc|google|identity\/(?:oidc|google)|provider|api_keys|wizard\/api_key|secrets|vault|job_env|automation_env|audit|audit_logs)(?:\/|_|$)/.test(path)) return 'integrations';
   return 'platform';
 };
 
 function displayTag(path) {
-  const resource = path.replace(/^\/(?:api|ui-api|admin-api|identity)(?:\/v\d+)?\//, '').split('/')[0];
+  const resource = path.replace(/^\/(?:(?:api|ui-api|admin-api|identity)(?:\/v\d+)?\/)?/, '').split('/')[0];
   const names = {
     hosts: 'Hosts', specs: 'Specs', repositories: 'Repositories', playgrounds: 'Playgrounds',
-    tasks: 'Tasks', agents: 'Agents', agent_presets: 'Agent Presets', 'mobile-push': 'Mobile Push',
+    tasks: 'Tasks', agents: 'Agents', agent_presets: 'Agent Presets', 'agent-presets': 'Agent Presets',
+    agent_defaults: 'Agent Defaults', agent_messages: 'Agent Messages', 'mobile-push': 'Mobile Push',
     artefacts: 'Library Artefacts', feedbacks: 'Library Feedback', mutters: 'Library Mutters',
-    api_keys: 'API Keys', oidc: 'OpenID Connect', google: 'Google Sign-In',
+    api_keys: 'API Keys', mcp: 'MCP', oidc: 'OpenID Connect', google: 'Google Sign-In',
     license: 'License', audit_logs: 'Audit Logs', teams: 'Teams', env_packs: 'ENV Packs',
     import_templates: 'Templates', webhook_endpoints: 'Webhooks', git_connections: 'Git Connections',
   };

@@ -75,7 +75,7 @@ Automatic repair reuses the last applied snapshot, even if the pack was later de
 ## Clients, API, and portability
 
 - Manage packs in **Library → ENV packs** (`/library/env_packs`), via the `fibe env-packs` CLI commands, or through `/api/env_packs` and the attachment endpoints on Playgrounds and job-mode Specs. Pack scopes (`read`, `write`, `delete`, `manage`) and target permissions are checked independently.
-- Data exports include readable pack definitions and service-targeting references. Imports create Personal copies with new IDs granted by the importing user; exported owner and grantor fields are never treated as authority, missing pack definitions remain explicitly marked unavailable, and applied runtime snapshots are not imported.
+- Data exports include readable pack definitions and service-targeting references. Imports create copies in the selected workspace (Personal or Team) with new IDs granted by the importing user; exported owner and grantor fields are never treated as authority, missing pack definitions remain explicitly marked unavailable, and applied runtime snapshots are not imported.
 
 ## Related
 
