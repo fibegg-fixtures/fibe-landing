@@ -51,9 +51,12 @@ Fibe needs these for cloning, pushing and creating repositories:
 | Repository | Contents | Read and write |
 | Repository | Metadata | Read-only (required by GitHub) |
 | Organization | Administration | Read and write |
+| Organization | Members | Read-only (required for GitHub organization installations) |
 | Account | Email addresses | Read-only |
 
-Fibe Enterprise also requests **Organization → Members: Read-only** so a Team can verify ownership of a GitHub organization when linking it, and **Repository → Pull requests: Read-only** with the **Pull request** event so [pull-request Tasks](/reference/mode-trigger-vcs/) start.
+**Organization → Members: Read-only** (or **Read and write** when [Agent permissions](#agent-permissions) are enabled) is required for any GitHub organization installation on both Community and Enterprise: Fibe verifies active organization-owner membership (`GET /user/memberships/orgs/{org}`) before minting installation tokens (`fibe installations token`, `fibe installations get-token`, or Agent pushes) and when linking an organization to an Enterprise Team. Existing Apps registered before this permission was added need it enabled and accepted on each organization installation — see [Change the App's permissions](#change-the-apps-permissions).
+
+Fibe Enterprise also requests **Repository → Pull requests: Read-only** with the **Pull request** event so [pull-request Tasks](/reference/mode-trigger-vcs/) start.
 
 Smaller permission sets work for narrower use cases: cloning and reading requires only **Contents: Read-only** and **Metadata**, pushing from Playgrounds and Agents requires **Contents: Read and write**, and creating repositories requires **Administration: Read and write**.
 
@@ -165,13 +168,13 @@ From the CLI, `fibe github apps connect` prints the installation link.
 
 ## Change the App's permissions
 
-An App registered with fewer permissions, including one registered from the Fibe app, can be widened at any time:
+An App registered with fewer permissions, including one registered from the Fibe app or an older manifest, can be widened at any time:
 
-1. Open the App's permissions on GitHub: `https://github.com/settings/apps/<slug>/permissions` for an App on a personal account, or `https://github.com/organizations/<organization>/settings/apps/<slug>/permissions` for one owned by an organization. GitHub may first ask to confirm access with a passkey or code.
-2. Set each permission, tick any new events (such as **Pull request**), and click **Save changes**.
-3. Accept the change on every installation. Each one keeps its old permissions until an owner of that account accepts: open `https://github.com/organizations/<organization>/settings/installations` (for a personal account, **Settings → Applications → Installed GitHub Apps**), find the App marked "Permission updates requested", choose **Review request**, then **Accept new permissions**. A public App installed by other organizations needs an owner of each one to accept.
+1. Sign in to GitHub as the **App's owner** (the personal account or an owner of the organization that owns the App; check the **Developer** shown on `https://github.com/apps/<slug>` if unsure) and open the App's permissions page: `https://github.com/settings/apps/<slug>/permissions` for a personal App, or `https://github.com/organizations/<organization>/settings/apps/<slug>/permissions` for an organization-owned App. GitHub may first ask to confirm access with a passkey or 2FA code.
+2. Set each required permission (including **Organization → Members: Read-only** or **Read and write** for organization installations), tick any new events (such as **Pull request**), and click **Save changes**. Never select **Admin** for any permission — choose **Read-only** or **Read and write** only.
+3. Accept the change on **every** installation while signed in as an owner of that account or organization. Each installation keeps its old permissions until an owner accepts: open `https://github.com/organizations/<organization>/settings/installations` for each organization (and `https://github.com/settings/installations` for personal accounts), find the App marked "Permission updates requested", choose **Review request**, then **Accept new permissions**. If the App is owned by a separate GitHub account, you may need to switch accounts between step 2 and step 3.
 
-A token keeps the permissions it was minted with and lasts up to an hour. Fibe and running Agents renew their tokens on their own, so accepted permissions reach Agents within about an hour.
+Accepting new permissions takes effect immediately for newly minted tokens and organization-owner verification (no GitHub reconnect in Fibe is required). Tokens minted earlier keep the permissions they were issued with for up to an hour, and Fibe and running Agents renew them automatically.
 
 ## Verify the setup
 
@@ -191,6 +194,7 @@ A token keeps the permissions it was minted with and lasts up to an hour. Fibe a
 | Webhook deliveries fail with 401 or 403 | The webhook secret in GitHub and Fibe do not match; update both to the same value. |
 | The App cannot be installed on an organization | The App is private and owned by another account. Make it [public](#choose-the-apps-owner) or register a dedicated App on that organization. |
 | The App ID was replaced | Fibe now targets a different GitHub App; installations of the old App stop working and members must install the new App. |
+| Token requests or Agent pushes to a GitHub organization fail with `403 GITHUB_OWNER_AUTHORIZATION_REQUIRED` ("GitHub owner authorization is unavailable; reconnect GitHub"), while personal repos or repo listing work | Fibe verifies active organization-owner membership via `GET /user/memberships/orgs/{org}` before minting organization installation tokens. Confirm the linked GitHub user is an active organization owner, enable **Organization → Members: Read-only** (or **Read and write**) on the GitHub App, and click **Accept new permissions** on that organization's installation ([change the App's permissions](#change-the-apps-permissions)). Reconnecting GitHub in Fibe alone does not add missing App permissions. |
 | An Agent's GitHub call fails with 403 "Resource not accessible by integration" | The App lacks the [permission](#agent-permissions) for that call, or the installation has not accepted it yet; [change the App's permissions](#change-the-apps-permissions). Calls about a signed-in user always fail, whatever the permissions: an installation token acts as the App, not as a person. The GitHub MCP server's `get_me`, notifications, gists and stars are such calls, so that error from `get_me` alone is expected. |
 | A push is refused with "refusing to allow a GitHub App to create or update workflow" | The push changes a file under `.github/workflows/`. Add **Workflows: Read and write**. |
 | An Agent cannot push to a protected branch or merge a pull request | Branch protection rules and rulesets apply to the App. Add the App to their bypass list, or let Agents push branches and open pull requests. Pull requests an Agent opens are authored by `<slug>[bot]`, and GitHub does not let an author approve their own pull request, so a required review needs a person. |
