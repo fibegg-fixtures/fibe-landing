@@ -4,16 +4,11 @@
   padding-block: clamp(0.75rem, 2vw, 1.5rem) var(--fx-band);
 }
 
-.index {
-  width: calc(100% - 2 * var(--fx-gutter));
-  padding-block: clamp(1.5rem, 4vw, 3.5rem) var(--fx-band);
-}
-
 .navigation {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem 1.25rem;
   font-weight: 600;
 }
 
@@ -22,10 +17,9 @@
   text-wrap: balance;
 }
 
-.info,
-.index small {
+.info {
   color: var(--fx-ink-2);
-  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
 }
 
 .watch figcaption p {
@@ -34,62 +28,282 @@
   margin-block: 0.75rem 1rem;
 }
 
-.index section {
-  margin-top: 2.5rem;
-  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+/* ---------- /videos/ catalog page ---------- */
+.hero {
+  padding-block: clamp(2rem, 4vw, 3.25rem) clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.showcaseBand {
+  padding-top: clamp(3rem, 6vw, 4.75rem);
+}
+
+.showcaseLede code {
+  white-space: nowrap;
+}
+
+.twoLine > span {
+  display: block;
 }
 
 .topics {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin-top: 1.5rem;
-  font-weight: 600;
-}
-
-.index ul {
-  display: grid;
-  gap: 0 2.25rem;
-  list-style: none;
-  padding: 0;
-}
-
-.featured {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.list {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.list li {
+  gap: 0.5rem 1.05rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--fx-hairline);
 }
 
-.index li a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.875rem;
-  align-items: baseline;
-  padding-block: 0.875rem;
-  font-weight: 600;
+.topics a {
   color: var(--fx-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s var(--fx-ease);
 }
 
-.index li a:hover {
+.topics a:hover {
   color: var(--fx-accent);
+  text-decoration: none;
 }
 
-.featured img {
-  grid-column: 1 / -1;
-  width: 100%;
+.sectionHeader {
+  max-width: 48rem;
+}
+
+/* Three flagship overviews: clean 16:9 posters without enclosing boxes. */
+.featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featuredCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--fx-ink);
+  text-decoration: none;
+}
+
+.featuredCard:hover {
+  color: var(--fx-ink);
+  text-decoration: none;
+}
+
+.featuredMedia {
+  display: block;
+  overflow: hidden;
   border-radius: var(--fx-radius-media);
+  background: var(--fx-code-bg);
   box-shadow: var(--fx-shadow-media);
+  transition: box-shadow 0.25s var(--fx-ease);
+}
+
+.featuredCard:hover .featuredMedia {
+  box-shadow: var(--fx-shadow-lift);
+}
+
+.featuredMedia img {
+  display: block;
+  width: 100%;
   height: auto;
 }
 
-@media (max-width: 760px) {
-  .index ul {
-    grid-template-columns: 1fr;
+.featuredLabel {
+  margin-top: 1.15rem;
+  color: var(--fx-ink-2);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.featuredTitle {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: var(--fx-ink);
+  transition: color 0.2s var(--fx-ease);
+}
+
+.featuredCard:hover .featuredTitle {
+  color: var(--fx-accent);
+}
+
+.featuredDesc {
+  margin-top: 0.55rem;
+  color: var(--fx-ink-2);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.watchHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  margin-top: auto;
+  padding-top: 0.95rem;
+  color: var(--fx-accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.inlineChevron {
+  width: 0.58em;
+  height: 0.58em;
+  transition: transform 0.25s var(--fx-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .featuredCard:hover .inlineChevron {
+    transform: translateX(3px);
+  }
+}
+
+/* Sticky editorial left column + hairline walkthrough rows (matches FeatureGrid). */
+.topicLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.55fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.topicHead {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 2.5rem);
+}
+
+.topicTitle {
+  font-size: clamp(1.9rem, 3vw, 2.65rem);
+  line-height: 1.1;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--fx-hairline);
+  list-style: none;
+}
+
+.rows li {
+  border-bottom: 1px solid var(--fx-hairline);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr) 0.6rem;
+  gap: 0.4rem 1.5rem;
+  align-items: baseline;
+  padding: 1.2rem 0.25rem;
+  color: var(--fx-ink);
+  text-decoration: none;
+}
+
+.row:hover {
+  color: var(--fx-ink);
+  text-decoration: none;
+}
+
+.rowFeature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.rowLabel {
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--fx-ink);
+}
+
+.rowTag {
+  color: var(--fx-ink-2);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.rowBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.rowHook {
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.32;
+  color: var(--fx-ink);
+  transition: color 0.2s var(--fx-ease);
+}
+
+.row:hover .rowHook {
+  color: var(--fx-accent);
+}
+
+.rowDesc {
+  color: var(--fx-ink-2);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.rowChevron {
+  width: 0.5rem;
+  height: 0.8rem;
+  align-self: center;
+  color: var(--fx-accent);
+  transition: transform 0.25s var(--fx-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row:hover .rowChevron {
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 996px) {
+  .featured {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 40rem;
+  }
+
+  .topicLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topicHead {
+    position: static;
+    max-width: 44rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 0.6rem;
+    gap: 0.35rem 1rem;
+    padding: 1.05rem 0;
+  }
+
+  .rowFeature {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+  }
+
+  .rowBody {
+    grid-column: 1;
+  }
+
+  .rowChevron {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 }

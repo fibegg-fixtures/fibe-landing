@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
-import MoreLink from './site/MoreLink';
+import Link from '@docusaurus/Link';
+import MoreLink, {Chevron} from './site/MoreLink';
 import {SHOWCASE_AUDIO_CREDITS, SHOWCASE_BY_ID, SHOWCASE_VIDEOS} from '@site/src/data/showcaseVideos';
 import styles from './ShowcaseReel.module.css';
 
@@ -16,20 +17,23 @@ export function ActionLink({link}) {
     return (
       <a className="fx-more" href={link.href}>
         {link.label}
+        <Chevron />
       </a>
     );
   }
   return <MoreLink to={link.to}>{link.label}</MoreLink>;
 }
 
-export function ShowcaseCredits({film}) {
-  const credits = SHOWCASE_AUDIO_CREDITS.filter(entry => !film || entry.film === film);
+export function ShowcaseCredits({filmId, film}) {
+  const credits = SHOWCASE_AUDIO_CREDITS.filter(
+    entry => (!filmId || entry.id === filmId) && (!film || entry.film === film),
+  );
   return (
     <details className={styles.credits}>
-      <summary>Music &amp; sound credits (CC BY 4.0 / CC0)</summary>
+      <summary>Audio credits (CC BY 4.0 / CC0)</summary>
       <ul>
         {credits.map((entry) => (
-          <li key={entry.film}>
+          <li key={entry.id}>
             <strong>{entry.film}:</strong>{' '}
             <a href={entry.source} target="_blank" rel="noopener noreferrer">
               {entry.credit}
@@ -108,6 +112,14 @@ export default function ShowcaseReel({
     setActiveId(id);
   }
 
+  function handleSelectClick(event, id) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    selectFilm(id);
+  }
+
   return (
     <div className={`${styles.reel} ${compact ? styles.compact : ''}`}>
       <figure className={styles.stage} data-showcase-video={active.id}>
@@ -122,7 +134,7 @@ export default function ShowcaseReel({
             width={1920}
             height={1080}
             poster={`${stem}.jpg`}
-            aria-label={`${active.title} (${active.duration})`}
+            aria-label={active.title}
             onPlay={() => setStarted(true)}
             onError={() => setFailed(true)}
           >
@@ -135,12 +147,11 @@ export default function ShowcaseReel({
               type="button"
               className={styles.overlay}
               onClick={startPlayback}
-              aria-label={`Play ${active.title} (${active.duration})`}
+              aria-label={`Play ${active.title}`}
             >
               <span className={styles.playPill} aria-hidden="true">
                 <PlayGlyph />
-                <span>Play film</span>
-                <span className={styles.duration}>{active.duration}</span>
+                <span>Play</span>
               </span>
             </button>
           )}
@@ -148,22 +159,17 @@ export default function ShowcaseReel({
 
         <figcaption className={styles.meta}>
           <div className={styles.metaCopy}>
-            <div className={styles.metaTop}>
-              <span className={styles.badge}>
-                {active.index} · {active.duration} · 60 fps · Sound optional
-              </span>
-              <h3 className={styles.filmTitle}>{active.title}</h3>
-            </div>
+            <h3 className={styles.filmTitle}>{active.title}</h3>
             <p className={styles.filmTagline}>{active.tagline}</p>
           </div>
           <div className={styles.metaLinks}>
-            <MoreLink to={active.watchPath}>Watch on its own page</MoreLink>
+            <MoreLink to={active.watchPath}>Open video page</MoreLink>
             {active.links.map((link) => (
               <ActionLink key={link.label} link={link} />
             ))}
             {failed && (
               <a className="fx-more" href={`${stem}.mp4`}>
-                Open MP4 directly
+                Open video directly
               </a>
             )}
           </div>
@@ -171,22 +177,20 @@ export default function ShowcaseReel({
       </figure>
 
       {items.length > 1 && (
-        <div
+        <nav
           className={styles.selector}
           style={{'--cols': Math.min(4, items.length)}}
-          role="tablist"
-          aria-label="Developer workflow product films"
+          aria-label="Choose a walkthrough"
         >
           {items.map((item) => {
             const isSelected = item.id === active.id;
             return (
-              <button
+              <Link
                 key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
+                to={item.watchPath}
+                aria-current={isSelected ? 'true' : undefined}
                 className={`${styles.item} ${isSelected ? styles.itemActive : ''}`}
-                onClick={() => selectFilm(item.id)}
+                onClick={(event) => handleSelectClick(event, item.id)}
               >
                 <span className={styles.thumbWrap}>
                   <img
@@ -198,23 +202,15 @@ export default function ShowcaseReel({
                     loading="lazy"
                     decoding="async"
                   />
-                  <span className={styles.thumbTime} aria-hidden="true">
-                    {item.duration}
-                  </span>
                 </span>
-                <span className={styles.itemMeta}>
-                  <span className={styles.itemIndex}>{item.index}</span>
-                  <strong className={styles.itemTitle}>{item.shortTitle}</strong>
-                </span>
-              </button>
+                <strong className={styles.itemTitle}>{item.shortTitle}</strong>
+              </Link>
             );
           })}
-        </div>
+        </nav>
       )}
 
-      {showCredits && (
-        <ShowcaseCredits />
-      )}
+      {showCredits && <ShowcaseCredits />}
     </div>
   );
 }

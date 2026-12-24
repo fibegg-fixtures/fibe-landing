@@ -161,11 +161,13 @@ export default function Home() {
         <section id="workflow-films" className="fx-band fx-band--alt" aria-labelledby="films-heading">
           <div className="fx-wrap fx-center">
             <h2 id="films-heading" className="fx-headline">
-              One link in. <span className="fx-quiet">Playgrounds and Agents out.</span>
+              See how it works.
+              <br />
+              <span className="fx-quiet">From Docker Compose to your phone.</span>
             </h2>
             <p className="fx-lede">
-              Connect MCP or <code>fibe.gg/llms.txt</code>, add four labels to <code>docker-compose.yml</code>, launch
-              reusable Playgrounds, and steer 24/7 Cloud Agents from your phone.
+              Share <code>fibe.gg/llms.txt</code> with your AI assistant, launch isolated Playgrounds from your Docker
+              Compose files, and guide 24/7 Cloud Agents on your own servers from a browser or phone.
             </p>
             <ShowcaseReel />
           </div>

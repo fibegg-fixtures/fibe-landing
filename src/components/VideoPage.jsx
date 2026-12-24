@@ -1,16 +1,16 @@
 import React from 'react';
 import Layout from '@theme/Layout';
-import Link from '@docusaurus/Link';
 import {PageMetadata} from '@docusaurus/theme-common';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import GuideVideo from './EditionVideo';
 import {ActionLink, ShowcaseCredits} from './ShowcaseReel';
+import MoreLink from './site/MoreLink';
 import PageSeo from './site/PageSeo';
 import styles from './Videos.module.css';
 
 export default function VideoPage({video}) {
   const {siteConfig} = useDocusaurusContext();
-  const {title, description, file, watchPath, guideTitle, guidePath, duration, seconds} = video;
+  const {id, title, description, file, watchPath, guideTitle, guidePath, seconds} = video;
   const showcase = !guidePath;
   const media = `${siteConfig.url}/video/${file}`;
   const pageTitle = `${title} (video)`;
@@ -22,7 +22,7 @@ export default function VideoPage({video}) {
         description={description}
         mainEntity={{'@id': `${siteConfig.url}${watchPath}#video`}}
         breadcrumbs={[
-          {name: 'Video walkthroughs', path: '/videos/'},
+          {name: 'Videos', path: '/videos/'},
           {name: title, path: watchPath},
         ]}
       />
@@ -41,23 +41,22 @@ export default function VideoPage({video}) {
       <main className={styles.watch} aria-labelledby="video-title">
         <GuideVideo {...video} isWatchPage>
           <h1 id="video-title" className="fx-title">{title}</h1>
-          <div className={styles.info}>
-            <time dateTime={`PT${seconds}S`}>{duration}</time> ·{' '}
-            {showcase ? '60 fps · No narration' : (
-              <>English captions · <a href="#transcript">Transcript</a></>
-            )}
-          </div>
+          {!showcase && (
+            <div className={styles.info}>
+              Includes English captions · <a href="#transcript">Read the transcript</a>
+            </div>
+          )}
           <p>{description}</p>
           <nav className={styles.navigation} aria-label="Related guides">
             {showcase ? video.links.map(link => (
               <ActionLink key={link.label} link={link} />
             )) : (
-              <Link to={guidePath}>Read the guide · {guideTitle}</Link>
+              <MoreLink to={guidePath}>Read the guide · {guideTitle}</MoreLink>
             )}
-            <Link to="/videos/">All video walkthroughs</Link>
+            <MoreLink to="/videos/">All videos</MoreLink>
           </nav>
         </GuideVideo>
-        {showcase && <ShowcaseCredits film={video.shortTitle} />}
+        {showcase && <ShowcaseCredits filmId={id} />}
       </main>
     </Layout>
   );

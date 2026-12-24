@@ -47,7 +47,7 @@ export default function Hero() {
           note="Request a personal beta environment and a Fibe Agents invite."
         />
         <div className={`fx-actions ${styles.heroLinks}`}>
-          <MoreLink href="#workflow-films">Watch the 28s flow</MoreLink>
+          <MoreLink href="#workflow-films">See Fibe in action</MoreLink>
           <MoreLink to="/getting-started/">Self-host for free</MoreLink>
           <MoreLink to="/cloud-agents/">Explore Cloud Agents</MoreLink>
         </div>

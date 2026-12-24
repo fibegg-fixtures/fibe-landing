@@ -44,12 +44,14 @@ export function videoPages({siteDir}) {
     async allContentLoaded({allContent, actions}) {
       const {docs} = allContent['docusaurus-plugin-content-docs'].default.loadedVersions[0];
       const guides = new Map(docs.map(doc => [doc.id, doc]));
-      const catalog = Object.entries(walkthroughs).map(([id, {watchPath, file, title, duration}]) => ({
+      const catalog = Object.entries(walkthroughs).map(([id, {watchPath, file, title, description}]) => ({
+        id,
         topic: id.includes('/') ? id.split('/')[0] : 'overview',
         watchPath,
         file,
         title,
-        duration,
+        description,
+        enterprise: guides.get(id)?.sidebar === 'enterprise',
       }));
       actions.addRoute({
         path: '/videos/',

@@ -91,7 +91,7 @@ export default function pluginLlmsTxt() {
       llms += `## Product overview\n\n`;
       const overviewPages = [
         ['Fibe', '/', 'Self-hosted Docker Compose Playgrounds and AI Agents in Community and Enterprise.'],
-        ['Video walkthroughs', '/videos/', 'Narrated Fibe workflows with English captions and timestamped transcripts.'],
+        ['Video walkthroughs', '/videos/', 'Product walkthroughs covering Docker Compose Playgrounds, 24/7 Cloud Agents, MCP setup, security, and team automation.'],
         ['24/7 Cloud Agents', '/cloud-agents/', 'Always-on configurable cloud Agents on your own hardware using your AI subscriptions or API keys.'],
         ['Developer & CI/CD Agents', '/agents/', 'Mirror local coding Agent setups in the cloud, steer from mobile, and wire into CI/CD triggers.'],
         ['Use cases', '/use-cases/', 'Seven workflows for solo builders, small businesses, engineering teams, and research labs.'],
@@ -104,8 +104,8 @@ export default function pluginLlmsTxt() {
       for (const [title, route, desc] of overviewPages) {
         llms += `- [${title}](${SITE_URL}${route}): ${desc}\n`;
       }
-      const films = '## Developer workflow films\n\n' + SHOWCASE_VIDEOS.map(film =>
-        `- [${film.title} (${film.duration})](${SITE_URL}${film.watchPath}): ${film.description}`
+      const films = '## Product walkthroughs\n\n' + SHOWCASE_VIDEOS.map(film =>
+        `- [${film.title}](${SITE_URL}${film.watchPath}): ${film.description}`
       ).join('\n') + '\n\n';
       llms += '\n' + films;
       for (const s of sections) {

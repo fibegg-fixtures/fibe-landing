@@ -206,12 +206,12 @@ export default function Agents() {
         <section id="workflow-films" className={`fx-band ${styles.anchor}`} aria-labelledby="agents-films-heading">
           <div className="fx-wrap fx-center">
             <h2 id="agents-films-heading" className={`fx-headline ${styles.twoLine}`}>
-              See the full flow.
-              <span className="fx-quiet"> From MCP to mobile.</span>
+              See the whole workflow.
+              <span className="fx-quiet"> From setup to your phone.</span>
             </h2>
             <p className="fx-lede">
-              Four short 60 fps films covering <code>fibe.gg/llms.txt</code>, stateless <code>/mcp</code>, Compose
-              Playgrounds, and steering 24/7 Cloud Agents from your phone.
+              Watch an assistant connect through <code>fibe.gg/llms.txt</code> and MCP, launch a live Playground from
+              Docker Compose, and hand off work to a 24/7 Cloud Agent you can steer from anywhere.
             </p>
             <ShowcaseReel />
           </div>

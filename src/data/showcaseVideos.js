@@ -1,53 +1,53 @@
-// Pure Cinetic Studio 60fps product films (no narration — clear on mute, scored with music & UI cues).
+// Product walkthrough clips embedded across fibe.gg and on dedicated /videos/showcase/* watch pages.
 // Source scripts, edit plans, audio library and review reports live in fibe-assets/videos/2026-12-24-developer-flow/.
 
 export const SHOWCASE_VIDEOS = [
   {
     id: 'developer-workflow',
-    index: '01',
-    shortTitle: 'Full developer flow',
-    title: 'From fibe.gg/llms.txt to your phone',
+    shortTitle: 'The full workflow',
+    title: 'From your Compose file to your phone',
     duration: '0:28',
     seconds: 28,
     file: 'showcase/developer-workflow',
-    tagline: 'Connect MCP or lite skills, adjust four Compose labels, launch reusable Playgrounds, and steer 24/7 Cloud Agents on mobile.',
-    highlights: ['fibe.gg/llms.txt & /mcp', 'docker-compose.yml + 4 labels', '24/7 Cloud Agents on iPhone'],
-    posterAlt: 'Fibe developer workflow showing fibe.gg/llms.txt lite skills alongside the built-in MCP server and live tool calls',
+    tagline:
+      'Share fibe.gg/llms.txt with your AI assistant, turn your docker-compose.yml into reusable Playgrounds on your own server, and guide a 24/7 Cloud Agent from Fibe Agents on your phone.',
+    posterAlt:
+      'Fibe walkthrough showing an AI assistant connecting through fibe.gg/llms.txt and MCP to deploy Playgrounds and Cloud Agents',
     links: [
       {label: 'Open fibe.gg/llms.txt', href: '/llms.txt'},
-      {label: 'MCP server guide', to: '/sdk/mcp-server/'},
-      {label: 'Compose to Fibe', to: '/authoring/compose-to-fibe/'},
+      {label: 'Connect over MCP', to: '/sdk/mcp-server/'},
+      {label: 'Use your Compose file', to: '/authoring/compose-to-fibe/'},
       {label: 'Set up a Cloud Agent', to: '/getting-started/cloud-agents/'},
     ],
   },
   {
     id: 'mcp-and-llms-txt',
-    index: '02',
-    shortTitle: 'MCP & llms.txt',
-    title: 'Connect your AI assistant in one link',
+    shortTitle: 'Connect your AI assistant',
+    title: 'Let your AI assistant handle the setup',
     duration: '0:20',
     seconds: 20,
     file: 'showcase/mcp-and-llms-txt',
-    tagline: 'Point Claude Code, Codex, Cursor, or Antigravity at fibe.gg/llms.txt for CLI and MCP setup—or call your installation’s stateless /mcp endpoint directly.',
-    highlights: ['One-link onboarding', 'Stateless POST /mcp', 'Scoped API keys'],
-    posterAlt: 'Stateless POST /mcp request streaming edition-filtered Fibe MCP tools including fibe_launch, fibe_schema, and fibe_agents_start_chat',
+    tagline:
+      'Point Claude Code, Codex, Cursor, or Antigravity at fibe.gg/llms.txt, or connect over MCP. Your assistant gets scoped access to launch Playgrounds, inspect logs, and start Agents on your server.',
+    posterAlt:
+      'Claude Code, Codex, Cursor, and Antigravity connecting to a Fibe server over MCP with scoped permissions',
     links: [
       {label: 'CLI & AI assistants', to: '/getting-started/cli-and-ai-assistants/'},
-      {label: 'MCP server guide', to: '/sdk/mcp-server/'},
-      {label: 'API key scopes', to: '/advanced/api-keys/'},
+      {label: 'Connect over MCP', to: '/sdk/mcp-server/'},
+      {label: 'API key permissions', to: '/advanced/api-keys/'},
     ],
   },
   {
     id: 'compose-to-playgrounds',
-    index: '03',
     shortTitle: 'Compose to Playgrounds',
-    title: 'Reusable Playgrounds from Compose',
+    title: 'Turn Docker Compose into live Playgrounds',
     duration: '0:20',
     seconds: 20,
     file: 'showcase/compose-to-playgrounds',
-    tagline: 'Keep your multi-service docker-compose.yml, add four fibe.gg/* labels, save it once as a Spec, and spin up isolated branch Playgrounds with automatic HTTPS.',
-    highlights: ['Multi-repo Compose', 'Reusable Specs', 'Live logs & HTTPS'],
-    posterAlt: 'A multi-service docker-compose.yml highlighting four added fibe.gg labels for repository URL, branch, subdomain, and zero-downtime rollouts',
+    tagline:
+      'Keep the docker-compose.yml you already run locally, add four fibe.gg/* labels, and save it once as a Spec. Launch isolated Playgrounds for any branch with automatic HTTPS and live logs.',
+    posterAlt:
+      'A multi-service docker-compose.yml with four fibe.gg labels turning into isolated Playgrounds with automatic HTTPS',
     links: [
       {label: 'Use your Compose file', to: '/authoring/compose-to-fibe/'},
       {label: 'Specs', to: '/concepts/specs/'},
@@ -56,15 +56,15 @@ export const SHOWCASE_VIDEOS = [
   },
   {
     id: 'cloud-agents-on-the-go',
-    index: '04',
-    shortTitle: 'Cloud Agents on mobile',
-    title: 'Configure on your server. Steer from your pocket.',
+    shortTitle: 'Cloud Agents on your phone',
+    title: 'Close your laptop. Keep the Agent working.',
     duration: '0:20',
     seconds: 20,
     file: 'showcase/cloud-agents-on-the-go',
-    tagline: 'Run Claude, Codex, Gemini, Antigravity, OpenCode, or Pi with your skills, MCP servers, and scoped keys—then check live reports and steer from Fibe Agents.',
-    highlights: ['6 AI providers', 'Skills, MCPs & Mounts', 'Fibe Agents mobile app'],
-    posterAlt: 'Three iPhone screens showing Fibe Agents with running Cloud Agents, live Playground CPU and status charts, and one-tap Agent controls',
+    tagline:
+      'Run Claude Code, Codex, Gemini, Antigravity, OpenCode, or Pi on your own Host with your subscriptions, skills, and MCP tools. Review progress and steer the next change from your browser or Fibe Agents (Early Access).',
+    posterAlt:
+      'Fibe Agents on iPhone showing running Cloud Agents, live Playground health reports, and quick controls',
     links: [
       {label: 'Explore Cloud Agents', to: '/cloud-agents/'},
       {label: 'Mobile & desktop apps', to: '/ecosystem/'},
@@ -82,20 +82,23 @@ export const SHOWCASE_BY_ID = Object.fromEntries(SHOWCASE_VIDEOS.map((item) => [
 
 export const SHOWCASE_AUDIO_CREDITS = [
   {
-    film: 'Full developer flow',
+    id: 'developer-workflow',
+    film: 'The full workflow',
     credit: '“Origami” by Scott Buckley',
     license: 'CC BY 4.0',
     source: 'https://www.scottbuckley.com.au/library/origami/',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
   },
   {
-    film: 'MCP & llms.txt',
+    id: 'mcp-and-llms-txt',
+    film: 'Connect your AI assistant',
     credit: '“Cipher” by Kevin MacLeod (incompetech.com)',
     license: 'CC BY 4.0',
     source: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100844',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
   },
   {
+    id: 'compose-to-playgrounds',
     film: 'Compose to Playgrounds',
     credit: '“Resonance” by Scott Buckley',
     license: 'CC BY 4.0',
@@ -103,7 +106,8 @@ export const SHOWCASE_AUDIO_CREDITS = [
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
   },
   {
-    film: 'Cloud Agents on mobile',
+    id: 'cloud-agents-on-the-go',
+    film: 'Cloud Agents on your phone',
     credit: '“Eunoia” by Nihilore',
     license: 'CC BY 4.0',
     source: 'https://www.nihilore.com/dreamy-0/',
