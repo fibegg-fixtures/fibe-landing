@@ -2,6 +2,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import {SHOWCASE_VIDEOS} from '../src/data/showcaseVideos';
 import {readTranscript, walkthroughs} from './guideVideos';
 
 const SITE_TITLE = 'Fibe';
@@ -103,7 +104,10 @@ export default function pluginLlmsTxt() {
       for (const [title, route, desc] of overviewPages) {
         llms += `- [${title}](${SITE_URL}${route}): ${desc}\n`;
       }
-      llms += '\n';
+      const films = '## Developer workflow films\n\n' + SHOWCASE_VIDEOS.map(film =>
+        `- [${film.title} (${film.duration})](${SITE_URL}${film.watchPath}): ${film.description}`
+      ).join('\n') + '\n\n';
+      llms += '\n' + films;
       for (const s of sections) {
         llms += `## ${s.label}\n\n`;
         for (const e of s.entries) {
@@ -122,6 +126,7 @@ export default function pluginLlmsTxt() {
 
       let full = `# ${SITE_TITLE} guide\n\n${SITE_DESCRIPTION}\n\n${SITE_URL}\n\n${start}\n\n`;
       full += `${provenance}\n\nCommunity OpenAPI: ${SITE_URL}/native/community/openapi.json\nEnterprise OpenAPI: ${SITE_URL}/native/openapi.json\nCompose template schema: ${SITE_URL}/schema.json\n\n`;
+      full += films;
       for (const s of sections) {
         full += `\n---\n\n# ${s.label}\n\n`;
         for (const e of s.entries) {

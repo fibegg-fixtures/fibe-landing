@@ -71,7 +71,12 @@ export const SHOWCASE_VIDEOS = [
       {label: 'Join early access', to: '/early-access/'},
     ],
   },
-];
+].map(film => ({
+  ...film,
+  watchPath: `/videos/showcase/${film.id}/`,
+  uploadDate: '2026-12-24T08:39:35Z',
+  description: film.tagline,
+}));
 
 export const SHOWCASE_BY_ID = Object.fromEntries(SHOWCASE_VIDEOS.map((item) => [item.id, item]));
 

@@ -27,7 +27,7 @@ function Transcript({paragraphs, onSeek}) {
   );
 }
 
-function Player({file, title, duration, description, watchPath, uploadDate, seconds, transcript, children}) {
+function Player({file, title, duration, description, watchPath, uploadDate, seconds, transcript, isWatchPage = false, children}) {
   const {siteConfig} = useDocusaurusContext();
   const video = useRef(null);
   const [hydrated, setHydrated] = useState(false);
@@ -35,7 +35,6 @@ function Player({file, title, duration, description, watchPath, uploadDate, seco
   const [failed, setFailed] = useState(false);
   const url = `/video/${file}`;
   const watchUrl = siteConfig.url + watchPath;
-  const isWatchPage = Boolean(transcript);
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
@@ -50,8 +49,8 @@ function Player({file, title, duration, description, watchPath, uploadDate, seco
     duration: `PT${seconds}S`,
     inLanguage: 'en',
     publisher: {'@id': `${siteConfig.url}/#organization`},
+    mainEntityOfPage: isWatchPage ? {'@id': `${watchUrl}#webpage`} : undefined,
     ...(transcript && {
-      mainEntityOfPage: {'@id': `${watchUrl}#webpage`},
       transcript: transcript.map(p => p.text).join('\n\n'),
     }),
   };
@@ -93,7 +92,9 @@ function Player({file, title, duration, description, watchPath, uploadDate, seco
             onError={() => setFailed(true)}
           >
             <source src={`${url}.mp4`} type="video/mp4" onError={() => setFailed(true)} />
-            <track kind="captions" src={`${url}.vtt`} srcLang="en" label="English" />
+            {(!isWatchPage || transcript) && (
+              <track kind="captions" src={`${url}.vtt`} srcLang="en" label="English" />
+            )}
             <a href={`${url}.mp4`}>{title}</a>
           </video>
           {!isWatchPage && hydrated && !started && !failed && (

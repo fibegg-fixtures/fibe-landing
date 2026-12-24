@@ -40,7 +40,43 @@ export function checkGuideVideos(root) {
   );
   assert.equal(sitemap.size, xml('url').length, 'Duplicate sitemap location');
   assert(sitemap.has(origin + '/videos/'));
-  assert.equal(xml('video\\:video').length, Object.keys(videos).length);
+  const films = fs.readdirSync(path.join(root, 'static/video/showcase')).filter(name => name.endsWith('.mp4'));
+  assert(films.length > 0);
+  assert.equal(xml('video\\:video').length, Object.keys(videos).length + films.length);
+  for (const film of films) {
+    const stem = '/video/showcase/' + path.basename(film, '.mp4');
+    const watchPath = '/videos/showcase/' + path.basename(film, '.mp4') + '/';
+    const url = origin + watchPath;
+    const watch = load(read('build' + watchPath + 'index.html'));
+    const data = structuredData(watch);
+    const schema = videoSchema(data, film);
+    const page = data.find(entry => entry['@type'] === 'WebPage');
+    assert.equal(watch('link[rel=canonical]').attr('href'), url, film);
+    assert.equal(watch('video').length, 1, film);
+    assert.equal(watch('main > figure:first-child video[controls] source').attr('src'), stem + '.mp4', film);
+    assert.equal(watch('video').attr('poster'), stem + '.jpg', film);
+    assert.equal(watch('track, #transcript').length, 0, film);
+    assert.equal(watch('main a[href="/llms.txt/"]').length, 0, film);
+    assert(watch('main details').text().includes('CC BY 4.0'), film);
+    assert(catalog('main a[href="' + watchPath + '"]').length, film);
+    assert(llmsIndex.includes(url) && full.includes(url), film);
+    assert.equal(page.mainEntity['@id'], url + '#video', film);
+    assert.equal(schema['@id'], page.mainEntity['@id'], film);
+    assert.equal(schema.mainEntityOfPage['@id'], page['@id'], film);
+    assert.equal(schema.contentUrl, origin + stem + '.mp4', film);
+    assert.equal(schema.thumbnailUrl, origin + stem + '.jpg', film);
+    assert.equal(schema.name, watch('h1').text(), film);
+    assert.equal(schema.description, watch('main figcaption p').text(), film);
+    const record = sitemap.get(url);
+    assert(record, film);
+    for (const [field, value] of Object.entries({
+      title: schema.name, description: schema.description, publication_date: schema.uploadDate,
+      thumbnail_loc: schema.thumbnailUrl, content_loc: schema.contentUrl,
+    })) {
+      assert.equal(record.find('video\\:' + field).text(), value, film);
+    }
+    assert.equal(schema.duration, 'PT' + record.find('video\\:duration').text() + 'S', film);
+  }
   assert(!sitemap.has(origin + '/search/'));
   assert.match(load(read('build/search/index.html'))('meta[name=robots]').attr('content'), /noindex/);
   for (const line of read('build/_redirects').split('\n')) {
@@ -158,5 +194,5 @@ export function checkGuideVideos(root) {
 
   assert(covered.size > 0, 'No guide metadata found');
   assert.deepEqual(covered, new Set(Object.keys(videos)), 'Unexpected entries in guideVideos.json');
-  return `${covered.size} guide videos, watch pages, transcripts, sitemap records and LLM exports verified`;
+  return `${covered.size} guide videos, ${films.length} showcase films, watch pages, transcripts, sitemap records and LLM exports verified`;
 }

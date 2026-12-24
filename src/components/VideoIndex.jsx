@@ -2,6 +2,7 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import ShowcaseReel from './ShowcaseReel';
+import {SHOWCASE_VIDEOS} from '../data/showcaseVideos';
 import styles from './Videos.module.css';
 
 const topics = {
@@ -18,7 +19,7 @@ export default function VideoIndex({catalog}) {
   return (
     <Layout
       title="Video walkthroughs"
-      description="Watch Fibe Community and Enterprise in action. Learn to launch Docker Compose previews, run AI Agents and automate tests. Each video has an English transcript."
+      description="Watch Fibe Community and Enterprise in action. Learn to launch Docker Compose previews, run AI Agents and automate tests. Explore short product films and narrated guides with transcripts."
     >
       <main className={`fx-wrap ${styles.index}`}>
         <h1 className="fx-headline">Video walkthroughs</h1>
@@ -41,6 +42,13 @@ export default function VideoIndex({catalog}) {
             <code>fibe.gg/llms.txt</code> and MCP to reusable Compose Playgrounds and 24/7 Cloud Agents on mobile.
           </p>
           <ShowcaseReel showCredits />
+          <ul className={styles.list}>
+            {SHOWCASE_VIDEOS.map(({watchPath, title, duration}) => (
+              <li key={watchPath}>
+                <Link to={watchPath}><span>{title}</span><small>{duration}</small></Link>
+              </li>
+            ))}
+          </ul>
         </section>
         {Object.entries(topics).map(([topic, label]) => (
           <section key={topic} id={topic}>

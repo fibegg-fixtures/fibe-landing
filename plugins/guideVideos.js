@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {SHOWCASE_VIDEOS} from '../src/data/showcaseVideos';
 import videos from '../src/data/guideVideos.json';
 
 // Watch URLs belong to the guide, independent of the current MP4's content hash.
@@ -56,20 +57,25 @@ export function videoPages({siteDir}) {
         exact: true,
         modules: {catalog: await actions.createData('catalog.json', JSON.stringify(catalog))},
       });
+      async function addWatchPage(id, data) {
+        actions.addRoute({
+          path: data.watchPath,
+          component: '@site/src/components/VideoPage.jsx',
+          exact: true,
+          modules: {video: await actions.createData(`${id.replaceAll('/', '-')}.json`, JSON.stringify(data))},
+        });
+      }
+      for (const film of SHOWCASE_VIDEOS) {
+        await addWatchPage(film.file, film);
+      }
       for (const [id, video] of Object.entries(walkthroughs)) {
         const guide = guides.get(id);
         if (!guide || guide.unlisted) throw new Error(`Missing public video guide: ${id}`);
-        const data = {
+        await addWatchPage(id, {
           ...video,
           guideTitle: guide.title,
           guidePath: guide.permalink.replace(/\/?$/, '/'),
           transcript: readTranscript(siteDir, video.file),
-        };
-        actions.addRoute({
-          path: video.watchPath,
-          component: '@site/src/components/VideoPage.jsx',
-          exact: true,
-          modules: {video: await actions.createData(`${id.replaceAll('/', '-')}.json`, JSON.stringify(data))},
         });
       }
     },
@@ -80,7 +86,7 @@ export function videoPages({siteDir}) {
 // embeds are supplementary and keep their own text-result canonicals.
 export async function videoSitemap({defaultCreateSitemapItems, ...params}) {
   const items = await defaultCreateSitemapItems(params);
-  const byPath = new Map(Object.values(walkthroughs).map(video => [video.watchPath, video]));
+  const byPath = new Map([...Object.values(walkthroughs), ...SHOWCASE_VIDEOS].map(video => [video.watchPath, video]));
   return items.map(item => {
     const video = byPath.get(new URL(item.url).pathname);
     if (!video) return item;

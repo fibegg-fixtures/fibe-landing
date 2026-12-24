@@ -11,7 +11,7 @@ function PlayGlyph() {
   );
 }
 
-function ActionLink({link}) {
+export function ActionLink({link}) {
   if (link.href) {
     return (
       <a className="fx-more" href={link.href}>
@@ -20,6 +20,34 @@ function ActionLink({link}) {
     );
   }
   return <MoreLink to={link.to}>{link.label}</MoreLink>;
+}
+
+export function ShowcaseCredits({film}) {
+  const credits = SHOWCASE_AUDIO_CREDITS.filter(entry => !film || entry.film === film);
+  return (
+    <details className={styles.credits}>
+      <summary>Music &amp; sound credits (CC BY 4.0 / CC0)</summary>
+      <ul>
+        {credits.map((entry) => (
+          <li key={entry.film}>
+            <strong>{entry.film}:</strong>{' '}
+            <a href={entry.source} target="_blank" rel="noopener noreferrer">
+              {entry.credit}
+            </a>{' '}
+            (
+            <a href={entry.licenseUrl} target="_blank" rel="noopener noreferrer">
+              {entry.license}
+            </a>
+            , edited to picture).
+          </li>
+        ))}
+        <li>
+          <strong>Interface sound effects:</strong> Kenney Interface Sounds (CC0 1.0) and Doitashimashite Holga
+          shutter (Public Domain).
+        </li>
+      </ul>
+    </details>
+  );
 }
 
 export default function ShowcaseReel({
@@ -129,6 +157,7 @@ export default function ShowcaseReel({
             <p className={styles.filmTagline}>{active.tagline}</p>
           </div>
           <div className={styles.metaLinks}>
+            <MoreLink to={active.watchPath}>Watch on its own page</MoreLink>
             {active.links.map((link) => (
               <ActionLink key={link.label} link={link} />
             ))}
@@ -184,28 +213,7 @@ export default function ShowcaseReel({
       )}
 
       {showCredits && (
-        <details className={styles.credits}>
-          <summary>Music &amp; sound credits (CC BY 4.0 / CC0)</summary>
-          <ul>
-            {SHOWCASE_AUDIO_CREDITS.map((entry) => (
-              <li key={entry.film}>
-                <strong>{entry.film}:</strong>{' '}
-                <a href={entry.source} target="_blank" rel="noopener noreferrer">
-                  {entry.credit}
-                </a>{' '}
-                (
-                <a href={entry.licenseUrl} target="_blank" rel="noopener noreferrer">
-                  {entry.license}
-                </a>
-                , edited to picture).
-              </li>
-            ))}
-            <li>
-              <strong>Interface sound effects:</strong> Kenney Interface Sounds (CC0 1.0) and Doitashimashite Holga
-              shutter (Public Domain).
-            </li>
-          </ul>
-        </details>
+        <ShowcaseCredits />
       )}
     </div>
   );
