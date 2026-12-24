@@ -5,6 +5,7 @@ import ProductScreens from '@site/src/components/site/ProductScreens';
 import ProductHero from '@site/src/components/site/ProductHero';
 import MoreLink from '@site/src/components/site/MoreLink';
 import ProductBadge from '@site/src/components/site/ProductBadge';
+import ShowcaseReel from '@site/src/components/ShowcaseReel';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
 import PageSeo from '@site/src/components/site/PageSeo';
 import {
@@ -175,6 +176,7 @@ export default function CloudAgents() {
                 </a>
               </div>
             </div>
+            <ShowcaseReel ids={['mcp-and-llms-txt', 'cloud-agents-on-the-go']} compact />
           </div>
         </section>
 

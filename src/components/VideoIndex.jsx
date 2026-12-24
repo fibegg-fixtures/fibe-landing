@@ -1,6 +1,7 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import ShowcaseReel from './ShowcaseReel';
 import styles from './Videos.module.css';
 
 const topics = {
@@ -26,12 +27,21 @@ export default function VideoIndex({catalog}) {
           walkthrough includes captions and a transcript.
         </p>
         <nav className={styles.topics} aria-label="Video topics">
+          <a href="#product-films">Developer workflow films</a>
           {Object.entries(topics).map(([topic, label]) => (
             <a key={topic} href={`#${topic}`}>
               {label}
             </a>
           ))}
         </nav>
+        <section id="product-films">
+          <h2>Developer workflow films</h2>
+          <p className="fx-lede">
+            Fast 60 fps product films designed to read on mute or play with sound—from{' '}
+            <code>fibe.gg/llms.txt</code> and MCP to reusable Compose Playgrounds and 24/7 Cloud Agents on mobile.
+          </p>
+          <ShowcaseReel showCredits />
+        </section>
         {Object.entries(topics).map(([topic, label]) => (
           <section key={topic} id={topic}>
             <h2>{label}</h2>

@@ -6,6 +6,7 @@ import FeatureGrid from '@site/src/components/FeatureGrid';
 import MoreLink from '@site/src/components/site/MoreLink';
 import EarlyAccessForm from '@site/src/components/site/EarlyAccessForm';
 import ComposeDemo from '@site/src/components/ComposeDemo';
+import ShowcaseReel from '@site/src/components/ShowcaseReel';
 import PageSeo from '@site/src/components/site/PageSeo';
 import styles from './index.module.css';
 
@@ -157,7 +158,20 @@ export default function Home() {
       />
       <Hero />
       <main>
-        <section id="playgrounds" className="fx-band fx-band--alt" aria-labelledby="specs-heading">
+        <section id="workflow-films" className="fx-band fx-band--alt" aria-labelledby="films-heading">
+          <div className="fx-wrap fx-center">
+            <h2 id="films-heading" className="fx-headline">
+              One link in. <span className="fx-quiet">Playgrounds and Agents out.</span>
+            </h2>
+            <p className="fx-lede">
+              Connect MCP or <code>fibe.gg/llms.txt</code>, add four labels to <code>docker-compose.yml</code>, launch
+              reusable Playgrounds, and steer 24/7 Cloud Agents from your phone.
+            </p>
+            <ShowcaseReel />
+          </div>
+        </section>
+
+        <section id="playgrounds" className="fx-band" aria-labelledby="specs-heading">
           <div className="fx-wrap fx-center">
             <h2 id="specs-heading" className="fx-headline">
               Compose in. <span className="fx-quiet">Playground out.</span>
@@ -175,7 +189,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="fx-band" aria-labelledby="hosts-heading">
+        <section className="fx-band fx-band--alt" aria-labelledby="hosts-heading">
           <div className={`fx-wrap ${styles.split}`}>
             <div className={styles.splitText}>
               <h2 id="hosts-heading" className="fx-headline">

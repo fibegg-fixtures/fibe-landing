@@ -4,6 +4,7 @@ import ProductHero from '@site/src/components/site/ProductHero';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import CloudAgentDemo from '@site/src/components/CloudAgentDemo';
+import ShowcaseReel from '@site/src/components/ShowcaseReel';
 import MoreLink, {Chevron} from '@site/src/components/site/MoreLink';
 import EarlyAccessBand from '@site/src/components/site/EarlyAccessBand';
 import PageSeo from '@site/src/components/site/PageSeo';
@@ -202,7 +203,21 @@ export default function Agents() {
           </div>
         </section>
 
-        <section className="fx-band" aria-labelledby="close-heading">
+        <section id="workflow-films" className={`fx-band ${styles.anchor}`} aria-labelledby="agents-films-heading">
+          <div className="fx-wrap fx-center">
+            <h2 id="agents-films-heading" className={`fx-headline ${styles.twoLine}`}>
+              See the full flow.
+              <span className="fx-quiet"> From MCP to mobile.</span>
+            </h2>
+            <p className="fx-lede">
+              Four short 60 fps films covering <code>fibe.gg/llms.txt</code>, stateless <code>/mcp</code>, Compose
+              Playgrounds, and steering 24/7 Cloud Agents from your phone.
+            </p>
+            <ShowcaseReel />
+          </div>
+        </section>
+
+        <section className="fx-band fx-band--alt" aria-labelledby="close-heading">
           <div className="fx-wrap">
             <EarlyAccessBand
               id="close-heading"

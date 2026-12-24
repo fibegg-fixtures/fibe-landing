@@ -83,6 +83,10 @@ Keep the master edits, narration and synthetic fixtures in the private `fibe-ass
 
 Each entry also generates a watch page at `/videos/<guide-id>/`. Keep the video title consistent with the poster and write a short description of the specific workflow shown. Set `uploadDate` to the ISO 8601 timestamp when that recording first went public. The December 22 recordings use the completion time of the Cloudflare deployment in [run 51118883459](https://github.com/fibegg-fixtures/fibe-landing/actions/runs/51118883459). Keep that date when editing a description or guide. Use numbered plain-text WebVTT cues so the watch page and `llms-full.txt` reproduce the narration.
 
+## Developer workflow films
+
+Four 60 fps Cinetic Studio product films (no narration; designed to read on mute or play with music and interface cues) live in `static/video/showcase/` (`developer-workflow`, `mcp-and-llms-txt`, `compose-to-playgrounds`, and `cloud-agents-on-the-go`) and are rendered via `src/components/ShowcaseReel.jsx` and `src/data/showcaseVideos.js` on the homepage, `/agents/`, `/cloud-agents/`, and `/videos/`. Their rebuildable Python/Skia source, edit plans, audio credits, and review verification live in `fibe-assets/videos/2026-12-24-developer-flow/`.
+
 ## Refresh
 
 Use `fibe-skills/fibe-browser-audit/scripts/checkout/README.md` with the release distribution. The site export also includes CLI authorization, Enterprise Library, Inbox preferences, Team webhook setup and an example completed export under Data Backup → History. The Admin and inspector examples are synthetic like the launch flow. Refresh the editable handbook bundles separately.
