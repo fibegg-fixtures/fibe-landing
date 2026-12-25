@@ -8,7 +8,7 @@ keywords: [Task, job mode, scheduled job, cron, VCS trigger, CI, Job ENV, watche
 ---
 
 :::info[Enterprise]
-Tasks, schedules, triggers, and Job ENV are Enterprise-only; Community installations do not have them.
+Tasks, Task schedules, Task triggers and Job ENV require Enterprise. Both editions support [direct Agent triggers](/concepts/agents/#trigger-an-agent).
 :::
 
 A **Task** is a one-shot Docker Compose run with full service containers, logs, and terminal access while running. Watched-service exit codes decide whether the run succeeds or fails.
@@ -96,6 +96,12 @@ See [Authoring → Execution modes](/authoring/execution-modes/), [`mode-schedul
   <img src="/img/screens/enterprise/schedule.jpg" alt="A pull request from fix/retry triggers checkout-web tests on dev-host, with checkout-agent assigned to failures" loading="lazy" />
   <figcaption>This Spec runs a Task for pull requests from fix/retry. If a test fails, checkout-agent receives the logs.</figcaption>
 </figure>
+
+## Incoming Task webhooks
+
+Open **Tasks → Task webhooks → New trigger**. Choose a job Spec and Host in this workspace. Provide a same-workspace API key with `specs:read` for the Spec, `hosts:manage` for the Host and `playgrounds:write`. The trigger retains the key ID, and admission checks access again for each run. Revoking the key stops future launches.
+
+Save the secret and configure the sender using the [signing example](/advanced/webhooks/#incoming-webhooks). The body signals a run. It cannot change the Host, choose another Spec or inject Job ENV. After editing the Spec, review the changes and create a replacement webhook for the new revision. Check the delivery status for admission and the Tasks list for the job result.
 
 ## Job ENV: credentials for Task runs
 

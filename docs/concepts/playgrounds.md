@@ -69,6 +69,21 @@ If a Playground expires while it has uncommitted Git changes, Fibe keeps it runn
   <figcaption>The checkout-qa Playground shows its service dependencies, expiry and password-protected web address.</figcaption>
 </figure>
 
+## Share an internal preview
+
+By default, internal service URLs use HTTP Basic Auth. Find the username and password in the Playground console. A service can also supply its own authentication through Compose.
+
+### Single sign-on in Enterprise
+
+Use single sign-on to share a link without sharing the Playground password. The setting applies to **all internal services** in a Playground. External service URLs stay public. Use HTTPS for the installation's public origin and the Host's managed service URLs. The Host must be able to reach the installation over HTTPS.
+
+1. As the Playground owner or a Team administrator, open **Preview access** in the Playground console and enable **Single sign-on**.
+2. Keep **Members only** to allow the owner or existing members of the owning Team. To include reviewers, choose an enabled [OpenID Connect provider](/advanced/google-sign-in/) under **Additional reviewers** and enter one exact **Approved email domain**, such as `example.com`. This grants access to anyone whose provider verifies an address at that domain. The domain must match exactly, so an address at a subdomain does not qualify.
+3. Choose **Save preview access**, then **Rollout**. Wait for rollout to finish before sharing a service URL. Custom router aliases and direct TCP or UDP routes are incompatible with this setting. Any authentication middleware you added in Compose still applies.
+4. Send reviewers the internal service URL. Signed-in members can open it directly. Reviewers choose **Continue with your work account** and sign in with the selected provider. Fibe issues a ten-minute cookie scoped to the preview hostname without creating a Fibe account or adding a Team membership.
+
+Changing the reviewer policy invalidates existing preview cookies. Review and save the policy again after reconfiguring its provider. To return to Basic Auth, switch off single sign-on, save and roll out again. Existing SSO routes block requests until rollout replaces them.
+
 ## Plain Docker Compose
 
 A Playground runs a standard Docker Compose file with Fibe labels and an optional `x-fibe.gg` block. Local development does not require Fibe — run the same file locally with `docker compose up`.

@@ -23,7 +23,7 @@ Services communicate over the Compose `default` network using service names as D
 ## Step 2: Pick external vs internal visibility
 
 - **`fibe.gg/visibility: external`** (default when `fibe.gg/port` is set): public HTTPS route via Traefik at `https://<subdomain>.<host-root-domain>` with no Fibe Basic Auth layer. Use for user-facing apps.
-- **`fibe.gg/visibility: internal`**: same HTTPS routing, protected by HTTP Basic Auth. Find the default credentials under **HTTP Basic Auth (internal)** on the Playground. The route remains reachable by anyone who can reach the proxy. For Compose-only access, omit `fibe.gg/port`.
+- **`fibe.gg/visibility: internal`**: same HTTPS routing, protected by HTTP Basic Auth by default. Enterprise can enable single sign-on under **Preview access** and roll out again. A verified reviewer domain admits all matching work accounts to internal services. Find the default credentials under **HTTP Basic Auth (internal)** on the Playground. The route remains reachable by anyone who can reach the proxy. For Compose-only access, omit `fibe.gg/port`.
 
 To keep a service private to the Compose network, omit `fibe.gg/port` entirely.
 

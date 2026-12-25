@@ -153,11 +153,12 @@ export default function Agents() {
                 <span className="fx-quiet"> Ready 24/7.</span>
               </h2>
               <p className="fx-lede">
-                On Enterprise, run tests when a pull request changes and give an Agent the logs if a test fails.
-                Schedule a morning check for Sentry errors or connect a pipeline you already use.
+                Ask an Agent to review each pull request. On Enterprise, run tests first and send the logs
+                to an Agent when a watched service fails.
               </p>
               <PointList items={AUTOMATION_POINTS} />
               <div className="fx-actions">
+                <MoreLink to="/concepts/agents/#trigger-an-agent">Agent triggers</MoreLink>
                 <MoreLink to="/concepts/tasks/">Tasks &amp; CI triggers</MoreLink>
                 <MoreLink to="/sdk/intro/">SDK, CLI &amp; MCP</MoreLink>
               </div>

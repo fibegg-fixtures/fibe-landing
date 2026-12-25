@@ -36,7 +36,13 @@ Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname
   <figcaption>The Library collects templates, ENV packs, Agent output and Agent Presets for a Team.</figcaption>
 </figure>
 
+## Share a private preview
+
+[Playground single sign-on](/concepts/playgrounds/#single-sign-on-in-enterprise) lets Team members and approved reviewers use a work account to open an internal preview. Preview access alone grants no workspace membership.
+
 ## Automate with Tasks
+
+Use a [signed Task webhook](/concepts/tasks/#incoming-task-webhooks) to run a fixed job Spec on a selected Host. Both editions can [trigger an Agent directly](/concepts/agents/#trigger-an-agent) without running a Task.
 
 1. Write a job-mode Spec: a finite command with `fibe.gg/job_watch: "true"` on at least one service and no exposed services. See [Job configuration](/operate/job-configuration/).
 2. Choose how it starts: manually, on a cron or plain-language schedule, or on a repository event. Stateful Tasks queue overlapping runs one at a time. See [Execution modes](/authoring/execution-modes/).

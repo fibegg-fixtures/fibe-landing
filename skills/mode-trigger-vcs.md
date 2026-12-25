@@ -9,6 +9,8 @@ VCS-triggered Tasks are an **Enterprise** feature. A VCS-triggered template runs
 
 In the Enterprise Spec editor, open **Triggers → Triggers & Schedule**. Under **Git event trigger**, turn on **Enable CI trigger**, then set **Trigger on**, **Trigger branch**, **Watch Repository** and **Trigger Host**. If the editor reports that automatic execution is unavailable, saving this policy alone will not start runs.
 
+If only an Agent should act, open **Agent actions → Edit → Triggers** in either edition. A Git event can start an Agent or submit a prompt without creating a job Spec. Restrict senders. Use the Enterprise workflow below when you need a watched CI job.
+
 ## Required pieces
 
 1. `x-fibe.gg.metadata.job_mode: true`.

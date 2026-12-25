@@ -53,7 +53,7 @@ Hosts can also be managed through the API (create, update, delete, connection te
 
 ## Routing and service URLs
 
-A routed Compose service declares its container port and visibility through Fibe labels, and Fibe configures ingress under the Host's root domain. Public exposure makes a service reachable at its assigned URL; internal exposure requires Basic Auth credentials. Confirm DNS, certificates, firewall rules, and the Host's ingress settings before expecting routes to resolve.
+A routed Compose service declares its container port and visibility through Fibe labels, and Fibe configures ingress under the Host's root domain. Public exposure makes a service reachable at its assigned URL; internal exposure uses Basic Auth by default. Enterprise owners can [enable single sign-on for an internal preview](/concepts/playgrounds/#share-an-internal-preview). Confirm DNS, certificates, firewall rules, and the Host's ingress settings before expecting routes to resolve.
 
 On HTTPS Hosts that also serve as a public relay for private VMs, enabling the opt-in **Relay HTTP-01 ACME passthrough** setting under **Domains and TLS** excludes `/.well-known/acme-challenge/` from Traefik's port-80 HTTPS redirect (`allowACMEByPass`) so downstream relayed VMs can complete HTTP-01 challenges while normal HTTP traffic still redirects to HTTPS.
 

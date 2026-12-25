@@ -40,8 +40,8 @@ export const AUTOMATION_POINTS = [
     'Check Sentry errors, review open pull requests, and run weekly dependency updates with cron expressions or phrases like every weekday at 9am on Enterprise.',
   ],
   [
-    'Scriptable from any pipeline',
-    'Connect GitHub Actions, GitLab CI, Slack bots, or internal orchestrators using the fibe CLI, Go SDK, Webhooks, and built-in MCP server.',
+    'Start a review from Git or a webhook',
+    'In both editions, choose which events reach an Agent. Let it wake for a prompt or stop after an idle period. Both options start off.',
   ],
 ];
 
@@ -73,8 +73,13 @@ export const CAPABILITIES = [
     enterprise: true,
   },
   {
-    title: 'CI triggers, Schedules & Webhooks',
-    blurb: 'Wake Agents automatically from Git events, cron schedules, or platform lifecycle webhooks.',
+    title: 'Versioned skills and prompts',
+    blurb: 'Reuse a review checklist across projects. Fill in the project details and pin a version for each Agent.',
+    href: '/concepts/agents/#reuse-versioned-skills-and-system-prompts',
+  },
+  {
+    title: 'Tasks and schedules',
+    blurb: 'Schedule recurring prompts, start a Task from a signed webhook or send CI failures to an Agent.',
     href: '/concepts/tasks/',
     enterprise: true,
   },

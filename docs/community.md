@@ -46,6 +46,10 @@ A Fibe Template is a Compose file with Fibe service labels and launch variables.
   <figcaption>Launch → Docker Compose: choose a Host and supply a Compose file.</figcaption>
 </figure>
 
+## Automate a review
+
+[Connect Git events or a signed webhook](/concepts/agents/#trigger-an-agent) to a personal Agent. Reuse a [versioned skill or system prompt](/concepts/agents/#reuse-versioned-skills-and-system-prompts) for the review. Enable [wake and idle shutdown](/concepts/agents/#wake-and-idle-shutdown) independently if the Agent should run only when needed.
+
 ## Connect an AI assistant
 
 Claude, Codex or another local AI assistant can configure the `fibe` CLI against a Community installation automatically. Start a new chat with this prompt, replacing the example address with the installation's URL:

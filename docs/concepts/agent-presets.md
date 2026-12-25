@@ -15,6 +15,8 @@ An **Agent Preset** is a reusable starter configuration for creating new [Agents
 
 Save an immutable private revision, review what it captures, and publish a selected revision when ready. Other users can inspect, remix (fork), or create an independent Agent from a published revision.
 
+To reuse a single skill or system prompt on existing Agents, open [Instructions](/concepts/agents/#reuse-versioned-skills-and-system-prompts). Each skill and prompt has its own version history in the selected workspace. Choose the versions and parameter values for each Agent separately.
+
 ## What a revision captures
 
 When a preset revision is saved, Fibe captures only the authored configuration:

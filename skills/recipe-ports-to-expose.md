@@ -26,7 +26,7 @@ Always set `fibe.gg/port` to the **container** port (the right-hand number in `h
 1. **Identify the container port** from the rightmost segment of each `ports:` entry.
 2. **Choose visibility**:
    - Public web traffic → `fibe.gg/visibility: external` (default when `fibe.gg/port` is set).
-   - Admin or staff dashboards → `fibe.gg/visibility: internal` (protected by Playground Basic Auth).
+   - Admin or staff dashboards → `fibe.gg/visibility: internal` (protected by Basic Auth by default or optional Enterprise single sign-on).
    - Internal infrastructure (databases, queues, caches) → omit `fibe.gg/port` completely and remove `ports:`.
 3. **Add `fibe.gg/port` and `fibe.gg/visibility`** under `labels:` on the service.
 4. **Decide whether to keep `ports:`**:

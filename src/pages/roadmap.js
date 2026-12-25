@@ -52,7 +52,7 @@ function Milestones() {
           </ol>
         </nav>
         <div>
-          {ROADMAP.map(({id, title, today, planned}) => (
+          {ROADMAP.map(({id, title, today, planned, review}) => (
             <article key={id} id={id} className={styles.milestone} aria-labelledby={`${id}-heading`} tabIndex={-1}>
               <h2 id={`${id}-heading`} className="fx-title">
                 <a href={`#${id}`} data-active={active === id}>{title}</a>
@@ -60,7 +60,7 @@ function Milestones() {
               <dl>
                 <dt>Today</dt>
                 <dd className={styles.today}>{today}</dd>
-                <dt>Planned</dt>
+                <dt>{review ? 'In review' : 'Planned'}</dt>
                 <dd>{planned}</dd>
               </dl>
             </article>
@@ -91,7 +91,7 @@ export default function Roadmap() {
             alt="An indigo Ethernet cable winds through a white paper landscape to two miniature servers."
           >
             <p className="fx-lede">
-              We’re making it easier to share private Playgrounds, reuse Agent skills, trigger Agents from external and Git events and control who can deploy to each Host.
+              See what’s in review and what’s planned next. Features in review are being tested and may change before release.
             </p>
             <div className="fx-actions">
               <a className="button button--primary" href="#milestones">Explore milestones</a>

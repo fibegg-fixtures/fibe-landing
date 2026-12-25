@@ -131,7 +131,7 @@ export const VPC_POINTS = [
   ],
   [
     'Choose who can reach the app',
-    'Set visibility to internal to require Basic Auth. To keep the address off the public internet, restrict access to the Host on your network.',
+    'Internal services require Basic Auth by default. Enterprise can use Playground single sign-on. Restrict network access to keep the address off the public internet.',
   ],
 ];
 
@@ -180,6 +180,17 @@ export const LAYERS = [
     title: 'OIDC SSO, 2FA & passkeys',
     blurb: 'OpenID Connect sign-in, custom provider icons, and account linking (plus Enterprise claim and verified email domain Team mappings), TOTP, hardware passkeys, and recent-auth checks.',
     href: '/advanced/security/',
+  },
+  {
+    title: 'Signed inbound webhooks',
+    blurb: 'Check the sender’s signature, timestamp and delivery ID before an Agent acts. Use a scoped key to start a Task in Enterprise.',
+    href: '/advanced/webhooks/#incoming-webhooks',
+  },
+  {
+    title: 'Playground single sign-on',
+    blurb: 'Open internal previews to members and approved work accounts. Preview-only reviewers receive no workspace access.',
+    href: '/concepts/playgrounds/#single-sign-on-in-enterprise',
+    enterprise: true,
   },
   {
     title: 'Secret Vault & Job ENV',

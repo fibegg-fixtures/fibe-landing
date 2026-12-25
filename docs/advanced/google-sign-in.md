@@ -12,6 +12,8 @@ Both Fibe Community and Fibe Enterprise support **OpenID Connect (OIDC)** sign-i
 - **Fibe Community** supports **one** OIDC connection for the single installation administrator account. Community never creates new accounts via OIDC; the administrator signs in first and links their identity in **Profile → Security & Sessions**.
 - **Fibe Enterprise** supports **multiple** OIDC connections alongside the built-in **Google** sign-in integration, verified-email account creation (governed by your installation's signup, invitation, or Team-mapping policy), hosted-domain invitations, and per-connection **Team mappings**.
 
+Enterprise Playground owners can also use an enabled OIDC connection for [preview-only reviewers](/concepts/playgrounds/#share-an-internal-preview). This option requires a verified email at the approved domain. It skips signup and Team mappings. The built-in Google sign-in button remains available to existing members through normal sign-in.
+
 ## Configure an OpenID Connect provider
 
 1. Open **Admin → Settings → Sign-in & security** and locate the **OpenID Connect** panel (or use **Installation Settings → OpenID Connect** in Fibe Agents).

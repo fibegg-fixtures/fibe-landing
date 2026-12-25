@@ -9,7 +9,10 @@ export const ROADMAP = [
     today: (
       <>Internal Playground services use <Link to="/concepts/hosts/#routing-and-service-urls">HTTP Basic Auth</Link> to protect preview URLs.</>
     ),
-    planned: 'Single sign-on will let reviewers open a preview with their work accounts, so you can share a link without sending a password.',
+    review: true,
+    planned: (
+      <>Protect internal services with Enterprise single sign-on. Members and approved work accounts can open a preview without sharing a password. <Link to="/concepts/playgrounds/#single-sign-on-in-enterprise">Read the guide</Link>.</>
+    ),
   },
   {
     id: 'agent-instructions',
@@ -18,7 +21,10 @@ export const ROADMAP = [
     today: (
       <>You can save skills and a system prompt together in an Enterprise <Link to="/concepts/agent-presets/">Agent Preset</Link> revision.</>
     ),
-    planned: 'Parameters will let you reuse instructions across projects, with a separate version history for each skill and system prompt.',
+    review: true,
+    planned: (
+      <>In both editions, reuse a skill or system prompt with project parameters. Choose when each Agent adopts a new version. <Link to="/concepts/agents/#reuse-versioned-skills-and-system-prompts">Read the guide</Link>.</>
+    ),
   },
   {
     id: 'template-files',
@@ -45,7 +51,10 @@ export const ROADMAP = [
     today: (
       <>Enterprise sends <Link to="/advanced/webhooks/">outbound webhooks</Link>, while inbound triggers are limited to GitHub, Gitea and API calls.</>
     ),
-    planned: 'Signed inbound webhook URLs will let external tools start or prompt an Agent or trigger a Task from any HTTP payload.',
+    review: true,
+    planned: (
+      <>Use signed HTTP requests to start or prompt an Agent in either edition, or run a Task on a selected Enterprise Host. <Link to="/advanced/webhooks/#incoming-webhooks">Read the guide</Link>.</>
+    ),
   },
   {
     id: 'git-agent-triggers',
@@ -54,15 +63,21 @@ export const ROADMAP = [
     today: (
       <>GitHub and Gitea webhooks run <Link to="/concepts/tasks/#schedules--triggers">CI Tasks</Link> and notify an Agent only when a watched service fails.</>
     ),
-    planned: 'You’ll be able to trigger an Agent directly on pushes, pull requests, comments or labels, so an Agent can review every pull request automatically.',
+    review: true,
+    planned: (
+      <>Choose which pushes, pull requests, comments or labels trigger an Agent in either edition. Limit who can trigger it by sender. <Link to="/concepts/agents/#trigger-an-agent">Read the guide</Link>.</>
+    ),
   },
   {
     id: 'agent-wake-on-trigger',
-    label: 'Wake Agents on trigger',
-    title: 'Auto-start stopped Agents on trigger',
+    label: 'Wake and idle shutdown',
+    title: 'Wake Agents on trigger and stop them when idle',
     today: (
       <>Enterprise <Link to="/concepts/agents/#schedules">Agent schedules</Link> and CI failure notifications deliver only to Agents that are already running.</>
     ),
-    planned: 'Triggers and schedules will wake a stopped Agent on its Host automatically and deliver the prompt once the runtime is ready.',
+    review: true,
+    planned: (
+      <>In either edition, opt in to wake an Agent on a prompt, stop it after an idle interval, or both. Each Agent keeps its current behavior until you choose. <Link to="/concepts/agents/#wake-and-idle-shutdown">Read the guide</Link>.</>
+    ),
   },
 ];

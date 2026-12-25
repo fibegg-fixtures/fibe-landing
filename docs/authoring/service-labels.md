@@ -36,7 +36,7 @@ Always use credential-free HTTPS URLs in `fibe.gg/repo_url`. Fibe resolves Git a
 | Label | Purpose |
 | --- | --- |
 | `fibe.gg/port` | Container port to route through Traefik (`1`–`65535`). |
-| `fibe.gg/visibility` | `external` for a public HTTPS URL, or `internal` for a URL gated by Basic Auth. Defaults to `external`. |
+| `fibe.gg/visibility` | `external` for a public HTTPS URL, or `internal` for a [protected URL](/concepts/playgrounds/#share-an-internal-preview) that uses Basic Auth by default. Defaults to `external`. |
 | `fibe.gg/subdomain` | Subdomain under the Host's root domain: lowercase letters, digits, and internal hyphens. Use `@` to bind at the root domain itself. Defaults to the service name. |
 | `fibe.gg/path_rule` | Share a subdomain across multiple services with Traefik path matchers (`Path`, `PathPrefix`, `PathRegexp`), combined with `&&` or `||`. Other matchers such as `Host` or `Headers` are rejected. |
 

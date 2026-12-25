@@ -1,11 +1,51 @@
 ---
 title: Webhooks
-description: Outbound HMAC-signed HTTP event callbacks on Enterprise with granular filters, retries, and test deliveries.
+description: Sign inbound requests to start or prompt an Agent, run an Enterprise Task or send outbound Enterprise event callbacks.
 slug: /advanced/webhooks
 sidebar_position: 8
 image: /img/og/advanced-webhooks.png
 keywords: [webhooks, HTTP, notifications, events, signature, HMAC, granular filters, event_filters, Enterprise]
 ---
+
+## Incoming webhooks
+
+Both editions accept signed requests for Agents. Enterprise also accepts [Task webhooks](/concepts/tasks/#incoming-task-webhooks). For an Agent, open **Edit → Triggers → New trigger**, choose **Signed webhook**, then choose the action. A prompt can include the entire body as `{{payload}}` or one field such as `{{payload.ticket.id}}`. Substitution runs once. Keep the rendered prompt within 10,000 UTF-8 bytes.
+
+Copy the URL and signing secret before closing the panel. Store the secret in the sender’s secret manager. Use HTTPS. Never put the secret in the URL or in a prompt. A sender that cannot sign requests needs a trusted adapter.
+
+Send a `POST` to the generated `/webhooks/inbound/{id}` URL. Keep the raw body within 64 KiB. Use JSON, form-encoded fields or UTF-8 text. Sign the exact bytes you send. This Node.js example reads both settings from the environment.
+
+```js
+import {createHmac, randomUUID} from 'node:crypto';
+
+const body = JSON.stringify({ticket: {id: 'OPS-24'}});
+const id = randomUUID();
+const timestamp = String(Math.floor(Date.now() / 1000));
+const signature = createHmac('sha256', process.env.FIBE_SIGNING_SECRET)
+  .update(timestamp + '.' + id + '.')
+  .update(body)
+  .digest('hex');
+
+const response = await fetch(process.env.FIBE_WEBHOOK_URL, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-Fibe-Timestamp': timestamp,
+    'X-Fibe-Delivery': id,
+    'X-Fibe-Signature': 'sha256=' + signature,
+  },
+  body,
+});
+if (response.status !== 202) throw new Error('Delivery failed with HTTP ' + response.status);
+```
+
+Use a fresh delivery ID for each event. On retry, reuse the ID and body and sign again with a current timestamp. Fibe accepts timestamps within five minutes. It deduplicates IDs per trigger while receipts are retained. Completed receipts older than 30 days are cleared as new deliveries arrive.
+
+**202 Accepted** means Fibe queued the event or recognized a duplicate. Select **Refresh** under Triggers for recent results. **401** covers an invalid signature, timestamp or disabled endpoint. **422** indicates an invalid payload or unusable rendered prompt. Back off on **503**, including after 60 deliveries in a minute. Check the Agent’s [wake settings](/concepts/agents/#wake-and-idle-shutdown) if a stopped Agent did not receive a prompt.
+
+Rotate the signing secret if it was exposed. Update the sender immediately. Changing the trigger invalidates queued work tied to its old revision. Work already started can continue. To change the action or target, create a replacement and delete the original.
+
+## Outbound webhooks
 
 :::info[Enterprise]
 Outbound webhooks are Enterprise-only; Community installations do not include them.

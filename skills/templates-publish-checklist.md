@@ -36,7 +36,7 @@ Passing JSON Schema alone is not sufficient. See [reference-validation-pipeline]
 - [ ] User-facing HTTP uses `fibe.gg/port` (raw Compose `ports:` is stripped by default with a warning and does not create a Traefik route).
 - [ ] `fibe.gg/subdomain` is set only when the default service-name subdomain is not desired.
 - [ ] `fibe.gg/path_rule` uses only `Path`, `PathPrefix`, or `PathRegexp` (never `Host`, `Headers`, `Method`, `Query`, or `ClientIP`).
-- [ ] Admin consoles use `fibe.gg/visibility: internal` (Basic Auth) alongside `fibe.gg/port`.
+- [ ] Admin consoles use `fibe.gg/visibility: internal` (Basic Auth by default or Enterprise single sign-on) alongside `fibe.gg/port`.
 - [ ] Non-Fibe labels are intentional and safe.
 
 ## Zero-downtime

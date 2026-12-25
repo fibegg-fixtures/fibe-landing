@@ -77,7 +77,7 @@ labels:
   fibe.gg/visibility: external
 ```
 
-Use `fibe.gg/visibility: internal` instead of `external` when a service should sit behind Basic Auth (for example, admin consoles or internal dashboards).
+Use `fibe.gg/visibility: internal` instead of `external` for admin consoles or internal dashboards. Internal services use Basic Auth by default. Enterprise also supports [single sign-on for internal previews](/concepts/playgrounds/#share-an-internal-preview).
 
 See [`recipe-ports-to-expose`](/reference/recipe-ports-to-expose/).
 
@@ -175,7 +175,7 @@ A typical iteration loop:
 | Intent | Labels / settings |
 | --- | --- |
 | Public HTTP from a prebuilt image | `fibe.gg/port: PORT`<br />`fibe.gg/visibility: external` |
-| Internal-only HTTP behind Basic Auth | `fibe.gg/port: PORT`<br />`fibe.gg/visibility: internal` |
+| Internal HTTP with Basic Auth by default | `fibe.gg/port: PORT`<br />`fibe.gg/visibility: internal` |
 | Build from a Repository | `fibe.gg/repo_url` (optionally `fibe.gg/dockerfile`, `fibe.gg/branch`, `fibe.gg/source_mount`) |
 | Live-edit dev mode | `fibe.gg/repo_url` + `fibe.gg/start_command` + `fibe.gg/production: "false"` (mount target uses `fibe.gg/source_mount`, then `working_dir`, defaulting to `/app`) |
 | Zero-downtime rollouts | `fibe.gg/zerodowntime: "true"` + the `fibe.gg/healthcheck_*` labels |

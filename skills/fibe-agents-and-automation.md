@@ -13,6 +13,10 @@ An Agent is an AI coding assistant running the open-source `ghcr.io/fibegg/fibe-
 
 Store LLM provider API keys and CLI OAuth credentials in Fibe's Agent credential settings — never inside Compose files, Repository source, or logs.
 
+In Bridge, use **Agent actions → Edit → Instructions** to save a skill or system prompt and reuse it across Agents. Enter plain text placeholders such as `{{inputs.PROJECT}}`, then fill them and choose a version for each Agent. The next start installs the selected skills and appends one selected system prompt. New versions require an explicit selection on each Agent. Enterprise keeps Team instructions separate from personal ones. Anyone with access can read parameter values, so omit secrets.
+
+Both editions support **Edit → Triggers** for signed HTTP requests and GitHub pushes, pull requests, comments and labels. Enterprise also accepts managed Gitea events. Choose a start-only action or a prompt. Restrict senders and treat payload text as untrusted. In **General**, wake and idle shutdown are separate per-Agent opt-ins. Wake can reverse a manual Stop. The editable 30-minute idle suggestion has no effect until enabled. A start-only rule grants explicit permission to start.
+
 Enterprise adds:
 - **Shared Team Agents**: all accepted members of a Team workspace share access to the Team's Hosts and Agents.
 - **Agent Schedules** (`agent_pokes`): recurring 5-field cron or plain-language prompts delivered to an Agent Conversation or Inbox.
@@ -25,6 +29,8 @@ Enterprise adds:
 Use a Task for finite work such as CI test runs, database migrations, or backups. A Task runs a job-mode Spec (`x-fibe.gg.metadata.job_mode: true` with at least one `fibe.gg/job_watch: "true"` service and no exposed services). Every watched service must exit when its work completes so Fibe can record pass/fail status and tear down the run.
 
 Use a Playground for applications and dev servers that should remain running. See [mode-job-task](mode-job-task.md) for full Task rules.
+
+Use **Task webhooks** to bind a signed request to a Host, a job Spec revision and a scoped API key. The request body cannot override the job environment. Agent wake also applies to Enterprise schedules and CI failure notifications.
 
 ## Scheduled and Repository-triggered Tasks (Enterprise)
 

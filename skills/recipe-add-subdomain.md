@@ -125,7 +125,7 @@ For each exposed service:
 1. Fibe sets `traefik.enable=true` and attaches Traefik to the `{COMPOSE_PROJECT_NAME}_default` network.
 2. The HTTP `web` router matches `` Host(`<subdomain>.<root>`) ``.
 3. The HTTPS `websecure` router matches the same hostname with ACME TLS.
-4. Services with `fibe.gg/visibility: internal` also require Basic Auth using the Playground's internal-access credentials (shown in Playground details).
+4. Services with `fibe.gg/visibility: internal` use Basic Auth by default unless Enterprise Playground single sign-on is enabled. For Basic Auth, use the Playground's internal-access credentials (shown in Playground details).
 5. Any `fibe.gg/path_rule` is ANDed with the hostname rule.
 
 See [reference-fibe-labels](reference-fibe-labels.md) for the full label reference.

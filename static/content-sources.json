@@ -1,21 +1,21 @@
 {
-  "reviewed_at": "2026-12-24",
+  "reviewed_at": "2026-12-25",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "8c93ec3754cca20b909e4cc0a9dddc6848da35c1"
+    "revision": "785ab45fb18bb213da7ffd3a71843fe1240da62c"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "249aab9456a491e3b165cd206b1ed0498ea904da"
+    "revision": "7bfd9a7df9872f734c036b0b7fc1017f3a9aba21"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "55f239dd4744c4f7c2a8981a802a3d3c4acb8e69"
+    "revision": "9facc392fbaa0b088b40697660f235298c5e8f15"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
     "revision": "483f4a52fda9e3265fd587b23181ba6d1593a36e"
   },
   "sdk_release": "v0.4.12",
-  "qualification": "Generated reference review against both editions’ committed API contracts, the web UI with presentation data, the Compose validators and the tagged SDK with local route manifests. No live workload or provider qualification is implied."
+  "qualification": "Review build for Agent automation, reusable instructions and Enterprise preview access. Contracts and guides reflect the pinned source revisions. These changes have not been released. Existing screenshots and videos illustrate the earlier Checkout workflows. The public SDK release is unchanged."
 }

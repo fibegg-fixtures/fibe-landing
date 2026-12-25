@@ -76,7 +76,7 @@ Container port integer or numeric string in `1..65535`. To make the port configu
 
 Lowercase `external` or `internal` (requires `fibe.gg/port`). Defaults to `external` when omitted.
 - `external`: public HTTPS route via Traefik.
-- `internal`: HTTPS route with Basic Auth. The default credentials are under **HTTP Basic Auth (internal)** on the Playground. Omit `fibe.gg/port` for a service that should have no Fibe HTTP route.
+- `internal`: HTTPS route with Basic Auth by default. Enterprise can enable single sign-on under **Preview access** for all internal services. The default credentials are under **HTTP Basic Auth (internal)** on the Playground. Omit `fibe.gg/port` for a service that should have no Fibe HTTP route.
 
 ### `fibe.gg/subdomain`
 
