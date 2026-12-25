@@ -39,7 +39,7 @@ const response = await fetch(process.env.FIBE_WEBHOOK_URL, {
 if (response.status !== 202) throw new Error('Delivery failed with HTTP ' + response.status);
 ```
 
-Use a fresh delivery ID for each event. On retry, reuse the ID and body and sign again with a current timestamp. Fibe accepts timestamps within five minutes. It deduplicates IDs per trigger while receipts are retained. Completed receipts older than 30 days are cleared as new deliveries arrive.
+Use a fresh delivery ID for each event. Choose 1–128 ASCII letters, digits, hyphens, underscores or colons. A UUID works well. Periods separate the fields in the signed message. On retry, reuse the ID and body and sign again with a current timestamp. Fibe accepts timestamps within five minutes. It deduplicates IDs per trigger while receipts are retained. Completed receipts older than 30 days are cleared as new deliveries arrive.
 
 **202 Accepted** means Fibe queued the event or recognized a duplicate. Select **Refresh** under Triggers for recent results. **401** covers an invalid signature, timestamp or disabled endpoint. **422** indicates an invalid payload or unusable rendered prompt. Back off on **503**, including after 60 deliveries in a minute. Check the Agent’s [wake settings](/concepts/agents/#wake-and-idle-shutdown) if a stopped Agent did not receive a prompt.
 
