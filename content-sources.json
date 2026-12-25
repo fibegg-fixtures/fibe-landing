@@ -6,7 +6,7 @@
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "05645fd7adee3fa7b0f7fa5f136b8c2f5e8ca25b"
+    "revision": "f3979c7a76a50880e7037206fd75512f8fa0b154"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
