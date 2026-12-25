@@ -2,20 +2,20 @@
   "reviewed_at": "2026-12-25",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "c35f65c68720881367357897012170346cb07ce8"
+    "revision": "b525b1d75eaac185be2747b5a9321b8e8cd6a8cf"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "f3979c7a76a50880e7037206fd75512f8fa0b154"
+    "revision": "7505898c7093d6f5dcc3e2a426f656af298f9d6a"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "9facc392fbaa0b088b40697660f235298c5e8f15"
+    "revision": "0894f82b17f95812b05733512251a8d02cffc6ab"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
     "revision": "483f4a52fda9e3265fd587b23181ba6d1593a36e"
   },
   "sdk_release": "v0.4.12",
-  "qualification": "Review build for Agent automation, reusable instructions and Enterprise preview access. Contracts and guides reflect the pinned source revisions. These changes have not been released. Existing screenshots and videos illustrate the earlier Checkout workflows. The public SDK release is unchanged."
+  "qualification": "Community 1.0.53 and Enterprise 1.0.71. The guides and contracts cover Agent triggers, lifecycle settings and reusable instructions. Task webhooks and Playground single sign-on require Enterprise. The SDK remains at v0.4.12. Earlier Checkout screenshots and videos may show the previous composer."
 }

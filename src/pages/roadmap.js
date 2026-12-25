@@ -8,7 +8,7 @@ import styles from './roadmap.module.css';
 
 const title = 'Roadmap 2027';
 const description =
-  'See what’s planned for Fibe in 2027, including Playground SSO, versioned Agent skills and prompts, Template file attachments, per-Host permissions, inbound webhooks, Git Agent triggers and wake-on-trigger.';
+  'Explore Agent automation and Enterprise Playground SSO, and see plans for Template file attachments and per-Host permissions.';
 
 function Milestones() {
   const [active, setActive] = useState(ROADMAP[0].id);
@@ -52,16 +52,25 @@ function Milestones() {
           </ol>
         </nav>
         <div>
-          {ROADMAP.map(({id, title, today, planned, review}) => (
+          {ROADMAP.map(({id, title, today, planned, released}) => (
             <article key={id} id={id} className={styles.milestone} aria-labelledby={`${id}-heading`} tabIndex={-1}>
               <h2 id={`${id}-heading`} className="fx-title">
                 <a href={`#${id}`} data-active={active === id}>{title}</a>
               </h2>
               <dl>
-                <dt>Today</dt>
-                <dd className={styles.today}>{today}</dd>
-                <dt>{review ? 'In review' : 'Planned'}</dt>
-                <dd>{planned}</dd>
+                {released ? (
+                  <>
+                    <dt>Available now</dt>
+                    <dd>{released}</dd>
+                  </>
+                ) : (
+                  <>
+                    <dt>Today</dt>
+                    <dd className={styles.today}>{today}</dd>
+                    <dt>Planned</dt>
+                    <dd>{planned}</dd>
+                  </>
+                )}
               </dl>
             </article>
           ))}
@@ -91,7 +100,7 @@ export default function Roadmap() {
             alt="An indigo Ethernet cable winds through a white paper landscape to two miniature servers."
           >
             <p className="fx-lede">
-              See what’s in review and what’s planned next. Features in review are being tested and may change before release.
+              Explore the latest releases and see what’s planned next. Follow the links to try each new feature.
             </p>
             <div className="fx-actions">
               <a className="button button--primary" href="#milestones">Explore milestones</a>

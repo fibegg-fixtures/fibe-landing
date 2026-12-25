@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v9
+**Document version:** v10
 **Last updated:** 2026-12-25
 
 ## Product Overview
@@ -12,7 +12,7 @@
 - **Fibe Community:** Free to self-host on your own servers (single container, built-in SQLite and local storage, Personal workspace, 1 OpenID Connect identity provider with custom PNG icon, hosted stateless `/mcp`, scoped API keys with per-key GitHub and created-resource grants, opt-in Fibe Agents mobile push notifications).
 - **Fibe Enterprise:** Licensed self-hosted edition for teams (scales on PostgreSQL, Redis, and S3-compatible storage; Keygen-verified license; multiple OpenID Connect providers with custom PNG icons, Google sign-in, and OIDC claim + verified email domain `@example.com` Team mappings; logical workspace export/import via `fibe-enterprise operator transfer`). **Pay only per Host and per Team** (concrete pricing TBD). No per-seat / per-team-member fees and no CPU-core or compute markups.
 
-**In review for a future release.** Both editions can use a signed webhook or selected Git events to start or prompt an Agent. Teams can reuse the same review instructions while each Agent pins its own skill and system prompt versions and supplies project parameters. Wake and idle shutdown are independent opt-ins. Enterprise adds signed Task launches and Playground sign-in for members and approved preview-only reviewers. Check the installed version before a demo or proposal.
+**Agent automation in Community 1.0.53 and Enterprise 1.0.71.** Both editions can use a signed webhook or selected Git events to start or prompt an Agent. Teams can reuse the same review instructions while each Agent pins its own skill and system prompt versions and supplies project parameters. Wake and idle shutdown are independent opt-ins. Enterprise adds signed Task launches and Playground sign-in for members and approved preview-only reviewers. Check the installed version before a demo or proposal.
 
 ## Target Audience
 **Target companies:** Solo builders, indie founders, small businesses, lean product startups, engineering teams, and security-conscious or regulated organizations (including private-VPC and air-gapped environments) and AI researchers.
@@ -214,6 +214,7 @@ Open checkout-qa in Playgrounds. Select web, follow its API dependency and inspe
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
 
+- v10 (2026-12-25) — Identified the releases that include automation, instruction versions and preview access.
 - v9 (2026-12-25) — Added review-stage Agent triggers, lifecycle settings and instruction versions in both editions. Distinguished Enterprise Task webhooks and Playground SSO.
 - v8 (2026-12-24) — Updated Early Access funnel for personal Fibe Community beta environments (`saas.fibe.live`, separate Buttondown newsletter), added hosted stateless `/mcp`, per-key GitHub App repository grants, opt-in created-resource grants, verified email domain OIDC Team mappings & custom PNG icons, Enterprise logical workspace transfer CLI, `fibe-agent-go` default runtime, 58 narrated guide videos, UX simplification wave across web/Agent/Apple (Builds 40 & 26), and corrected Host concurrency `1–16`.
 - v7 (2026-12-19) — Aligned native app Early Access across all six platforms (iPhone, iPad, Mac, Android, Windows, Linux), added optional per-device signed reply previews (never persisted on `push.fibe.gg`), workspace security policies, and expandable per-resource limits.

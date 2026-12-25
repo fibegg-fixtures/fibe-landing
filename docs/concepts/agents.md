@@ -114,7 +114,7 @@ Map settings, including custom environment values and tool toggles, merge across
 
 Pick an authenticated Agent and a reachable [Host](/concepts/hosts/) configured for Agent workloads. Fibe starts the Agent container and serves its chat at a protected URL in Bridge.
 
-Agent chats do not expire on their own. They stay running until stopped or cleaned up, and are independent of any [Playground](/concepts/playgrounds/) — Agents can inspect and manage Playgrounds, Repositories, and Specs through their configured tools (such as the Fibe MCP server).
+By default, an Agent stays running until you stop it or clean it up. You can also [stop it automatically when idle](#wake-and-idle-shutdown). Stopping a [Playground](/concepts/playgrounds/) leaves the Agent running. Agents can inspect and manage Playgrounds, Repositories, and Specs through their configured tools, including the Fibe MCP server.
 
 If a runtime operation fails, inspect the Host status and Agent runtime status before retrying. Runtime errors return stable status codes: a busy Agent can queue messages, invalid credentials prompt re-authentication, and stopped or unreachable chats report their current state.
 
@@ -134,6 +134,8 @@ Each chat gets a stable subdomain such as `gandalf.<host-domain>`, covered by th
 ## Conversations
 
 Every chat thread is a **Conversation** storing its messages, replies, and related activity together. An Agent can hold many Conversations in parallel, and any Conversation can be resumed later.
+
+In Bridge, expand the composer to review a long draft. Attach files and choose a model before sending. While a reply is in progress, queue a follow-up or stop the response. Open a tool result to see its details without leaving the Conversation. Available controls depend on the provider.
 
 Agents can attach generated files, screenshots, reports, and binary deliverables directly to assistant replies (`attach_file`), including interactive inline **3D `.glb` model** previews that can be rotated and exported as PNG stills, animated GIFs, or 6-second turntable videos in Bridge and Fibe Agents. In **Fibe Agents**, conversations also support scoped encrypted **Search** across chats, **Find in conversation**, a **Files & Links** browser, interactive Home Screen widgets, and biometric **App Lock**.
 
