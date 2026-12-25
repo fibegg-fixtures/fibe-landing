@@ -141,7 +141,8 @@
   scroll-margin-top: var(--offset);
 }
 .milestone:not(:last-child) {
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  --gap: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: var(--gap);
 }
 .milestone h2 a {
   color: inherit;
@@ -215,6 +216,9 @@
   .milestone h2 a::before {
     display: block;
     top: 0.95rem;
+  }
+  .milestone:not(:last-child)::before {
+    height: calc(100% + var(--gap));
   }
   .milestone h2 a::before {
     transform: translateY(-50%);
