@@ -65,6 +65,7 @@ A Rollout preserves uncommitted changes and stops if it would have to replace th
 - **Service URLs:** public and internal HTTPS routes per exposed service.
 - **Live logs** per service.
 - **In-browser terminal** per service.
+- **Port mappings:** check the resulting binding in the Compose preview. Remapping a container port replaces its published binding, including any original Host IP restriction. Other bindings keep their addresses and protocols.
 - **Environment overrides:** adjust values without rebuilding images.
 - **ENV packs (Enterprise):** pick [ENV packs](/concepts/env-packs/) from Library when creating the Playground, or choose **More → ENV packs** on its row later to reorder, detach, retarget, or renew them.
 - **Service discovery:** containers reach each other by service name over the Compose network.

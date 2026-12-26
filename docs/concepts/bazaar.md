@@ -17,6 +17,8 @@ The **Bazaar** is the installation's public catalog for published [Templates](/c
 
 A Template version appears in the Bazaar when it is marked public and includes the metadata required by the catalog. Bazaar listings are a view over the same Templates stored in [Library](/concepts/library/), not a separate system. Published [Agent Presets](/concepts/agent-presets/) appear under the **Agent Presets** tab with a shortcut back to personal presets in Library.
 
+When you launch or fork a Template, Fibe checks the sources for the version you selected. If an older version points to an unavailable source, you can still use a version whose sources are ready.
+
 ## Browse
 
 From the Bazaar page:

@@ -103,6 +103,10 @@ Open **Tasks → Task webhooks → New trigger**. Choose a job Spec and Host in 
 
 Save the secret and configure the sender using the [signing example](/advanced/webhooks/#incoming-webhooks). The body signals a run. It cannot change the Host, choose another Spec or inject Job ENV. After editing the Spec, review the changes and create a replacement webhook for the new revision. Check the delivery status for admission and the Tasks list for the job result.
 
+## Override a value for one run
+
+Use `env_overrides` on a Task trigger request to replace a Compose value for one run. A service-specific value takes precedence. For example, if Compose sets `LOG_LEVEL=info` and the run sets `LOG_LEVEL=debug`, services use `debug` unless they have their own override. Use `_global` for defaults that should leave nonempty Compose values in place.
+
 ## Job ENV: credentials for Task runs
 
 Store reusable Task credentials — such as deploy tokens, API keys, and backup passwords — as **Job ENV entries** in one of two scopes:
