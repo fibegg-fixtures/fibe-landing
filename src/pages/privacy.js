@@ -94,6 +94,14 @@ export default function PrivacyPage() {
                 content needed for operations members explicitly initiate.
               </li>
               <li>
+                <strong>Agent private networks</strong> are optional. If you enable one, a VPN
+                container on the Host uses your settings to connect to Tailscale, NetBird,
+                ZeroTier or a WireGuard peer. The network operator can see connection metadata
+                and traffic routed through that network. When you select a Vault Secret in
+                Enterprise, the installation copies the credential into the Agent configuration
+                when you save it.
+              </li>
+              <li>
                 <strong>Cookies and optional operator telemetry:</strong> Self-hosted installations
                 use first-party session, CSRF, and preference cookies to protect accounts and store
                 display choices (with no third-party analytics cookies). Product analytics (server-side

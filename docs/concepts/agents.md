@@ -35,6 +35,23 @@ After creation, open **Agent actions** (the three dots beside the Agent in Bridg
 - **Fibe API key & GitHub access:** attach a scoped key marked **Available to Agents**; GitHub tokens are minted only for the repositories and permission profile configured on that key under **Profile → API Keys**.
 - Open **Secrets** to manage the **Agent password** that protects the chat URL. To replace it, select **Regenerate password** and confirm **Regenerate**. Restart any running chat to apply the change and reopen the Agent to reconnect.
 
+## Reach a private service from an Agent
+
+In either edition, use **Private network** when an Agent needs a private API, database or Git server. Choose a trusted Host and grant the Agent access only to the routes it needs. Fibe starts a VPN container alongside the Agent. That container needs `NET_ADMIN`. Tailscale, NetBird and ZeroTier also need `/dev/net/tun` on the Host.
+
+1. In Bridge, create an Agent or choose **Agent actions → Edit**. Turn on **Private network** and choose a **VPN provider**.
+2. Enter the connection details below. Enterprise users can select an authorized Vault Secret for a credential. Fibe copies its value when you save.
+3. Save and restart a running Agent. Reopen the editor to check the connection, or run `fibe ag runtime-status <agent-name>`.
+
+| Provider | What to supply | What to check |
+| --- | --- | --- |
+| Tailscale | A dedicated auth key | Approve the subnet routes needed to reach the service. |
+| NetBird | A setup key and, for self-hosting, the HTTPS management origin | Leave **Management URL** empty for NetBird Cloud. |
+| ZeroTier | The network ID | Authorize the device ID in ZeroTier Central. Start again if the first attempt timed out. |
+| WireGuard | A dedicated client configuration with private routes and no shell hooks | An active interface alone doesn’t confirm a handshake. Check connectivity to the intended service. |
+
+Choose **Replace connection** after rotating a key or updating a saved Secret. To disconnect, turn off **Private network**. Save and restart the running Agent after either change. See [CLI and MCP examples](/sdk/workflows/#connect-an-agent-to-a-private-network).
+
 ## Reuse versioned skills and system prompts
 
 Use **Instructions** to share a review checklist or writing style across Agents. Both editions support personal instructions. On Enterprise, open a Team Agent to work with that Team’s instructions.
@@ -154,7 +171,7 @@ For Git, select the Repository and an event. Subscribe the Repository webhook to
 | Comment | A new issue, pull request or review comment. An optional prefix matches the start of the trimmed comment. |
 | Label added | A label event with a label name. An optional filter matches the exact name. |
 
-An empty branch matches any branch. Events without a branch, including many issue comments, cannot match a branch filter. Enter trusted sender logins separated by commas. Bot senders and explicitly marked fork PRs are excluded by default. **Allow external events** removes the sender and fork restrictions. Keep it off unless you have isolated the Host and restricted its credentials. Even trusted senders can submit untrusted code or text.
+Where a branch filter is available, leave it empty to match any branch. Comment triggers accept a comment prefix and reject branch filters. Enter trusted sender logins separated by commas. Bot senders and explicitly marked fork PRs are excluded by default. **Allow external events** removes the sender and fork restrictions. Keep it off unless you have isolated the Host and restricted its credentials. Even trusted senders can submit untrusted code or text.
 
 For a pull request, try the prompt below. Only grant the Agent access to the Repository and tools it needs.
 

@@ -8,9 +8,10 @@ export const samplePrompts = {
 };
 
 export const providers = ['Codex', 'Claude Code', 'Gemini', 'Antigravity', 'OpenCode', 'Pi'];
+export const networks = ['Off', 'Tailscale', 'NetBird', 'ZeroTier', 'WireGuard'];
 
-export function newAgent(name, provider, host) {
-  return {name, provider, host, running: false, threads: [[]], current: 0};
+export function newAgent(name, provider, host, network = 'Off') {
+  return {name, provider, host, network, running: false, threads: [[]], current: 0};
 }
 
 export function initialAgents() {

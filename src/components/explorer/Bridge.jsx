@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {providers, samplePrompts} from './conversations.mjs';
+import {networks, providers, samplePrompts} from './conversations.mjs';
 import {hosts} from './workspace.mjs';
 import {Facts, Head, Icon, Pick, Tabs, useDemo} from './UI';
 import ui from './Explorer.module.css';
@@ -46,13 +46,14 @@ function AgentForm({show}) {
   const available = Object.keys(hosts).filter(host => !state.disabled.includes(host));
   const [host, setHost] = useState(available[0]);
   const [provider, setProvider] = useState(providers[0]);
+  const [network, setNetwork] = useState(networks[0]);
   const [name, setName] = useState('qa-agent-' + (state.agents.length + 1));
   const valid = /^[a-z][a-z0-9-]{0,29}$/.test(name) && !state.agents.some(agent => agent.name === name);
   return (
     <form className={ui.inspector} onSubmit={e => {
       e.preventDefault();
       if (!valid || !host) return;
-      send({type: 'createAgent', name, host, provider});
+      send({type: 'createAgent', name, host, provider, network});
       show('chat');
     }}>
       <h3>Create Agent</h3>
@@ -60,6 +61,8 @@ function AgentForm({show}) {
       {!valid && <p role="alert">Choose a unique name starting with a lowercase letter. Use letters, numbers and hyphens.</p>}
       <Pick label="Provider" options={providers} value={provider} onChange={setProvider} />
       <Pick label="Host" options={available} value={host} onChange={setHost} />
+      <Pick label="Private network" options={networks} value={network} onChange={setNetwork} />
+      {network !== 'Off' && <p>The demo saves your selection locally. It won’t connect to {network} or ask for credentials.</p>}
       <p>{host ? 'This sample Agent uses local replies. No provider account is needed.' : 'Enable a Host to create an Agent.'}</p>
       <button disabled={!valid || !host} className={ui.primary}>Create sample Agent</button>
     </form>
@@ -73,6 +76,7 @@ function AgentDetails({agent, show}) {
     <div className={ui.inspector}>
       <h3>{agent.name}</h3>
       <Facts rows={[['Status', agent.running ? 'Running' : 'Stopped'], ['Provider', agent.provider],
+        ['Private network', agent.network],
         ['Host', agent.host], ['API key', state.activeAgent === 0 ? access : 'Demo data only'],
         ...(state.activeAgent === 0 ? [['GitHub access', '1 selected repository · contents read']] : [])]} />
       {state.activeAgent === 0 && (

@@ -1,4 +1,4 @@
-import {appendReply, initialAgents, newAgent, providers, replyTo, samplePrompts, startConversation} from './conversations.mjs';
+import {appendReply, initialAgents, networks, newAgent, providers, replyTo, samplePrompts, startConversation} from './conversations.mjs';
 import {createPlayground, createPlaygrounds, specs, updatePlayground} from './model.mjs';
 
 export const hosts = {
@@ -111,8 +111,9 @@ export function change(state, event) {
     case 'createAgent': {
       if (!/^[a-z][a-z0-9-]{0,29}$/.test(name) || state.agents.some(a => a.name === name) ||
         state.agents.length >= 5 || !providers.includes(event.provider) ||
+        (event.network !== undefined && !networks.includes(event.network)) ||
         !Object.hasOwn(hosts, event.host) || state.disabled.includes(event.host)) return state;
-      const agents = [...state.agents, newAgent(name, event.provider, event.host)];
+      const agents = [...state.agents, newAgent(name, event.provider, event.host, event.network)];
       return record({agents, activeAgent: agents.length - 1}, 'agent.create', name);
     }
     case 'agent': {

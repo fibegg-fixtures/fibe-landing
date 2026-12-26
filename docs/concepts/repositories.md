@@ -27,14 +27,16 @@ Image-only Specs and Templates do not require a Repository. Connecting a Reposit
 
 | Provider | URL format | Authentication |
 | --- | --- | --- |
-| **GitHub** | `https://github.com/owner/repo` (attaching a Repository also normalizes `owner/repo`, `git@github.com:owner/repo`, and `ssh://git@github.com/owner/repo`; inside Compose files, `fibe.gg/repo_url` requires `https://github.com/...`) | GitHub App installation, or a per-Repository Personal Access Token. |
+| **GitHub** | `https://github.com/owner/repo` (attaching a Repository also normalizes `owner/repo`, `git@github.com:owner/repo`, and `ssh://git@github.com/owner/repo`; inside Compose files, `fibe.gg/repo_url` requires `https://github.com/...`) | Public reads in a Personal workspace can use anonymous access. For private access, use an eligible GitHub App installation or a per-Repository Personal Access Token. |
 | **Gitea** (Enterprise) | A repository hosted on the installation's configured Fibe Git service | Managed Gitea account credentials configured for the owner. |
 
 Other Git hosts (GitLab, Bitbucket, and arbitrary Git servers) are not supported by the Repository URL validator. On Enterprise, mirror external repositories into the configured Fibe Git service to bring in code from another provider.
 
 ## Connect a GitHub repository
 
-Three ways, in order of preference:
+For a **public** Repository in a Personal workspace, open **Repositories → New Repository** and enter `owner/repo`. You can attach, sync, deploy and pull without connecting GitHub. GitHub allows fewer requests this way. An anonymous sync reads changed ENV files on the default branch. Choose **Connect GitHub** to raise the request limit.
+
+Fibe uses an existing connection when available. Renew it if prompted. Repositories attached through a GitHub App installation still depend on that installation.
 
 ### 1. Connect the configured GitHub integration
 
@@ -54,7 +56,7 @@ Multiple installations per account are supported (one per organization or reposi
 
 Open **Profile → Git connections** and choose **Connect GitHub account**. Linking a GitHub identity verifies the account without granting private repository access by itself. Public repositories can be read without an App installation; private repositories require installing the GitHub App or supplying a Personal Access Token.
 
-Registering a GitHub Repository also verifies write access: Personal owners need a connected GitHub identity with push access or a per-Repository PAT with push access, and Enterprise Team Repositories require a verified Team GitHub installation. Being able to read a public repository alone does not authorize registering it.
+Pushing requires a credential with write access. Enterprise Team Repositories require a verified Team installation. If the creator leaves the Team, the Team loses any GitHub access that depended on the creator’s share.
 
 ### 3. Paste a Personal Access Token (per-Repository)
 

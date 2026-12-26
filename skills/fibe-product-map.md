@@ -39,7 +39,7 @@ The selected workspace scopes resources and permissions. In Enterprise, a Team i
 | Repository | Community & Enterprise | A connected Git repository (GitHub in both editions; managed Gitea and mirroring in Enterprise) supplying Compose files, code, or build inputs. |
 | Spec | Community & Enterprise | A saved Compose environment definition and launch configuration used to start a Playground or Task. |
 | Playground | Community & Enterprise | A long-running environment deployed from a Spec on a Host, with service status, logs, and configured HTTPS routes. |
-| Agent | Community & Enterprise | An AI coding assistant running on its own Host runtime and driven from Bridge conversations, **Fibe Agents** (iPhone, iPad, Mac, Android, Windows, Linux), CLI, Go SDK, or MCP. |
+| Agent | Community & Enterprise | An AI coding assistant running on its own Host runtime with optional private network access and driven from Bridge conversations, **Fibe Agents** (iPhone, iPad, Mac, Android, Windows, Linux), CLI, Go SDK, or MCP. |
 | Task | Enterprise | A finite job-mode run for tests, migrations, backups, or scheduled and VCS-triggered automation. |
 | Team | Enterprise | A shared workspace owned and accessed by invited members; installation administrators create Teams. |
 | Library | Enterprise | Reusable workspace assets: Templates, Agent Presets, ENV packs, Artefacts, Mutters, Feedbacks, Conversations, and Memories. |

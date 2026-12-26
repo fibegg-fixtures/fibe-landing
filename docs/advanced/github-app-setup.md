@@ -209,7 +209,7 @@ Generate a new secret and update it on GitHub. In Fibe's **Source control → Gi
 
 ## Without a GitHub App
 
-Public repositories clone without any GitHub App setup. For private repositories without a GitHub App:
+In a Personal workspace, you can clone a public repository without setting up a GitHub App. Connect GitHub for higher request limits. For private repositories without a GitHub App:
 
 - paste a [personal access token on each Repository](/concepts/repositories/#3-paste-a-personal-access-token-per-repository),
 - add a personal access token under **Profile → Git connections**, or

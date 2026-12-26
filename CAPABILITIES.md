@@ -21,7 +21,7 @@ repositories, routes, named volumes, relative bind mounts, dependencies,
 configs, build arguments and typed template variables.
 
 Community includes single-account access (with optional OpenID Connect sign-in, custom provider icons and account linking), Hosts, Repositories, Specs,
-Playgrounds, Agents (including opt-in mobile push notifications and per-key GitHub App repository grants), scoped API keys (including opt-in created-resource grants), Fibe Templates, and the SDK, CLI and both local and hosted stateless `/mcp` server. Enterprise
+Playgrounds, Agents (including optional private networks, opt-in mobile push notifications and per-key GitHub App repository grants), scoped API keys (including opt-in created-resource grants), Fibe Templates, and the SDK, CLI and both local and hosted stateless `/mcp` server. Enterprise
 adds multiple OpenID Connect providers, Google sign-in and OIDC claim-to-Team mappings (including verified email domains), Teams (with shared workspace Host and Agent access), logical workspace transfer (`operator transfer` and import Tasks), Library, Bazaar, Tasks, ENV packs, Agent Presets, Agent Defaults,
 Secret Vault, Job ENV, webhooks, Inbox and browser push notifications, resource quotas and Audit Logs.
 

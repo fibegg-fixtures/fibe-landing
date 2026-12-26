@@ -38,7 +38,7 @@ fibe launch https://github.com/owner/repo --ref main --file deploy/fibe.yml
 
 Positional arguments that look like `owner/repo`, a full URL, or `.git` resolve as repositories; other strings look up a Template or Spec by name. Bare numeric IDs are ambiguous, so pass `--template`, `--spec`, or `--template-version` explicitly.
 
-Repository launches fetch the config file server-side, so a connected GitHub credential is required (either a GitHub App installation covering the repo or a GitHub OAuth/PAT connection). `--ref` selects only the config-file revision; service branch behavior still comes from the template itself. Add `--name` when the Playground name should differ from the repository basename.
+Fibe fetches the config file on the server. In a Personal workspace, public GitHub reads can use the lower anonymous request limit. Connect GitHub for higher limits. Private Repositories and Team access require [appropriate credentials](/concepts/repositories/#connect-a-github-repository). `--ref` selects only the config-file revision; service branch behavior still comes from the template itself. Add `--name` when the Playground name should differ from the repository basename.
 
 When `--host` is omitted, the CLI falls back to `FIBE_HOST_ID` or the sole launchable Host. Compose and repository launches default `persist_volumes` from named volumes; pass `--persist-volumes=false` to force stateless behavior.
 
@@ -159,6 +159,31 @@ The tool provisions referenced repositories, creates a Template Version, switche
 ```
 
 Use `parallel: [...]` for independent steps and `for_each: ...` to iterate over arrays. Pipeline results are cached for five minutes and can be queried with `fibe_pipeline_result`.
+
+## Connect an Agent to a private network
+
+For a running Agent, save the connection and restart the Agent to apply it. These CLI examples show how to configure Tailscale, check status after a restart, and disconnect later.
+
+```bash
+fibe ag update builder --vpn tailscale --vpn-token-stdin < auth-key.txt
+fibe ag runtime-status builder
+fibe ag update builder --no-vpn
+```
+
+With local or hosted MCP, call `fibe_resource_mutate`. This Enterprise example copies an authorized NetBird setup key from Vault Secret 7.
+
+```json
+{
+  "resource": "agent",
+  "operation": "update",
+  "payload": {
+    "id_or_name": "builder",
+    "vpn": {"provider": "netbird", "credentials": {"setup_key": {"secret_id": "7"}}}
+  }
+}
+```
+
+Omit `vpn` to preserve the connection. Send `"vpn": null` to disconnect. In a REST request the field belongs under `agent`. Keep credentials out of prompts and logs. See [Host requirements and provider options](/concepts/agents/#reach-a-private-service-from-an-agent).
 
 ## Live monitoring & alerting
 

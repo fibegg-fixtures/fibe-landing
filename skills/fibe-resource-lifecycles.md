@@ -17,6 +17,8 @@ Use the Host connection test after changing SSH or access settings, and inspect 
 
 A Repository links Git source (GitHub in both editions; managed Gitea and repository mirroring in Enterprise) to Fibe so Specs can build images or mount source trees. If credentials, branch names, or permissions change, verify the Repository connection and any Specs that reference it before redeploying.
 
+In a Personal workspace, public GitHub Repositories can sync, deploy and pull without an account at a lower request limit. Connect GitHub to raise the limit. Private reads, pushes and Team access require authorization.
+
 ## Spec
 
 A Spec defines the Compose document, template variables, mounted files, and registry credentials used to launch workloads. Enterprise Specs also hold `job_mode` settings (and ENV pack attachments on job-mode Specs), schedules, and VCS triggers.
@@ -30,6 +32,8 @@ A Playground is a long-running deployment of a Spec on a Host. Inspect its statu
 Lifecycle actions (rollout, hard restart, stop, start, one-time scheduled Stop via `stops_at`, retry compose, maintenance mode) run asynchronously. A scheduled Stop halts containers at `stops_at` and retains volumes and configuration (unlike Destroy expiration via `expires_at`). Poll or wait on service readiness (`--readiness services`) after triggering an action rather than assuming an accepted request is already serving traffic.
 
 Before deleting a Playground or switching its Spec, check whether persistent volumes hold data that must survive. Files written only inside a container's ephemeral layer are lost on recreation.
+
+A running Playground can report `needs_recreation` after a settings change. Use **Rollout** to apply it. If replacing a checkout would lose uncommitted work, the Rollout stops. Inspect any retained folder and push local work before removing it.
 
 ## Task (Enterprise)
 

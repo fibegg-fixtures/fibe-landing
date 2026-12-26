@@ -158,6 +158,13 @@ test('Bridge creates sample Agents, respects Host availability and preserves sto
   const create = {type: 'createAgent', name: 'test-agent', host: 'dev-host', provider: 'Gemini', now: 100};
   const created = change(state, create);
   assert.equal(created.activeAgent, 3);
+  assert.equal(created.agents[3].network, 'Off');
+  for (const network of ['Tailscale', 'NetBird', 'ZeroTier', 'WireGuard']) {
+    const sample = change(state, {...create, network});
+    assert.equal(sample.agents[3].network, network);
+    assert.equal(sample.agents[0].network, 'Off');
+  }
+  assert.equal(change(state, {...create, network: 'unknown'}), state);
   assert.equal(created.audit[0].action, 'agent.create');
   assert.equal(change(created, create), created);
   const start = {type: 'agent', value: true, now: 200};

@@ -15,7 +15,7 @@ Community uses SQLite and built-in local storage in a single application image. 
 
 ## Repositories and Specs
 
-Repositories connect Git source to Fibe (GitHub via Git connections in both editions; managed Gitea repositories and repository mirroring in Enterprise). A Spec holds the Compose definition, template variables, mounted files, registry credentials, and launch settings. Use a Repository for source access and syncing; use a Spec for the environment definition.
+Repositories connect Git source to Fibe (GitHub in both editions, with anonymous public reads in Personal workspaces; managed Gitea repositories and repository mirroring in Enterprise). A Spec holds the Compose definition, template variables, mounted files, registry credentials, and launch settings. Use a Repository for source access and syncing; use a Spec for the environment definition.
 
 ## Playgrounds and Tasks
 
@@ -26,7 +26,7 @@ Compose services communicate over the Compose network using service names. User-
 
 ## Agents, Teams, and Library
 
-- **Agents** (Community & Enterprise): AI coding assistants that run on their own Host runtime and interact through Bridge conversations and Fibe Agents across mobile and desktop (with opt-in mobile push notifications via `push.fibe.gg`, per-Agent mutes, deliverable file attachments, and inline 3D `.glb` previews). Agents run independently of Playgrounds rather than inside a Playground side panel.
+- **Agents** (Community & Enterprise): AI coding assistants that run on their own Host runtime with optional per-Agent VPN access and interact through Bridge conversations and Fibe Agents across mobile and desktop (with opt-in mobile push notifications via `push.fibe.gg`, per-Agent mutes, deliverable file attachments, and inline 3D `.glb` previews). Agents run independently of Playgrounds rather than inside a Playground side panel.
 - **Teams** (Enterprise): shared workspaces with role-based membership, domain invitations, and optional OpenID Connect claim or verified email domain (`@example.com`) Team enrollment. Accepted members share access to the Team's Hosts and Agents.
 - **Library** (Enterprise): reusable workspace resources including Import Templates (and Bazaar publishing), Agent Presets, ENV packs (plain non-secret maps attachable to Playgrounds or job-mode Specs), Artefacts, Mutters, Feedbacks, Conversations, and Memories.
 - **Agent Defaults** (Enterprise): personal and Team Agent configuration overrides layered over installation defaults.

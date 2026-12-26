@@ -1,8 +1,8 @@
 {
   "edition": "enterprise",
-  "source_revision": "7505898c7093d6f5dcc3e2a426f656af298f9d6a",
-  "source_openapi_sha256": "a8e66cdf40db754808af11dc585c5e646f983f5acb9ec04bd03fbe8ab12f06fe",
-  "public_openapi_sha256": "90e22e901afd13e5643eb50d1f620aea8cd09bf8040074e0b814f26f2e19a444",
+  "source_revision": "d5f85028dbe0b98965fb8ae7ff44ebd49d9252e8",
+  "source_openapi_sha256": "762f4820a117e0be8d4a4e6003e9d7887a2027591fc343d8e8cad7a0262322cc",
+  "public_openapi_sha256": "1a394364c580e453f24a2354f009cacba37f261ee6c9963d40d5efb87faada20",
   "source_route_manifest_sha256": "d8bcb70ac089d2162d2d4ca70dcda5c7ed771b334594de189294561a1a3eced3",
   "public_route_manifest_sha256": "c683641154b60502d6a98ea1008fb23ce294f19decb9d8dc4b361d55b0f2992b"
 }

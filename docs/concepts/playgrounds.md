@@ -54,6 +54,12 @@ Where permitted by the server, `force` can bypass certain state guards.
 If a Playground expires while it has uncommitted Git changes, Fibe keeps it running in the **has changes** state instead of destroying it. Commit or push the work, extend the deadline, or explicitly destroy it.
 :::
 
+### Apply a waiting change
+
+Saving service settings or changing HTTPS on the Host can leave the running Playground on its previous configuration. Check for a pending **Rollout** or look for `needs_recreation` in the API. Choose **Rollout** to apply the change.
+
+A Rollout preserves uncommitted changes and stops if it would have to replace them. If Fibe keeps an older code folder, the notice gives its path, branch and reason. Check that folder for local commits, stashes and submodule changes. Push the work you need. A later deployment can remove the folder once the work is safe.
+
 ## What the Playground console provides
 
 - **Service URLs:** public and internal HTTPS routes per exposed service.

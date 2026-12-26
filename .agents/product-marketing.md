@@ -1,11 +1,11 @@
 # Product Marketing Context
 
-**Document version:** v10
-**Last updated:** 2026-12-25
+**Document version:** v11
+**Last updated:** 2026-12-26
 
 ## Product Overview
 **One-liner:** Run Docker Compose Playgrounds and AI Agents on your own servers. Guide the work from your browser, iPhone, iPad, Mac, Android, Windows, or Linux.
-**What it does:** Launch a Playground from your Docker Compose files, including services across multiple repositories. An Agent (`ghcr.io/fibegg/fibe-agent-go`) can keep working on your Host after you close your laptop. Receive opt-in mobile push alerts through `push.fibe.gg` (metadata-only by default, with optional per-device signed reply previews never persisted by the relay), inspect 3D `.glb` models or file deliverables inline, answer a question, or steer the next change with Fibe Agents. Use a supported AI subscription, provider API key, or configured local model, scope each Agent's Fibe API key (per-record permissions, opt-in created-resource grants, and per-key GitHub App repository grants), connect remote MCP clients directly via the hosted stateless `/mcp` endpoint, and sign in with a password, passkey, or OpenID Connect (OIDC). Apple and Kotlin Multiplatform apps are in Early Access on iPhone, iPad, Mac, Android, Windows 11 and Ubuntu Linux. Current internal TestFlight builds are Fibe Agents 46 and Fibe Hosts 27. The Agents build includes a paired Apple Watch app for testing. Public watch availability is still planned.
+**What it does:** Launch a Playground from your Docker Compose files, including services across multiple repositories. An Agent (`ghcr.io/fibegg/fibe-agent-go`) can keep working on your Host after you close your laptop. Connect an individual Agent to a private service through Tailscale, NetBird, ZeroTier or WireGuard. Personal workspaces can read public GitHub Repositories without connecting an account, at a lower request limit. Receive opt-in mobile push alerts through `push.fibe.gg` (metadata-only by default, with optional per-device signed reply previews never persisted by the relay), inspect 3D `.glb` models or file deliverables inline, answer a question, or steer the next change with Fibe Agents. Use a supported AI subscription, provider API key, or configured local model, scope each Agent's Fibe API key (per-record permissions, opt-in created-resource grants, and per-key GitHub App repository grants), connect remote MCP clients directly via the hosted stateless `/mcp` endpoint, and sign in with a password, passkey, or OpenID Connect (OIDC). Apple and Kotlin Multiplatform apps are in Early Access on iPhone, iPad, Mac, Android, Windows 11 and Ubuntu Linux. Current internal TestFlight builds are Fibe Agents 46 and Fibe Hosts 27. The Agents build includes a paired Apple Watch app for testing. Public watch availability is still planned.
 **Product category:** Self-hosted Docker Compose Playground & 24/7 Cloud AI Agent platform
 **Product type:** Self-hosted software (Docker Compose deployment + native Apple and Kotlin Multiplatform companion apps in Early Access + open-source CLI, Go SDK, hosted & local MCP, and Go+React Agent runtime). Both editions are self-hosted on your own Linux servers; `/early-access/` additionally offers optional personal Fibe Community beta environments (provisioned via `saas.fibe.live`, evaluation only with no automatic backups) alongside companion app beta invites.
 **Business model:** Two-edition self-hosted open-core model:
@@ -212,6 +212,8 @@ We state our public support for Ukraine quietly and consistently, without perfor
 Open checkout-qa in Playgrounds. Select web, follow its API dependency and inspect live logs. On a phone expand Service details. Drag the round Agent launcher to the other edge, open it and choose checkout-agent. For an operator, open Admin → Settings, search for SMTP and review the draft. The public demo uses sample values and simulates its check. It sends no email. Use the reviewed release captures for presentations.
 
 ## Changelog
+
+- v11 (2026-12-26) — Added per-Agent private networks and clarified anonymous public GitHub access. Updated Checkout examples with synthetic data from the 26 December build.
 *Newest first. One line per revision: what changed and why.*
 
 - v10 (2026-12-25) — Identified the releases that include automation, instruction versions and preview access. Updated TestFlight availability.

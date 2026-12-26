@@ -14,6 +14,10 @@ Use this guide when a workflow depends on resource ownership, API authorization,
 
 Every Host, Repository, Spec, Playground, Agent, Task, Vault Secret, and ENV pack belongs to one owner (a Personal workspace or a Team). Cross-owner references are rejected; verify both the workspace owner and API key scopes before referencing an ID.
 
+## API keys and private connections
+
+An API key cannot issue keys with broader access than its own. Check grants on every Host, Spec and Repository involved. GitHub permissions on an Agent key govern GitHub operations independently of VPN reachability. Restrict a private connection to the services the Agent needs. A saved Enterprise VPN credential is a copy, so rotate it using **Replace connection**.
+
 ## Secret Vault (Enterprise)
 
 The Secret Vault stores owner-bound credentials encrypted at rest. Each Secret has a key and optional description; ordinary reads return metadata without exposing the plaintext value.
