@@ -2,20 +2,20 @@
   "reviewed_at": "2026-12-26",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "86a5925a193a496e1205c4739e538324c4d08535"
+    "revision": "97303a5a38124687c4866159185c8682985cd9f2"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "22f93d7c62e0f80776cfc9eac4713299269d18ec"
+    "revision": "194aac708d72bbbeaf1911b5785833cd41e50e7c"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "3c943a343588437f56180f121342b39888f0a28a"
+    "revision": "20754f016c33b5fab3a5b059e771b308fed432b8"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
     "revision": "3570b522115dd2239ceaa894acd2161b5d8899fb"
   },
   "sdk_release": "v0.4.13",
-  "qualification": "Development sources for both editions. Reviewed invitation and installation flows, Personal Agent Defaults conflicts, Agent key rotation and recovery, Playground editing, Host ingress revisions, Task and Template scheduling, webhook filters, transfer retries, licensing updates, browser response envelopes and HTTP status codes. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
+  "qualification": "Development sources for both editions. Reviewed invitation and installation flows, Personal Agent Defaults conflicts, Agent key rotation and recovery, Playground editing, Host ingress revisions, Task and Template scheduling, webhook filters, transfer retries, licensing updates, browser response envelopes, deployment recovery, proxy handoff and delayed migration reports. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
 }
