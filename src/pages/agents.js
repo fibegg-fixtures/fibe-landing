@@ -124,8 +124,8 @@ export default function Agents() {
               <img
                 className={styles.phone}
                 src="/img/ecosystem/agents-rich.jpg"
-                alt="Fibe Agents on iPhone showing a rich Agent reply with a Playground status table, disk chart, health check, and activity timeline"
-                data-caption="Fibe Agents on iPhone: live Playground status table, disk chart, and activity timeline."
+                alt="Fibe Agents on iPhone showing a rich Agent reply with a CPU chart, Playground status table, disk usage, health check and activity timeline"
+                data-caption="Fibe Agents on iPhone: Playground status, CPU usage, disk space and activity."
                 width="460"
                 height="1000"
                 loading="lazy"
@@ -134,8 +134,8 @@ export default function Agents() {
               <img
                 className={styles.phone}
                 src="/img/ecosystem/agents-manage.jpg"
-                alt="Fibe Agents on iPhone showing one-tap controls to configure settings, authenticate, restart, stop, or duplicate an Agent"
-                data-caption="Fibe Agents on iPhone: one-tap controls to configure, restart, stop, or duplicate an Agent."
+                alt="Fibe Agents on iPhone showing Pin, Rename, Restart, Settings, Stop and Delete for checkout-agent"
+                data-caption="Fibe Agents on iPhone with actions to pin, rename, restart, stop or delete an Agent."
                 width="460"
                 height="1000"
                 loading="lazy"

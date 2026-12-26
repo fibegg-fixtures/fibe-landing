@@ -72,6 +72,11 @@ npm run prepare-docs
 npm run check-native-contracts
 ```
 
+The native import also copies the four digest-pinned Enterprise backing images
+from the selected deployment template into the public Compose quickstart. The
+quickstart retains its own origin, network, storage and application image settings.
+Run `npm run check-native-contracts` to detect drift before publishing.
+
 Exact source OpenAPI and route-manifest bytes stay under `source-contracts/`, outside
 the published static files. The public API projection follows approved product scope
 even when source cleanup is incomplete. `static/native/public-contract.json` records

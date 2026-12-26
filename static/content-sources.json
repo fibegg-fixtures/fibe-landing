@@ -2,20 +2,20 @@
   "reviewed_at": "2026-12-26",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "3f81a0e90d6c1975c89dfd6bacbc715bc5f824c9"
+    "revision": "40141927124496e9b6549af2816ce1bc641a22fe"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "d5f85028dbe0b98965fb8ae7ff44ebd49d9252e8"
+    "revision": "711e6198d0c1ae653972a0f1ffdaccf04a8d1620"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "ed5a6818ac17b392322091339af9e5325d963a92"
+    "revision": "691ae27ce15a334813fb0a76ab36e252cf02b193"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
     "revision": "3570b522115dd2239ceaa894acd2161b5d8899fb"
   },
   "sdk_release": "v0.4.13",
-  "qualification": "Source review of Community, Enterprise and Fibe UI at the listed revisions, including optional Agent private networks and public GitHub reads in Personal workspaces. SDK tools come from the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings may show older interfaces. Installation and live provider behavior were not requalified."
+  "qualification": "Development sources reviewed for both editions, including Fibe Agents sign-in links, Enterprise invitations, Agent key rotation, Playground overrides, Bridge selection and optional usage reports. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
 }

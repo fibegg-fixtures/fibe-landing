@@ -14,7 +14,15 @@ Use this guide when a workflow depends on resource ownership, API authorization,
 
 Every Host, Repository, Spec, Playground, Agent, Task, Vault Secret, and ENV pack belongs to one owner (a Personal workspace or a Team). Cross-owner references are rejected; verify both the workspace owner and API key scopes before referencing an ID.
 
+## Browser sessions and app access
+
+Ending a browser session leaves workspace API keys active. To disconnect an app, identify and revoke its key in each affected workspace under **Profile → API Keys**. Check any dependent Agents before revocation.
+
+For a supported Fibe Agents app, the Community owner's one-time sign-in link grants owner access. Use **Profile → Security & Sessions → Fibe Agents** over HTTPS and keep both the link and QR code private. In Enterprise, use **Admin → Invitations** for a new user. Never include a sign-in link, QR code or key in a support report.
+
 ## API keys and private connections
+
+Rotating a key invalidates its old token immediately. Update external integrations. Agents using a key marked **Available to Agents** switch to its replacement automatically. In a Personal workspace, changing your password revokes that replacement.
 
 An API key cannot issue keys with broader access than its own. Check grants on every Host, Spec and Repository involved. GitHub permissions on an Agent key govern GitHub operations independently of VPN reachability. Restrict a private connection to the services the Agent needs. A saved Enterprise VPN credential is a copy, so rotate it using **Replace connection**.
 

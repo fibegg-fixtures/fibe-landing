@@ -104,6 +104,8 @@ Open the Agent and choose **Authenticate**:
 
 Once connected, Bridge and **Fibe Agents** show your remaining subscription window (such as `5h · 82%`) or prepaid API balance right beside the Agent's name.
 
+When you duplicate a Codex Agent that uses a rotating sign-in token, sign in again on the copy. The original Agent keeps its sign-in. This step does not apply to a static provider API key.
+
 ### 3. Tailor the environment (Skills, MCPs, files, and tools)
 
 Open the Agent's editor tabs to shape its environment:

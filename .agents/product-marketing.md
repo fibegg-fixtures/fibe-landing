@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v11
+**Document version:** v12
 **Last updated:** 2026-12-26
 
 ## Product Overview
@@ -198,6 +198,8 @@ We state our public support for Ukraine quietly and consistently, without perfor
 
 **Primary job.** Return to the right Agent, see what needs attention (via Home Screen widgets or opt-in mobile push notifications across signed-in workspaces, with per-Agent mutes and optional per-device signed reply previews), and act without reopening a laptop. A first-time user should be able to connect to an existing installation or install Fibe on a server, protect windows with optional biometric App Lock, search conversations and Files & Links locally, preview diffs or 3D `.glb` models, and manage account security, workspace policies, resource ceilings and expandable per-resource limits, OpenID Connect providers, Agent settings, and installation settings natively. A returning user should be able to resume the right conversation and understand whether a request was queued, completed, or needs input.
 
+**Joining an installation.** On supporting Apple builds, **Use Invitation** accepts a private link or QR code. On HTTPS, a Community owner can create a single-use, 15-minute link for their own device. An Enterprise administrator can invite a new user to a separate account. Existing users can approve sign-in in their browser. Keep live links and QR codes out of demos.
+
 **Voice in the app.** Use Agent, Team, Host, and Playground as they appear in the guide. Name the provider for provider sign-in and the installation for Fibe sign-in. Prefer “Answer”, “Track Progress”, and “Review Delivery” to internal terms. Use “Stop Response” for a single reply and “Stop Agent” for the runtime. Tell people which conversations will disconnect before they confirm.
 
 **How to evaluate the flow.** In a walkthrough, check whether people can identify the destination, submit once, see the result, and recover after an interruption without losing their draft. These are evaluation criteria. No measurements have been collected. Keep the Early Access email invitation on the public site.
@@ -213,6 +215,7 @@ Open checkout-qa in Playgrounds. Select web, follow its API dependency and inspe
 
 ## Changelog
 
+- v12 (2026-12-26) — Distinguished Community owner sign-in from Enterprise invitations and browser approval. Refreshed the Checkout examples.
 - v11 (2026-12-26) — Added per-Agent private networks and clarified anonymous public GitHub access. Updated Checkout examples with synthetic data from the 26 December build.
 *Newest first. One line per revision: what changed and why.*
 

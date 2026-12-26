@@ -27,6 +27,15 @@ Fibe Hosts and Fibe Agents on iPhone, iPad, and Mac (plus Android, Windows, and 
 - *(Optional for relayed VMs)* A **Public Relay Host** from any self-hosted Fibe installation that already has a public Host when VMs run behind NAT or share a server whose ports `80` and `443` are already in use. The relay Host's firewall should allow incoming TCP ports `2333–2499` (relay tunnels) and `2222–2329` (relayed SSH), in addition to `22`, `80`, and `443`.
 - For private networks with no public domain, **LAN HTTP** or **Local HTTPS** works out of the box.
 
+## Connect to an existing installation
+
+If your installation and app support **Use Invitation**, you can skip the installation steps below. Open Fibe Agents on your iPhone, iPad or Mac and choose **Use Invitation**. Paste the link for your edition. On supported iPhones and iPads, you can also scan its QR code.
+
+- **Community owner.** Open your installation over HTTPS. In **Profile → Security & Sessions → Fibe Agents**, choose **Connect Fibe Agents** and then **Create 15-minute link**. Use it once on your own device. Anyone who receives it can sign in as the owner. Closing the dialog hides the link and leaves it valid until it expires or you use it.
+- **Enterprise invitee.** Ask the installation administrator for an invitation to your own account. The administrator opens **Admin → Invitations → Create invitation** and shares the invitation privately. HTTPS links also show a QR code. Follow the prompts in the app to finish signing up.
+
+If you already use an account on the installation, you can still sign in through browser device approval. Keep the link and QR code out of screenshots, chat transcripts and support reports.
+
 ## 1. One-time setup in Fibe Hosts
 
 1. **Import your SSH key:** open **Fibe Hosts**, go to **Settings → SSH Keys**, and tap **Add SSH Key → Import Private Key**. Import from Files, the clipboard, or **Fill from Passwords** (single-line keys saved in Apple Passwords and older PEM/PKCS#8 formats import directly). Private keys stay encrypted in Apple Keychain.

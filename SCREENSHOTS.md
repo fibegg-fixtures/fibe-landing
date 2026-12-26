@@ -4,7 +4,7 @@
 
 The public site and guides show one fictional project across the web app, Fibe Agents and the interactive examples. Use consistent names and data when refreshing these images. Keep production data and credentials out of captures.
 
-The screenshots below use Fibe UI revision `ed5a6818ac17` (build `sync-20261226`) in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
+The screenshots below use Fibe UI revision `691ae27ce15a` (build `sync-20261226-691ae27`) in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
 
 | Image under `static/img/screens/` | Screen and sample data |
 | --- | --- |
@@ -22,7 +22,7 @@ The screenshots below use Fibe UI revision `ed5a6818ac17` (build `sync-20261226`
 
 The site matrix also covers Community CLI authorization and Enterprise Library, Inbox preferences, webhook setup and Data Backup history. The Pi example shows the provider selection before creating the Agent. The three Create Agent views use the same six provider choices. The two list WebPs and graph and list targets come from the same capture run as the JPEGs.
 
-The iPhone captures use a disposable Debug build of Fibe Agents (Build 34) at `1ce68cc40c04a2c526169acebb919b2b11b56787` with checkout-specific fixture data on an iPhone 17 simulator running iOS 26.5. The production app and test fixtures in the app repository are unchanged. `static/img/ecosystem/agents-rich.jpg` shows checkout status, CPU usage, recent activity and an action to open the QA preview. `agents-list.jpg` lists seven Agents, including the inbox assistant and release checks. `agents-manage.jpg` shows the running checkout-agent menu.
+The iPhone captures use a disposable Debug build of Fibe Agents (Build 51) at `cca6949bfb03e3f13f92cb1ccf817daee157ae13` with checkout-specific fixture data on an iPhone 17 simulator running iOS 26.5. The production app and test fixtures in the app repository are unchanged. `static/img/ecosystem/agents-rich.jpg` shows checkout status, CPU usage, recent activity and an action to open the QA preview. `agents-list.jpg` lists seven Agents, including the inbox assistant and release checks. `agents-manage.jpg` shows the running checkout-agent menu with Pin, Rename, Restart, Settings, Stop and Delete.
 
 `ProductScreens` layers captures on the homepage, Agents, Cloud Agents, Use cases and Ecosystem. Keep each interactive image tied to the relevant demo screen. The older flat compositions in `scripts/hero-art.html` are historical. See `DESIGN.md` for the Security, Questions and Roadmap still lifes.
 

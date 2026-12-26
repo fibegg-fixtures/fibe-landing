@@ -218,8 +218,8 @@ export default function CloudAgents() {
               <img
                 className={styles.phone}
                 src="/img/ecosystem/agents-manage.jpg"
-                alt="Fibe Agents on iPhone showing one-tap controls to configure settings, authenticate, restart, stop, or duplicate a cloud Agent"
-                data-caption="Fibe Agents on iPhone: one-tap controls to configure, authenticate, restart, or stop an Agent."
+                alt="Fibe Agents on iPhone showing Pin, Rename, Restart, Settings, Stop and Delete for checkout-agent"
+                data-caption="Fibe Agents on iPhone with actions to pin, rename, restart, stop or delete an Agent."
                 width="460"
                 height="1000"
                 loading="lazy"

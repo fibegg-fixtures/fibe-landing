@@ -74,6 +74,10 @@ External OpenID Connect (OIDC) or Google sign-in alone does not satisfy a Fibe s
 
 In **Active Sessions**, check each device, browser, operating system, last activity, and IP address. Select **Revoke** beside a session to end it. To keep only the current session, select **Stop all sessions** and confirm **End other sessions**.
 
+Ending a browser session leaves workspace API keys active. To remove an app’s access, open **Profile → API Keys** in each affected workspace and revoke the key it uses. Check whether an Agent also depends on that key before you revoke it. [Review key permissions and ownership](/advanced/api-keys/).
+
+On installations that support [Fibe Agents invitations](/getting-started/hosts-and-agents/#connect-to-an-existing-installation), keep the Community owner’s one-time link private. Enterprise administrators can issue a separate invitation for each new user.
+
 By default, sessions expire after 24 hours of inactivity or 30 days total. An installation administrator can override these limits by setting `sessions.duration_hours`, which replaces the default idle and total lifetimes.
 
 If Fibe detects an unexpected change in network context, it prompts to restore trust using an authenticator code, an unused recovery code, or a registered security key.

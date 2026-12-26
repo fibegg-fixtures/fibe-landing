@@ -47,6 +47,20 @@ for (const [edition, repo, override, subdir] of [
     JSON.parse(schema);
     outputs.set('static/schema.json', schema);
     outputs.set('static/schemas/fibe-compose.v1.schema.json', schema);
+  } else {
+    // Keep the quickstart's local defaults and reuse only the kit's backing images.
+    const file = 'static/install/enterprise/compose.yaml';
+    const kit = committed('deploy/compose/compose.enterprise.yaml.in').toString();
+    let quickstart = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const service of ['postgres', 'redis', 'seaweedfs', 's3-bootstrap']) {
+      const line = new RegExp(`^  ${service}:\\n    image: \\S+$`, 'gm');
+      const source = kit.match(line);
+      assert.equal(source?.length, 1, `Expected a single image for ${service} in the Enterprise kit`);
+      assert.match(source[0], /@sha256:[a-f0-9]{64}$/);
+      assert.equal(quickstart.match(line)?.length, 1, `Expected a single image for ${service} in the quickstart`);
+      quickstart = quickstart.replace(line, () => source[0]);
+    }
+    outputs.set(file, Buffer.from(quickstart));
   }
 }
 outputs.set('static/content-sources.json', manifest);
