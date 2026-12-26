@@ -103,7 +103,9 @@ This keeps environment definitions under normal Git review and branch protection
 
 ### `source_defaults`
 
-Setting `source_defaults: true` in a Template's `x-fibe.gg.metadata` tells Fibe to pre-fill the importing Repository's URL and branch into dynamic services and any `trigger_config` when launching from a Repository.
+Setting `source_defaults: true` in a Template's `x-fibe.gg.metadata` tells Fibe to pre-fill the importing Repository's URL and branch into dynamic services when launching from a Repository.
+
+In Enterprise, importing a new job-mode Spec with these defaults can also enable a push trigger for the source Repository on the selected Host. Check the branch and Host before you import. An explicit `trigger_config` can override the branch or disable the trigger. Switching an existing Spec to a different Template does not apply these creation defaults.
 
 File-linking and `source_defaults` serve different roles:
 

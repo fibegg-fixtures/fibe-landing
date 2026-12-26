@@ -39,7 +39,7 @@ To schedule a one-time stop on a non-job Playground, open **Expiration**, choose
 When creating a Playground from a Spec, clear **Never Expire** to show the deadline and **At the scheduled time** controls. A job runs to completion and has no scheduled Stop option.
 
 - **Cancel** requests cancellation of an active deployment when the action is available. Inspect the resulting state and logs before retrying.
-- **Rollout:** redeploy with minimal disruption. Zero-downtime services are replaced without dropping requests while unchanged services keep running; otherwise services restart and named volumes stay intact.
+- **Rollout:** redeploy with minimal disruption. For services configured for zero downtime, the old and new generations can run side by side during replacement. Other services may restart. Named volumes stay intact.
 - **Hard restart:** stop and start every service to apply structural changes or clear runtime drift.
 - **Stop:** shut down services while keeping the Playground and its volumes.
 - **Start:** bring a stopped Playground back up.
@@ -129,7 +129,7 @@ On Enterprise, when a Host belongs to a [Team](/concepts/teams/), accepted Team 
 <details>
 <summary>What is the difference between Rollout and Hard restart?</summary>
 
-**Rollout** redeploys with minimal disruption: zero-downtime services replace smoothly without dropping requests while unchanged services keep running, and named volumes stay attached. Use it for routine updates.
+**Rollout** applies saved changes, including a new subdomain or a change to the Host domains. Check the Rollout notice after editing routes. For zero-downtime services, the previous generation can continue serving during replacement. Check readiness and the new service URLs before relying on the new routes.
 
 **Hard restart** stops and starts every service. Use it after structural changes (such as renaming a service or changing volume layout) or when container state has drifted.
 </details>
