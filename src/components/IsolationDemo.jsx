@@ -8,6 +8,7 @@ import {
   SECURITY_RECORDS,
   SOURCE_CHOICES,
 } from '../data/security';
+import {isolationChecks} from './isolationChecks.mjs';
 import styles from './IsolationDemo.module.css';
 
 const PLAYGROUND_SCOPES = ['playgrounds:read', 'playgrounds:write', 'playgrounds:delete', 'playgrounds:manage'];
@@ -289,56 +290,7 @@ export default function IsolationDemo() {
       ? {allowed: true, kind: 'allowed', reason: 'Workspace Secret Vault readable'}
       : {allowed: false, kind: 'blocked', reason: 'Missing secrets:read'};
 
-  const checks = [
-    {
-      id: 'list-pg',
-      action: 'List Playgrounds',
-      endpoint: 'GET /api/playgrounds',
-      status: listPg.label,
-      kind: listPg.kind,
-      reason: listPg.reason,
-    },
-    {
-      id: 'restart-qa',
-      action: 'Restart checkout-qa (#12)',
-      endpoint: 'POST /api/playgrounds/12/operations (hard_restart)',
-      status: qaRestart.allowed ? '200 Allowed' : '403 Blocked',
-      kind: qaRestart.kind,
-      reason: qaRestart.reason,
-    },
-    {
-      id: 'restart-prod',
-      action: 'Restart checkout-prod (#14)',
-      endpoint: 'POST /api/playgrounds/14/operations (hard_restart)',
-      status: prodRestart.allowed ? '200 Allowed' : '403 Blocked',
-      kind: prodRestart.kind,
-      reason: prodRestart.reason,
-    },
-    {
-      id: 'delete-qa',
-      action: 'Delete checkout-qa (#12)',
-      endpoint: 'DELETE /api/playgrounds/12',
-      status: qaDelete.allowed ? '200 Allowed' : '403 Blocked',
-      kind: qaDelete.kind,
-      reason: qaDelete.reason,
-    },
-    {
-      id: 'host-prod',
-      action: 'Inspect prod-host-01 (#9)',
-      endpoint: 'GET /api/hosts/9',
-      status: prodHost.allowed ? '200 Allowed' : '403 Blocked',
-      kind: prodHost.kind,
-      reason: prodHost.reason,
-    },
-    {
-      id: 'secrets',
-      action: 'Read Secret Vault',
-      endpoint: 'GET /api/secrets',
-      status: secretsRead.allowed ? '200 Allowed' : '403 Blocked',
-      kind: secretsRead.kind,
-      reason: secretsRead.reason,
-    },
-  ];
+  const checks = isolationChecks({listPg, qaRestart, prodRestart, qaDelete, prodHost, secretsRead});
 
   const allowedCount = checks.filter((c) => c.kind === 'allowed').length;
   const granularCount = Object.keys(granular).length;

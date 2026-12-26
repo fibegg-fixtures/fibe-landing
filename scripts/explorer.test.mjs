@@ -250,3 +250,34 @@ test('a new Spec launch can keep its data with Stop or clear the deadline entire
   assert.equal(launch('Never').days, null);
   assert.equal(launch('Destroy').days, 2);
 });
+
+test('Isolation demo distinguishes accepted operations from completed reads in both editions', async () => {
+  const {readFileSync} = await import('node:fs');
+  const {isolationChecks} = await import('../src/components/isolationChecks.mjs');
+  const checks = allowed => {
+    const sample = {allowed, reason: 'example', kind: allowed ? 'allowed' : 'denied-scope'};
+    return isolationChecks({
+      listPg: {...sample, label: allowed ? '200 (3 records)' : '403 Blocked'},
+      qaRestart: sample, prodRestart: sample, qaDelete: sample, prodHost: sample, secretsRead: sample,
+    });
+  };
+  assert.deepEqual(checks(false).map(row => row.status), Array(6).fill('403 Blocked'));
+  for (const edition of ['community/', '']) {
+    const contract = new URL(`../static/native/${edition}openapi.json`, import.meta.url);
+    const {paths} = JSON.parse(readFileSync(contract, 'utf8'));
+    for (const {endpoint, status} of checks(true)) {
+      const [method, target] = endpoint.split(' ');
+      const route = target.replace(/\/\d+(?=\/|$)/g, '/{id}');
+      // The demo uses an Enterprise workspace. Secret Vault is exclusive to that edition.
+      if (edition === 'community/' && route === '/api/secrets') {
+        assert.equal(paths[route], undefined);
+        continue;
+      }
+      assert.ok(paths[route]?.[method.toLowerCase()], endpoint);
+      const {responses} = paths[route][method.toLowerCase()];
+      const code = status.split(' ')[0];
+      assert.match(code, /^2\d\d$/);
+      assert.ok(Object.hasOwn(responses, code), `${edition || 'enterprise/'} ${endpoint} does not return ${code}`);
+    }
+  }
+});
