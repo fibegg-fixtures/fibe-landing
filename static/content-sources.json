@@ -2,20 +2,20 @@
   "reviewed_at": "2026-12-26",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "66c4b6a9fec97a6b393bdb3066d81c08af14185b"
+    "revision": "d5a6dbce35851b7639c6abc6bccdeb87f0db6132"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "8c49603261e8691970e3e6e8e877be6be97de7f7"
+    "revision": "bebc4f9f8d0c55ecabb2ffe9693a3b97b65da393"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "691ae27ce15a334813fb0a76ab36e252cf02b193"
+    "revision": "23b91e105a60c4fee4b26a8c98f0f852cf4d3b85"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
     "revision": "3570b522115dd2239ceaa894acd2161b5d8899fb"
   },
   "sdk_release": "v0.4.13",
-  "qualification": "Development sources reviewed for both editions, including Fibe Agents sign-in links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
+  "qualification": "Development sources reviewed for both editions, including timed Community owner invitations and Apple installation links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
 }

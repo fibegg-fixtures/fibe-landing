@@ -24,7 +24,7 @@ On installations prepared for self-hosting, an installation administrator can ru
 1. As an installation administrator, open **Hosts → New Host** and turn on the **This server** switch.
 2. Fibe registers the local machine as a Host for the current workspace and opens its Host page.
 
-The light installer prepares the machine automatically when run as root or a user with passwordless `sudo`. To prepare an existing installation later, run `deploy/prepare-self-host.sh` (or check readiness with `operator self-host status`).
+The light installer prepares the machine automatically when run as root or a user with passwordless `sudo`. To prepare an existing installation later, run `deploy/prepare-self-host.sh` (or check readiness with `operator self-host status`). On Community, you can check a stopped installation without changing its database. If the lock file is missing or migrations are pending, the status check stops. Use the normal setup or upgrade procedure before checking again.
 
 - Fibe manages the self-host SSH key automatically, so manual SSH key editing, regeneration, and downloads are disabled on that Host.
 - Only one workspace can attach **This server** at a time. Removing the Host like any other Host frees the switch so it can be enabled again.
