@@ -2,20 +2,20 @@
   "reviewed_at": "2026-12-26",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "c75c1a59becd0dadd4110bcc6123ca6e9bb97dfa"
+    "revision": "9da8191ecd10c8006f6ef37ea18705d09f0f581a"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "c66ef7d9a7daa9a591b8b96c21bd323585c04f4f"
+    "revision": "cb9fb99d76d3dcc1cc5c277a52de450e66f1439c"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "23b91e105a60c4fee4b26a8c98f0f852cf4d3b85"
+    "revision": "91f2e03ab0d7c5b924528ee663026099eb901730"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
     "revision": "3570b522115dd2239ceaa894acd2161b5d8899fb"
   },
   "sdk_release": "v0.4.13",
-  "qualification": "Development sources reviewed for both editions, including timed Community owner invitations and Apple installation links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports, queued manual checks, account email delivery, Agent recovery, inbound prompts, webhook filters, selective Playguard repairs, transfer retries and preset input warnings. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
+  "qualification": "Development sources reviewed for both editions, including timed Community owner invitations and Apple installation links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports, queued manual checks, account email delivery, Agent recovery, inbound prompts, webhook filters, selective Playguard repairs, transfer retries, preset input warnings and HTTP response codes for queued turns, Agent deletion and Memory imports. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
 }
