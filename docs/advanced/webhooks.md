@@ -43,6 +43,8 @@ Use a fresh delivery ID for each event. Choose 1–128 ASCII letters, digits, hy
 
 **202 Accepted** means Fibe queued the event or recognized a duplicate. Select **Refresh** under Triggers for recent results. **401** covers an invalid signature, timestamp or disabled endpoint. **422** indicates an invalid payload or unusable rendered prompt. Back off on **503**, including after 60 deliveries in a minute. Check the Agent’s [wake settings](/concepts/agents/#wake-and-idle-shutdown) if a stopped Agent did not receive a prompt.
 
+If the first connection fails before Fibe sends the prompt, a retry can use the current default conversation. If the prompt may already have reached the Agent, a retry stays with the original conversation.
+
 Rotate the signing secret if it was exposed. Update the sender immediately. Changing the trigger invalidates queued work tied to its old revision. Work already started can continue. To change the action or target, create a replacement and delete the original.
 
 ## Outbound webhooks
@@ -69,6 +71,8 @@ Subscribing to an entire event family often sends more traffic than a consumer n
 
 - Playground lifecycle events for one Playground only.
 - Template update events for one specific Template only.
+
+The browser offers resource selectors for supported event groups. Use the API to set tool filters. When both filters apply, the resource ID and the exact tool name must match. A tool filter checks `payload.tool_name`. Built-in lifecycle events omit that field, so adding a tool filter to those events can stop delivery. An explicit empty list matches nothing. Omit a filter for an event to leave it unrestricted.
 
 ## Create an endpoint
 
@@ -161,7 +165,7 @@ Enterprise defaults to 20 webhook endpoints per Personal or Team workspace. Inst
 <details>
 <summary>Can a webhook trigger another Fibe action directly?</summary>
 
-No. Webhooks are outbound notifications only. To trigger an action in Fibe from an external system, call the Fibe API with a scoped [API key](/advanced/api-keys/).
+A signed [incoming webhook](#incoming-webhooks) can start or prompt an Agent in either edition. Enterprise also accepts incoming Task webhooks. An outbound subscription sends events to your receiver. For other actions, use the Fibe API with a scoped [API key](/advanced/api-keys/).
 </details>
 
 ## Related

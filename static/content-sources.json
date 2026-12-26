@@ -2,11 +2,11 @@
   "reviewed_at": "2026-12-26",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "7f641e95b80aa8b6f16b7806fbab5095e073a508"
+    "revision": "89f2498b73e610abde5b44c6617d3b241242c6ed"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "0d1f9f403eea36275414fcde8bc101bcf2d1599d"
+    "revision": "e8462c7ea6d5d5dcd67f153a29dd8a335079afc4"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
@@ -17,5 +17,5 @@
     "revision": "3570b522115dd2239ceaa894acd2161b5d8899fb"
   },
   "sdk_release": "v0.4.13",
-  "qualification": "Development sources reviewed for both editions, including timed Community owner invitations and Apple installation links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports, queued manual checks, account email delivery, Agent recovery and transfer retries. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
+  "qualification": "Development sources reviewed for both editions, including timed Community owner invitations and Apple installation links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports, queued manual checks, account email delivery, Agent recovery, inbound prompts, webhook filters and transfer retries. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
 }

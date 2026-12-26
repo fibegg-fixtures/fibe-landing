@@ -77,6 +77,8 @@ From **Admin → Updates**, administrators can:
 
 If you turn off automatic installation after requesting a check, the updater still checks the same release channel. It will not start a new rollout. Switching channels does not carry the request over.
 
+After an Enterprise update from the registry, the standard Compose installation saves the registry image and its digest in `.env`. Keep both values together when restoring the project. A rollout from a legacy Enterprise archive uses a local image tag.
+
 Automatic updates apply forward migrations without taking a backup. Installations built from source or deployed through an external pipeline remain externally managed: **Admin → Updates** still reports available releases without altering deployment images.
 
 ## Related
