@@ -2,11 +2,11 @@
   "reviewed_at": "2026-12-26",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "d5a6dbce35851b7639c6abc6bccdeb87f0db6132"
+    "revision": "002086483996774f7da521e391f10695d5c68fa0"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "bebc4f9f8d0c55ecabb2ffe9693a3b97b65da393"
+    "revision": "a744760b6f34566fb74634e9687b14e9b07ef7b2"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
@@ -17,5 +17,5 @@
     "revision": "3570b522115dd2239ceaa894acd2161b5d8899fb"
   },
   "sdk_release": "v0.4.13",
-  "qualification": "Development sources reviewed for both editions, including timed Community owner invitations and Apple installation links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
+  "qualification": "Development sources reviewed for both editions, including timed Community owner invitations and Apple installation links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports. Queued release checks survive disabling automatic updates on the same channel. Successful rollback retries retain historical warnings. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
 }

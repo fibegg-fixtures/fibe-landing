@@ -73,6 +73,8 @@ From **Admin → Updates**, administrators can:
 - Opt in to or out of beta releases on the web Admin screen.
 - Click **Check for updates** to prompt the updater to check within about five minutes.
 
+If you turn off automatic installation after requesting a check, the updater still checks the same release channel. It will not start a new rollout. Switching channels does not carry the request over.
+
 Automatic updates apply forward migrations without taking a backup. Installations built from source or deployed through an external pipeline remain externally managed: **Admin → Updates** still reports available releases without altering deployment images.
 
 ## Related

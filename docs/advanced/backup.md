@@ -38,6 +38,8 @@ The archive uses a bounded JSONL transfer format. Secret Vault values are never 
 3. Choose a conflict strategy: **Skip existing resources** leaves matching destination records unchanged; **Merge existing resources** updates matching records where supported.
 4. Click **Start import** and monitor progress on the **History** tab. An active transfer can be cancelled, and a completed import that reports itself rollbackable offers **Rollback import** in History.
 
+Rollback keeps resources that have changed since import or are still in use. Review the warnings before retrying. After a successful retry, History keeps the earlier warnings and clears the active error.
+
 Imported Secrets contain metadata with no secret value—enter usable values in **Secret Vault** before running workloads that depend on them. Imported resources stay bound to the selected workspace and never transfer authority from the source workspace.
 
 ### Logical workspace transfer CLI (Enterprise)
