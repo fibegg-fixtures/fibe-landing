@@ -2,20 +2,20 @@
   "reviewed_at": "2026-12-26",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "9da8191ecd10c8006f6ef37ea18705d09f0f581a"
+    "revision": "06961fb9f27e45cdc150e573b0c84cf11d9bb2d0"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "cb9fb99d76d3dcc1cc5c277a52de450e66f1439c"
+    "revision": "f1ac8b392a3daa2f22901e586d53c53468dc8bcf"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "91f2e03ab0d7c5b924528ee663026099eb901730"
+    "revision": "a3f051c5c1d17084bd2e07decbb3b575d081744a"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
     "revision": "3570b522115dd2239ceaa894acd2161b5d8899fb"
   },
   "sdk_release": "v0.4.13",
-  "qualification": "Development sources reviewed for both editions, including timed Community owner invitations and Apple installation links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports, queued manual checks, account email delivery, Agent recovery, inbound prompts, webhook filters, selective Playguard repairs, transfer retries, preset input warnings and HTTP response codes for queued turns, Agent deletion and Memory imports. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
+  "qualification": "Development sources reviewed for both editions, including timed Community owner invitations and Apple installation links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports, queued manual checks, account email delivery, Agent recovery, inbound prompts, webhook filters, selective Playguard repairs, transfer retries, preset input warnings, revision checks when saving Personal Agent Defaults and HTTP response codes for queued turns, Agent deletion and Memory imports. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
 }

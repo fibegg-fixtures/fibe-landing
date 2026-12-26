@@ -67,6 +67,15 @@ For **System Prompt** and the rules file tab, three modes control how entered te
 - **Append**: extend the upstream custom value with the entered text.
 - **Override**: replace the upstream custom value entirely.
 
+## When another tab saves first
+
+If someone changes your personal defaults while you’re editing, Fibe pauses saving and keeps your draft open. Compare your edits with the latest saved defaults. If they haven’t loaded, choose **Retry loading latest**.
+
+- To keep the saved settings, choose **Discard draft and load latest**.
+- To keep your edits, copy any changes you want from the saved settings into your draft first. Then choose **Save draft over latest**. This replaces all personal overrides, including the ones for other providers.
+
+If the saved settings change again during review, Fibe asks you to compare them again.
+
 ## Resetting overrides
 
 Clear an individual field to inherit from the next level up, or choose **More → Reset overrides** and confirm to discard all personal Agent default overrides and fall back to administrator defaults.
