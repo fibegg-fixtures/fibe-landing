@@ -215,6 +215,8 @@ The minimum interval between runs is five minutes. Pause or resume a schedule fr
 
 Delivery requires the Agent runtime to be reachable on its Host. Inspect the schedule status and Agent runtime diagnostics if a scheduled prompt does not arrive.
 
+If Fibe loses the reply after sending a scheduled prompt, check the target Conversation before sending it again. A retry can keep the original Agent awake. When retries run out, the delivery can still show an uncertain result, and **Stop when idle** can take effect again.
+
 Schedules count toward the `agent_pokes` owner quota (default 20 across the owner's Agents, configurable by the installation administrator).
 
 ## Notifications on activity

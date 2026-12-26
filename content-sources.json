@@ -2,11 +2,11 @@
   "reviewed_at": "2026-12-26",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "c01099597ce45af6b173fb1ecbe0e22a42f11541"
+    "revision": "66c4b6a9fec97a6b393bdb3066d81c08af14185b"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "ae93257caf0f9a91210b32067d345a3b950a87ba"
+    "revision": "8c49603261e8691970e3e6e8e877be6be97de7f7"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
@@ -17,5 +17,5 @@
     "revision": "3570b522115dd2239ceaa894acd2161b5d8899fb"
   },
   "sdk_release": "v0.4.13",
-  "qualification": "Development sources reviewed for both editions, including Fibe Agents sign-in links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, Host retirement and Rollout hints, Bridge selection and optional usage reports. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
+  "qualification": "Development sources reviewed for both editions, including Fibe Agents sign-in links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
 }
