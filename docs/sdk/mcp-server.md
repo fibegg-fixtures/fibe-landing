@@ -21,7 +21,7 @@ Every Fibe installation serves MCP requests directly at `<FIBE_PUBLIC_ORIGIN>/mc
 
 - **Method & headers:** send a single JSON-RPC request via `POST <FIBE_PUBLIC_ORIGIN>/mcp` with `Authorization: Bearer <FIBE_API_KEY>`, `Content-Type: application/json`, and `Accept: application/json, text/event-stream`.
 - **Stateless transport:** each `POST /mcp` executes one stateless Streamable HTTP request (no persistent server-side MCP session ID, no `GET /mcp` SSE stream, and no `DELETE /mcp`).
-- **Edition-aware & sandboxed toolset:** Community and Enterprise installations automatically filter tools to their own edition and exclude local-only, multi-profile, and auth-mutating tools (`fibe_auth_*`, `fibe_local_*`).
+- **Tool discovery and access** — The installation filters tools by edition. A tool can appear in `tools/list` even when the transport blocks the call. For example, hosted `/mcp` rejects `fibe_auth_list` because it requires access to local profiles. Use local stdio to manage profiles. To change workspaces on the hosted endpoint, connect with the appropriate API key.
 - **Limits & safeguards:** request bodies are capped at **4 MiB**, each request times out after **120 seconds**, and saturated workers return `429 Too Many Requests` with a `Retry-After` header. Cross-origin browser requests must match `FIBE_PUBLIC_ORIGIN`, and domain/key override headers (`X-Fibe-Domain`, `X-Fibe-API-Key`) are rejected.
 - **Reverse proxies:** disable response buffering for `/mcp` (for example `proxy_buffering off;` in Nginx or `flush_interval -1` in Caddy) and forward the `Authorization` and `Accept` headers untouched so streaming MCP responses work cleanly.
 

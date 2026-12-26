@@ -94,7 +94,7 @@ fibe mcp serve
 fibe mcp install --client claude-code
 ```
 
-Hosted `/mcp` automatically filters tools to the installation's edition and excludes local-only tools. By default, the local MCP server uses `--edition auto` to adapt its tool surface to the target installation's `/route-manifest.json`. See [MCP server](/sdk/mcp-server/).
+Hosted `/mcp` filters tools by edition. Some tools can appear in the list even when the transport blocks their use. For example, use local stdio to list profiles with `fibe_auth_list`. By default, the local MCP server uses `--edition auto` to adapt its tool surface to the target installation's `/route-manifest.json`. See [MCP server](/sdk/mcp-server/).
 
 Read on: [MCP server](/sdk/mcp-server/), [Tools catalog](/sdk/tools-catalog/).
 
