@@ -28,7 +28,7 @@ The iPhone captures use a disposable Debug build of Fibe Agents (Build 34) at `1
 
 ## Ecosystem platform previews
 
-The platform tabs use `src/data/ecosystem.js` and `src/pages/ecosystem.js`. The eight Kotlin previews in `static/img/ecosystem/` match the screened 26 December 2026 gallery (`agents-kotlin@1.2026-12-26` and `hosts-kotlin@1.2026-12-26` at `8ca185af`). Match by application, platform and state within those screened builds. The JPEGs retain the full frame. Android uses 540 × 1200 and the desktops use 1440 × 900.
+The platform tabs use `src/data/ecosystem.js` and `src/pages/ecosystem.js`. The eight Kotlin previews in `static/img/ecosystem/` match the screened 26 December 2026 gallery (`agents-kotlin@1.2026-12-26` and `hosts-kotlin@1.2026-12-26`). Android and Ubuntu use `2b06e38b`. The packaged Windows previews use `8ca185af` from CI run 51770288038. Match by application, platform and state within those screened builds. The JPEGs retain the full frame. Android uses 540 × 1200 and the desktops use 1440 × 900.
 
 | Gallery platform | Agents | Hosts |
 | --- | --- | --- |
