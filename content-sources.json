@@ -6,7 +6,7 @@
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "4e3b1303d50d94827f5c1dc72d00b31f0b1ac11d"
+    "revision": "22f93d7c62e0f80776cfc9eac4713299269d18ec"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
@@ -17,5 +17,5 @@
     "revision": "3570b522115dd2239ceaa894acd2161b5d8899fb"
   },
   "sdk_release": "v0.4.13",
-  "qualification": "Development sources reviewed for both editions, including timed Community owner invitations and Apple installation links, Enterprise invitations, Agent key rotation, Playground port mappings, Task environment precedence, Template version readiness, scheduled prompt retries, Host retirement and Rollout hints, Bridge selection and optional usage reports, queued manual checks, account email delivery, Agent recovery, inbound prompts, webhook filters, selective Playguard repairs, transfer retries, preset input warnings, revision checks when saving Personal Agent Defaults HTTP response codes for queued turns, Agent deletion and Memory imports, browser response envelopes, Playground editor request limits and stale Host revisions during ingress changes. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
+  "qualification": "Development sources for both editions. Reviewed invitation and installation flows, Personal Agent Defaults conflicts, Agent key rotation and recovery, Playground editing, Host ingress revisions, Task and Template scheduling, webhook filters, transfer retries, licensing updates, browser response envelopes and HTTP status codes. SDK tools match the published v0.4.13 contract. Screenshots use synthetic data. Earlier recordings can show older interfaces. Installation, live providers and release availability require separate verification."
 }
