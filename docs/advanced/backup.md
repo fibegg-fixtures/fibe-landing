@@ -24,6 +24,8 @@ Select the Personal or Team workspace first. Data Backup transfers workspace res
 3. Optionally check **Email me when finished** and click **Start export**.
 4. Track progress on the **History** tab and click **Download archive** once completed (or download completed exports directly in **Fibe Agents → Settings → Backup and restore**). Finished exports remain downloadable for 24 hours.
 
+When a worker restarts, History can briefly show no resource name. The next progress update names the resource the worker is processing.
+
 The archive uses a bounded JSONL transfer format. Secret Vault values are never exported—Secret entries carry names and descriptions only. Exports omit user profile and session records, API keys, Audit Logs, Host container data, and external Git or registry contents.
 
 <figure className="screenshot">

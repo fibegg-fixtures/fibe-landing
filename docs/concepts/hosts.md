@@ -26,6 +26,8 @@ On installations prepared for self-hosting, an installation administrator can ru
 
 The light installer prepares the machine automatically when run as root or a user with passwordless `sudo`. To prepare an existing installation later, run `deploy/prepare-self-host.sh` (or check readiness with `operator self-host status`). On Community, you can check a stopped installation without changing its database. If the lock file is missing or migrations are pending, the status check stops. Use the normal setup or upgrade procedure before checking again.
 
+If you started Enterprise with one or more `--env-file` options, keep the files at their original paths. The preparation script reuses the list recorded by Compose on the running API container, in the same order.
+
 - Fibe manages the self-host SSH key automatically, so manual SSH key editing, regeneration, and downloads are disabled on that Host.
 - Only one workspace can attach **This server** at a time. Removing the Host like any other Host frees the switch so it can be enabled again.
 - Anyone who can run Playgrounds or Agents in that workspace controls the server running Fibe.

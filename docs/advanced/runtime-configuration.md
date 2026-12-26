@@ -63,6 +63,8 @@ Editing the draft or advancing the settings revision invalidates an older verifi
 - **Enterprise** uses PostgreSQL, Redis, and S3-compatible object storage configured at deployment time through `FIBE_S3_URL` or `FIBE_S3_URL_FILE`. **Admin → Settings → Storage & data** displays the active deployment storage location, readiness, and a **Test connection** check.
 - In **Admin → Settings → Email**, use **All fields** to edit **SMTP relay URL** (`smtp.relay_url`) and **Sender address**. For STARTTLS, use a relay URL such as `smtp+starttls://smtp.example.com:587`. Turn off **Email sending** to pause outgoing mail. When email is paused or unconfigured, Fibe reports that email delivery is unavailable.
 
+If an installation stops while sending account email, check the SMTP relay logs before requesting another copy. **Community** may send the message again on restart if the relay accepted it before Fibe could save the result. **Enterprise** retries interrupted preparation. If the sending attempt expires without a recorded result, Enterprise marks delivery as uncertain and stops automatic retries for that message.
+
 ## Automatic updates
 
 Official Compose installations installed with the Fibe updater (`--release stable --automatic-updates`) run a dedicated `fibe-updater-<project>` Compose project that checks for signed releases roughly every six hours and reports status to **Admin → Updates** (`/admin/installation/updates`).

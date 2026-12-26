@@ -135,6 +135,8 @@ By default, an Agent stays running until you stop it or clean it up. You can als
 
 If a runtime operation fails, inspect the Host status and Agent runtime status before retrying. Runtime errors return stable status codes: a busy Agent can queue messages, invalid credentials prompt re-authentication, and stopped or unreachable chats report their current state.
 
+After a Chat recovers from an error, Fibe waits two minutes before attempting another automatic repair. When you delete an Agent, cleanup can continue on other Hosts while one Host is unreachable.
+
 ### Stop or clean up
 
 A running Agent keeps chat state and caches in a Host workspace:
