@@ -9,6 +9,12 @@ keywords: [recovery, self-heal, healthcheck, TLS pending, redeploy, transient, r
 
 Fibe recovers from several transient failures automatically. Use this guide to distinguish states that clear on their own from issues that need intervention.
 
+## Which services restart?
+
+When Playguard can identify healthy services, it keeps them running during a selective repair. For example, it can restart a failed worker without restarting its healthy database. It skips services assigned to a Compose profile and those configured for zero replicas.
+
+For services defined in a Compose `include` file, Playguard uses the containers it can still see. It can restart a failed container without running a completed setup job again. If the container has been removed, check the included service and the Playground logs. Use **Start** to bring up the full applied project.
+
 ## Resolves automatically
 
 - **Brief outages:** a blip under a couple of minutes is ignored. If an outage persists, Fibe automatically **redeploys** the Playground to bring it back. To prevent restart loops, automatic redeploys hold off for the first **3 minutes** after creation and for **10 minutes** after each redeploy (monitoring continues throughout; only the redeploy action waits).
