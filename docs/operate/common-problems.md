@@ -27,6 +27,8 @@ Verify the configured Git event and branch name, Repository webhook delivery (Gi
 
 ## Runtime, Host connectivity, & lifecycle
 
+If you see **Some log lines expired. Reloading available logs.**, the server no longer retains the position the viewer last read. The viewer keeps the existing lines visible until it can replace them with the available history. Older lines may be missing.
+
 If a Host cannot be reached or deployments stall during provisioning, open [Hosts](/concepts/hosts/) and choose **More → Test** on the affected Host to verify SSH access, permissions, and Docker prerequisites.
 
 For stalled builds, rollout failures, repository mirror issues, or Task errors, consult the [runtime diagnostics](/reference/common-errors-and-fixes/#runtime-errors). For one-shot service rules and completion timeouts, see [Job configuration](/operate/job-configuration/).

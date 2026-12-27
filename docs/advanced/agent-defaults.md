@@ -11,6 +11,10 @@ keywords: [agent defaults, Agent defaults, system prompt, MCP, mounted files, CL
 Personal Agent Defaults (**Profile → Agent Defaults**) are Enterprise-only. On Community installations, installation administrators configure default Agent settings under **Admin → Settings**.
 :::
 
+**Using the Enterprise API**
+
+Read `agent_defaults_revision` from `GET /api/agent_defaults` before editing. On `PATCH` or `DELETE`, send that number in a quoted `If-Match` header, for example `If-Match: "0"` for an untouched configuration. If someone saved changes in the meantime, the server returns HTTP 409. Read the current settings and compare them with your draft before trying again. Requests without a revision can still overwrite a newer edit.
+
 Personal Agent Defaults are inherited by new Agents and by existing Agents for any field left inherited. Most runtime settings resolve from the active defaults whenever Fibe starts, restarts, or redeploys an Agent; changing defaults does not mutate an already-running chat.
 
 **Sync to Fibe** and **Build in Public** are captured when an Agent is created, so changing those toggles affects new Agents only. Agent Presets keep a snapshot of their authored settings and inherit only runtime defaults such as image, CLI, and resource limits. Team Agents inherit Team defaults where configured.
