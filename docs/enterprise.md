@@ -29,7 +29,7 @@ Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname
 | Secret Vault and Job ENV | Credentials kept out of templates and injected at run time. | [Secrets](/advanced/secrets/) |
 | Webhooks and Inbox | Outgoing events and in-app notification groups. | [Webhooks](/advanced/webhooks/), [Notifications](/advanced/notifications/) |
 | Audit Logs | Recorded changes and their actors. | [Audit Logs](/advanced/audit-log/) |
-| Access & governance | Multiple OpenID Connect providers (with custom PNG icons), OIDC claim and verified email domain Team mappings, Google sign-in with Team domains, resource quotas, Setup guide, Data Backup, and logical workspace transfer CLI. | [OpenID Connect & Google sign-in](/advanced/google-sign-in/), [Limits](/advanced/limits/), [Data Backup](/advanced/backup/) |
+| Access & governance | Multiple OpenID Connect providers (with custom PNG icons), OIDC claim and verified email domain Team mappings, Google sign-in with Team domains, installation administrator promotion and demotion, resource quotas, Setup guide, Data Backup, and logical workspace transfer CLI. | [OpenID Connect & Google sign-in](/advanced/google-sign-in/), [Self-hosted operation](/concepts/self-hosted/#installation-administrators), [Limits](/advanced/limits/), [Data Backup](/advanced/backup/) |
 
 <figure className="screenshot">
   <img src="/img/screens/enterprise/library.jpg" alt="Library overview with Templates, ENV packs, Artefacts, Mutters, Feedbacks, Messages, Memories, Activity, Raw Providers and Agent Presets" loading="lazy" />

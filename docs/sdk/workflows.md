@@ -40,7 +40,7 @@ Positional arguments that look like `owner/repo`, a full URL, or `.git` resolve 
 
 Fibe fetches the config file on the server. In a Personal workspace, public GitHub reads can use the lower anonymous request limit. Connect GitHub for higher limits. Private Repositories and Team access require [appropriate credentials](/concepts/repositories/#connect-a-github-repository). `--ref` selects only the config-file revision; service branch behavior still comes from the template itself. Add `--name` when the Playground name should differ from the repository basename.
 
-When `--host` is omitted, the CLI falls back to `FIBE_HOST_ID` or the sole launchable Host. Compose and repository launches default `persist_volumes` from named volumes; pass `--persist-volumes=false` to force stateless behavior.
+When `--host` is omitted, the CLI falls back to `FIBE_HOST_ID` or the sole launchable Host. Compose and repository launches default `persist_volumes` from named volumes; pass `--persist-volumes=false` to force stateless behavior. `POST /api/launches` accepts request bodies up to **2 MiB** (useful for larger inline Compose files).
 
 ### Via MCP
 

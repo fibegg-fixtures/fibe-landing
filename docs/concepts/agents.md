@@ -28,7 +28,7 @@ After creation, open **Agent actions** (the three dots beside the Agent in Bridg
 - **Credentials:** OAuth, device flow, API key, or a credential bundle, depending on the selected provider and installation configuration (choose **Start authentication** to run the provider sign-in flow).
 - **System Prompt & provider rules:** instructions and provider rules files (labeled directly by the active provider's rules filename, such as `CLAUDE.md`, `GEMINI.md`, or `AGENTS.md`) that shape the Agent's behavior.
 - **Environment:** variables exposed to the Agent process.
-- **Model options:** model selection, context window, temperature, and provider-specific settings.
+- **Model options:** model selection, reasoning effort (`auto`, `low`, `medium`, `high`, `xhigh`, `max` — defaulting to **`auto`**, which leaves reasoning effort to the provider across **Claude Code**, **OpenAI Codex**, **Antigravity**, **OpenCode**, and **Pi**), context window, temperature, and provider-specific settings.
 - **MCP Servers:** additional MCP servers available to the Agent.
 - **Mounts:** docs, prompts, fixtures, and scripts mounted into the Agent's workspace.
 - **Post-Init:** setup commands such as `npm install`, run once when the Agent runtime initializes.
@@ -154,7 +154,7 @@ Each chat gets a stable subdomain such as `gandalf.<host-domain>`, covered by th
 
 Every chat thread is a **Conversation** storing its messages, replies, and related activity together. An Agent can hold many Conversations in parallel, and any Conversation can be resumed later.
 
-In Bridge, expand the composer to review a long draft. Attach files and choose a model before sending. While a reply is in progress, queue a follow-up or stop the response. Open a tool result to see its details without leaving the Conversation. Available controls depend on the provider.
+In Bridge, expand the composer to review a long draft. Attach files and choose a model or reasoning effort (defaulting to **Auto**; saved conversation choices override the Agent default) before sending. While a reply is in progress, queue a follow-up or stop the response. Open a tool result to see its details without leaving the Conversation. Available controls depend on the provider.
 
 Agents can attach generated files, screenshots, reports, and binary deliverables directly to assistant replies (`attach_file`), including interactive inline **3D `.glb` model** previews that can be rotated and exported as PNG stills, animated GIFs, or 6-second turntable videos in Bridge and Fibe Agents. In **Fibe Agents**, conversations also support scoped encrypted **Search** across chats, **Find in conversation**, a **Files & Links** browser, interactive Home Screen widgets, and biometric **App Lock**.
 

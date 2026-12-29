@@ -9,7 +9,7 @@ Use this guide when a workflow uses an AI coding Agent or runs finite automated 
 
 ## Agents (Community & Enterprise)
 
-An Agent is an AI coding assistant running the open-source `ghcr.io/fibegg/fibe-agent-go` runtime on its own Host and driven through Bridge conversations (in the web app, **Fibe Agents** on mobile and desktop, the CLI, or local / hosted `/mcp`). Agents run independently on a Host rather than inside a Playground side panel, can attach deliverable files and inline 3D `.glb` models directly to replies (`attach_file`), support opt-in mobile push alerts via `https://push.fibe.gg` across signed-in workspaces (opaque metadata by default, with per-Agent mutes and optional per-device signed reply previews never persisted by the relay) in both editions, and inspect or operate only the Fibe resources and GitHub repositories explicitly authorized on their attached Fibe API key (including opt-in created-resource grants and per-key GitHub App repository profiles).
+An Agent is an AI coding assistant running the open-source `ghcr.io/fibegg/fibe-agent-go` runtime on its own Host and driven through Bridge conversations (in the web app, **Fibe Agents** on mobile and desktop, the CLI, or local / hosted `/mcp`). Reasoning effort (`CLAUDE_EFFORT`) defaults to `auto` (leaving effort selection to the provider) across Claude Code, OpenAI Codex, Antigravity, OpenCode, and Pi, with per-conversation overrides in Chat. Agents run independently on a Host rather than inside a Playground side panel, can attach deliverable files and inline 3D `.glb` models directly to replies (`attach_file`), support opt-in mobile push alerts via `https://push.fibe.gg` across signed-in workspaces (opaque metadata by default, with per-Agent mutes and optional per-device signed reply previews never persisted by the relay) in both editions, and inspect or operate only the Fibe resources and GitHub repositories explicitly authorized on their attached Fibe API key (including opt-in created-resource grants and per-key GitHub App repository profiles).
 
 Store LLM provider API keys and CLI OAuth credentials in Fibe's Agent credential settings — never inside Compose files, Repository source, or logs.
 
@@ -26,7 +26,7 @@ Enterprise adds:
 
 ## Tasks (Enterprise)
 
-Use a Task for finite work such as CI test runs, database migrations, or backups. A Task runs a job-mode Spec (`x-fibe.gg.metadata.job_mode: true` with at least one `fibe.gg/job_watch: "true"` service and no exposed services). Every watched service must exit when its work completes so Fibe can record pass/fail status and tear down the run.
+Use a Task for finite work such as CI test runs, database migrations, or backups. A Task runs a job-mode Spec (`x-fibe.gg.metadata.job_mode: true` with at least one `fibe.gg/job_watch: "true"` service and no exposed services). Every watched service must exit when its work completes so Fibe can record pass/fail status and tear down the run. Manual **Trigger now** runs in **Tasks** offer a **Target Host** selector whenever the workspace has multiple active Hosts, and Task startup defaults to a 3,600-second (1-hour) launch timeout (`FIBE_JOB_COMPOSE_UP_LAUNCH_TIMEOUT`).
 
 Use a Playground for applications and dev servers that should remain running. See [mode-job-task](mode-job-task.md) for full Task rules.
 

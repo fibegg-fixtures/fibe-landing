@@ -13,7 +13,7 @@ Job-mode Specs and Tasks are Enterprise-only; Community installations do not hav
 
 Job-mode Specs run as one-shot [Tasks](/concepts/tasks/) for tests, backups, data syncs, migrations, report generation, and other finite work.
 
-In **Tasks**, select **New Task** to open a new Spec with **Job Mode** enabled. For an existing job, choose its name in **Tasks** and open **Task settings** to adjust the schedule or Git trigger. Use **Trigger now** for a fresh run or **Re-run** on a previous run.
+In **Tasks**, select **New Task** to open a new Spec with **Job Mode** enabled. For an existing job, choose its name in **Tasks** and open **Task settings** to adjust the schedule or Git trigger. When the workspace has more than one active Host, choose a **Target Host** (or keep **Default Host**) before clicking **Trigger now** for a fresh run, or choose **Re-run** on a previous run.
 
 ## Required settings
 
@@ -36,7 +36,7 @@ Fibe polls watched services until they exit:
 
 Fibe records each watched service's exit code, completion timestamp, and final log tail (up to 5,000 lines) in the Task result so outcomes remain inspectable after container cleanup.
 
-The default completion budget is 1,440 polls at 10-second intervals (about four hours), configurable by the installation administrator. If a watched service does not exit within that budget, Fibe marks the Task as failed and schedules runtime cleanup. Ensure watched commands terminate cleanly or split longer workloads into smaller runs.
+By default, the **Task launch timeout** (`FIBE_JOB_COMPOSE_UP_LAUNCH_TIMEOUT`) allows **3,600 seconds (1 hour)** for image builds and service startup before marking the Task failed. Once started, the default completion budget is 1,440 polls at 10-second intervals (about four hours). Both limits are configurable by the installation administrator. If a watched service does not exit within that budget, Fibe marks the Task as failed and schedules runtime cleanup. Ensure watched commands terminate cleanly or split longer workloads into smaller runs.
 
 ## Runtime behavior
 

@@ -88,7 +88,7 @@ Because a Task is standard Docker Compose with Fibe labels and `x-fibe.gg` metad
 
 A job-mode Spec can enable both a schedule and a Git trigger; each firing starts a separate Task run.
 
-In **Tasks**, select a job-mode Spec from the list beside the run history. Choose **Task settings** to open **Schedule & Triggers**. On **Triggers & Schedule**, configure a schedule or Git event, select **Apply to Spec draft**, then **Update Spec**. To [attach packs for future runs](/concepts/env-packs/#attach-packs-to-a-task), select **ENV Packs**. Choose **Trigger now** on the selected Task to start a run immediately.
+In **Tasks**, select a job-mode Spec from the list beside the run history. Choose **Task settings** to open **Schedule & Triggers**. On **Triggers & Schedule**, configure a schedule or Git event, select **Apply to Spec draft**, then **Update Spec**. To [attach packs for future runs](/concepts/env-packs/#attach-packs-to-a-task), select **ENV Packs**. When the workspace has more than one active Host, pick a **Target Host** in **Tasks** (or keep **Default Host**) before choosing **Trigger now** to override the Spec's default Host for that manual run.
 
 See [Authoring → Execution modes](/authoring/execution-modes/), [`mode-schedule-cron`](/reference/mode-schedule-cron/), and [`mode-trigger-vcs`](/reference/mode-trigger-vcs/).
 
@@ -157,7 +157,7 @@ Store `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` as secret Job ENV entries 
 <details>
 <summary>How long can a Task run?</summary>
 
-By default, a Task can run for about four hours (1,440 polls at 10-second intervals, configurable by the installation administrator). On timeout, Fibe marks the run as **error**, removes its containers, and does not capture logs. Completed runs keep watched-service logs and exit codes while discarding supporting-service logs.
+By default, Fibe allows up to **3,600 seconds (1 hour)** for a Task's services to build and launch (`FIBE_JOB_COMPOSE_UP_LAUNCH_TIMEOUT`, configurable as **Task launch timeout** under **Admin → Settings**), and then polls watched services for about four hours (1,440 polls at 10-second intervals, also configurable by the installation administrator). On timeout, Fibe marks the run as **error**, removes its containers, and does not capture logs. Completed runs keep watched-service logs and exit codes while discarding supporting-service logs.
 </details>
 
 <details>

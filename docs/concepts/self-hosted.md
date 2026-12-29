@@ -45,6 +45,19 @@ Enterprise enforces owner-scoped quotas across Hosts, Repositories, Specs, Playg
 - Users can review their current usage under **Profile → Limits & Quotas**.
 - Installation administrators adjust per-account quota overrides under **Admin → Users** (`/admin/players`). See [Limits & Quotas](/advanced/limits/).
 
+## Installation administrators
+
+:::info[Enterprise]
+Multi-user account administration and administrator role promotion or demotion are Enterprise-only; Community runs a single owner account.
+:::
+
+Installation administrators manage user accounts under **Admin → Users** (`/admin/players`).
+
+- **Promote or demote administrators:** open an account and change **Access → Installation role** between **User** and **Super admin** (API: `PATCH /admin-api/v1/accounts/{id}/access` with `is_admin`, requiring recent authentication).
+- **Last-admin and disabled guards:** at least one active installation administrator must remain, and disabled accounts must be enabled before granting administrator access.
+- **Peer administrator protection:** active peer administrators cannot be disabled, impersonated, or have their password, Teams access, quotas, or rate limits changed until demoted to **User** in **Access** first.
+- **Session and audit effects:** promoting or demoting an administrator ends active impersonation sessions involving that account and records the change in [Audit Logs](/advanced/audit-log/).
+
 ## Teams
 
 :::info[Enterprise]

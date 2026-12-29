@@ -1,21 +1,21 @@
 {
-  "reviewed_at": "2026-12-27",
+  "reviewed_at": "2026-12-29",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "c9a0a6d326068ce79be3917b8338529a688cb3f3"
+    "revision": "9757a719cb09e9465fa5adb04656e17c90736472"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "96e5988f5344d683ca339922818e47d9a5cc2a0d"
+    "revision": "991809927bffae1369e40b65f2551eba91e5aa24"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "93f11b4d4d4e84dff565a65e115bfecde513525e"
+    "revision": "e5d0453ac5eb779d0104ab8871fe404588b97436"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
-    "revision": "3570b522115dd2239ceaa894acd2161b5d8899fb"
+    "revision": "7915c9e55c3caf7e45472356f200baf114055827"
   },
-  "sdk_release": "v0.4.13",
-  "qualification": "Reviewed the Community and Enterprise sources for log recovery, Host checks, service health, Task triggers, Agent access and Personal Agent Defaults. The API reference reflects these sources. The SDK guides use v0.4.13. Screenshots use synthetic data and recordings show their original builds. Check the installed version before relying on a new API field."
+  "sdk_release": "v0.4.14",
+  "qualification": "Reviewed the Community and Enterprise sources for installation administrator promotion and demotion, short owner invitation links, Task Target Host selection, 2 MiB /api/launches payloads, the 3600s default Task launch timeout, and Auto Agent reasoning effort. The API reference reflects these sources. The SDK guides use v0.4.14. Screenshots use synthetic data and recordings show their original builds. Check the installed version before relying on a new API field."
 }
