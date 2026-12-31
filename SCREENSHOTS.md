@@ -1,10 +1,10 @@
 # Screenshot provenance
 
-## Checkout examples, 26 December 2026
+## Checkout examples, 31 December 2026
 
 The public site and guides show one fictional project across the web app, Fibe Agents and the interactive examples. Use consistent names and data when refreshing these images. Keep production data and credentials out of captures.
 
-The screenshots below use Fibe UI revision `691ae27ce15a` (build `sync-20261226-691ae27`) in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
+The screenshots below use Fibe UI revision `326359c3a95a` (build `community-v1_0_65-b66-92ecaaa471c4-326359c3a95a`) in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
 
 | Image under `static/img/screens/` | Screen and sample data |
 | --- | --- |
@@ -93,6 +93,6 @@ Four 60 fps Cinetic Studio product films (no narration; designed to read on mute
 
 Use `fibe-skills/fibe-browser-audit/scripts/checkout/README.md` with the release distribution. The site export also includes CLI authorization, Enterprise Library, Inbox preferences, Team webhook setup and an example completed export under Data Backup → History. The Admin and inspector examples are synthetic like the launch flow. Refresh the editable handbook bundles separately.
 
-The Hosts Machines and detail phone images were recaptured on 24 December 2026 from clean Hosts revision `07c4629` (Build 26) in light mode on an iPhone 17 simulator running iOS 26.5. The 26 December Checkout refresh regenerated all nine social previews. Home, Cloud Agents, Use Cases and Agents changed. The native phone images retain their original builds.
+The Hosts Machines and detail phone images were recaptured on 24 December 2026 from clean Hosts revision `07c4629` (Build 26) in light mode on an iPhone 17 simulator running iOS 26.5. The 26 December Checkout refresh regenerated all nine social previews. Home, Cloud Agents, Use Cases and Agents changed. The 31 December Checkout refresh updated six site captures (`checkout-agent`, `cli`, `open-service`, `spec-mobile`, `inbox`, and `transfer`) at UI revision `326359c3a95a` and regenerated all nine social previews; Agents, Cloud Agents, Early Access, Ecosystem, and Use Cases changed. The native phone images retain their original builds.
 
 Editable handbook bundles in `handbook-sources/` retain separate screenshot inventories and build instructions. The checkout examples above apply to the site and online guide.
