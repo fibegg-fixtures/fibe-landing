@@ -10,7 +10,7 @@ core. Operators supply their own installation URL, Hosts and integrations.
 | --- | --- |
 | `/` | Home: both editions and key concepts |
 | `/agents/`, `/cloud-agents/` | Agent workflows, supported providers (including Pi), and interactive Bridge demo |
-| `/getting-started/` | Getting started paths: Fibe Hosts + Fibe Agents, Docker Compose (Community & Enterprise), Cloud Marketplaces (coming soon), first Playground & Agent, CLI/MCP; sidebar `gettingStarted` in `sidebars.js` |
+| `/getting-started/` | Getting started paths: guided setup in Fibe Agents, Docker Compose (Community & Enterprise), Cloud Marketplaces (coming soon), first Playground & Agent, CLI/MCP; sidebar `gettingStarted` in `sidebars.js` |
 | `/community/`, `/enterprise/` | Narrated walkthroughs for the non-reference guides in sidebars `community` and `enterprise` in `sidebars.js` |
 | `/use-cases/` | Why builders use Fibe (formerly why.fibe.gg), copy in `src/data/useCases.js` |
 | `/security/` | Self-hosted security dial, interactive API-key scope workbench, and OIDC/2FA layers |

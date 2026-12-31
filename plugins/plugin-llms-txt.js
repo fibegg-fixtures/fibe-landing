@@ -96,7 +96,7 @@ export default function pluginLlmsTxt() {
         ['Developer & CI/CD Agents', '/agents/', 'Mirror local coding Agent setups in the cloud, steer from mobile, and wire into CI/CD triggers.'],
         ['Use cases', '/use-cases/', 'Seven workflows for solo builders, small businesses, engineering teams, and research labs.'],
         ['Security & Isolation', '/security/', 'Private VPCs, operator security groups, resource-scoped Fibe API keys, local models, and offline operation.'],
-        ['Ecosystem', '/ecosystem/', 'Fibe Hosts and Fibe Agents on iPhone, iPad, Mac, Android, Windows, and Linux, plus the fibe CLI, Go SDK, and MCP server.'],
+        ['Ecosystem', '/ecosystem/', 'Fibe Agents on iPhone, iPad, Mac, Android, Windows, and Linux, plus the fibe CLI, Go SDK, and MCP server.'],
         ['Questions', '/questions/', 'Answers on pricing, self-hosting, privacy, offline models, and getting started.'],
         ['Roadmap 2027', '/roadmap/', 'Current capabilities and planned 2027 changes to Playground access, Fibe Agents, event-driven Agent triggers, Templates, and Team permissions.'],
         ['Early access', '/early-access/', 'Request a personal beta environment and a Fibe Agents invite.'],

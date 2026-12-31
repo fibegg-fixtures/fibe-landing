@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.310
+In Fibe Agents, tap Set Up Fibe.
+
+2
+00:00:02.360 --> 00:00:05.020
+Choose Internet via Cloudflare
+to reach your Mac from anywhere.
+
+3
+00:00:05.160 --> 00:00:07.440
+Pick a nearby Mac with Remote Login on.
+
+4
+00:00:07.540 --> 00:00:11.310
+Enter your SSH username and password,
+or use a private key.
+
+5
+00:00:11.520 --> 00:00:14.610
+Compare the full SSH fingerprints.
+Connect only if they match.
+
+6
+00:00:14.930 --> 00:00:17.640
+Check the resources for the Ubuntu VM.
+
+7
+00:00:17.780 --> 00:00:21.730
+Enter a dedicated root domain on Cloudflare
+and your administrator email.
+
+8
+00:00:21.920 --> 00:00:24.340
+Review the settings and tap Prepare VM.
+
+9
+00:00:24.460 --> 00:00:26.010
+Keep the Mac awake.
+
+10
+00:00:26.120 --> 00:00:28.270
+Check both addresses and open Cloudflare.
+
+11
+00:00:28.570 --> 00:00:30.230
+Select your domain.
+
+12
+00:00:30.310 --> 00:00:33.020
+Authorize the tunnel, then return
+to Fibe Agents. Approval is simulated.
+
+13
+00:00:33.290 --> 00:00:36.160
+Publish the root and wildcard addresses
+to start installing Fibe.
+
+14
+00:00:36.490 --> 00:00:40.440
+Fibe Agents checks the Host and HTTPS.
+Installation time is shortened.
+
+15
+00:00:40.830 --> 00:00:43.040
+Fibe is installed at orbit.example.
+
+16
+00:00:43.200 --> 00:00:46.170
+Sign in with the saved account
+and approve your iPhone.
+
+17
+00:00:46.490 --> 00:00:48.000
+[Music fades]

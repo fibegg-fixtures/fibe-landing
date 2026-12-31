@@ -268,12 +268,12 @@ export default function Ecosystem() {
   return (
     <Layout
       title="Ecosystem"
-      description="Control Fibe from iPhone, iPad, Mac, Android, Windows, Linux, your terminal, or any AI assistant. Explore Fibe Hosts, Fibe Agents, the fibe CLI, Go SDK, and open-source tools."
+      description="Control Fibe from iPhone, iPad, Mac, Android, Windows, Linux, your terminal, or any AI assistant. Explore Fibe Agents, the fibe CLI, Go SDK, and open-source tools."
     >
       <PageSeo
         path="/ecosystem/"
         title="Ecosystem"
-        description="Control Fibe from iPhone, iPad, Mac, Android, Windows, Linux, your terminal, or any AI assistant. Explore Fibe Hosts, Fibe Agents, the fibe CLI, Go SDK, and open-source tools."
+        description="Control Fibe from iPhone, iPad, Mac, Android, Windows, Linux, your terminal, or any AI assistant. Explore Fibe Agents, the fibe CLI, Go SDK, and open-source tools."
         breadcrumbs={[
           {name: 'Home', path: '/'},
           {name: 'Ecosystem', path: '/ecosystem/'},
@@ -285,12 +285,11 @@ export default function Ecosystem() {
             title="Start on your desktop."
             subtitle="Check in by phone."
             image="ecosystem"
-            alt="Fibe Hosts desktop showing virtual machines alongside Fibe Agents reporting on Playgrounds on a phone."
-            artwork={<ProductScreens back="hostsDesktop" front="report" />}
+            alt="Fibe Agents on Windows showing file checkpoints alongside Fibe Agents reporting on Playgrounds on a phone."
+            artwork={<ProductScreens back="agentsDesktop" front="report" />}
           >
             <p className="fx-lede">
-              Launch a server with Fibe Hosts. Follow an Agent’s work on iPhone, iPad, Mac, Android, Windows or Linux
-              with Fibe Agents. Connect the CLI, Go SDK or an AI assistant over MCP to the same self-hosted installation.
+              Use Fibe Agents to set up a Host and follow an Agent’s work on iPhone, iPad, Mac, Android, Windows or Linux. Connect the CLI, Go SDK or an AI assistant over MCP to the same self-hosted installation.
             </p>
             <div className="fx-actions">
               <Link className="button button--primary button--lg" to="/early-access/">
@@ -317,13 +316,12 @@ export default function Ecosystem() {
                 <span className="fx-quiet"> Servers and Agents, always in reach.</span>
               </h2>
               <p className="fx-lede">
-                Spin up servers and virtual machines with Fibe Hosts, then steer coding Agents and manage installations
-                from Fibe Agents—on iPhone, iPad, Mac, Android, Windows, and Linux.
+                Use your phone to install Fibe on a local computer, then steer coding Agents from your phone or desktop.
               </p>
             </div>
           </div>
-          {APPS.map((app, index) => (
-            <AppBand key={app.id} app={app} dark={index === 1} reverse={index === 1} />
+          {APPS.map((app) => (
+            <AppBand key={app.id} app={app} dark reverse />
           ))}
         </section>
 
@@ -386,7 +384,7 @@ export default function Ecosystem() {
             <EarlyAccessBand
               id="close-heading"
               title="Start with Fibe."
-              lede="Every app and tool connects to your self-hosted Fibe server. Request a personal Fibe Community environment and early access to Fibe Hosts and Fibe Agents across Apple, Android, Windows, and Linux."
+              lede="Every app and tool connects to your self-hosted Fibe server. Request a personal Fibe Community environment and early access to Fibe Agents across Apple, Android, Windows, and Linux."
               links={[
                 {label: 'Get started', to: '/getting-started/'},
                 {label: 'Read the Community guide', to: '/community/'},

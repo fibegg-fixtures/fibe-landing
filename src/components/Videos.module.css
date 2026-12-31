@@ -74,7 +74,7 @@
 /* Three flagship overviews: clean 16:9 posters without enclosing boxes. */
 .featured {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.5rem, 3vw, 2.5rem);
   margin: clamp(2rem, 4vw, 3rem) 0 0;
   padding: 0;

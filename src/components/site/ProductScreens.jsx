@@ -25,16 +25,10 @@ const screens = {
     width: 2016, height: 1230,
     alt: 'System prompt for checkout-agent asking Codex to check the QA Playground and run the checkout tests',
   },
-  hostsDesktop: {
-    src: '/img/ecosystem/hosts-windows-machines.jpg',
+  agentsDesktop: {
+    src: '/img/ecosystem/agents-windows-checkpoints.jpg',
     width: 1440, height: 900,
-    alt: 'Fibe Hosts desktop showing virtual machines, Hosts, and one-click Fibe installer handoff',
-  },
-  machines: {
-    width: 460, height: 1000,
-    isPhone: true,
-    src: '/img/ecosystem/hosts-machines.jpg',
-    alt: 'Virtual machines in Fibe Hosts on iPhone',
+    alt: 'Fibe Agents on Windows showing file checkpoints',
   },
   report: {
     width: 460, height: 1000,
@@ -52,7 +46,7 @@ const screens = {
 
 // Only the image carrying the visible demo badge is interactive.
 export default function ProductScreens({back, front}) {
-  const demo = front === 'service' ? front : (back === 'machines' || back === 'hostsDesktop') ? null : back;
+  const demo = front === 'service' ? front : back === 'agentsDesktop' ? null : back;
   const [hovered, setHovered] = React.useState(null);
   return (
     <div className={styles.devices}>

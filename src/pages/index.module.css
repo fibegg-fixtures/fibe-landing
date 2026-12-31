@@ -133,11 +133,11 @@
 .ecosystem {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: 2rem;
   min-height: 34rem;
-  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.75rem, 5vw, 4rem) 0;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.75rem, 5vw, 4rem);
   border-radius: var(--fx-radius-tile);
   background: var(--fx-shell);
   color: var(--fx-on-dark-2);
@@ -148,7 +148,7 @@
 }
 .ecosystemText {
   align-self: center;
-  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  min-width: 0;
 }
 .ecosystemText :global(.fx-actions) {
   gap: 0.75rem 1.25rem;
@@ -160,26 +160,11 @@
 .ecosystemText :global(.fx-headline) {
   color: #ffffff;
 }
-.phones {
-  position: relative;
-  align-self: end;
-  display: flex;
-  justify-content: center;
-  gap: 1.25rem;
-  min-height: 26rem;
+.setupFilm {
+  min-width: 0;
 }
-.phones img {
-  align-self: flex-end;
-  width: min(42%, 15rem);
-  height: auto;
-  margin-bottom: -18%;
-  border: 7px solid #2c2c2e;
-  border-radius: 2.4rem;
-  background: #1c1c1e;
-  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.8);
-}
-.phones img:first-child {
-  transform: translateY(-2.5rem);
+.setupFilm figure {
+  margin: 0;
 }
 
 .signup {
@@ -223,16 +208,6 @@
   }
   .ecosystem {
     min-height: 0;
-  }
-  .ecosystemText {
-    padding-bottom: 0;
-  }
-  .phones {
-    min-height: 0;
-    padding-top: 1rem;
-  }
-  .phones img {
-    margin-bottom: -22%;
   }
 }
 @media (max-width: 640px) {

@@ -90,7 +90,7 @@ On the License page, expand **Sync & license details** to find **Last usage repo
 
 ## Operate the installation
 
-- **Deploy:** run Enterprise with [Docker Compose (Enterprise)](/getting-started/docker-compose-enterprise/) or over SSH via [Fibe Hosts + Fibe Agents](/getting-started/hosts-and-agents/).
+- **Deploy:** run Enterprise with [Docker Compose (Enterprise)](/getting-started/docker-compose-enterprise/) or over SSH via [Fibe Agents](/getting-started/hosts-and-agents/).
 - **Hosts:** connect this server under **Hosts → New Host → This server**, enroll remote Linux servers through **Hosts → Autoconnect**, or register SSH Hosts manually. See [Hosts](/concepts/hosts/).
 - **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater and report update status in **Admin → Updates**.
 - **Backups & transfers:** Enterprise installation data moves by manual PostgreSQL and object-storage export rather than a single stopped-directory copy; move individual Personal or Team workspaces across Enterprise installations with `fibe-enterprise operator transfer`. See [Backup](/advanced/backup/) and [Self-hosted operation](/concepts/self-hosted/).

@@ -88,7 +88,8 @@ export function checkGuideVideos(root) {
 
   for (const {id, sidebar, path: permalink} of docs) {
     const html = read(path.join('build', permalink, 'index.html'));
-    const expected = ['community', 'enterprise'].includes(sidebar) && !id.startsWith('reference/');
+    const expected = id === 'getting-started/hosts-and-agents' ||
+      (['community', 'enterprise'].includes(sidebar) && !id.startsWith('reference/'));
     assert.equal((html.match(/data-guide-video=/g) || []).length, Number(expected), id);
     if (!expected) continue;
 

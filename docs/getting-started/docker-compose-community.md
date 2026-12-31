@@ -95,9 +95,9 @@ fibe.example.com {
 }
 ```
 
-:::tip[Want automatic HTTPS, This server, and unattended updates?]
+:::tip[Want to install Fibe from your phone?]
 
-Installing via [Fibe Hosts + Fibe Agents](/getting-started/hosts-and-agents/) configures Traefik TLS, prepares the machine for the **This server** Host switch, and enrolls automatic signed updates (**Admin → Updates**).
+[Set up a Host with Fibe Agents](/getting-started/hosts-and-agents/) to install Community over SSH and enroll in signed updates. Choose local access or publish through a Cloudflare Tunnel.
 
 :::
 

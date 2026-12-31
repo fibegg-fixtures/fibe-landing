@@ -2,6 +2,8 @@ import React, {useState} from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Hero from '@site/src/components/Hero';
+import GuideVideo from '@site/src/components/EditionVideo';
+import guideVideos from '@site/src/data/guideVideos.json';
 import FeatureGrid from '@site/src/components/FeatureGrid';
 import MoreLink from '@site/src/components/site/MoreLink';
 import EarlyAccessForm from '@site/src/components/site/EarlyAccessForm';
@@ -9,6 +11,9 @@ import ComposeDemo from '@site/src/components/ComposeDemo';
 import ShowcaseReel from '@site/src/components/ShowcaseReel';
 import PageSeo from '@site/src/components/site/PageSeo';
 import styles from './index.module.css';
+
+const setupGuide = 'getting-started/hosts-and-agents';
+const setupVideo = guideVideos[setupGuide];
 
 const title = 'Self-hosted Docker Compose Playgrounds and AI Agents';
 const description = 'Run Docker Compose previews and AI Agents on your own servers. Self-host Fibe Community for free or share Playgrounds and automate tests with Fibe Enterprise.';
@@ -348,37 +353,23 @@ export default function Home() {
             <div className={styles.ecosystem}>
               <div className={styles.ecosystemText}>
                 <h2 id="ecosystem-heading" className="fx-headline">
-                  Fibe on mobile and desktop.
+                  Run Fibe on your own Mac.
                 </h2>
                 <p className="fx-lede">
-                  Start a virtual machine with Fibe Hosts. Check a reply or change direction with Fibe Agents.
-                  Request a personal Fibe Community environment and a Fibe Agents beta invite.
+                  Use Fibe Agents on your phone to set up a Linux VM. Keep it on your local network
+                  or connect from anywhere through a Cloudflare Tunnel.
                 </p>
                 <EarlyAccessForm variant="dark" className={styles.signup} />
                 <div className="fx-actions">
+                  <MoreLink to={`/${setupGuide}/`}>Read the setup guide</MoreLink>
                   <MoreLink to="/early-access/">About early access</MoreLink>
-                  <MoreLink to="/ecosystem/">Explore the apps and tools</MoreLink>
-                  <MoreLink to="/enterprise/">Explore Enterprise</MoreLink>
                 </div>
               </div>
-              <div className={styles.phones}>
-                <img
-                  src="/img/ecosystem/hosts-machines.jpg"
-                  alt="Fibe Hosts on iPhone showing the machine inventory across Linux and Mac Hosts with live virtual machine statuses"
-                  data-caption="Fibe Hosts on iPhone: virtual machines across Linux and Mac Hosts at a glance."
-                  width="460"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  src="/img/ecosystem/agents-rich.jpg"
-                  alt="Fibe Agents on iPhone showing a rich structured Agent reply with a Playground status table, disk chart, health check, and activity timeline"
-                  data-caption="Fibe Agents on iPhone: live Playground status, charts, and activity timeline."
-                  width="460"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
+              <div className={styles.setupFilm}>
+                <GuideVideo
+                  {...setupVideo}
+                  seconds={setupVideo.duration.split(':').reduce((n, value) => n * 60 + Number(value), 0)}
+                  watchPath={`/videos/${setupGuide}/`}
                 />
               </div>
             </div>

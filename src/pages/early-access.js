@@ -28,18 +28,17 @@ export default function EarlyAccess() {
             title="Early access to"
             subtitle="Fibe Community."
             image="early-access"
-            alt="Fibe Hosts and Fibe Agents on iPhone showing virtual machines and a Playground status report."
+            alt="Fibe Agents on iPhone showing Host setup and a Playground status report."
             artwork={
               <div className={styles.showcase}>
                 <div className={styles.showcaseHead}>
-                  <ProductBadge product="hosts" size={24} />
                   <ProductBadge product="agents" size={24} />
                 </div>
                 <div className={styles.phones}>
                   <img
-                    src="/img/ecosystem/hosts-machines.jpg"
-                    alt="Fibe Hosts on iPhone showing the machine inventory across Linux and Mac Hosts with live virtual machine statuses"
-                    data-caption="Fibe Hosts on iPhone: virtual machines across Linux and Mac Hosts at a glance."
+                    src="/img/ecosystem/agents-setup.jpg"
+                    alt="Fibe Agents on iPhone offering a nearby Mac mini for setup over SSH"
+                    data-caption="Fibe Agents on iPhone · Select a computer for guided setup."
                     width="460"
                     height="1000"
                     loading="eager"

@@ -10,105 +10,6 @@ export const STRENGTHS = [
 
 export const APPS = [
   {
-    id: 'hosts',
-    name: 'Fibe Hosts',
-    platforms: ['iPhone', 'iPad', 'Mac', 'Android', 'Windows', 'Linux'],
-    status: 'Early access',
-    tagline: 'Your servers, on every screen.',
-    desc: 'Turn any Mac or Linux machine into a ready-to-run Fibe Host. Spin up virtual machines, manage domains, DNS, relays, and SSH keys in one place, and hand a fresh server straight to Fibe Agents for one-tap setup.',
-    points: [
-      'SSH keys secured in your system keychain, Android Keystore, or desktop keyring',
-      'Private iCloud sync on Apple devices and QR installer handoff across every OS',
-      'Manage Linux (Incus) and macOS (Lima, Tart) VMs, wildcard TLS domains, DNS, and relays',
-    ],
-    defaultPlatform: 'android',
-    views: [
-      {
-        id: 'android',
-        label: 'Android',
-        kind: 'phones',
-        chrome: 'android',
-        caption: 'Android · Machines inventory, VM actions, and managed Let’s Encrypt wildcard domains',
-        screens: [
-          {
-            src: '/img/ecosystem/hosts-android-machines.jpg',
-            width: 540,
-            height: 1200,
-            caption: 'Fibe Hosts on Android · Machines inventory, VM controls, and Install Fibe handoff.',
-            alt: 'Fibe Hosts on Android showing Machines inventory, running VM controls, and Install Fibe handoff',
-          },
-          {
-            src: '/img/ecosystem/hosts-android-domains.jpg',
-            width: 540,
-            height: 1200,
-            caption: 'Fibe Hosts on Android · Domains and TLS Ingress with verified Let’s Encrypt wildcard HTTPS.',
-            alt: 'Fibe Hosts on Android showing Domains and TLS Ingress with verified wildcard HTTPS',
-          },
-        ],
-      },
-      {
-        id: 'windows',
-        label: 'Windows',
-        kind: 'desktop',
-        chrome: 'windows',
-        windowTitle: 'Fibe Hosts — Windows 11',
-        caption: 'Windows 11 · Three-pane Machines workspace with one-click Fibe install and QR handoff',
-        screens: [
-          {
-            src: '/img/ecosystem/hosts-windows-machines.jpg',
-            width: 1440,
-            height: 900,
-            alt: 'Fibe Hosts on Windows 11 showing the Machines sidebar, VM inventory, and Install Fibe handoff controls',
-          },
-        ],
-      },
-      {
-        id: 'linux',
-        label: 'Linux',
-        kind: 'desktop',
-        chrome: 'linux',
-        windowTitle: 'Fibe Hosts — Ubuntu Linux',
-        caption: 'Ubuntu Linux · Domains & TLS Ingress with automated DNS and apex/wildcard verification',
-        screens: [
-          {
-            src: '/img/ecosystem/hosts-linux-domains.jpg',
-            width: 1440,
-            height: 900,
-            alt: 'Fibe Hosts on Ubuntu Linux showing Domains and TLS Ingress with Let’s Encrypt wildcard HTTPS',
-          },
-        ],
-      },
-      {
-        id: 'iphone',
-        label: 'iPhone',
-        kind: 'phones',
-        chrome: 'iphone',
-        caption: 'iPhone · Machines overview with vCPU and memory totals alongside machine virtualization details',
-        screens: [
-          {
-            src: '/img/ecosystem/hosts-machines.jpg',
-            width: 460,
-            height: 1000,
-            caption: 'Fibe Hosts on iPhone · Machine inventory across Linux and Mac Hosts with live status and pinning.',
-            alt: 'Fibe Hosts on iPhone: machine inventory across Linux and Mac Hosts with Running, Starting, Locked, Provisioning, and Stopped statuses',
-          },
-          {
-            src: '/img/ecosystem/hosts-detail.jpg',
-            width: 460,
-            height: 1000,
-            caption: 'Fibe Hosts on iPhone · Machine virtualization, guest type, and resource details.',
-            alt: 'Fibe Hosts on iPhone: a machine with its Host, guest type, virtualization and resources',
-          },
-        ],
-      },
-    ],
-    links: [
-      {label: 'Get early access', to: '/early-access/', primary: true},
-      {label: 'Start with Hosts + Agents', to: '/getting-started/hosts-and-agents/'},
-      {label: 'About Hosts', to: '/concepts/hosts/'},
-    ],
-  },
-  {
     id: 'agents',
     name: 'Fibe Agents',
     platforms: ['iPhone', 'iPad', 'Mac', 'Android', 'Windows', 'Linux'],
@@ -116,7 +17,7 @@ export const APPS = [
     tagline: 'Your 24/7 Cloud Agents, everywhere.',
     desc: 'Follow a fix in a live Playground, review diffs, restore file checkpoints, or steer coding Agents from your phone or desktop. Your Agents keep checking Sentry and updating dependencies with your AI subscription or API key, skills, and MCP tools.',
     points: [
-      'One-tap server setup, updates over SSH, and opt-in mobile push alerts across workspaces (with per-Agent mutes, optional per-device reply previews, and Home Screen widgets)',
+      'Guided setup on your own computer, updates over SSH, and opt-in mobile push alerts across workspaces (with per-Agent mutes, optional per-device reply previews, and Home Screen widgets)',
       'Multi-pane desktop workspace on Mac, Windows, and Linux with Review Changes, File Checkpoints, scoped Search, Files & Links, and inline 3D .glb previews & turntable exports',
       'Biometric App Lock plus native editing for account security, GitHub, Teams, Secret Vault, OpenID Connect, and Installation Settings',
     ],
@@ -203,6 +104,7 @@ export const APPS = [
     ],
     links: [
       {label: 'Get early access', to: '/early-access/', primary: true},
+      {label: 'Watch the Mac setup', to: '/videos/getting-started/hosts-and-agents/'},
       {label: 'Explore Cloud Agents', to: '/cloud-agents/'},
       {label: 'Set up a Cloud Agent', to: '/getting-started/cloud-agents/'},
     ],

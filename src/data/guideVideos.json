@@ -13,6 +13,13 @@
     "description": "Launch a five-service Playground from Docker Compose on your own server. Share the checkout link with a reviewer and set the preview to stop at expiry.",
     "uploadDate": "2026-12-22T17:11:08Z"
   },
+  "getting-started/hosts-and-agents": {
+    "file": "guides/getting-started-hosts-and-agents-bec605d17a",
+    "duration": "0:48",
+    "title": "Fibe Agents — Run Fibe on your Mac",
+    "description": "Watch an iPhone set up an Ubuntu VM on a Mac mini and publish Fibe through a Cloudflare Tunnel. The iPhone Simulator recording uses example data, simulated installation responses and a simulated Cloudflare approval.",
+    "uploadDate": "2026-12-31T02:01:59Z"
+  },
   "concepts/hosts": {
     "file": "guides/concepts-hosts-9593542424",
     "duration": "0:45",

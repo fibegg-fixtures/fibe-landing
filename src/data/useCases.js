@@ -19,7 +19,7 @@ export const MARQUEE = [
 
 // The Fibe way, in three steps.
 export const WAY = [
-  {step: 'Install Fibe', note: 'Self-host Community or Enterprise on your own Linux servers or with Fibe Hosts + Fibe Agents.'},
+  {step: 'Install Fibe', note: 'Self-host Community or Enterprise on your own Linux servers or with Fibe Agents.'},
   {step: 'Start an Agent', note: 'Claude Code, OpenAI Codex, Gemini, Antigravity, OpenCode or Pi.'},
   {step: 'Build and launch', note: 'Chat with the Agent and ship live Playgrounds with automatic HTTPS URLs.'},
 ];

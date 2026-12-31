@@ -116,6 +116,7 @@ export default function Agents() {
               </p>
               <PointList items={MOBILE_POINTS} />
               <div className="fx-actions">
+                <MoreLink to="/videos/getting-started/hosts-and-agents/">Watch the Host setup</MoreLink>
                 <MoreLink to="/ecosystem/">Explore Fibe Agents app</MoreLink>
                 <MoreLink to="/early-access/">Get early access</MoreLink>
               </div>

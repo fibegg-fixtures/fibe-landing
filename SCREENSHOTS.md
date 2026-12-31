@@ -77,6 +77,8 @@ NODE_PATH=../fibe-e2e-tests/node_modules CHROME_CHANNEL=chrome node scripts/chec
 
 ## Guide videos
 
+The Mac setup walkthrough and the early-access setup screenshot come from the private `fibe-assets/videos/2026-12-31-guided-host` project. This is the Fibe Agents build 61 interface on an iPhone 18 Pro Simulator with a scripted Mac and installer. The Cloudflare approval insert is simulated. Reuse its export script to refresh the video, poster and English captions together. Check the homepage, Getting Started, the video index and the watch page. The film uses on-screen instructions and music, so the transcript describes the actions.
+
 The Community and Enterprise sidebars have one narrated walkthrough per guide outside `reference/`. Getting Started and external links are excluded. The build inserts the player after the opening paragraph or before the first subsection. This also covers the generated SDK tools catalog. Raw guide exports stay unchanged.
 
 Keep the master edits, narration and synthetic fixtures in the private `fibe-assets/videos/2026-12-22-docs` project. Export only the web MP4, JPG poster and English WebVTT track to `static/video/`. The edition overviews retain their original URLs. Update the matching entry in `src/data/guideVideos.json` and run `npm run build` and `npm run check-candidate` before publication.

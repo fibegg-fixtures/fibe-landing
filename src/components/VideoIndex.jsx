@@ -78,7 +78,7 @@ function splitTitle(fullTitle) {
 
 export default function VideoIndex({catalog}) {
   const overviewItems = catalog
-    .filter(item => item.topic === 'overview')
+    .filter(item => item.topic === 'overview' || item.topic === 'getting-started')
     .sort((a, b) => {
       const ai = OVERVIEW_ORDER.indexOf(a.id);
       const bi = OVERVIEW_ORDER.indexOf(b.id);
