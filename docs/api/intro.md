@@ -41,7 +41,7 @@ Long-running operations return durable operation or request identifiers with a s
 
 | Group | Contents |
 | --- | --- |
-| [Platform](./platform.mdx) | Hosts, Repositories, Specs, Playgrounds, Tasks (Enterprise), ENV packs (Enterprise), Teams (Enterprise), launches, Compose validation, license status, and Enterprise license activation and refresh. |
+| [Platform](./platform.mdx) | Hosts, Repositories, Specs, Playgrounds, Tasks (Enterprise), ENV packs (Enterprise), Teams (Enterprise), launches, Compose validation, license status, and Enterprise license activation, refresh, and deactivation. |
 | [Agents and knowledge](./agents-and-knowledge.mdx) | Agents, runtime controls, Mobile Push subscriptions and mutes, Agent Conversations, and Enterprise Agent Defaults, Library records, Memories, and Agent Presets. |
 | [Integrations](./integrations.mdx) | Hosted `/mcp`, API Keys, Git connections, OpenID Connect & Google sign-in, Secret Vault (Enterprise), Job ENV (Enterprise), Webhooks (Enterprise), and Audit Logs (Enterprise). |
 

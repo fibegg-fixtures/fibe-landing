@@ -13,7 +13,7 @@ Fibe is a self-hosted application. Operators run the Fibe control plane and the 
 
 - **The Fibe application and data store:**
   - **Community** runs as one container backed by a persistent `/data` directory or Docker volume holding the SQLite database, keys, and built-in local blob storage (`/data/files/blobs`).
-  - **Enterprise** runs separate `api` and `worker` roles backed by PostgreSQL, Redis, and S3-compatible object storage (bundled SeaweedFS or external S3). Enterprise product data moves between installations via manual export.
+  - **Enterprise** runs separate `api` and `worker` roles backed by PostgreSQL, Redis, S3-compatible object storage (bundled SeaweedFS or external S3), and a bundled private Gitea service on an internal Docker network (`gitea-data` and read-only `gitea-credential` volumes, or an external Gitea server when configured). Enterprise product data moves between installations via manual export.
 - **Registered Hosts:** one or more Linux Docker machines connected over SSH — or the Fibe server itself, attached by an installation administrator through the **This server** switch on **Hosts → New Host** (see [Hosts](/concepts/hosts/)). Operators manage each Host's Docker Engine, disk storage, network access, DNS, and TLS routing.
 - **External integrations (optional):** container registries, GitHub App or managed Gitea, email, or external object storage.
 
@@ -31,6 +31,8 @@ Official Docker Compose installations can receive signed releases automatically 
   - Click **Check for updates** to request a check within about five minutes.
 
 Automatic updates apply forward migrations and do not create automatic backups. Rerunning the installer without specifying a different release keeps the release the updater last accepted.
+
+Starting with Host updater `1.1.0`, the updater verifies the signed installer kit named in each Docker Hub release and can both adopt new signed private services (such as Enterprise's bundled private Gitea, starting new private dependencies before draining workers and preserving any existing saved provider settings) and update the updater runtime itself after an isolated startup check while preserving enrollment, mounts, trust, and update preferences. To upgrade an older enrolled updater manually without rerunning the application installer, run `fibe-host-updater upgrade-updater --state-dir <state-dir>` from a verified current kit; Enterprise installations with an active, verified **This server** Host and automatic updates enabled can also bootstrap an older `1.0.7` updater automatically.
 
 ## Resource quotas
 

@@ -17,8 +17,8 @@ export const APPS = [
     tagline: 'Your 24/7 Cloud Agents, everywhere.',
     desc: 'Follow a fix in a live Playground, review diffs, restore file checkpoints, or steer coding Agents from your phone or desktop. Your Agents keep checking Sentry and updating dependencies with your AI subscription or API key, skills, and MCP tools.',
     points: [
-      'Guided setup on your own computer, updates over SSH, and opt-in mobile push alerts across workspaces (with per-Agent mutes, optional per-device reply previews, and Home Screen widgets)',
-      'Multi-pane desktop workspace on Mac, Windows, and Linux with Review Changes, File Checkpoints, scoped Search, Files & Links, and inline 3D .glb previews & turntable exports',
+      'Guided setup on your own Mac (Lima), Linux (Incus/KVM or direct), or Windows PC (Hyper-V)—with Local Network Only private HTTPS + QR device pairing, Internet via Cloudflare Tunnel, or the Advanced Linux Installer over SSH',
+      'Opt-in mobile push alerts across workspaces (per-Agent mutes, optional per-device reply previews, and Home Screen widgets) plus multi-pane desktop workspaces with Review Changes, File Checkpoints, scoped Search, Files & Links, and inline 3D .glb previews & turntable exports',
       'Biometric App Lock plus native editing for account security, GitHub, Teams, Secret Vault, OpenID Connect, and Installation Settings',
     ],
     defaultPlatform: 'linux',

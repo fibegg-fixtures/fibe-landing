@@ -98,7 +98,7 @@ export default function pluginLlmsTxt() {
         ['Security & Isolation', '/security/', 'Private VPCs, operator security groups, resource-scoped Fibe API keys, local models, and offline operation.'],
         ['Ecosystem', '/ecosystem/', 'Fibe Agents on iPhone, iPad, Mac, Android, Windows, and Linux, plus the fibe CLI, Go SDK, and MCP server.'],
         ['Questions', '/questions/', 'Answers on pricing, self-hosting, privacy, offline models, and getting started.'],
-        ['Roadmap 2027', '/roadmap/', 'Current capabilities and planned 2027 changes to Playground access, Fibe Agents, event-driven Agent triggers, Templates, and Team permissions.'],
+        ['Roadmap 2027', '/roadmap/', 'Current capabilities and planned 2027 changes to Enterprise Template file attachments and per-Host Team permissions.'],
         ['Early access', '/early-access/', 'Request a personal beta environment and a Fibe Agents invite.'],
       ];
       for (const [title, route, desc] of overviewPages) {

@@ -68,7 +68,7 @@ To recover, reinstall the App and grant the same repositories—affected Reposit
 
 ## Personal access tokens
 
-When a GitHub App is not used (for example, against a GitHub Enterprise Server instance), add a token under **Personal access tokens** on the **Git connections** page, optionally expanding **GitHub Enterprise and network options** to set a custom GitHub API URL or private-network access.
+Fibe has no shared installation-wide GitHub personal access token—installation-wide GitHub integration uses the configured **GitHub App** (`github_app`). When a GitHub App is not used for a personal workflow (for example, against a GitHub Enterprise Server instance), add a personal token under **Personal access tokens** on the **Git connections** page (optionally expanding **GitHub Enterprise and network options** to set a custom GitHub API URL or private-network access) or paste a token directly on an individual personal Repository.
 
 ## Team GitHub organizations and built-in Git (Enterprise)
 
@@ -77,7 +77,7 @@ Team GitHub organization installations and the built-in Fibe Git service (manage
 :::
 
 - **Team GitHub organizations**: Team administrators open **Team settings → GitHub** to link GitHub organizations where they have already installed the Fibe GitHub App with one click (**Connect to Team**). Fibe verifies organization administration with GitHub before linking and automatically flags any connected Team installation whose GitHub App permissions are out of date, with a direct **Configure on GitHub** link and optional Agent permission coverage. Administrators can also link an organization installation created by someone else by entering its **Organization installation ID** and selecting a verified GitHub identity.
-- **Fibe Git service**: when configured by the installation administrator, Enterprise maintains a built-in managed Gitea account on the **Git connections** page, with options to reveal or reset Git credentials.
+- **Fibe Git service**: Enterprise bundles a private Gitea service by default (or connects to an external Gitea server when configured) and maintains each member's managed Gitea account on **Profile → Git connections**, with options to reveal or reset Git credentials, retry provisioning, and—when the administrator configures `FIBE_GITEA_WEB_ORIGIN` and enables **Allow Gitea web access** (`gitea.web_enabled`)—open **Open Gitea with Fibe** via linked-session browser SSO.
 
 ## Related
 

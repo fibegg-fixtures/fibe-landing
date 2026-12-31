@@ -87,21 +87,19 @@ When both a GitHub App installation and a PAT are present, the PAT takes precede
 The Fibe Git service (managed Gitea) is Enterprise-only; Community installations do not have it.
 :::
 
-When an installation administrator configures the external Gitea integration, Fibe can provision Gitea accounts and credentials for owners. From **Repositories → New Repository**, users can create a new Gitea repository directly or import a public GitHub repository into the private Fibe Git service.
+Enterprise installers bundle a private Gitea service by default on an internal Docker network (with no published Git HTTP or SSH ports; operators can alternatively supply an external Gitea instance via `FIBE_GITEA_MODE=external` and **Admin → Settings → Source control → Gitea**). Fibe provisions Gitea accounts and credentials for owners automatically. From **Repositories → New Repository**, users can create a new Gitea repository directly or import a public GitHub repository into the private Fibe Git service.
 
 ### Account provisioning
 
 When managed provisioning is enabled, account creation queues Gitea provisioning in the background without blocking sign-up; administrators can also queue existing accounts. Failed provisioning attempts retry automatically with bounded backoff.
 
-### Where Gitea credentials live
+### Where Gitea credentials live and browser SSO
 
-Once provisioned, **Profile** displays a **Gitea account** card showing:
+Once provisioned, **Profile → Git connections** displays the **Fibe Git service** card showing connection status, credentials (**Reveal Git credentials** / **Hide credentials**), and recovery actions (**Reset Git credentials** and **Retry connection**).
 
-- **Username:** matches the Fibe username.
-- **Password:** generated at provisioning (hidden until revealed).
-- **Profile** and **Sign in** links to Gitea (Gitea uses a separate session from Fibe).
-
-Use these credentials to clone or push directly to Gitea over HTTPS or browse its web UI.
+- **Internal-only default:** when bundled Gitea runs without a dedicated web hostname, only Fibe's `api`, `worker`, and authorized Agents reach it on the private network—no Git HTTP or SSH ports are published.
+- **Linked-session browser SSO (optional):** when an administrator sets `FIBE_GITEA_WEB_ORIGIN` to a dedicated HTTPS hostname (for example `https://git.example.com`, routed through HTTPS ingress to the Fibe API and never directly to Gitea) and turns on **Allow Gitea web access** (`gitea.web_enabled`, off by default) under **Admin → Settings → Source control → Gitea**, linked users see **Open Gitea with Fibe** (`GET /ui-api/v1/gitea/web`) on **Profile → Git connections**. Every request on the Git origin re-checks the active Fibe session and linked non-admin Gitea account; impersonated sessions, missing links, and admin Gitea accounts are rejected, and self-registration stays disabled. Turning off **Allow Gitea web access** blocks the next browser request immediately without interrupting Git workers.
+- **External Gitea:** when an operator supplies an external Gitea instance, Gitea uses its own separate web sign-in and HTTPS clone URL with the provisioned credentials shown under **Profile → Git connections**.
 
 ### Reset credentials
 
@@ -202,7 +200,7 @@ Re-authenticate the connection or paste a new PAT in Repository settings, then r
 <details>
 <summary>Where is the Gitea password if it was never saved? (Enterprise)</summary>
 
-Open **Profile** and reveal the password on the Gitea account card. If no password is stored ("Password is not saved for this account"), click **Reset Git credentials** under **Profile → Git connections** to generate a new one.
+Open **Profile → Git connections** and select **Reveal Git credentials** on the **Fibe Git service** card (or **Open Gitea with Fibe** when bundled web access is enabled). If no password is stored ("Password is not saved for this account"), click **Reset Git credentials** under **Profile → Git connections** to generate a new one.
 </details>
 
 <details>

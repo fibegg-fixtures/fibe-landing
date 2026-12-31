@@ -109,7 +109,7 @@ const MORE = [
   },
   {
     title: 'Roadmap 2027',
-    blurb: 'See what’s planned for Playground access, Fibe Agents, Templates and Teams.',
+    blurb: 'See what’s planned for Enterprise Templates and per-Host Team permissions.',
     href: '/roadmap/',
     cta: 'View the roadmap',
   },

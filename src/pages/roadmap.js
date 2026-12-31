@@ -8,7 +8,7 @@ import styles from './roadmap.module.css';
 
 const title = 'Roadmap 2027';
 const description =
-  'Explore Agent automation and Enterprise Playground SSO, and see plans for Template file attachments and per-Host permissions.';
+  'Compare current capabilities with planned 2027 changes for Enterprise Template file attachments and per-Host Team permissions.';
 
 function Milestones() {
   const [active, setActive] = useState(ROADMAP[0].id);
@@ -100,7 +100,7 @@ export default function Roadmap() {
             alt="An indigo Ethernet cable winds through a white paper landscape to two miniature servers."
           >
             <p className="fx-lede">
-              Explore the latest releases and see what’s planned next. Follow the links to try each new feature.
+              Compare how Fibe works today with what’s planned next for Enterprise Templates and Team Host access.
             </p>
             <div className="fx-actions">
               <a className="button button--primary" href="#milestones">Explore milestones</a>

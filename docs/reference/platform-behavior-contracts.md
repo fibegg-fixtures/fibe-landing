@@ -67,9 +67,9 @@ See [`reference-fibe-managed-env`](/reference/reference-fibe-managed-env/) for t
 
 ## Hosts, updates, and persistent data
 
-Hosts can be added as remote SSH machines (manually or through **Hosts → Automatic connection**) or configured on the server running Fibe itself using the **This server** switch. Official Compose installations can enroll the Fibe updater to receive signed updates automatically and track rollout status under **Admin → Updates**.
+Hosts can be added as remote SSH machines (manually or through **Hosts → Automatic connection**) or configured on the server running Fibe itself using the **This server** switch. HTTPS Hosts support **Automatic** ACME certificates, **Provided** PEM certificates, or **External proxy** origin certificates (skipping ACME when an external reverse proxy terminates public HTTPS). Official Compose installations can enroll the Fibe Host updater (`1.1.0`+ verifies signed installer kits to adopt new private services such as Enterprise's bundled private Gitea and update itself) to receive signed updates automatically and track rollout status under **Admin → Updates**.
 
-Docker named volumes on Hosts and external object storage have lifecycles independent of individual containers—include them alongside control-plane backups in the operator recovery plan. See [Data Backup](/advanced/backup/).
+Docker named volumes on Hosts, external object storage, and bundled Enterprise Gitea volumes (`gitea-data` and `gitea-credential`) have lifecycles independent of individual application containers—include them alongside control-plane backups in the operator recovery plan. See [Data Backup](/advanced/backup/).
 
 ## Audit Logs and authorization
 

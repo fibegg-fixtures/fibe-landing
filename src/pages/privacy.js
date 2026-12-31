@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           <p className="fx-eyebrow">Legal</p>
           <h1 className="fx-headline" style={{marginBottom: '0.75rem'}}>Privacy Policy</h1>
           <p className="fx-quiet" style={{marginBottom: '2rem'}}>
-            Effective date: <time dateTime="2026-12-24">2026-12-24</time> ·{' '}
+            Effective date: <time dateTime="2026-12-31">2026-12-31</time> ·{' '}
             <Link to="/terms/">Terms of Service</Link>
           </p>
 
@@ -39,20 +39,27 @@ export default function PrivacyPage() {
               When you request <Link to="/early-access/">early access</Link>, Fibe stores your email
               address and setup status to manage your request and provision your beta environment.
               We use Brevo to send confirmation and setup emails. If we invite you to test Fibe
-              Agents, we share your email address with Apple for TestFlight. The Buttondown newsletter
+              Agents on Apple platforms, we share your email address with Apple for TestFlight;
+              Android testers can join open testing via Google Play. The Buttondown newsletter
               is a separate subscription. To request deletion of your early access data, contact{' '}
               <a href="mailto:support@fibe.gg">support@fibe.gg</a>.
             </p>
           </section>
 
           <section id="apps" style={{marginBottom: '2rem'}}>
-            <h2>2. Fibe companion apps (Fibe Agents and Fibe Hosts)</h2>
+            <h2>2. Fibe Agents app</h2>
             <p>
-              Fibe Agents and Fibe Hosts connect directly from your device to the self-hosted Fibe
-              installation and Hosts you configure. Credentials, API keys, and SSH keys are stored
-              locally on your device (such as Apple Keychain or your operating system credential
-              store) and are never transmitted to <code>fibe.gg</code>. The companion apps do not
-              include third-party advertising SDKs or behavioral analytics tracking.
+              Fibe Agents (which also consolidates the retired standalone Fibe Hosts setup
+              workflows) connects directly from your device to the self-hosted Fibe installation
+              and Hosts you configure. Credentials, API keys, generated setup passwords, local
+              installation certificates, and SSH keys are stored locally on your device (such as
+              Apple Keychain or your operating system credential store) and are never transmitted
+              to <code>fibe.gg</code>. The app does not include third-party advertising SDKs or
+              behavioral analytics tracking. When you choose guided{' '}
+              <strong>Internet via Cloudflare</strong> setup, Fibe Agents opens Cloudflare
+              authorization directly in your browser so you can authorize a Cloudflare Tunnel and
+              DNS routes on your own Cloudflare account; <strong>Local Network Only</strong> setup
+              pins an installation-scoped private CA inside the app without contacting Cloudflare.
             </p>
             <p>
               <strong>Opt-in mobile push notifications and Live Activity updates:</strong> When an
@@ -91,7 +98,11 @@ export default function PrivacyPage() {
               <li>
                 <strong>Content and sharing:</strong> Resources are scoped to personal accounts or
                 Teams. Configured Hosts, Git providers, and AI providers receive the requests and
-                content needed for operations members explicitly initiate.
+                content needed for operations members explicitly initiate. Enterprise&rsquo;s
+                bundled private Gitea service stays on an internal Docker network unless an
+                operator explicitly configures a dedicated HTTPS origin
+                (<code>FIBE_GITEA_WEB_ORIGIN</code>) and enables{' '}
+                <strong>Allow Gitea web access</strong>.
               </li>
               <li>
                 <strong>Agent private networks</strong> are optional. If you enable one, a VPN
@@ -112,10 +123,13 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Enterprise licensing and aggregate usage:</strong> Activated Fibe Enterprise
-                installations validate their license key with the issuing Keygen server and send one
-                daily aggregate usage count report (without user names, email addresses, Host
-                addresses, Team names, installation fingerprints, or license keys). Fibe Community
-                has no license checks and sends no usage reports.
+                installations validate, refresh, or release (deactivate) their license slot directly
+                with the key&rsquo;s issuing Keygen server (Keygen Cloud or Fibe&rsquo;s self-hosted
+                Keygen CE at <code>license.fibe.gg</code>) using the installation fingerprint and
+                send one daily aggregate usage count report to PostHog (including Host/Team counts
+                and optional machine registration count snapshots, without user names, email
+                addresses, Host addresses, Team names, installation fingerprints, or license keys).
+                Fibe Community has no license checks and sends no usage reports.
               </li>
               <li>
                 <strong>Third-party protections and push relay:</strong> When an operator enables

@@ -61,6 +61,7 @@ Editing the draft or advancing the settings revision invalidates an older verifi
 
 - **Community** uses SQLite and built-in local storage (`/data/files/blobs`) exclusively; S3 object storage is not used.
 - **Enterprise** uses PostgreSQL, Redis, and S3-compatible object storage configured at deployment time through `FIBE_S3_URL` or `FIBE_S3_URL_FILE`. **Admin → Settings → Storage & data** displays the active deployment storage location, readiness, and a **Test connection** check.
+- **Source control:** server-level GitHub integration uses **Admin → Settings → Source control → GitHub App** (`github_app`); there is no shared installation-wide GitHub personal access token. On **Enterprise**, **Admin → Settings → Source control → Gitea** also provides **Allow Gitea web access** (`gitea.web_enabled`, off by default) to gate linked-session browser SSO for bundled private Gitea when `FIBE_GITEA_WEB_ORIGIN` is configured at deployment time.
 - In **Admin → Settings → Email**, use **All fields** to edit **SMTP relay URL** (`smtp.relay_url`) and **Sender address**. For STARTTLS, use a relay URL such as `smtp+starttls://smtp.example.com:587`. Turn off **Email sending** to pause outgoing mail. When email is paused or unconfigured, Fibe reports that email delivery is unavailable.
 
 If an installation stops while sending account email, check the SMTP relay logs before requesting another copy. **Community** may send the message again on restart if the relay accepted it before Fibe could save the result. **Enterprise** retries interrupted preparation. If the sending attempt expires without a recorded result, Enterprise marks delivery as uncertain and stops automatic retries for that message.
@@ -78,6 +79,8 @@ From **Admin → Updates**, administrators can:
 If you turn off automatic installation after requesting a check, the updater still checks the same release channel. It will not start a new rollout. Switching channels does not carry the request over.
 
 After an Enterprise update from the registry, the standard Compose installation saves the registry image and its digest in `.env`. Keep both values together when restoring the project. A rollout from a legacy Enterprise archive uses a local image tag.
+
+Starting with Host updater `1.1.0`, the updater verifies the signed installer kit named in each Docker Hub release, can adopt new signed private services (such as Enterprise's bundled private Gitea after checking that no existing Gitea provider is configured, starting new dependencies before draining workers), and can update the updater runtime itself after an isolated startup check while preserving enrollment and preferences. Operators with an older enrolled updater can run `fibe-host-updater upgrade-updater --state-dir <state-dir>` from a verified current kit once; Enterprise installations with an active, verified **This server** Host and automatic updates enabled can also bootstrap a `1.0.7` updater automatically.
 
 Automatic updates apply forward migrations without taking a backup. Installations built from source or deployed through an external pipeline remain externally managed: **Admin → Updates** still reports available releases without altering deployment images.
 

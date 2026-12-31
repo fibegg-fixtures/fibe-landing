@@ -63,7 +63,7 @@ The assistant installs the newest `fibe` CLI, opens the browser sign-in flow for
 ## Operate the installation
 
 - [Settings](/advanced/overview/): **Security & Sessions** (including passkeys and optional [OpenID Connect](/advanced/google-sign-in/) sign-in for one provider with a custom PNG icon), **API Keys** (with per-record grants, opt-in created-resource grants, and per-key GitHub access), **Git connections**, **Feature Preferences**, and opt-in [mobile push notifications](/advanced/notifications/#mobile-push-notifications-community-and-enterprise) for Fibe Agents.
-- **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater and report update status in **Admin → Updates**.
+- **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater (`1.1.0`+ verifies signed installer kits and updates itself after an isolated check) and report update status in **Admin → Updates**.
 - [Backup](/advanced/backup/): back up the complete stopped `/data` directory or Docker volume before manual upgrades.
 - [Automatic recovery](/operate/automatic-recovery/) and [Common problems](/operate/common-problems/).
 

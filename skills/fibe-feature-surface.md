@@ -9,13 +9,13 @@ Use this guide to map a workflow to the right Fibe resource and check whether it
 
 ## Hosts and runtime
 
-A Host is a Docker-capable machine where Fibe runs Playgrounds, Agents, and Tasks. Both editions support connecting remote SSH Hosts (manually or through guided Autoconnect), running workloads on "This server" (the installation server itself), and keeping installations current with Automatic updates.
+A Host is a Docker-capable machine where Fibe runs Playgrounds, Agents, and Tasks. Both editions support connecting remote SSH Hosts (manually or through guided Autoconnect), running workloads on "This server" (the installation server itself), choosing **Automatic** (ACME), **Provided** (uploaded PEM), or **External proxy** (supplied origin certificate skipping ACME) HTTPS certificate modes, and keeping installations current with Automatic updates (Host updater `1.1.0`+ verifies signed installer kits to adopt new signed private services and update itself).
 
-Community uses SQLite and built-in local storage in a single application image. Enterprise uses PostgreSQL, Redis, and S3-compatible object storage (bundled SeaweedFS or external S3) with separate API and worker roles.
+Community uses SQLite and built-in local storage in a single application image. Enterprise uses PostgreSQL, Redis, S3-compatible object storage (bundled SeaweedFS or external S3), and a bundled private Gitea service on an internal Docker network (or external Gitea) with separate API and worker roles. Enterprise licenses allow up to three installation activations per key and support self-service deactivation in **Admin → License**.
 
 ## Repositories and Specs
 
-Repositories connect Git source to Fibe (GitHub in both editions, with anonymous public reads in Personal workspaces; managed Gitea repositories and repository mirroring in Enterprise). A Spec holds the Compose definition, template variables, mounted files, registry credentials, and launch settings. Use a Repository for source access and syncing; use a Spec for the environment definition.
+Repositories connect Git source to Fibe (GitHub in both editions via GitHub App readiness with no shared installation-wide PAT, plus anonymous public reads in Personal workspaces; bundled private Gitea with optional linked-session web SSO via `FIBE_GITEA_WEB_ORIGIN` + `gitea.web_enabled` and repository mirroring in Enterprise). A Spec holds the Compose definition, template variables, mounted files, registry credentials, and launch settings. Use a Repository for source access and syncing; use a Spec for the environment definition.
 
 ## Playgrounds and Tasks
 

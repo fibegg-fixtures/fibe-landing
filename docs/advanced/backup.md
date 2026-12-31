@@ -78,13 +78,13 @@ To roll back an upgrade, stop `fibe`, restore the complete pre-upgrade `/data` b
 
 ## Back up an Enterprise installation
 
-Fibe Enterprise stores state across PostgreSQL, S3-compatible object storage (`FIBE_S3_URL` / `FIBE_S3_URL_FILE`), and the persistent installation identity directory (`/installation/identity`).
+Fibe Enterprise stores state across PostgreSQL, S3-compatible object storage (`FIBE_S3_URL` / `FIBE_S3_URL_FILE`), the persistent installation identity directory (`/installation/identity`), and—when using bundled private Gitea—both Gitea volumes (`gitea-data` and `gitea-credential`).
 
-1. Stop all Fibe roles (`api` and `worker`).
-2. Export the PostgreSQL database using PostgreSQL's own dump or snapshot tools, and back up the matching S3 bucket at the same stopped point.
-3. Preserve the installation identity directory, encryption keys, and private service input files alongside the database and S3 backups.
+1. Stop all Fibe roles (`api` and `worker`) and stop writes to bundled `gitea` if enabled.
+2. Export the PostgreSQL database using PostgreSQL's own dump or snapshot tools, back up the matching S3 bucket, and archive both `gitea-data` and `gitea-credential` together at the same stopped point.
+3. Preserve the installation identity directory, encryption keys, and private service input files alongside the database, S3, and Gitea backups.
 
-To restore or roll back, import the PostgreSQL export, restore the matching S3 snapshot, and start Fibe with the original installation identity, keys, and service inputs before restarting the target image.
+To restore or roll back, import the PostgreSQL export, restore the matching S3 snapshot and paired Gitea volumes, and start Fibe with the original installation identity, keys, and service inputs before restarting the target image. A missing or mismatched Gitea database paired with a retained `gitea-credential` admin token intentionally blocks Gitea startup so a lost volume never silently becomes a fresh provider.
 
 ## Data outside the control plane
 

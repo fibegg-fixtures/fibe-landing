@@ -8,7 +8,7 @@ image: /img/og/getting-started-hosts-and-agents.png
 keywords: [Fibe Agents, self-hosting, SSH, Cloudflare Tunnel, local network, Ubuntu, Lima, Incus, Hyper-V]
 ---
 
-A Mac mini at home can run your Playgrounds and Agents. This walkthrough uses **Fibe Agents** on an iPhone to create an Ubuntu VM on the Mac and reach it over HTTPS through a Cloudflare Tunnel.
+A Mac mini at home can run your Playgrounds and Agents. Guided VM provisioning, private LAN pairing, and Linux server installation are unified inside **Fibe Agents** (standalone Fibe Hosts has been retired, and existing one-time setup links and QR codes remain readable in Fibe Agents). This walkthrough uses **Fibe Agents** on an iPhone to create an Ubuntu VM on the Mac and reach it over HTTPS through a Cloudflare Tunnel.
 
 The recording uses the iPhone Simulator with example data. The computer, installation responses and Cloudflare approval are simulated. Setup takes longer on a real machine.
 
@@ -28,6 +28,7 @@ Open **Set Up Fibe** on the sign-in screen.
 
 - **Internet via Cloudflare** gives the installation a public sign-in page. Use a dedicated root domain that is already active on Cloudflare. Check that the root and wildcard names are free. The tunnel works behind NAT without forwarding ports on your router.
 - **Local Network Only** keeps access on your LAN. Choose a VM and a local name instead of a public domain. The computer needs a network adapter that can bridge the VM onto your LAN. A Mac may ask an administrator to approve the bridge.
+- **Advanced Linux Installer** (also inside **Set Up Fibe**) installs Community or Enterprise directly over pinned SSH onto a separately prepared x86-64 or arm64 Linux server with Docker and Compose, with optional **This server** Host enrollment and automatic updates.
 
 ## Connect to the computer
 
@@ -42,7 +43,7 @@ Open **Set Up Fibe** on the sign-in screen.
 2. Tap **Review Setup**. Check the computer and both public names, then tap **Prepare VM**.
 3. Tap **Open Cloudflare**. Sign in, select your domain and authorize the tunnel. Return to Fibe Agents.
 4. Check the root and wildcard again. **Publish and Install** creates the tunnel and its two DNS routes. Fibe Agents checks HTTPS and the Host connection before it reports success.
-5. Tap **Sign In to Fibe**, use the saved administrator account and approve the device. If you chose Enterprise, complete activation in Web Admin when prompted, then resume setup.
+5. Tap **Sign In to Fibe**, use the saved administrator account and approve the device. If you chose Enterprise, Fibe Agents pauses after installation so you can choose **Open Web Admin**, sign in with the generated administrator password saved on your device, activate one of your license key's three installation slots, and choose **Resume Setup** to finish Host enrollment.
 
 If you lose the connection, return to **Set Up Fibe** and select the domain under **Saved Setups**. Resume an unfinished setup or repair an existing installation. If DNS records conflict, check the domain before retrying. Keep records used by other services intact.
 

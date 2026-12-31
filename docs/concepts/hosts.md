@@ -57,6 +57,14 @@ Hosts can also be managed through the API (create, update, delete, connection te
 
 A routed Compose service declares its container port and visibility through Fibe labels, and Fibe configures ingress under the Host's root domain. Public exposure makes a service reachable at its assigned URL; internal exposure uses Basic Auth by default. Enterprise owners can [enable single sign-on for an internal preview](/concepts/playgrounds/#share-an-internal-preview). Confirm DNS, certificates, firewall rules, and the Host's ingress settings before expecting routes to resolve.
 
+For HTTPS Hosts, choose one of three **Certificate Source** modes under **Domains and TLS**:
+
+- **Automatic** (`automatic`): issues and renews ACME certificates on the Host (optionally with a custom ACME directory, EAB credentials, and a private trust root).
+- **Provided** (`provided`): uploads your own PEM certificate chain and matching private key directly to the Host.
+- **External proxy** (`external`): use when an external reverse proxy terminates public HTTPS and verifies a supplied origin certificate chain and matching private key on the Host. **External proxy** validates and seals the origin certificate pair, skips ACME entirely, and hides ACME fields in Host settings and details.
+
+On an existing Host using **Provided** or **External proxy**, leaving the certificate and private key PEM fields blank preserves the saved pair; switching back to **Automatic** removes them. Saving validates the PEM encoding and checks that the private key matches the certificate.
+
 On HTTPS Hosts that also serve as a public relay for private VMs, enabling the opt-in **Relay HTTP-01 ACME passthrough** setting under **Domains and TLS** excludes `/.well-known/acme-challenge/` from Traefik's port-80 HTTPS redirect (`allowACMEByPass`) so downstream relayed VMs can complete HTTP-01 challenges while normal HTTP traffic still redirects to HTTPS.
 
 Avoid publishing container ports directly with Compose `ports:` unless the installation's Compose policy explicitly preserves them. See [Service labels](/authoring/service-labels/) for label rules and [Common problems](/operate/common-problems/) for connection diagnostics.

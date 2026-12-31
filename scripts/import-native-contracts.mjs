@@ -52,7 +52,7 @@ for (const [edition, repo, override, subdir] of [
     const file = 'static/install/enterprise/compose.yaml';
     const kit = committed('deploy/compose/compose.enterprise.yaml.in').toString();
     let quickstart = fs.readFileSync(path.join(root, file), 'utf8');
-    for (const service of ['postgres', 'redis', 'seaweedfs', 's3-bootstrap']) {
+    for (const service of ['postgres', 'redis', 'seaweedfs', 's3-bootstrap', 'gitea']) {
       const line = new RegExp(`^  ${service}:\\n    image: \\S+$`, 'gm');
       const source = kit.match(line);
       assert.equal(source?.length, 1, `Expected a single image for ${service} in the Enterprise kit`);

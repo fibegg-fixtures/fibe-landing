@@ -9,13 +9,13 @@ Use this guide to trace how Fibe resources depend on one another and how changes
 
 ## Host
 
-A Host is a Docker-capable machine registered with Fibe — either a remote SSH server (manual setup or guided Autoconnect) or "This server" (the installation server itself), with configurable simultaneous Playground deploy concurrency (`playground_concurrency`, `1..16`, default `2`). Confirm the Host is connected and healthy before deploying a Playground, Agent, or Task.
+A Host is a Docker-capable machine registered with Fibe — either a remote SSH server (manual setup or guided Autoconnect) or "This server" (the installation server itself), with configurable simultaneous Playground deploy concurrency (`playground_concurrency`, `1..16`, default `2`) and HTTPS certificate source modes (**Automatic** ACME, **Provided** PEM, or **External proxy** supplied origin certificates skipping ACME). Confirm the Host is connected and healthy before deploying a Playground, Agent, or Task.
 
 Use the Host connection test after changing SSH or access settings, and inspect Host runtime status when a workload fails to start. Before removing a Host, check running Playgrounds, Agents, and persistent volumes stored on it.
 
 ## Repository
 
-A Repository links Git source (GitHub in both editions; managed Gitea and repository mirroring in Enterprise) to Fibe so Specs can build images or mount source trees. If credentials, branch names, or permissions change, verify the Repository connection and any Specs that reference it before redeploying.
+A Repository links Git source (GitHub in both editions via GitHub App readiness with no shared installation-wide PAT; bundled private Gitea with optional linked-session web SSO and repository mirroring in Enterprise) to Fibe so Specs can build images or mount source trees. If credentials, branch names, or permissions change, verify the Repository connection and any Specs that reference it before redeploying.
 
 In a Personal workspace, public GitHub Repositories can sync, deploy and pull without an account at a lower request limit. Connect GitHub to raise the limit. Private reads, pushes and Team access require authorization.
 

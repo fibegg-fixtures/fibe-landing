@@ -188,7 +188,7 @@ Accepting new permissions takes effect immediately for newly minted tokens and o
 | --- | --- |
 | "GitHub must reach this installation at a public HTTPS address" | Set **Admin → Settings → Domains & network → Public URL** to the public `https://` address. |
 | **Test connection** fails | The App ID and private key do not match, or the Client ID belongs to a different App. Re-copy values from the App's **General** page or generate a fresh private key. For GitHub Enterprise Server, verify both base URLs. |
-| Members see "The GitHub App is not set up on this installation" | App ID or App slug is missing, the draft was not saved, or **Source control → GitHub → GitHub access** is turned off. |
+| Members see "The GitHub App is not set up on this installation" | App ID, App slug, or private key is missing, the draft was not saved, or **Source control → GitHub App → GitHub App connection** is turned off. |
 | GitHub reports the redirect URI is not associated with the App | Verify the Callback URL on GitHub matches `https://fibe.example.com/auth/github/callback` exactly. |
 | GitHub does not redirect back to Fibe after installing | Verify the Setup URL on GitHub, then click **Connect GitHub account** under **Git connections** to link the installation. |
 | Fibe cannot verify an installation | Connect the GitHub account with access to that installation; see [Git connections → Install](/advanced/github-apps/#install). |
@@ -209,11 +209,12 @@ Generate a new secret and update it on GitHub. In Fibe's **Source control → Gi
 
 ## Without a GitHub App
 
-In a Personal workspace, you can clone a public repository without setting up a GitHub App. Connect GitHub for higher request limits. For private repositories without a GitHub App:
+Fibe has no shared installation-wide GitHub personal access token; server-level GitHub integration (including `fibe github apps connect` / `GET /api/github_apps/connect`) requires a ready **GitHub App** with an App slug configured under **Admin → Settings → Source control → GitHub App**.
 
-- paste a [personal access token on each Repository](/concepts/repositories/#3-paste-a-personal-access-token-per-repository),
-- add a personal access token under **Profile → Git connections**, or
-- configure one shared token for the installation under **Admin → Settings → Source control → GitHub → Personal access token**.
+In a Personal workspace, you can still clone a public repository without setting up a GitHub App (connecting GitHub raises the request limit). For private repositories without a GitHub App:
+
+- paste a [personal access token on each Repository](/concepts/repositories/#3-paste-a-personal-access-token-per-repository), or
+- add a personal access token under **Profile → Git connections**.
 
 Personal access tokens do not receive GitHub webhooks, so push and pull-request events do not trigger automatically.
 

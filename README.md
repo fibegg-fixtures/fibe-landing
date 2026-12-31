@@ -72,7 +72,7 @@ npm run prepare-docs
 npm run check-native-contracts
 ```
 
-The native import also copies the four digest-pinned Enterprise backing images
+The native import also copies the five digest-pinned Enterprise backing images
 from the selected deployment template into the public Compose quickstart. The
 quickstart retains its own origin, network, storage and application image settings.
 Run `npm run check-native-contracts` to detect drift before publishing.

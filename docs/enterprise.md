@@ -8,7 +8,7 @@ image: /img/og/enterprise.png
 keywords: [Fibe Enterprise, Teams, Tasks, Library, Bazaar, ENV packs, Vault, webhooks, Audit Logs, PostgreSQL]
 ---
 
-Fibe Enterprise is built for teams and organizations. It runs on PostgreSQL, Redis, and S3-compatible storage (bundled SeaweedFS or external S3), and includes everything in [Fibe Community](/community/)—Hosts, Repositories, Specs, Playgrounds, Agents, Fibe Templates, and the SDK—plus shared Team workspaces, automation, and governance.
+Fibe Enterprise is built for teams and organizations. It runs on PostgreSQL, Redis, S3-compatible storage (bundled SeaweedFS or external S3), and a bundled private Gitea service, and includes everything in [Fibe Community](/community/)—Hosts, Repositories, Specs, Playgrounds, Agents, Fibe Templates, and the SDK—plus shared Team workspaces, automation, and governance.
 
 :::tip[Handbook]
 
@@ -29,6 +29,7 @@ Prefer a printable walkthrough? Download the [Fibe Enterprise handbook](pathname
 | Secret Vault and Job ENV | Credentials kept out of templates and injected at run time. | [Secrets](/advanced/secrets/) |
 | Webhooks and Inbox | Outgoing events and in-app notification groups. | [Webhooks](/advanced/webhooks/), [Notifications](/advanced/notifications/) |
 | Audit Logs | Recorded changes and their actors. | [Audit Logs](/advanced/audit-log/) |
+| Managed Git (Gitea) | Private bundled Gitea on an internal Docker network (or external Gitea) with repository mirroring and optional linked-session web SSO (`FIBE_GITEA_WEB_ORIGIN` + **Allow Gitea web access**). | [Repositories](/concepts/repositories/#use-the-fibe-git-service), [Docker Compose (Enterprise)](/getting-started/docker-compose-enterprise/#bundled-private-gitea-and-web-sso) |
 | Access & governance | Multiple OpenID Connect providers (with custom PNG icons), OIDC claim and verified email domain Team mappings, Google sign-in with Team domains, installation administrator promotion and demotion, resource quotas, Setup guide, Data Backup, and logical workspace transfer CLI. | [OpenID Connect & Google sign-in](/advanced/google-sign-in/), [Self-hosted operation](/concepts/self-hosted/#installation-administrators), [Limits](/advanced/limits/), [Data Backup](/advanced/backup/) |
 
 <figure className="screenshot">
@@ -76,15 +77,27 @@ Standard browser sign-in covers the Personal workspace. To work in a Team worksp
 
 An Enterprise installation can complete setup and open the administrator's Personal workspace before activation. Playguard, new Teams, and automatic updates require a verified license.
 
-Sign in as an installation administrator and open **Admin → License** (`/admin/installation/license`, or **Installation Settings → License** in Fibe Agents). After recent authentication, paste the license key and select **Activate**. Fibe stores the key encrypted and uses the key's Keygen issuer to register and validate the installation. The License page tracks the request and shows the verified terms, Host and Team usage, overage deadlines, and any Playguard pause reason.
+Each Enterprise license key supports up to **three installation activations** (`maxMachines: 3`). Each activated installation enforces its own Host and Team allowances independently, and a fourth activation is refused until an unused slot is released.
+
+Sign in as an installation administrator and open **Admin → License** (`/admin/installation/license`, or **Installation Settings → License** in Fibe Agents). After recent authentication, paste the license key and select **Activate**. Fibe stores the key encrypted and uses the key's Keygen issuer (Keygen Cloud or Fibe's self-hosted Keygen CE at `https://license.fibe.gg`, selected automatically from the key format) to register and validate the installation. The License page tracks the request and shows the verified terms, active installation slots, Host and Team usage, overage deadlines, and any Playguard pause reason.
 
 Fibe refreshes the license daily. **Refresh now** requests an immediate check. Automatic updates honor the verified license’s optional build ceiling. During a licensing outage, a cached verification remains in force until the earlier of the license expiry and seven days after the last signed validation. See [Team capacity](/concepts/teams/#enterprise-license-capacity) and [Playguard recovery](/operate/automatic-recovery/#enterprise-playguard-pauses).
 
-The [Enterprise Platform API](/api/platform/?edition=enterprise) lists the license operations. `GET /admin-api/v1/license` reads status. `POST /admin-api/v1/license/activate` accepts `{"license_key":"…"}` and `POST /admin-api/v1/license/refresh` requests revalidation. Both writes use an administrator browser session, CSRF, and recent authentication. They return HTTP `202` with status for polling. Status responses never include the key.
+### Release an installation slot
+
+To move or retire an installation without contacting support:
+
+1. Save the original license key first.
+2. On the installation being retired, open **Admin → License**, select **Deactivate installation**, and confirm **Release slot** (requires recent authentication).
+3. Wait until Fibe confirms the slot release before shutting down the server.
+
+Deactivation removes only this installation's registration at the license issuer and clears the local key and grant. Playguard and new Team creation pause while running Playgrounds, existing data, and manual operations continue. Re-enter the saved key later to reactivate when a slot is available.
+
+The [Enterprise Platform API](/api/platform/?edition=enterprise) lists the license operations. `GET /admin-api/v1/license` reads status. `POST /admin-api/v1/license/activate` accepts `{"license_key":"…"}`, `POST /admin-api/v1/license/refresh` requests revalidation, and `POST /admin-api/v1/license/deactivate` accepts `{"activation_revision": …}` to release this installation's slot. All three writes use an administrator browser session, CSRF, and recent authentication, and return HTTP `202` with status for polling. Status responses never include the key.
 
 ### Daily usage reports
 
-Fibe sends its first aggregate usage report to the Fibe-managed PostHog project after successful activation and sends another every 24 hours, including during Playguard pauses. The report includes an opaque installation reporting ID, license ID, build number, current and peak Host and Team counts, verified limits, overage start times, and Playguard status. Reports exclude the license key, installation fingerprint, names, email addresses, and Host addresses. PostHog discards client IP data.
+Fibe sends its first aggregate usage report to the Fibe-managed PostHog project after successful activation and sends another every 24 hours, including during Playguard pauses. The report includes an opaque installation reporting ID, license ID, build number, current and peak Host and Team counts, verified limits, overage start times, Playguard status, and optional license machine-registration count snapshots (`registered_machines`, `max_machines`, `machines_observed_at`, monitoring only). Reports exclude the license key, installation fingerprint, names, email addresses, and Host addresses. PostHog discards client IP data.
 
 On the License page, expand **Sync & license details** to find **Last usage report**. **Admin → Jobs** shows queued, retrying, and failed reports in `enterprise-usage`. A PostHog outage leaves license validation and Playguard operating under the current license while the worker retries delivery.
 
@@ -92,5 +105,5 @@ On the License page, expand **Sync & license details** to find **Last usage repo
 
 - **Deploy:** run Enterprise with [Docker Compose (Enterprise)](/getting-started/docker-compose-enterprise/) or over SSH via [Fibe Agents](/getting-started/hosts-and-agents/).
 - **Hosts:** connect this server under **Hosts → New Host → This server**, enroll remote Linux servers through **Hosts → Autoconnect**, or register SSH Hosts manually. See [Hosts](/concepts/hosts/).
-- **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater and report update status in **Admin → Updates**.
-- **Backups & transfers:** Enterprise installation data moves by manual PostgreSQL and object-storage export rather than a single stopped-directory copy; move individual Personal or Team workspaces across Enterprise installations with `fibe-enterprise operator transfer`. See [Backup](/advanced/backup/) and [Self-hosted operation](/concepts/self-hosted/).
+- **Automatic updates:** official installations enrolled with `--automatic-updates` run the Host updater (`1.1.0`+ adopts signed private services such as bundled Gitea and updates itself after an isolated check) and report update status in **Admin → Updates**.
+- **Backups & transfers:** Enterprise installation data moves by manual PostgreSQL, object-storage, and bundled Gitea volume (`gitea-data`, `gitea-credential`) export rather than a single stopped-directory copy; move individual Personal or Team workspaces across Enterprise installations with `fibe-enterprise operator transfer`. See [Backup](/advanced/backup/) and [Self-hosted operation](/concepts/self-hosted/).

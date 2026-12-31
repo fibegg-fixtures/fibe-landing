@@ -1,14 +1,14 @@
 ---
 title: Deploy Fibe Enterprise with Docker Compose
-description: Minimal copy-paste Docker Compose setup for self-hosted Fibe Enterprise with PostgreSQL, Redis, S3-compatible storage (bundled SeaweedFS or AWS), and license activation.
+description: Minimal copy-paste Docker Compose setup for self-hosted Fibe Enterprise with PostgreSQL, Redis, S3-compatible storage (bundled SeaweedFS or AWS), bundled private Gitea, and license activation.
 slug: /getting-started/docker-compose-enterprise
 sidebar_position: 3
 sidebar_label: Docker Compose (Enterprise)
 image: /img/og/getting-started-docker-compose-enterprise.png
-keywords: [Fibe Enterprise, Docker Compose, PostgreSQL, Redis, SeaweedFS, S3, RDS, ElastiCache, self-hosted, license]
+keywords: [Fibe Enterprise, Docker Compose, PostgreSQL, Redis, SeaweedFS, S3, Gitea, RDS, ElastiCache, self-hosted, license]
 ---
 
-Fibe Enterprise separates HTTP serving (`api`) from background job processing (`worker`) and runs on **PostgreSQL**, **Redis**, and **S3-compatible storage**. Images (`viktorvsk/fibe-enterprise`, tagged by version and `latest`) are public multi-architecture (`linux/amd64`, `linux/arm64`) builds on Docker Hub—no registry login or license key is needed to pull and complete setup.
+Fibe Enterprise separates HTTP serving (`api`) from background job processing (`worker`) and runs on **PostgreSQL**, **Redis**, **S3-compatible storage**, and a **bundled private Gitea** service on an internal Docker network. Images (`viktorvsk/fibe-enterprise`, tagged by version and `latest`) are public multi-architecture (`linux/amd64`, `linux/arm64`) builds on Docker Hub—no registry login or license key is needed to pull and complete setup.
 
 ## Prerequisites
 
@@ -51,7 +51,7 @@ curl -fsSL https://fibe.gg/install.sh | sh -s -- enterprise --token
 
 :::warning[Preserve `.env` and the `installation` volume]
 
-Keep `~/fibe-enterprise/.env` (which holds the generated PostgreSQL, Redis, and SeaweedFS credentials) backed up alongside the PostgreSQL, SeaweedFS, and `installation` volumes. Re-running `install.sh` never overwrites an existing `.env`, and `/installation/identity` binds the database and Enterprise license to the installation.
+Keep `~/fibe-enterprise/.env` (which holds the generated PostgreSQL, Redis, and SeaweedFS credentials) backed up alongside the PostgreSQL, SeaweedFS, `gitea-data`, `gitea-credential`, and `installation` volumes. Re-running `install.sh` never overwrites an existing `.env`, and `/installation/identity` binds the database and Enterprise license to the installation.
 
 :::
 
@@ -61,7 +61,7 @@ Keep `~/fibe-enterprise/.env` (which holds the generated PostgreSQL, Redis, and 
 2. Open **Admin → License** (`/admin/installation/license`), paste your Enterprise license key, and select **Activate** (requires recent authentication).
 3. Open **Admin → Settings → Storage & data** and click **Test connection** to verify S3 storage readiness.
 
-Setup and the administrator's Personal workspace work before activation. A verified license enables new Teams within the [licensed capacity](/concepts/teams/#enterprise-license-capacity), Playguard background work, and eligible automatic updates. After activation, the License page shows the last [daily usage report](/enterprise/#daily-usage-reports).
+Setup and the administrator's Personal workspace work before activation. A verified license enables new Teams within the [licensed capacity](/concepts/teams/#enterprise-license-capacity), Playguard background work, and eligible automatic updates. Each Enterprise license key activates up to **three installations**; before retiring an installation, release its slot under **Admin → License → Deactivate installation**. After activation, the License page shows the last [daily usage report](/enterprise/#daily-usage-reports).
 
 Preserve `/installation/identity` with the database when moving or restoring the stack. See [Enterprise activation](/enterprise/#activate-the-enterprise-license) and [Playguard recovery](/operate/automatic-recovery/#enterprise-playguard-pauses).
 
@@ -77,6 +77,7 @@ Download or inspect the full [compose.yaml](pathname:///install/enterprise/compo
 | `postgres` | Hardened PostgreSQL 17 over a private Unix socket with SCRAM authentication and no TCP listener. |
 | `redis` | ACL-authenticated Redis 7 for cross-process wakeups. |
 | `seaweedfs` + `s3-bootstrap` | Bundled S3-compatible object store with the `fibe` bucket bootstrapped automatically. |
+| `gitea` | Private SQLite-backed Gitea on the internal `managed-git` network with no published Git HTTP or SSH ports; its administrator token is delivered read-only from `gitea-credential`. |
 
 ## 4. Production options
 
@@ -96,15 +97,28 @@ Replace any bundled backing service before first enrollment by pointing `FIBE_PO
 
 TCP PostgreSQL connections strictly require `sslmode=verify-full`. Choose backing endpoints before first enrollment and keep the database target, S3 bucket, and prefix stable across releases.
 
+### Bundled private Gitea and web SSO
+
+Fresh Enterprise installations bundle private Gitea by default on the internal `managed-git` network: only `api` and `worker` join it, no Git HTTP or SSH port is published, and repository objects live in `gitea-data` paired with the read-only admin token in `gitea-credential`.
+
+To expose the Gitea web UI behind linked-session SSO:
+
+1. Choose a dedicated HTTPS hostname on the standard HTTPS port (such as `https://git.example.com`, distinct from `FIBE_PUBLIC_ORIGIN`) and set `FIBE_GITEA_WEB_ORIGIN=https://git.example.com` in `.env` (both `FIBE_PUBLIC_ORIGIN` and `FIBE_GITEA_WEB_ORIGIN` must use `https://`).
+2. Route that hostname through your HTTPS reverse proxy to the Fibe `api` container with the `Host` header preserved—**never** route public traffic directly to `gitea`.
+3. Apply the change with `docker compose up -d`.
+4. Open **Admin → Settings → Source control → Gitea**, turn on **Allow Gitea web access** (`gitea.web_enabled`, off by default), and save. Linked users can then select **Open Gitea with Fibe** from **Profile → Git connections**.
+
+Turning off **Allow Gitea web access** blocks the next browser request immediately without interrupting Git workers. To unpublish the hostname, remove `FIBE_GITEA_WEB_ORIGIN` from `.env` (or pass `FIBE_GITEA_WEB_ORIGIN=off` to the official Enterprise installer), remove the reverse-proxy route, and recreate the stack. To use an external Gitea server instead of the bundled container in the official Compose kit, set `FIBE_GITEA_MODE=external` (default `auto` preserves existing saved Gitea settings on upgrade).
+
 ### Safe upgrades
 
-Pending PostgreSQL schema migrations require exclusive database access. Export PostgreSQL and back up S3/SeaweedFS (plus `.env` and the `installation` volume), then upgrade cleanly in one command:
+Pending PostgreSQL schema migrations require exclusive database access. Export PostgreSQL and back up S3/SeaweedFS together with both Gitea volumes (`gitea-data` and `gitea-credential`), `.env`, and the `installation` volume, then upgrade cleanly in one command:
 
 ```sh
 curl -fsSL https://fibe.gg/install.sh | sh -s -- enterprise --upgrade
 ```
 
-`--upgrade` drains and stops `worker` before stopping `api`, updates `FIBE_IMAGE` in `.env` while keeping all credentials intact, pulls the new image, runs migrations via `setup`, and restarts serving replicas. See [Data Backup](/advanced/backup/#back-up-an-enterprise-installation) for full backup, restore, and logical workspace transfer CLI steps.
+`--upgrade` drains and stops `worker` before stopping `api`, updates `FIBE_IMAGE` in `.env` while keeping all credentials and `compose.yaml` intact, pulls the new image, runs migrations via `setup`, and restarts serving replicas. An application image refresh alone does not add new containers to an older manual Compose installation; on installations enrolled with `--automatic-updates`, Host updater `1.1.0` and later can adopt new signed private services such as bundled Gitea automatically (see [Self-hosted operation](/concepts/self-hosted/#automatic-updates)). See [Data Backup](/advanced/backup/#back-up-an-enterprise-installation) for full backup, restore, and logical workspace transfer CLI steps.
 
 ## Next steps
 

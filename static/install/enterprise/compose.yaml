@@ -13,7 +13,8 @@ services:
     working_dir: /
     entrypoint: [/sbin/tini, --, /usr/local/bin/setup-enterprise-postgres]
     command: [prepare]
-    environment: *service-environment
+    environment:
+      <<: *service-environment
     depends_on:
       postgres:
         condition: service_healthy
@@ -34,6 +35,8 @@ services:
       disable: true
 
   api:
+    labels:
+      gg.fibe.managed-git: bundled
     image: ${FIBE_IMAGE:-docker.io/viktorvsk/fibe-enterprise:latest}
     working_dir: /
     command:
@@ -45,8 +48,16 @@ services:
       - 0.0.0.0:8080
       - --frontend-dir
       - /usr/local/share/fibe/frontend
-    environment: *service-environment
+    environment: &serving-environment
+      <<: *service-environment
+      GITEA_HOST: http://gitea:3000
+      GITEA_PUBLIC_HOST: ${FIBE_GITEA_WEB_ORIGIN:-http://gitea:3000}
+      GITEA_ADMIN_TOKEN_FILE: /run/fibe-gitea/admin-token
+      FIBE_GITEA_WEB_ORIGIN: ${FIBE_GITEA_WEB_ORIGIN:-}
+    networks: [default, managed-git]
     depends_on: &serving-dependencies
+      gitea:
+        condition: service_healthy
       setup:
         condition: service_completed_successfully
       postgres:
@@ -56,6 +67,7 @@ services:
       seaweedfs:
         condition: service_healthy
     volumes: &serving-volumes
+      - gitea-credential:/run/fibe-gitea:ro
       - installation:/installation
       - pg-socket:/var/run/postgresql:ro
     ports:
@@ -83,7 +95,8 @@ services:
       - --require-migrated
       - --role
       - worker
-    environment: *service-environment
+    environment: *serving-environment
+    networks: [default, managed-git]
     depends_on: *serving-dependencies
     volumes: *serving-volumes
     restart: unless-stopped
@@ -242,7 +255,111 @@ services:
         condition: service_healthy
     restart: 'no'
 
+  # The image's default supervisor also starts sshd. Run only the HTTP service.
+  gitea:
+    image: gitea/gitea:1.27.3@sha256:87a67ee09d3ae0d1df5fda5dcda3e2a1f9236a45b0a59025d6e00e46adc43bef
+    init: true
+    command:
+      - /bin/bash
+      - -euc
+      - |
+        set -o pipefail
+        exec 9>/data/.fibe-writer
+        flock -n 9 || { echo "Gitea data already has a writer" >&2; exit 1; }
+        umask 077
+        dir=/run/fibe-gitea
+        file=$$dir/admin-token
+        owner=fibe-bootstrap
+        if [[ -e $$file && ! -s /data/gitea/gitea.db ]]; then
+          echo "Restore the Gitea data volume paired with its credential" >&2
+          exit 1
+        fi
+        if [[ ! -s /data/gitea/conf/app.ini ]]; then
+          export SECRET_KEY="$$(su-exec git gitea generate secret SECRET_KEY)"
+          [[ -n $$SECRET_KEY ]]
+        fi
+        export GITEA__service__ENABLE_REVERSE_PROXY_AUTHENTICATION="$${GITEA__service__ENABLE_REVERSE_PROXY_AUTHENTICATION:-false}"
+        cd /etc/s6/gitea
+        ./run &
+        child=$$!
+        stop() { kill -TERM "$$child" 2>/dev/null || true; wait "$$child" || true; }
+        trap stop EXIT
+        trap 'exit 0' TERM INT
+        until curl -fs --max-time 3 -o /dev/null http://127.0.0.1:3000/api/healthz; do
+          kill -0 "$$child" || exit 1
+          sleep 1
+        done
+        cli() { su-exec git gitea admin user "$$@"; }
+        if ! cli list --admin | awk -v u="$$owner" '$$2 == u { found=1 } END { exit !found }'; then
+          cli create --admin --username "$$owner" --email fibe-bootstrap@localhost.invalid \
+            --random-password --random-password-length 48 --must-change-password=false >/dev/null
+        fi
+        probe() {
+          [[ -s $$1 ]] || { echo 401; return; }
+          printf 'Authorization: token %s\n' "$$(<"$$1")" |
+            curl -sS --max-time 5 --header @- -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/v1/admin/users
+        }
+        case "$$(probe "$$file")" in
+          200) ;;
+          401)
+            if [[ "$$(probe "$$dir/pending")" != 200 ]]; then
+              cli generate-access-token --username "$$owner" --token-name "fibe-$$(cat /proc/sys/kernel/random/uuid)" \
+                --scopes all --raw >"$$dir/pending"
+            fi
+            grep -Eq '^[0-9a-f]{40}$$' "$$dir/pending"
+            [[ "$$(probe "$$dir/pending")" == 200 ]]
+            chown 10001:10001 "$$dir/pending"
+            chmod 0400 "$$dir/pending"
+            mv -f "$$dir/pending" "$$file"
+            ;;
+          *) echo 'Gitea admin verification failed' >&2; exit 1 ;;
+        esac
+        touch /tmp/fibe-ready
+        wait "$$child"
+    environment:
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__database__PATH: /data/gitea/gitea.db
+      GITEA__security__INSTALL_LOCK: 'true'
+      GITEA__server__DISABLE_SSH: 'true'
+      GITEA__server__ROOT_URL: '${FIBE_GITEA_WEB_ORIGIN:-http://gitea:3000}/'
+      GITEA__server__LOCAL_ROOT_URL: 'http://127.0.0.1:3000/'
+      GITEA__service__DISABLE_REGISTRATION: 'true'
+      GITEA__service__REQUIRE_SIGNIN_VIEW: 'true'
+      GITEA__service__ENABLE_REVERSE_PROXY_AUTHENTICATION: '${FIBE_GITEA_WEB_ORIGIN:+true}'
+      GITEA__service__ENABLE_REVERSE_PROXY_AUTO_REGISTRATION: 'false'
+      GITEA__repository__DEFAULT_BRANCH: main
+      GITEA__actions__ENABLED: 'false'
+      GITEA__log__LEVEL: Warn
+    networks: [managed-git]
+    volumes:
+      - gitea-data:/data
+      - gitea-credential:/run/fibe-gitea
+    tmpfs: [/tmp:mode=1777]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, KILL, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          test -f /tmp/fibe-ready && test -s /run/fibe-gitea/admin-token &&
+          curl -fs --max-time 3 -o /dev/null http://127.0.0.1:3000/api/healthz &&
+          printf 'Authorization: token %s\n' "$$(cat /run/fibe-gitea/admin-token)" |
+          curl -fs --max-time 3 -H @- -o /dev/null http://127.0.0.1:3000/api/v1/admin/users?limit=1
+      interval: 10s
+      timeout: 8s
+      start_period: 60s
+      retries: 6
+    restart: unless-stopped
+    stop_grace_period: 45s
+
+networks:
+  managed-git:
+    internal: true
+
 volumes:
+  gitea-data: {}
+  gitea-credential: {}
   pg-data: {}
   pg-socket: {}
   pg-setup: {}

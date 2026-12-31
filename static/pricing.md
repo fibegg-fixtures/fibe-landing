@@ -26,7 +26,7 @@
 - **No seat tax:** $0 per team member — add engineering, QA, PM, and operations users freely.
 - **No compute tax:** $0 per CPU core or compute markup — size your own servers freely.
 - **Pricing inquiries & licensing:** Email support@fibe.gg or join Early Access at https://fibe.gg/early-access/
-- **Deployment:** Scales on PostgreSQL, Redis, and S3-compatible storage; Keygen-verified license activated in Admin -> License
+- **Deployment:** Scales on PostgreSQL, Redis, S3-compatible storage, and bundled private Gitea; Keygen-verified license activated in Admin -> License (up to 3 installation activations per key, with self-service deactivation)
 - **Included features:**
   - Everything in Fibe Community
   - Multiple OpenID Connect (OIDC) identity providers, built-in Google sign-in, domain invitations, and OIDC claim-to-Team automatic enrollment (including verified email domains `@example.com`)
@@ -36,7 +36,7 @@
   - Bazaar (catalog to publish and launch Templates and Agent Presets)
   - Tasks with schedules, Git triggers, and CI/CD automation
   - Secret Vault, ENV packs, Job ENV, Webhooks, Inbox & browser push notifications, Data Backup, and Audit Logs
-  - Managed Gitea and repository mirroring for private VPC and air-gapped networks
+  - Bundled private Gitea (internal-only by default, with optional linked-session web SSO via `FIBE_GITEA_WEB_ORIGIN` + `Allow Gitea web access`) and repository mirroring for private VPC and air-gapped networks
 - **Guide:** https://fibe.gg/enterprise/
 - **Install:** https://fibe.gg/getting-started/docker-compose-enterprise/
 
@@ -47,5 +47,5 @@
 ## Early Access & Companion Apps
 
 - **Hosted beta:** Request a personal Fibe Community beta environment (evaluation only; no automatic backups) alongside companion app invites at https://fibe.gg/early-access/
-- **Apps:** Fibe Hosts and Fibe Agents across iPhone, iPad, Mac, Android, Windows 11, and Ubuntu Linux (Apple Watch and Wear OS coming soon)
+- **Apps:** Unified Fibe Agents (combining guided Mac/Linux/Windows Host setup and Agent control; standalone Fibe Hosts retired) across iPhone, iPad, Mac, Android, Windows 11, and Ubuntu Linux (Apple Watch and Wear OS coming soon)
 - **Access:** Request early access at https://fibe.gg/early-access/ or email beta@fibe.gg

@@ -78,7 +78,7 @@ for (const [edition, directory] of [['community', 'native/community'], ['enterpr
     }
   }
   assert(paths['/admin-api/v1/license']?.get, `${edition} is missing the installation status operation`);
-  for (const action of ['activate', 'refresh']) {
+  for (const action of ['activate', 'deactivate', 'refresh']) {
     assert.equal(Boolean(paths[`/admin-api/v1/license/${action}`]?.post), edition === 'enterprise');
   }
 }

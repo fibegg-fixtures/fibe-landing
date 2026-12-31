@@ -48,7 +48,7 @@ Deployments, builds, Agents, Tasks, automation, workspace and webhook notificati
 
 Setup, sign-in mail, license checks, credential revocations, template switches, Host key generation, workspace exports, rollbacks, and opted-in mobile push alert delivery (`agent_mobile_push`) continue during the pause. New keys and workspace imports wait.
 
-Open **Admin → License** for the pause reason, offline deadline, and any Host or Team overage deadline. If Keygen is reachable again or the license terms have changed, select **Refresh now** to verify them. For an overage, reduce the active count or have the allowance raised and refresh the license. Playguard resumes when a verified license is in force and both resources are within their permitted capacity window. See [Enterprise activation](/enterprise/#activate-the-enterprise-license) and [Team capacity](/concepts/teams/#enterprise-license-capacity).
+Open **Admin → License** for the pause reason, active installation slots, offline deadline, and any Host or Team overage deadline. If Keygen is reachable again or the license terms have changed, select **Refresh now** to verify them. For an overage, reduce the active count or have the allowance raised and refresh the license. Deactivating an installation to release one of a key's three slots (**Deactivate installation → Release slot**) also clears the local grant and pauses Playguard while keeping running workloads and data intact until reactivated. Playguard resumes when a verified license is in force and both resources are within their permitted capacity window. See [Enterprise activation](/enterprise/#activate-the-enterprise-license) and [Team capacity](/concepts/teams/#enterprise-license-capacity).
 
 ## See also
 

@@ -8,7 +8,7 @@ description: Use to understand Fibe's self-hosted product model, Community and E
 Fibe is a self-hosted platform for running Docker Compose environments and AI coding Agents on Hosts the operator controls.
 
 - **Community** runs as a single application image backed by SQLite and built-in local storage for a Personal workspace (with optional OpenID Connect sign-in for one provider with custom PNG icons, per-key GitHub and created-resource grants, hosted stateless `/mcp`, and opt-in mobile push notifications via `push.fibe.gg`).
-- **Enterprise** runs on PostgreSQL, Redis, and S3-compatible object storage (bundled SeaweedFS or external S3) with separate API and worker roles, adding multiple OpenID Connect providers with claim and verified email domain Team mappings, Google sign-in, Teams (with shared workspace Host and Agent access), logical workspace transfers (`fibe-enterprise operator transfer`), Tasks, Library, Bazaar, Agent Defaults, Secret Vault, Job ENV, Webhooks, Inbox & browser push notifications, Quotas, and Audit Logs.
+- **Enterprise** runs on PostgreSQL, Redis, S3-compatible object storage (bundled SeaweedFS or external S3), and a bundled private Gitea service (internal-only by default, with optional linked-session web SSO via `FIBE_GITEA_WEB_ORIGIN` and `gitea.web_enabled`) with separate API and worker roles, licensed for up to three installation activations per key with self-service deactivation, adding multiple OpenID Connect providers with claim and verified email domain Team mappings, Google sign-in, Teams (with shared workspace Host and Agent access), logical workspace transfers (`fibe-enterprise operator transfer`), Tasks, Library, Bazaar, Agent Defaults, Secret Vault, Job ENV, Webhooks, Inbox & browser push notifications, Quotas, and Audit Logs.
 
 A Host is the Docker-capable machine where Fibe runs workloads — either a remote Linux machine reached over SSH (manual setup or guided Autoconnect) or "This server" (the installation server itself).
 
@@ -35,7 +35,7 @@ The selected workspace scopes resources and permissions. In Enterprise, a Team i
 
 | Resource | Edition | Meaning |
 | --- | --- | --- |
-| Host | Community & Enterprise | A Docker-capable machine (remote SSH or "This server") where Fibe runs Playgrounds, Agents, and Tasks. |
+| Host | Community & Enterprise | A Docker-capable machine (remote SSH or "This server"; HTTPS via Automatic ACME, Provided PEM, or External proxy origin certificates) where Fibe runs Playgrounds, Agents, and Tasks. |
 | Repository | Community & Enterprise | A connected Git repository (GitHub in both editions; managed Gitea and mirroring in Enterprise) supplying Compose files, code, or build inputs. |
 | Spec | Community & Enterprise | A saved Compose environment definition and launch configuration used to start a Playground or Task. |
 | Playground | Community & Enterprise | A long-running environment deployed from a Spec on a Host, with service status, logs, and configured HTTPS routes. |
