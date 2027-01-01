@@ -74,8 +74,11 @@ try {
       assert.equal(overflow, 0, `${label} scrolls horizontally`);
     }
 
-    // Sample the real CSS animation without relying on wall-clock timing.
+    // Pause before enabling motion so a busy browser cannot finish the
+    // entrance between the media change and the first sample.
+    await art.evaluate(frame => { frame.style.animationPlayState = 'paused'; });
     await page.emulateMedia({reducedMotion: 'no-preference'});
+    await page.waitForFunction(() => document.querySelector('[data-hero-art]')?.getAnimations().length);
     const positions = await art.evaluate(frame => {
       const [slide] = frame.getAnimations();
       if (!slide) return [];

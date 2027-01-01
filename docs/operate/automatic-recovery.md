@@ -9,6 +9,18 @@ keywords: [recovery, self-heal, healthcheck, TLS pending, redeploy, transient, r
 
 Fibe recovers from several transient failures automatically. Use this guide to distinguish states that clear on their own from issues that need intervention.
 
+Playguard keeps automatic repair enabled for customer Playgrounds. Choose **Stop** before planned downtime. The Playground stays stopped until you start it again.
+
+Run `fibe playgrounds debug` for the affected Playground and inspect `docker.playguard`. The `enabled` flag describes the repair policy. Check `skip_reason` to see why Fibe may leave a service alone.
+
+| Reason | What to check |
+| --- | --- |
+| `not_requested_running` | Choose **Start** if the Playground should be running. |
+| `policy_missing` | Save the Playground configuration again to create its repair policy. |
+| `repair_not_authorized` | Check workspace and Host access for the member or API key that authorized repair. |
+
+An empty reason does not establish that the services have recovered. Check service health and the latest operation.
+
 ## Which services restart?
 
 When Playguard can identify healthy services, it keeps them running during a selective repair. For example, it can restart a failed worker without restarting its healthy database. It skips services assigned to a Compose profile and those configured for zero replicas.

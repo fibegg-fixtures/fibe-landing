@@ -44,6 +44,8 @@ Rollback keeps resources that have changed since import or are still in use. Rev
 
 Imported Secrets contain metadata with no secret value—enter usable values in **Secret Vault** before running workloads that depend on them. Imported resources stay bound to the selected workspace and never transfer authority from the source workspace.
 
+If an imported Playground lacks a repair policy, Fibe creates one using the importing member’s authority in the destination workspace. Check the Host and credentials before the first **Rollout**. Once the Playground is running, inspect `docker.playguard` in [Debug](/operate/automatic-recovery/) to verify that Playguard can repair it. A later policy change or a recorded check can affect whether the import can be rolled back.
+
 When you import Team Agents created from a preset, check **History** for warnings about missing preset inputs. Open each affected Agent and re-enter the listed ENV or MCP setting before starting it. If you merged into an existing Agent, check the value already saved in the destination.
 
 ### Logical workspace transfer CLI (Enterprise)

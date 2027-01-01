@@ -101,7 +101,7 @@ export const SECURITY_PRESETS = [
     model: 'allowlist',
     scopes: ['playgrounds:read', 'playgrounds:write', 'specs:read', 'hosts:read'],
     granular: {'playgrounds:read': [12], 'playgrounds:write': [12], 'hosts:read': [4]},
-    summary: 'Private network boundary: Hosts sit behind your VPN and security groups with egress allowlisted to the model API, and the Agent sees only checkout-qa (#12).',
+    summary: 'Private network boundary: Hosts sit behind your VPN and security groups with egress allowlisted to the model API, and the Agent’s API key can read only checkout-qa (#12).',
   },
   {
     id: 'offline',
@@ -157,7 +157,7 @@ export const LOCAL_POINTS = [
   ],
   [
     'Choose a dedicated Host',
-    'Agents have full access to the Host they run on. Use a dedicated machine and review its files, credentials and network access.',
+    'Agents have full access to their Host. With This server, that includes the machine running Fibe. Choose a separate Host for workloads that need isolation.',
   ],
   [
     'End-to-end offline operation',

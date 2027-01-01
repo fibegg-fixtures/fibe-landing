@@ -1,21 +1,21 @@
 {
-  "reviewed_at": "2026-12-31",
+  "reviewed_at": "2027-01-01",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "92ecaaa471c4bccb6846ad6702e6192333ad4e01"
+    "revision": "57754eb7dc91f33844517f6434f2cf7b73e0f580"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "e486f70fd70b9d969efda6ee3e49f7d418fc79de"
+    "revision": "d001e8132abc8f3058fb7fee42e2719e4a226c8a"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "326359c3a95ad59f556adde55c129084f242e9be"
+    "revision": "67086d01557a2557ba6f2ac172755e23087b8626"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
-    "revision": "7915c9e55c3caf7e45472356f200baf114055827"
+    "revision": "3a55634b665354f5dcea8cb1bb03cf02e2eb0701"
   },
-  "sdk_release": "v0.4.14",
-  "qualification": "Reviewed the Community 1.0.65 (build 66), Enterprise 1.0.80 (build 81), and UI sources for externally managed HTTPS with supplied Host origin certificates, retirement of the installation-wide GitHub PAT in favor of GitHub App readiness, three Enterprise license activations with self-service installation deactivation, bundled private Gitea with linked-session web SSO, Host updater 1.1.0 private service adoption and self-updates, and unified Fibe Agents guided setup. The API reference reflects these sources. The SDK guides use v0.4.14. Screenshots use synthetic data and recordings show their original builds. Check the installed version before relying on a new API field."
+  "sdk_release": "v0.4.16",
+  "qualification": "Reviewed Community 1.0.67 (build 68), Enterprise 1.0.82 (build 83) and UI sources for rollout readiness and route withdrawal, applied Playground state, Agent key delegation, Repository trigger grants, Task revision selection and canonical workspace links. The API reference uses these source revisions. The CLI, Go SDK and MCP guides use v0.4.16. Screenshots use synthetic data. Recordings show their original builds. Check the installed version before relying on a new API field."
 }

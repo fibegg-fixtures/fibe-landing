@@ -30,7 +30,7 @@ If you started Enterprise with one or more `--env-file` options, keep the files 
 
 - Fibe manages the self-host SSH key automatically, so manual SSH key editing, regeneration, and downloads are disabled on that Host.
 - Only one workspace can attach **This server** at a time. Removing the Host like any other Host frees the switch so it can be enabled again.
-- Anyone who can run Playgrounds or Agents in that workspace controls the server running Fibe.
+- Treat everyone who can run workloads there, including members and automation using Team API keys, as an operator of the server running Fibe. **This server** shares the machine with the installation. Use a separate Host for workloads you do not trust with that access.
 
 ### 2. Automatic connection (Autoconnect)
 

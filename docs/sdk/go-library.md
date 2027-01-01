@@ -16,6 +16,12 @@ The `github.com/fibegg/sdk/fibe` package provides a typed Go client for the Fibe
 go get github.com/fibegg/sdk/fibe@latest
 ```
 
+## Update an existing integration
+
+- Manage credentials by profile with `GetProfile`, `SetProfile`, `ListProfiles` and `DeleteProfile`. [Sign in again](/sdk/authentication/) if an older credential file stores entries by domain.
+- Read `spec_id` and `playground_id` from launch responses and `id` from template admissions. Polling expects a status envelope. Handle HTTP 422 as an API error.
+- Webhooks deliver a flat JSON object. Read the event from `X-Webhook-Event` and verify the `sha256=` signature over the raw body in `X-Webhook-Signature`. See [webhook delivery](/advanced/webhooks/).
+
 ## Construct a client
 
 ```go

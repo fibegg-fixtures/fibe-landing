@@ -64,6 +64,8 @@ Protected account operations can require recent authentication. When TOTP or a p
 
 External OpenID Connect (OIDC) or Google sign-in alone does not satisfy a Fibe security-factor check. Passwordless OIDC or Google accounts can enroll TOTP or a passkey to confirm protected actions and restore session trust.
 
+On Enterprise, an administrator impersonating a member can perform the actions that member is allowed to perform under the workspace security policy. With recent sign-in off, this can include viewing credentials, opening terminals and creating automation. Review [Audit Logs](/advanced/audit-log/) and any schedules created during support sessions.
+
 ## Removing 2FA
 
 - Password accounts must confirm with both their account password and an authenticator code to disable TOTP.

@@ -10,6 +10,8 @@ keywords: [fibe login, fibe auth, profiles, API key, device code, FIBE_API_KEY, 
 
 The CLI, Go library, and MCP server all authenticate with an API key. Both CLI login flows store a key in a local profile: browser device-code login mints a fresh key automatically, while `fibe login --api-key` validates and saves an existing key.
 
+The CLI stores credentials under a named profile. If an older file contains only domain entries, sign in again with `fibe auth login --profile staging --domain https://fibe.example.net`. Run `fibe auth status` to confirm the active profile before launching workloads.
+
 Credentials for multiple self-hosted installations or workspaces are kept separate by giving each one a **profile name**. Switching profiles changes which key and domain are used; it never widens a key's own scopes or owner context.
 
 ## Two ways to log in

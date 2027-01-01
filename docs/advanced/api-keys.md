@@ -40,6 +40,12 @@ These scopes are available on Enterprise installations; Community installations 
 
 `:manage` scopes expand to `read`, `write`, and `delete` for their resource family (`hosts:manage` and `playgrounds:manage` on both editions; `secrets:manage`, `job_env:manage`, `env_packs:manage`, `conversations:manage`, and `memories:manage` on Enterprise). The wildcard scope `*` is reserved for installation administrators.
 
+## Team Agent access (Enterprise)
+
+A Team API key can use itself as the runtime key. To assign a different key or direct an Agent using it, use a Team member’s key that covers every scope and resource granted to the runtime key. Where key management is permitted, a member’s unrestricted `keys:manage` grant can also authorize the action. If access is refused, choose a runtime key limited to the required work.
+
+A Team runtime key allowed to read another Agent in the same Team can see its environment settings, MCP configuration and initialization script. Keep Agents that need separate access in separate Teams and on separate Hosts.
+
 ## Create and manage a key
 
 1. Open **Profile → API Keys** and confirm the active workspace (Personal, or Team on Enterprise).

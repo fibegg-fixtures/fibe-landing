@@ -118,6 +118,8 @@ Here, `12` retries at a `10s` interval gives up to 2 minutes after the `120s` st
 - **In-memory sessions**: rolling replacements log users out. Store sessions in Redis, Postgres, or signed cookies.
 - **Abrupt termination of in-flight requests**: handle `SIGTERM` cleanly in the application server to drain active requests before exit.
 
+A failed drain can leave both generations running if the original replicas stay unhealthy. Check the Docker health status and service logs, fix readiness, retry **Rollout** and verify traffic through the public route. The generated health check needs a shell, `curl` and writable container-local `/dev/shm` to drain old replicas. A custom executable health check may lack that signal.
+
 ## Related skills
 
 [recipe-zero-downtime-healthcheck](recipe-zero-downtime-healthcheck.md), [recipe-strip-incompatible-keys](recipe-strip-incompatible-keys.md), [decide-exposure-strategy](decide-exposure-strategy.md), [playbook-rails-app](playbook-rails-app.md).

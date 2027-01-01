@@ -78,7 +78,7 @@ From **Admin → Updates**, administrators can:
 
 If you turn off automatic installation after requesting a check, the updater still checks the same release channel. It will not start a new rollout. Switching channels does not carry the request over.
 
-After an Enterprise update from the registry, the standard Compose installation saves the registry image and its digest in `.env`. Keep both values together when restoring the project. A rollout from a legacy Enterprise archive uses a local image tag.
+The Enterprise Host updater accepts signed Docker Hub images only. After an Enterprise update from the registry, the standard Compose installation saves the registry image and its digest in `.env`. Keep both values together when restoring the project.
 
 Starting with Host updater `1.1.0`, the updater verifies the signed installer kit named in each Docker Hub release, can adopt new signed private services (such as Enterprise's bundled private Gitea after checking that no existing Gitea provider is configured, starting new dependencies before draining workers), and can update the updater runtime itself after an isolated startup check while preserving enrollment and preferences. Operators with an older enrolled updater can run `fibe-host-updater upgrade-updater --state-dir <state-dir>` from a verified current kit once; Enterprise installations with an active, verified **This server** Host and automatic updates enabled can also bootstrap a `1.0.7` updater automatically.
 

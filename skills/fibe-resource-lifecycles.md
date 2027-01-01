@@ -29,6 +29,8 @@ Editing a Spec updates its saved definition for future deploys and explicit roll
 
 A Playground is a long-running deployment of a Spec on a Host. Inspect its status, service readiness, container logs, and read-only debug diagnostics (`fibe playgrounds debug`) to verify runtime behavior.
 
+Playguard automatically repairs customer Playgrounds whose desired state is running, subject to Host availability and repair authority. Use **Stop** for planned downtime. Inspect `docker.playguard.skip_reason` in debug output when repair does not start. Compare the applied build in `build_statuses[].running` with `latest` and check generated routes in `routes[].managed_hosts` separately from custom aliases in `custom_hosts`.
+
 Lifecycle actions (rollout, hard restart, stop, start, one-time scheduled Stop via `stops_at`, retry compose, maintenance mode) run asynchronously. A scheduled Stop halts containers at `stops_at` and retains volumes and configuration (unlike Destroy expiration via `expires_at`). Poll or wait on service readiness (`--readiness services`) after triggering an action rather than assuming an accepted request is already serving traffic.
 
 Before deleting a Playground or switching its Spec, check whether persistent volumes hold data that must survive. Files written only inside a container's ephemeral layer are lost on recreation.

@@ -14,6 +14,13 @@ Use this guide when a workflow depends on resource ownership, API authorization,
 
 Every Host, Repository, Spec, Playground, Agent, Task, Vault Secret, and ENV pack belongs to one owner (a Personal workspace or a Team). Cross-owner references are rejected; verify both the workspace owner and API key scopes before referencing an ID.
 
+## Shared access
+
+- Anyone allowed to deploy on **This server** shares the machine running Fibe. Use separate Hosts for workloads with different trust requirements.
+- Playground readers can see environment values in Compose previews, saved configuration and Debug. Screen diagnostic output before sharing it.
+- A Team runtime key that can read another Agent in the same Team can inspect its custom environment, MCP configuration and initialization script.
+- A Team API key can use itself as the runtime key. To assign a different key or direct an Agent using it, use a Team member’s key that covers every scope and resource granted to the runtime key. Where key management is permitted, a member’s unrestricted `keys:manage` grant can also authorize the action.
+
 ## Browser sessions and app access
 
 Ending a browser session leaves workspace API keys active. To disconnect an app, identify and revoke its key in each affected workspace under **Profile → API Keys**. Check any dependent Agents before revocation.
@@ -39,6 +46,7 @@ Job ENV entries supply named environment variables to Task runs. An entry can ap
 Precedence and safety rules:
 - Secret entries override plain entries with the same key.
 - Within the same secrecy level, Repository-scoped entries override owner-wide entries.
+- A key that configures a Repository trigger needs `job_env:manage` on each applicable Job ENV entry and `secrets:manage` on each Vault Secret it references. Editing the Spec’s Compose checks the editor’s access again.
 - Secret entries are withheld from pull-request-triggered runs; push, scheduled, and manual runs receive configured secret entries.
 - Keys beginning with `FIBE_` are rejected because that prefix is reserved for Fibe run context.
 - Values are captured when a Task is created, so later edits apply to subsequent runs.

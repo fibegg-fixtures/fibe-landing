@@ -22,7 +22,9 @@ Fibe guards destructive operations against accidental data loss. Actions that wo
 | **Delete a Repository** | **Blocked** while any Spec still references it. Enterprise Templates imported from the Repository are *not* blockers: they keep working but lose their source link, so repoint or detach them first if needed. | n/a |
 | **Scheduled Stop on a Playground** | Stops containers at `stops_at` and clears the one-time schedule while retaining the Playground record, branches, and volumes so **Start** resumes it cleanly. | Kept |
 | **Expire a Playground (Destroy)** | Clean working tree → destroyed at `expires_at` (containers, non-persisted volumes, and record). Uncommitted Git changes → **parked in `has changes` state, not destroyed**. | Volumes kept only if persistence is enabled |
-| **Destroy a Playground** | Always tears down containers, non-persisted volumes, and the Playground record — **including uncommitted Git changes**. Commit or push before destroying. | Volumes kept only if persistence is enabled |
+| **Destroy a Playground** | Tears down containers, non-persisted volumes, and the Playground record — **including uncommitted Git changes**. Commit or push before destroying. | Volumes kept only if persistence is enabled |
+
+During teardown Fibe disconnects its routing helpers and checks for leftover project networks. If another container is still attached, cleanup stops. Inspect the network on the Host, move the unrelated container to its intended network and retry the operation.
 
 ## What happens to named volumes
 

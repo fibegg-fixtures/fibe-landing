@@ -97,6 +97,14 @@ See [Authoring → Execution modes](/authoring/execution-modes/), [`mode-schedul
   <figcaption>This Spec runs a Task for pull requests from fix/retry. If a test fails, checkout-agent receives the logs.</figcaption>
 </figure>
 
+## Run against specific commits
+
+1. In **Tasks**, select a Spec with Repository-backed services. Open **Run with specific commits**.
+2. Enter the full 40-character commit SHA for each Repository to pin. Leave other fields blank to use the Spec revisions. A selection applies to every service using that Repository.
+3. Choose **Run Task**. Expand **Source commits** in the run details to see the commit used for each service.
+
+Fibe accepts a commit recorded by a successful sync on the configured branch or an earlier commit verified as an ancestor. Verifying a commit missed between syncs can require a connection to the Git provider. If verification fails, check Repository access and the branch, sync it and retry. A subsequent sync does not move an already queued manual run to a newer commit.
+
 ## Incoming Task webhooks
 
 Open **Tasks → Task webhooks → New trigger**. Choose a job Spec and Host in this workspace. Provide a same-workspace API key with `specs:read` for the Spec, `hosts:manage` for the Host and `playgrounds:write`. The trigger retains the key ID, and admission checks access again for each run. Revoking the key stops future launches.
@@ -115,6 +123,8 @@ Store reusable Task credentials — such as deploy tokens, API keys, and backup 
 - **Repository-scoped Job ENV:** injected only when the Task runs against that Repository.
 
 Prefer Job ENV over template variables for credentials reused across runs. See [Security → Secret Vault & Job ENV](/advanced/secrets/).
+
+A key that configures a Repository trigger needs `job_env:manage` on each applicable Job ENV entry and `secrets:manage` on each Vault Secret it references. Fibe checks the editor’s permissions again when the Spec’s Compose changes. Editing only Compose keeps the existing trigger grant. Fibe checks that grant against the current entries when admitting a run. If a save is refused, review the key’s access to the required entries before retrying.
 
 :::info Pull-request runs never receive secrets
 Pull-request runs receive only non-secret Job ENV entries because pull-request code may be untrusted. Push, scheduled, and manual runs receive both secret and non-secret entries.
