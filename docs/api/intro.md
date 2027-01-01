@@ -60,6 +60,14 @@ The server origin selector defaults to `https://fibe.example`. Replace it with t
 
 Every running Fibe installation also serves its own live OpenAPI specification at `/openapi.json` and route manifest at `/route-manifest.json`—prefer those installation-local files when inspecting an installation running a different build.
 
+## Beta API changes
+
+The signed Beta releases are **Community build 68** and **Enterprise build 83** for Linux on AMD64 and ARM64. The downloads above remain on Production builds 67 and 82. Check your installation’s `/openapi.json` before using a Beta field.
+
+- **Both editions.** Browser clients should follow the `status_url` returned by a Playground Git commit instead of constructing a URL under `/git/commit/`. Omit `disable_legacy_fallback` from Admin settings saves and connection tests.
+- **Enterprise Tasks.** The browser’s Task trigger accepts `revisions`, a map from Repository IDs to full commit SHAs for one run. Omit a Repository to use the revision configured in the Spec.
+- **Enterprise Team templates.** Pass `github_installation_id` to `POST /api/import_templates/{id}/launches` to choose a connected GitHub App installation. Omit it for automatic matching.
+
 ## CLI, SDK, and tool coverage
 
 Run `fibe --help` or `fibe doctor`, or browse the [SDK tool catalog](/sdk/tools-catalog/), to inspect commands and MCP tools exposed by the installed CLI. For machine-readable contract metadata used by this guide, see the [source manifest](https://fibe.gg/content-sources.json).
