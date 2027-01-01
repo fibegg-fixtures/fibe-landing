@@ -2,20 +2,20 @@
   "reviewed_at": "2027-01-01",
   "community": {
     "repository": "https://github.com/viktorvsk/fibe-community.git",
-    "revision": "57754eb7dc91f33844517f6434f2cf7b73e0f580"
+    "revision": "8ed4d8f02f0df3d1ffbf8fb7d92ead721bc5e218"
   },
   "enterprise": {
     "repository": "https://github.com/viktorvsk/fibe-enterprise.git",
-    "revision": "d001e8132abc8f3058fb7fee42e2719e4a226c8a"
+    "revision": "5d886983fa736c949aeae6a787e806db20e2ce21"
   },
   "ui": {
     "repository": "https://github.com/viktorvsk/fibe-ui.git",
-    "revision": "67086d01557a2557ba6f2ac172755e23087b8626"
+    "revision": "326359c3a95ad59f556adde55c129084f242e9be"
   },
   "sdk": {
     "repository": "https://github.com/fibegg/sdk.git",
     "revision": "3a55634b665354f5dcea8cb1bb03cf02e2eb0701"
   },
   "sdk_release": "v0.4.16",
-  "qualification": "Reviewed Community 1.0.67 (build 68), Enterprise 1.0.82 (build 83) and UI sources for rollout readiness and route withdrawal, applied Playground state, Agent key delegation, Repository trigger grants, Task revision selection and canonical workspace links. The API reference uses these source revisions. The CLI, Go SDK and MCP guides use v0.4.16. Screenshots use synthetic data. Recordings show their original builds. Check the installed version before relying on a new API field."
+  "qualification": "The API reference and downloads match Production releases Community 1.0.66 (build 67) and Enterprise 1.0.81 (build 82). The CLI, Go SDK and MCP guides use v0.4.16. Check the installed server’s OpenAPI schema before relying on optional fields. The web examples use the matching UI source and synthetic data. Recordings show their original builds."
 }

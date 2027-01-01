@@ -30,8 +30,6 @@ Open **Teams**, select a Team, and open **Settings**. You can also use the gear 
 
 Under **General & Security → Leave or close**, members can leave when leadership rules allow. Team admins can close the Team once its resources and pending operations are cleared.
 
-When launching a template in a Team, choose **Team GitHub installation** to select the organization that grants access to the source Repositories. Keep **Match automatically** to let Fibe choose. If the intended organization is missing, check the Team's GitHub connection and Repository access.
-
 ### Team access
 
 Installation administrators need accepted membership to access a Team workspace. They can map verified OpenID Connect ID-token claims (such as groups or roles) or verified email domains (`@example.com`) to Teams so matching users join automatically at sign-in. See [OpenID Connect & Google sign-in](/advanced/google-sign-in/).

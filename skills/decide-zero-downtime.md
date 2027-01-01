@@ -7,6 +7,8 @@ description: Use to decide whether to enable `fibe.gg/zerodowntime` on a service
 
 `fibe.gg/zerodowntime: "true"` switches a service to rolling updates: Fibe starts new replicas, waits for them to pass an HTTP readiness check, shifts traffic, and stops old replicas.
 
+On Community build 67 and Enterprise build 82, Traefik can briefly return HTTP 502 during a rolling update even if the new replicas pass their health checks. Test the public route under continuous traffic before scheduling a rollout. If an interruption is unacceptable, plan a maintenance window.
+
 ## When to enable
 
 Enable only when all of these hold:
@@ -117,8 +119,6 @@ Here, `12` retries at a `10s` interval gives up to 2 minutes after the `120s` st
 - **Replica-local file writes**: files written inside a container diverge across replicas. Store shared files on external storage or a shared store.
 - **In-memory sessions**: rolling replacements log users out. Store sessions in Redis, Postgres, or signed cookies.
 - **Abrupt termination of in-flight requests**: handle `SIGTERM` cleanly in the application server to drain active requests before exit.
-
-A failed drain can leave both generations running if the original replicas stay unhealthy. Check the Docker health status and service logs, fix readiness, retry **Rollout** and verify traffic through the public route. The generated health check needs a shell, `curl` and writable container-local `/dev/shm` to drain old replicas. A custom executable health check may lack that signal.
 
 ## Related skills
 

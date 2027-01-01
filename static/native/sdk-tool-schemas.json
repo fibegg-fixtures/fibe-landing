@@ -1470,6 +1470,7 @@
         "For inline Compose or a Compose file, supply `name`. A GitHub Repository launch can infer it from the Repository name.",
         "A Compose or Repository launch creates a Playground by default. To save only the Spec, pass `create_playground: false` and leave Job Mode off. This still saves data. For validation only, use `fibe_schema` with `resource: \"compose\"`, `operation: \"validate\"` and `payload.compose_yaml`.",
         "Community omits `job_mode` and `env_pack_attachments`. Enterprise Tasks need a Host even if `create_playground` is false.",
+        "For a Team template on Enterprise build 82, omit `github_installation_id`. The server selects the installation automatically.",
         "With `spec_id_or_name`, pass `stops_at` as an RFC 3339 timestamp to stop once and keep data volumes on a server that supports scheduled Stop."
       ]
     },

@@ -10,6 +10,10 @@ keywords: [launch, greenfield, switch-template, pipeline, monitor, CI, GitHub Ac
 
 Common workflows using the [CLI](/sdk/cli-reference/), [Go library](/sdk/go-library/), and [MCP tools](/sdk/tools-catalog/).
 
+## Check which options your server supports
+
+On Enterprise Production build 82, omit `--revision` when triggering a Task and `--github-installation-id` when launching a Team template. The server uses the configured Spec revisions and matches the GitHub App installation automatically. For other builds, check the [API reference](/api/) and your installation’s `/openapi.json` before supplying either option.
+
 ## Stop a Playground on a schedule
 
 Keep the data volumes for your next session by choosing a single stop time. Replace the sample name and timestamp with a Playground you control and a future time in RFC 3339 format.
@@ -55,8 +59,6 @@ When `--host` is omitted, the CLI falls back to `FIBE_HOST_ID` or the sole launc
   }
 }
 ```
-
-For a Team template, add `--github-installation-id` with the numeric ID of a connected GitHub App installation to choose which organization supplies Repository access. The `fibe_launch` tool accepts `github_installation_id`. Omit it for automatic matching.
 
 See [`fibe_launch`](/reference/tools/launch/) for all parameters.
 
@@ -249,10 +251,6 @@ jobs:
         if: failure()
         run: fibe tasks logs ${{ steps.deploy.outputs.task_id }}
 ```
-
-To pin a Repository for one run, use `fibe tasks trigger --spec 42 --revision "17=$COMMIT_SHA"`. Replace `17` with the Repository ID and set `COMMIT_SHA` to the [full SHA of a verified commit](/concepts/tasks/#run-against-specific-commits). Repeat `--revision` once per Repository. The key needs `repositories:read` on each pinned Repository. The MCP `task.trigger` operation accepts a `revisions` object keyed by Repository ID.
-
-A key with opt-in read access to resources it creates can still read its own saved Task result after the temporary Playground is removed. This does not grant writes to the former runtime.
 
 Triggering a Task requires `launch:write`, which is not restricted to a single Spec. Pair it with only the read scopes the workflow needs, restrict resource-scoped permissions where possible, and set a short expiration on CI keys.
 

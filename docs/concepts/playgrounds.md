@@ -78,12 +78,6 @@ A Rollout preserves uncommitted changes and stops if it would have to replace th
 
 Treat Playground read access as access to its environment values. Compose previews, saved configuration and **Debug** can include credentials. Review the content before sharing output or screenshots.
 
-### Check which build and routes are live
-
-Compare `build_statuses[].running` with `latest` in the API response. The running build belongs to the applied deployment, including when a service reuses a cached image. A newer build can exist before a rollout applies it.
-
-In `fibe playgrounds debug`, `routes[].managed_hosts` lists domains set up by Fibe and `custom_hosts` lists domains from custom Traefik routers. The route summary compares expected domains with the applied Fibe routes. A custom alias can coexist with a generated route. If a managed domain is missing or stale, review the Host domains and Playground settings before choosing **Rollout**.
-
 ## Share an internal preview
 
 By default, internal service URLs use HTTP Basic Auth. Find the username and password in the Playground console. A service can also supply its own authentication through Compose.

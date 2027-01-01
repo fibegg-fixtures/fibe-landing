@@ -1,10 +1,10 @@
 # Screenshot provenance
 
-## Checkout examples, 1 January 2027
+## Checkout examples, 31 December 2026
 
 The public site and guides show one fictional project across the web app, Fibe Agents and the interactive examples. Use consistent names and data when refreshing these images. Keep production data and credentials out of captures.
 
-The screenshots below use Fibe UI revision `67086d01557a` (build `checkout-20270101-67086d01557a`) in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
+The screenshots below use Fibe UI revision `326359c3a95a` (build `community-v1_0_65-b66-92ecaaa471c4-326359c3a95a`) in light mode. Chrome rendered the actual Community and Enterprise routes at 2× with local synthetic API responses. The examples illustrate UI states. They do not establish that a deployment, model call, GitHub request or test run took place.
 
 | Image under `static/img/screens/` | Screen and sample data |
 | --- | --- |
@@ -96,5 +96,3 @@ Use `fibe-skills/fibe-browser-audit/scripts/checkout/README.md` with the release
 The Hosts Machines and detail phone images were recaptured on 24 December 2026 from clean Hosts revision `07c4629` (Build 26) in light mode on an iPhone 17 simulator running iOS 26.5. The 26 December Checkout refresh regenerated all nine social previews. Home, Cloud Agents, Use Cases and Agents changed. The 31 December Checkout refresh updated six site captures (`checkout-agent`, `cli`, `open-service`, `spec-mobile`, `inbox`, and `transfer`) at UI revision `326359c3a95a` and regenerated all nine social previews; Agents, Cloud Agents, Early Access, Ecosystem, and Use Cases changed. The native phone images retain their original builds.
 
 Editable handbook bundles in `handbook-sources/` retain separate screenshot inventories and build instructions. The checkout examples above apply to the site and online guide.
-
-The 1 January 2027 review recaptured all 19 site examples at UI revision `67086d01557a`, including Team webhook setup through `/webhook_endpoints/new?workspace=team%3AStorefront`. Four JPEGs changed on disk (`cli`, `open-service`, `inbox` and `transfer`). The nine social previews were regenerated. Use Cases changed. The native examples and dated recordings retain their original builds.

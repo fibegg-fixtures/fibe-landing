@@ -11,8 +11,6 @@ The complete set of `fibe.gg/*` labels supported under `labels:` on a service. U
 
 To check a label while editing, open **Launch**, set **Source** to **Docker Compose**, and expand **Supported Labels** below **Docker Compose YAML**. The panel shows a subset of the labels. For branch creation and automation labels, use the tables below.
 
-When updating only the Compose YAML of an existing Spec, Fibe applies changes to the branch, production, zero-downtime and health check labels. Removing one of these labels clears its inherited setting. Editing an unrelated service leaves separately configured values in place. If the request also supplies service settings, an explicit value such as `false` or `null` takes precedence over that label. Check the saved Spec and choose **Rollout** to apply it to an existing Playground.
-
 ## Source & build
 
 | Label | Purpose |
@@ -49,6 +47,8 @@ Always use credential-free HTTPS URLs in `fibe.gg/repo_url`. Fibe resolves Git a
 
 ## Rolling updates
 
+On Community build 67 and Enterprise build 82, Traefik can briefly return HTTP 502 during a rolling update even if the new replicas pass their health checks. Test the public route under continuous traffic before scheduling a rollout. If an interruption is unacceptable, plan a maintenance window.
+
 Set `fibe.gg/zerodowntime: "true"` when an exposed HTTP service can run multiple replicas concurrently. Add the healthcheck labels so Fibe knows when a new replica is ready to receive traffic:
 
 | Label | Purpose |
@@ -58,14 +58,6 @@ Set `fibe.gg/zerodowntime: "true"` when an exposed HTTP service can run multiple
 | `fibe.gg/healthcheck_timeout` | Response timeout as a duration (`ms`, `s`, or `m`); keep it shorter than the interval. |
 | `fibe.gg/healthcheck_retries` | Positive integer count of consecutive failures before marking a replica unhealthy. |
 | `fibe.gg/healthcheck_start_period` | Startup grace window as a duration matching the service's real boot time. |
-
-When the replacements pass Docker health checks, Fibe waits four seconds by default for Traefik to discover them. This spans two proxy checks. With a supported health check, the old replicas then report unhealthy while still serving requests. Fibe waits for Traefik to stop routing to them and checks the replacements again before stopping the old replicas.
-
-The generated health check needs `curl` and a shell in the image. Draining also needs writable container-local `/dev/shm`. An older deployment or a custom executable health check may lack the drain signal. Allow for that when testing the first rollout after an upgrade.
-
-If route discovery takes longer on a Host, add `docker-rollout.wait-after-healthy: "8"` to the service's Compose labels to wait eight seconds at each stage. Use a quoted whole number of seconds. A value of `"0"` skips the wait. Test the public route throughout a rollout. A health check inside the container cannot confirm that Traefik is already sending it traffic.
-
-If draining fails, Fibe cancels it and waits for the old replicas to recover before removing their replacements. If the old replicas stay unhealthy, both generations can remain on the Host. Check the service logs and readiness endpoint, correct the failure and retry **Rollout**. Verify the public route and replica count afterward.
 
 ## Independent setup services
 

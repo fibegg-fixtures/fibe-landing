@@ -7,7 +7,7 @@ description: "Use to tune the five optional `fibe.gg/healthcheck_*` labels for `
 
 When `fibe.gg/zerodowntime: "true"` is set, Fibe generates rolling-update healthchecks automatically. The five `fibe.gg/healthcheck_*` labels are **optional overrides** for the defaults (`/up`, `10s`, `5s`, `3`, `30s`) when your application uses a different readiness path or startup profile.
 
-Once Docker reports the replacements healthy, Fibe waits four seconds by default before draining old replicas. For a supported health check, those replicas report unhealthy while still serving requests. Fibe waits again for Traefik to remove them from rotation and rechecks the replacements before stopping the old replicas. To change both waits, set a separate service label such as `docker-rollout.wait-after-healthy: "8"` (whole seconds). Verify the public route under traffic throughout a rollout.
+On Community build 67 and Enterprise build 82, Traefik can briefly return HTTP 502 during a rolling update even if the new replicas pass their health checks. Test the public route under continuous traffic before scheduling a rollout. If an interruption is unacceptable, plan a maintenance window.
 
 ## The five optional labels
 

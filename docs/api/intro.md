@@ -9,6 +9,8 @@ keywords: [Fibe API, self-hosted, REST API, bearer token, async operations]
 
 # API reference
 
+The interactive reference and downloads cover the **Production** builds of Community (67) and Enterprise (82). If you run a different build, open `/openapi.json` on your installation to check the available routes and fields.
+
 Every Fibe installation serves its own HTTP API from the operator's host. There is no shared hosted API endpoint; send requests directly to the installation's own origin.
 
 The API advertises the `self_hosted` profile, major version `1`. Routes outside `/api` serve the web application, health checks (`/up.json`), initial setup, and administration screens.
